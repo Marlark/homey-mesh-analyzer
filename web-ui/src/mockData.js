@@ -122,6 +122,19 @@ export function createMockApi() {
       config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
       return config;
     }
+    if (route === '/diagnostics') {
+      const at = Date.now();
+      return {
+        appVersion: '0.1.0',
+        homeyVersion: '13.6.0',
+        lastScan: { at, ms: 420, ok: true, error: null },
+        radios: { zigbee: { available: true, nodes: 8 }, zwave: { available: true, nodes: 6 } },
+        routes: { saved, state: saved ? 'ok' : 'no_token' },
+        history: { count: 12, oldest: at - 3 * 60 * 60 * 1000, newest: at },
+        lastError: null,
+        log: [{ at, level: 'info', text: 'Mesh Analyzer started' }],
+      };
+    }
     if (route === '/report') return { sent: true };
     if (route === '/metrics') {
       // Scans every 15 minutes, with one pause while the app was stopped.

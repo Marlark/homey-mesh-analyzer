@@ -133,6 +133,22 @@
       "silent_node": "Silent",
       "longRoute": "Long route to Homey",
       "busyParent": "Goes through an overloaded router"
+    },
+    "diag": {
+      "title": "Diagnostics",
+      "help": "How the app itself is doing. Copy this when you report a fault. Saved keys are removed. Read the text before you share it, since a log line can contain names from your home.",
+      "refresh": "Update",
+      "copy": "Copy",
+      "copied": "Copied",
+      "versions": "App version",
+      "lastScan": "Last scan",
+      "noScan": "none since the app started",
+      "routeKey": "Route key",
+      "history": "Stored scans",
+      "lastError": "Last error",
+      "read": "read",
+      "notRead": "could not be read",
+      "nodes": "__count__ nodes"
     }
   },
   "notification": {

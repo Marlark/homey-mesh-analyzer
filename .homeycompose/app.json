@@ -24,6 +24,7 @@
   },
   "api": {
     "getLatest": { "method": "GET", "path": "/latest" },
+    "getDiagnostics": { "method": "GET", "path": "/diagnostics" },
     "getHistory": { "method": "GET", "path": "/history" },
     "getAnomalies": { "method": "GET", "path": "/anomalies" },
     "scanNow": { "method": "POST", "path": "/scan-now" },

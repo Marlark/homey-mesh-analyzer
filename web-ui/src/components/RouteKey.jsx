@@ -52,7 +52,7 @@ export default function RouteKey({ api, t, onSaved }) {
           onChange={(e) => setToken(e.target.value)}
           aria-label={t('ui.keyLabel')}
           placeholder={t('ui.keyLabel')}
-          className="min-w-0 flex-1 rounded-md border border-slate-300 px-2 py-1"
+          className="min-w-48 flex-1 rounded-md border border-slate-300 px-2 py-1"
         />
         <button type="submit" disabled={busy || !token.trim()} className="rounded-md bg-blue-600 px-3 py-1 text-white disabled:opacity-50">
           {t('ui.save')}

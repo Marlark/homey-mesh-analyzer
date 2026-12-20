@@ -1,4 +1,6 @@
-@import 'tailwindcss';
+/* Homey adds its own styles to settings pages. Without !important they win
+   over the utility classes, for example on buttons. */
+@import 'tailwindcss' important;
 
 :root {
   color-scheme: light;

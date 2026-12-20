@@ -1,0 +1,72 @@
+import { useState } from 'react';
+
+const time = (at) => new Date(at).toLocaleString();
+
+/** The report as plain text, so it can be pasted into a message. */
+function asText(data, t) {
+  const { lastScan, lastError, radios } = data;
+  const radio = (name, r) => `${name}: ${r.available === null ? '–' : t(r.available ? 'ui.diag.read' : 'ui.diag.notRead')}, ${t('ui.diag.nodes', { count: r.nodes })}`;
+  return [
+    `${t('ui.diag.versions')}: ${data.appVersion ?? '–'} / Homey ${data.homeyVersion ?? '–'}`,
+    lastScan
+      ? `${t('ui.diag.lastScan')}: ${time(lastScan.at)}, ${lastScan.ms} ms, ${lastScan.ok ? 'OK' : lastScan.error}`
+      : `${t('ui.diag.lastScan')}: ${t('ui.diag.noScan')}`,
+    radio('Zigbee', radios.zigbee),
+    radio('Z-Wave', radios.zwave),
+    `${t('ui.diag.routeKey')}: ${t(`ui.state.${data.routes.state}`)}`,
+    `${t('ui.diag.history')}: ${data.history.count}${data.history.count ? ` (${time(data.history.oldest)} – ${time(data.history.newest)})` : ''}`,
+    `${t('ui.diag.lastError')}: ${lastError ? `${time(lastError.at)} ${lastError.text}` : t('notification.none')}`,
+    '',
+    ...data.log.map((e) => `${time(e.at)} ${e.level} ${e.text}`),
+  ].join('\n');
+}
+
+/** Shows how the app itself is doing. Fetched when opened, works without a scan. */
+export default function Diagnostics({ api, t }) {
+  const [text, setText] = useState('');
+  const [error, setError] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  const load = async () => {
+    setError(null);
+    setCopied(false);
+    try {
+      setText(asText(await api('GET', '/diagnostics'), t));
+    } catch (err) {
+      setError(err.message || String(err));
+    }
+  };
+
+  const copy = async (event) => {
+    const area = event.target.closest('details').querySelector('textarea');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      area.select(); // The clipboard can be blocked. The user copies by hand.
+    }
+  };
+
+  return (
+    <details className="rounded-lg border border-slate-200 p-3 text-sm" onToggle={(e) => e.target.open && load()}>
+      <summary className="cursor-pointer font-semibold">{t('ui.diag.title')}</summary>
+      <p className="my-2 text-slate-600">{t('ui.diag.help')}</p>
+      {error && <p className="mb-2 text-red-600">{t('ui.error', { message: error })}</p>}
+      <textarea
+        readOnly
+        value={text}
+        rows={12}
+        aria-label={t('ui.diag.title')}
+        className="w-full rounded-md border border-slate-300 p-2 font-mono text-xs"
+      />
+      <div className="mt-2 flex gap-2">
+        <button type="button" onClick={load} className="rounded-md border border-slate-300 px-3 py-1">
+          {t('ui.diag.refresh')}
+        </button>
+        <button type="button" onClick={copy} disabled={!text} className="rounded-md bg-blue-600 px-3 py-1 text-white disabled:opacity-50">
+          {t(copied ? 'ui.diag.copied' : 'ui.diag.copy')}
+        </button>
+      </div>
+    </details>
+  );
+}

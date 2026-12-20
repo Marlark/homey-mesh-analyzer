@@ -9,6 +9,7 @@ const { updateKnown, knownFrom } = require('./lib/changes');
 const { localTime, isReportDue, healthSummary } = require('./lib/report');
 const { matchesType } = require('./lib/flow');
 const StorageManager = require('./lib/engine/StorageManager');
+const Diagnostics = require('./lib/Diagnostics');
 
 const SCAN_INTERVAL_MS = 15 * 60 * 1000;
 const FIRST_SCAN_DELAY_MS = 30 * 1000;
@@ -17,7 +18,14 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 class MeshAnalyzerApp extends Homey.App {
 
   async onInit() {
-    const log = (...args) => this.log(...args);
+    this.diag = new Diagnostics({
+      settings: this.homey.settings,
+      getSecret: () => this.routes?.token(),
+    });
+    const log = (...args) => {
+      this.diag.add('info', args);
+      this.log(...args);
+    };
     this.storage = new StorageManager({ log });
     const api = await HomeyAPI.createAppAPI({ homey: this.homey });
     this.routes = new RouteAccess({
@@ -56,20 +64,51 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** @returns {Promise<import('./lib/types').MeshSnapshot>} */
   async scanNow() {
-    const snapshot = await this.service.scanFresh();
+    const startedAt = Date.now();
+    let snapshot;
+    try {
+      snapshot = await this.service.scanFresh();
+    } catch (err) {
+      this.diag.scanDone(startedAt, err);
+      this.diag.add('error', ['Scan failed:', err]);
+      throw err;
+    }
+    this.diag.scanDone(startedAt);
     // Two callers can share one scan. Publish each snapshot only once.
     if (snapshot !== this.published) {
       this.published = snapshot;
       const previous = this.homey.settings.get('knownAnomalies')
-        || knownFrom(this.latest && this.latest.anomalies);
+        || knownFrom(this.latest?.anomalies);
       const changes = updateKnown(previous, snapshot);
       this.homey.settings.set('knownAnomalies', changes.known);
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
       await this.announce(changes);
-      await this.reportIfDue().catch((err) => this.error('Weekly report failed:', err));
+      await this.reportIfDue().catch((err) => this.fail('Weekly report failed:', err));
     }
     return snapshot;
+  }
+
+  fail(message, err) {
+    this.diag.add('error', [message, err]);
+    this.error(message, err);
+  }
+
+  /** How the app itself is doing. Counts and states only, no device names. */
+  async diagnostics() {
+    const times = await this.storage.list();
+    const radio = (name) => ({
+      available: this.latest?.radios?.[name] ?? null,
+      nodes: this.latest?.nodes.filter((n) => n.protocol === name).length ?? 0,
+    });
+    return {
+      appVersion: this.homey.manifest?.version ?? null,
+      homeyVersion: this.homey.version ?? null,
+      radios: { zigbee: radio('zigbee'), zwave: radio('zwave') },
+      routes: this.routes.status(),
+      history: { count: times.length, oldest: times[0] ?? null, newest: times.at(-1) ?? null },
+      ...this.diag.report(),
+    };
   }
 
   /** Sends the weekly report when a new week has begun. */
@@ -117,7 +156,7 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** Flow cards for each change, and one timeline notification per scan. */
   async announce({ appeared, recovered }) {
-    const failed = (err) => this.error(err);
+    const failed = (err) => this.fail('Announcement failed:', err);
     const zones = new Map(this.latest.nodes.map((n) => [n.id, n.zone]));
     for (const { type, nodeId, nodeName } of appeared) {
       await this.anomalyTrigger.trigger({ type, node: nodeName }).catch(failed);

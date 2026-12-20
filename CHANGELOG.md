@@ -4,6 +4,12 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ## Kommande version
 
+### Rättat
+
+- En ny installation utan historik kraschade vid första skanningen och visade aldrig något resultat.
+- Homeys stilmall skrev över knapparnas färger på inställningssidan.
+- Fältet för API-nyckeln var för smalt på mobil.
+
 ### Ändrat
 
 - Appens id är nu `io.github.marlark.mesh.analyzer`. Homey ser den som en ny app.
@@ -11,6 +17,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ### Tillagt
 
+- Diagnostik på inställningssidan: senaste skanningen, om radionäten kunde läsas, fel och logg, med knappen Kopiera (nr 25).
 - Ignorera en nod, så att dess problem inte räknas (nr 7).
 - Notis i Homeys tidslinje vid nya problem, som kan stängas av (nr 13).
 - Filter i grafen på radio, zon och "bara problem" (nr 15).

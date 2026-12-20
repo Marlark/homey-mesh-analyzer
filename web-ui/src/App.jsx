@@ -2,6 +2,7 @@ import {
   useCallback, useEffect, useMemo, useState,
 } from 'react';
 import CompareView from './components/CompareView.jsx';
+import Diagnostics from './components/Diagnostics.jsx';
 import ExportScan from './components/ExportScan.jsx';
 import HealthChart from './components/HealthChart.jsx';
 import GraphFilter from './components/GraphFilter.jsx';
@@ -145,6 +146,7 @@ export default function App({ client }) {
         />
       )}
       <RouteKey api={api} t={t} onSaved={scan} />
+      <Diagnostics api={api} t={t} />
     </main>
   );
 }

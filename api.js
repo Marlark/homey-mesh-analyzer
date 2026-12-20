@@ -31,6 +31,11 @@ module.exports = {
     return (homey.app.latest && homey.app.latest.anomalies) || [];
   },
 
+  /** GET /diagnostics: how the app is doing, for fault reports. */
+  async getDiagnostics({ homey }) {
+    return homey.app.diagnostics();
+  },
+
   /** GET /routes-token: whether a key is saved. Never returns the key. */
   async getRoutesToken({ homey }) {
     return homey.app.routes.status();

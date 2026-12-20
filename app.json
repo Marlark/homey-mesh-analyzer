@@ -49,6 +49,10 @@
       "method": "GET",
       "path": "/latest"
     },
+    "getDiagnostics": {
+      "method": "GET",
+      "path": "/diagnostics"
+    },
     "getHistory": {
       "method": "GET",
       "path": "/history"

@@ -133,6 +133,22 @@
       "silent_node": "Tyst",
       "longRoute": "Lång väg till Homey",
       "busyParent": "Går via en överbelastad router"
+    },
+    "diag": {
+      "title": "Diagnostik",
+      "help": "Hur appen själv mår. Kopiera detta när du rapporterar ett fel. Sparade nycklar tas bort. Läs texten innan du delar den, för en loggrad kan innehålla namn från ditt hem.",
+      "refresh": "Uppdatera",
+      "copy": "Kopiera",
+      "copied": "Kopierat",
+      "versions": "Appversion",
+      "lastScan": "Senaste skanningen",
+      "noScan": "ingen sedan appen startade",
+      "routeKey": "Ruttnyckel",
+      "history": "Sparade skanningar",
+      "lastError": "Senaste felet",
+      "read": "kunde läsas",
+      "notRead": "kunde inte läsas",
+      "nodes": "__count__ noder"
     }
   },
   "notification": {
