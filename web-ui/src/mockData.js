@@ -27,10 +27,12 @@ function snapshot(timestamp) {
     node('zigbee', 0, 'Homey', 'coordinator'),
     node('zigbee', 1, 'Hallway plug', 'router'),
     node('zigbee', 2, 'Kitchen plug', 'router'),
-    node('zigbee', 30, 'Cellar sensor', 'endDevice', { lastSeen: timestamp - 96 * HOUR }),
+    node('zigbee', 30, 'Cellar sensor', 'endDevice', {
+      lastSeen: timestamp - 96 * HOUR, battery: { level: 80, alarm: false, updatedAt: timestamp - 90 * 24 * HOUR },
+    }),
     node('zwave', 1, 'Homey', 'coordinator'),
     node('zwave', 2, 'Porch dimmer', 'unknown'),
-    node('zwave', 3, 'Garage door', 'endDevice'),
+    node('zwave', 3, 'Garage door', 'endDevice', { battery: { level: 45, alarm: false, updatedAt: timestamp } }),
     node('zwave', 4, 'Old socket', 'unknown', { unreachable: true, deviceId: null }),
     node('zwave', 5, 'Node 5', 'unknown', {
       deviceId: null, stats: { tx: 100, txError: 90 }, recent: { tx: 40, txError: 36, since: timestamp - 24 * HOUR },
@@ -54,6 +56,13 @@ function snapshot(timestamp) {
     edges.push(edge(`zigbee:${i}`, 'zigbee:1'));
   }
 
+  nodes.push(
+    node('matter', 'homey', 'Homey', 'coordinator', { address: 0, deviceId: null }),
+    node('matter', 'lock1', 'Front door lock', 'unknown', { network: 'thread', unreachable: true, address: 11 }),
+    node('matter', 'lock2', 'Back door lock', 'unknown', { network: 'thread', address: 12 }),
+  );
+  edges.push(edge('matter:lock1', 'matter:homey', false), edge('matter:lock2', 'matter:homey', false));
+
   const anomaly = (type, severity, nodeId, details) => ({
     type, severity, nodeId, nodeName: nodes.find((n) => n.id === nodeId).name, timestamp, details,
   });
@@ -65,6 +74,7 @@ function snapshot(timestamp) {
     anomaly('overloaded_router', 'warning', 'zigbee:1', { children: 13 }),
     anomaly('silent_node', 'critical', 'zigbee:30', { reason: 'not_seen', hoursSilent: 96 }),
     anomaly('silent_node', 'critical', 'zwave:4', { reason: 'no_ack', hoursSilent: null }),
+    anomaly('silent_node', 'critical', 'matter:lock1', { reason: 'no_ack', hoursSilent: null }),
     anomaly('tx_failure', 'warning', 'zwave:5', { failed: 36, sent: 40, since: timestamp - 24 * HOUR }),
   ];
 
@@ -75,13 +85,13 @@ function snapshot(timestamp) {
 
   return {
     timestamp,
-    radios: { zigbee: true, zwave: true },
+    radios: { zigbee: true, zwave: true, matter: true },
     zwaveRoutes: true,
     nodes,
     edges,
     anomalies,
     metrics: {
-      score: 75, zigbeeNodes: 16, zwaveNodes: 4, anomalies: anomalies.length,
+      score: 70, zigbeeNodes: 16, zwaveNodes: 4, matterNodes: 2, anomalies: anomalies.length,
     },
   };
 }
@@ -101,7 +111,18 @@ export function createMockApi() {
     notify: true,
     weeklyReport: true,
     ignored: [],
+    silentHoursByNode: { 'zigbee:30': 200 },
   };
+  const mark = (note, at) => ({
+    at,
+    note,
+    before: { scans: 96, score: 70, anomalies: 3.1 },
+    after: { scans: 12, score: 85, anomalies: 1.2 },
+    afterHours: 3,
+    complete: false,
+    problems: { appeared: [], cleared: ['Old socket'] },
+  });
+  let marks = [mark('Flyttade routern i hallen', Date.now() - 3 * 60 * 60 * 1000)];
 
   return async (method, path, body) => {
     const [route, query] = path.split('?');
@@ -122,13 +143,37 @@ export function createMockApi() {
       config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
       return config;
     }
+    if (route === '/node-history') {
+      const at = Date.now();
+      return {
+        since: at - 3 * 60 * 60 * 1000,
+        scans: 12,
+        events: [
+          { at: at - 30 * 60 * 1000, type: 'answers' },
+          { at: at - 90 * 60 * 1000, type: 'silent' },
+          { at: at - 120 * 60 * 1000, type: 'route', from: 'Homey', to: 'Node 2' },
+        ],
+      };
+    }
+    if (route === '/silent-hours') {
+      const own = { ...config.silentHoursByNode };
+      if (body.hours === null) delete own[body.nodeId];
+      else own[body.nodeId] = body.hours;
+      config = { ...config, silentHoursByNode: own };
+      return config;
+    }
+    if (route === '/marks') {
+      if (method === 'POST') marks = [mark(body.note, Date.now()), ...marks];
+      if (method === 'DELETE') marks = marks.filter((m) => m.at !== Number(query.split('=')[1]));
+      return marks;
+    }
     if (route === '/diagnostics') {
       const at = Date.now();
       return {
         appVersion: '0.1.0',
         homeyVersion: '13.6.0',
         lastScan: { at, ms: 420, ok: true, error: null },
-        radios: { zigbee: { available: true, nodes: 8 }, zwave: { available: true, nodes: 6 } },
+        radios: { zigbee: { available: true, nodes: 8 }, zwave: { available: true, nodes: 6 }, matter: { available: true, nodes: 2 } },
         routes: { saved, state: saved ? 'ok' : 'no_token' },
         history: { count: 12, oldest: at - 3 * 60 * 60 * 1000, newest: at },
         lastError: null,

@@ -7,9 +7,15 @@ const os = require('os');
 const path = require('path');
 
 const Config = require('../lib/Config');
+const Marks = require('../lib/Marks');
+const AnomalyDetector = require('../lib/engine/AnomalyDetector');
 const MeshService = require('../lib/MeshService');
 const StorageManager = require('../lib/engine/StorageManager');
 const { updateKnown, knownFrom } = require('../lib/changes');
+const { compact, nodeHistory } = require('../lib/history');
+const { batteryOf } = require('../lib/collectors/common');
+const { mapZigbee } = require('../lib/collectors/ZigbeeCollector');
+const { mapMatter } = require('../lib/collectors/MatterCollector');
 
 const memory = () => {
   const data = new Map();
@@ -47,6 +53,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     notify: false,
     weeklyReport: true,
     ignored: [],
+    silentHoursByNode: {},
   });
   assert.strictEqual(config.detectorOptions().maxTxErrorRate, 0.7);
   config.setIgnored('zigbee:a', true);
@@ -178,4 +185,198 @@ test('Z-Wave route problems are not compared without routes in both scans', asyn
   const diff = diffSnapshots(older, newer);
   assert.strictEqual(diff.routesSkipped, true);
   assert.deepStrictEqual(diff.appeared.map((a) => a.type), ['silent_node']);
+});
+
+test('an alarm waits until the problem is still there later', () => {
+  const TEN = 10 * 60 * 1000;
+  const silent = (at) => snap({ timestamp: at, anomalies: [anomaly('silent_node', 'zigbee:a')] });
+  const options = { confirmMs: TEN };
+  const first = updateKnown({}, silent(0), options);
+  const soon = updateKnown(first.known, silent(1000), options);
+  const later = updateKnown(soon.known, silent(TEN), options);
+  assert.deepStrictEqual([first, soon, later].map((r) => r.appeared.length), [0, 0, 1]);
+  assert.strictEqual(updateKnown(later.known, silent(2 * TEN), options).appeared.length, 0);
+  // A problem that was never announced ends without a message.
+  assert.strictEqual(updateKnown(first.known, snap(), options).recovered.length, 0);
+  assert.strictEqual(updateKnown(later.known, snap(), options).recovered.length, 1);
+  // Entries from an earlier version are not announced again.
+  assert.strictEqual(updateKnown(knownFrom(silent(0).anomalies), silent(1), options).appeared.length, 0);
+});
+
+test('node history holds silent periods and route changes only', () => {
+  const state = (at, { silent = false, parent = null, radio = true } = {}) => compact({
+    timestamp: at,
+    radios: { zigbee: radio },
+    nodes: ['a', 'b', 'c'].map((n) => ({ id: `zigbee:${n}`, name: n.toUpperCase() })),
+    edges: parent ? [{ source: 'zigbee:a', target: parent, routeKnown: true }] : [],
+    anomalies: silent ? [{ type: 'silent_node', nodeId: 'zigbee:a' }] : [],
+  });
+  const result = nodeHistory([
+    state(1, { parent: 'zigbee:b' }),
+    state(2, { silent: true }), // no route known: no change
+    state(3, { radio: false }), // radio not read: still silent
+    state(4, { parent: 'zigbee:c' }),
+  ], 'zigbee:a');
+  assert.deepStrictEqual([result.since, result.scans], [1, 3]);
+  assert.deepStrictEqual(result.events.map((e) => [e.at, e.type, e.to]), [
+    [4, 'route', 'C'], [4, 'answers', undefined], [2, 'silent', undefined],
+  ]);
+});
+
+test('battery reading and advice', async () => {
+  const mapped = mapZigbee(
+    { zigbee_ready: true, nodes: { a: { ieeeAddress: 'a', networkAddress: 5 } } },
+    { d: { settings: { zb_ieee_address: 'a' }, capabilitiesObj: { measure_battery: { value: 50 } } } },
+  );
+  assert.strictEqual(mapped.nodes[0].battery.level, 50);
+  const battery = batteryOf({ capabilitiesObj: { measure_battery: { value: 79.6, lastUpdated: 5 } } });
+  assert.deepStrictEqual(battery, { level: 80, alarm: false, updatedAt: 5 });
+  assert.strictEqual(batteryOf({ capabilitiesObj: {} }), null);
+  const { adviceKey } = await import('../lib/advice.mjs');
+  assert.strictEqual(adviceKey({ type: 'silent_node' }, { sleepy: true }), 'battery');
+  assert.strictEqual(adviceKey({ type: 'silent_node' }, { sleepy: false }), 'power');
+});
+
+test('a node can have its own silent time, and saving settings keeps it', () => {
+  const config = new Config(memory());
+  config.setSilentHours('zigbee:a', 200);
+  config.setSilentHours('zigbee:b', 0); // impossible
+  config.setSilentHours('zigbee:c', 5.5); // impossible
+  config.set({ silentHours: 30 });
+  config.setIgnored('zigbee:a', true);
+  assert.deepStrictEqual(config.get().silentHoursByNode, { 'zigbee:a': 200 });
+  assert.deepStrictEqual(config.setSilentHours('zigbee:a', null).silentHoursByNode, {});
+  config.setSilentHours('zigbee:a', 200);
+  const detector = new AnomalyDetector(config.detectorOptions());
+  const HOUR = 60 * 60 * 1000;
+  const current = snap({
+    timestamp: 100 * HOUR,
+    nodes: [node('zigbee:a', { lastSeen: 1 }), node('zigbee:b', { lastSeen: 1 })],
+  });
+  assert.deepStrictEqual(detector.detect(current).map((a) => a.nodeId), ['zigbee:b']);
+});
+
+test('a longer silent time is not "answers again"', () => {
+  const lastSeen = 5;
+  const silent = (extra = {}) => anomaly('silent_node', 'zigbee:a', { details: { reason: 'not_seen' }, ...extra });
+  const withNode = (extra, anomalies) => snap({ nodes: [node('zigbee:a', { lastSeen, ...extra })], anomalies });
+  const first = updateKnown({}, withNode({}, [silent()]));
+  // The user raised the limit: the node is not silent now, but it has not answered.
+  const raised = updateKnown(first.known, withNode({}, []));
+  assert.strictEqual(raised.recovered.length, 0);
+  // The node reported: lastSeen moved forward.
+  const answered = updateKnown(first.known, withNode({ lastSeen: lastSeen + 1000 }, []));
+  assert.deepStrictEqual(answered.recovered.map((n) => n.id), ['zigbee:a']);
+  // No answer to a send, then an answer.
+  const noAck = { details: { reason: 'no_ack' } };
+  const first2 = updateKnown({}, withNode({ unreachable: true }, [silent(noAck)]));
+  assert.strictEqual(updateKnown(first2.known, withNode({ unreachable: true }, [])).recovered.length, 0);
+  assert.strictEqual(updateKnown(first2.known, withNode({ unreachable: false }, [])).recovered.length, 1);
+});
+
+test('before and after a mark', async () => {
+  const { compareWindows } = await import('../lib/beforeAfter.mjs');
+  const HOUR = 60 * 60 * 1000;
+  const point = (h, score, anomalies) => ({ timestamp: h * HOUR, score, anomalies });
+  const points = [point(-30, 50, 9), point(-2, 80, 2), point(-1, null, null), point(1, 100, 0), point(30, 10, 9)];
+  const result = compareWindows(points, 0, 5 * HOUR);
+  assert.deepStrictEqual(result.before, { scans: 2, score: 80, anomalies: 2 });
+  assert.deepStrictEqual(result.after, { scans: 1, score: 100, anomalies: 0 });
+  assert.deepStrictEqual([result.afterHours, result.complete], [5, false]);
+  assert.strictEqual(compareWindows(points, 0, 30 * HOUR).complete, true);
+});
+
+test('marks are kept newest first, trimmed and limited', () => {
+  const marks = new Marks(memory());
+  const now = 10 * 24 * 60 * 60 * 1000;
+  marks.add('  ', now);
+  assert.deepStrictEqual(marks.list(now), []);
+  for (let i = 0; i < 25; i++) marks.add(`mark ${i}`, now + i);
+  const list = marks.list(now + 25);
+  assert.strictEqual(list.length, 20);
+  assert.strictEqual(list[0].note, 'mark 24');
+  assert.strictEqual(marks.add('x'.repeat(500), now + 30)[0].note.length, 200);
+  assert.strictEqual(marks.remove(list[0].at, now + 31).some((m) => m.at === list[0].at), false);
+  assert.deepStrictEqual(marks.list(now + 8 * 24 * 60 * 60 * 1000), []); // older than the stored scans
+});
+
+test('the widget status holds the essentials and no snapshot', () => {
+  const { widgetStatus, nodeChoices } = require('../lib/widgetStatus');
+  const DAY = 24 * 60 * 60 * 1000;
+  const latest = snap({
+    timestamp: 10 * DAY,
+    metrics: { score: 80, anomalies: 5 },
+    nodes: [node('zigbee:a', { name: 'A', zone: 'Hall', lastSeen: 7, battery: { level: 50, alarm: false, updatedAt: 3 } }), node('zigbee:h', { role: 'coordinator' })],
+    anomalies: [
+      anomaly('tx_failure', 'zigbee:a', { nodeName: 'W1', severity: 'warning' }),
+      anomaly('silent_node', 'zigbee:a', { nodeName: 'S1', severity: 'critical' }),
+      anomaly('silent_node', 'zigbee:b', { nodeName: 'Ign', severity: 'critical', ignored: true }),
+      anomaly('route_flapping', 'zigbee:a', { nodeName: 'W2', severity: 'warning' }),
+      anomaly('overloaded_router', 'zigbee:a', { nodeName: 'W3', severity: 'warning' }),
+    ],
+  });
+  const text = (type) => `t:${type}`;
+  const points = [{ timestamp: 9 * DAY, score: 70 }, { timestamp: 9.5 * DAY, score: null }, { timestamp: 10 * DAY, score: 80 }];
+  const status = widgetStatus({ latest, points, nodeId: 'zigbee:a', text });
+  assert.deepStrictEqual(status.problems.map((p) => p.name), ['S1', 'W1', 'W2']);
+  assert.strictEqual(status.problems[0].type, 't:silent_node');
+  assert.deepStrictEqual([status.level, status.trend, status.points.length], ['warn', 10, 3]);
+  assert.deepStrictEqual([status.node.name, status.node.silent, status.node.battery.level], ['A', true, 50]);
+  assert.strictEqual(widgetStatus({ latest, points, nodeId: 'zigbee:gone', text }).node, null);
+  assert.strictEqual(JSON.stringify(status).includes('"edges"'), false);
+  // A new installation has no scan from a day ago: no arrow.
+  assert.strictEqual(widgetStatus({ latest, points: [{ timestamp: 10 * DAY, score: 80 }], text }).trend, null);
+  assert.strictEqual(widgetStatus({ latest: null }), null);
+  assert.deepStrictEqual(nodeChoices(latest, 'hall'), [{ name: 'A', description: 'Hall', id: 'zigbee:a' }]);
+  assert.strictEqual(nodeChoices(latest, '').length, 1); // not the coordinator
+});
+
+const lock = (id, extra = {}, settings = {}) => ({
+  id,
+  name: `Lock ${id}`,
+  zone: null,
+  available: true,
+  lastSeenAt: null,
+  flags: ['matter'],
+  capabilities: ['locked'],
+  settings: {
+    mtr_node_id: 7, mtr_network_type: 'Thread', mtr_serial_number: 'SERIAL-SECRET', mtr_network_name: 'NET-SECRET', ...settings,
+  },
+  ...extra,
+});
+
+test('Matter devices become nodes, and no serial number or network name is stored', () => {
+  const result = mapMatter({
+    a: lock('a', { available: false }),
+    b: lock('b', { lastSeenAt: '2026-01-01T00:00:00.000Z', capabilitiesObj: { measure_battery: { value: 60, lastUpdated: 9 } } }, { mtr_node_id: 8, mtr_network_type: 'wifi' }),
+    c: { id: 'c', name: 'Not Matter', settings: {} },
+  });
+  assert.strictEqual(result.available, true);
+  const [hub, a, b] = result.nodes;
+  assert.deepStrictEqual([hub.role, a.id, a.unreachable, a.network, a.sleepy], ['coordinator', 'matter:a', true, 'thread', false]);
+  assert.deepStrictEqual([b.unreachable, b.network, b.sleepy, b.battery.level, b.lastSeen], [false, 'wifi', true, 60, Date.parse('2026-01-01T00:00:00.000Z')]);
+  assert.deepStrictEqual(result.edges.map((e) => [e.target, e.routeKnown]), [['matter:homey', false], ['matter:homey', false]]);
+  assert.doesNotMatch(JSON.stringify(result), /SECRET/);
+  // Two devices of one node are one node, and it answers if one of them does.
+  const one = mapMatter({ a: lock('a', { available: false }), z: lock('z') });
+  assert.deepStrictEqual([one.nodes.length, one.nodes[1].unreachable], [2, false]);
+  assert.strictEqual(mapMatter({}).available, false); // no Matter device: no radio
+  assert.strictEqual(mapMatter({ a: lock('a') }, {}, false).available, false); // no device list: nothing known
+});
+
+test('a scan without Matter, or an older scan, changes nothing for Matter', async () => {
+  const { diffSnapshots } = await import('../lib/compare.mjs');
+  const older = snap({ timestamp: 1 });
+  const newer = snap({ timestamp: 2 });
+  assert.deepStrictEqual(diffSnapshots(older, newer).skipped, []); // neither has Matter
+  const withMatter = snap({ timestamp: 3, radios: { zigbee: true, zwave: true, matter: true } });
+  assert.deepStrictEqual(diffSnapshots(older, withMatter).skipped, ['matter']);
+  // A Matter problem stays known when the device list could not be read.
+  const known = knownFrom([anomaly('silent_node', 'matter:a')]);
+  const blind = updateKnown(known, snap({ radios: { zigbee: true, zwave: true, matter: false } }));
+  assert.deepStrictEqual(Object.keys(blind.known), Object.keys(known));
+  assert.strictEqual(blind.recovered.length, 0);
+  // Node history ignores a scan without Matter.
+  const state = compact({ timestamp: 1, radios: { zigbee: true }, nodes: [node('matter:a')] });
+  assert.strictEqual(nodeHistory([state], 'matter:a').scans, 0);
 });

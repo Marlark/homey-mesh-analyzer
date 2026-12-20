@@ -149,7 +149,56 @@
       "read": "read",
       "notRead": "could not be read",
       "nodes": "__count__ nodes"
-    }
+    },
+    "battery": "Battery",
+    "batteryLow": "low",
+    "batteryOk": "not low",
+    "batteryMeasured": "__value__, measured __date__",
+    "advice": {
+      "addRouter": "Try: add another mains-powered router nearby to share the load.",
+      "flapping": "Try: the route is unsteady. A router closer to the node, or another placement, often helps.",
+      "sendsBattery": "Try: check the battery, and move the device or a router so they are closer.",
+      "sendsMains": "Try: move the device or a router so they are closer.",
+      "battery": "Try: change the battery. If that does not help, move a router closer to the device.",
+      "power": "Try: check that the device has power. If you do not use it now, you can ignore the node."
+    },
+    "nodeHistory": {
+      "show": "Show history",
+      "covers": "Since __since__ (__count__ scans).",
+      "empty": "No stored scan has this node.",
+      "quiet": "No silent periods or route changes.",
+      "silentAtStart": "Was already silent",
+      "silent": "Went silent",
+      "answers": "Answered again",
+      "route": "New route: via __to__ instead of __from__"
+    },
+    "ownSilent": "Own silent time",
+    "nodeSilent": {
+      "label": "Silent after (hours)",
+      "reset": "Use the standard (__hours__ h)",
+      "resetShort": "Use the standard"
+    },
+    "marks": {
+      "title": "Before and after",
+      "help": "Mark a change, for example that you moved a router. The app compares the health 24 hours before and 24 hours after. It keeps scans for 7 days.",
+      "note": "What did you change?",
+      "add": "Mark now",
+      "none": "No marks.",
+      "remove": "Remove",
+      "health": "Health",
+      "problems": "Problems, average",
+      "scans": "Scans",
+      "before": "Before",
+      "after": "After",
+      "complete": "The full 24 hours after the mark have passed.",
+      "partial": "After: __hours__ of 24 hours so far. The result can change.",
+      "noBefore": "No scan exists before the mark.",
+      "cleared": "Solved",
+      "appeared": "New",
+      "caution": "A difference can have other causes, such as new batteries or changed thresholds."
+    },
+    "network": "Network",
+    "matterNote": "Matter is shown without routes. Homey does not give out the path of Thread devices that sleep, so the line to Homey is only a marker."
   },
   "notification": {
     "new": "Mesh Analyzer, new problems (__count__): __list__",

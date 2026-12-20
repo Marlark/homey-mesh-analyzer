@@ -32,7 +32,8 @@ export function placementSuggestions({ nodes, edges, anomalies = [] }) {
 
   const zones = new Map();
   for (const node of nodes) {
-    if (!node.zone || node.role === 'coordinator' || ignored.has(node.id)) continue;
+    // Matter has no known routes, so there is nothing to base a suggestion on.
+    if (!node.zone || node.role === 'coordinator' || node.protocol === 'matter' || ignored.has(node.id)) continue;
     const key = `${node.protocol}|${node.zone}`;
     if (!zones.has(key)) {
       zones.set(key, {

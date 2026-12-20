@@ -31,6 +31,33 @@ module.exports = {
     return (homey.app.latest && homey.app.latest.anomalies) || [];
   },
 
+  /** GET /node-history?id=: silent periods and route changes of one node. */
+  async getNodeHistory({ homey, query }) {
+    return homey.app.storage.nodeHistory(String(query.id || ''));
+  },
+
+  /** PUT /silent-hours {nodeId, hours}: own silent time. hours null removes it. */
+  async setSilentHours({ homey, body }) {
+    return homey.app.config.setSilentHours(body && body.nodeId, body ? body.hours : null);
+  },
+
+  /** GET /marks: the marks, each with the health before and after. */
+  async getMarks({ homey }) {
+    return homey.app.marks();
+  },
+
+  /** POST /marks {note}: marks now. */
+  async addMark({ homey, body }) {
+    homey.app.marksStore.add(body && body.note);
+    return homey.app.marks();
+  },
+
+  /** DELETE /marks?at= */
+  async deleteMark({ homey, query }) {
+    homey.app.marksStore.remove(query.at);
+    return homey.app.marks();
+  },
+
   /** GET /diagnostics: how the app is doing, for fault reports. */
   async getDiagnostics({ homey }) {
     return homey.app.diagnostics();

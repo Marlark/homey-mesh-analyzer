@@ -98,7 +98,7 @@ test('a full scan finds anomalies and stores no secrets', async (t) => {
 
   assert.deepStrictEqual(snapshot.anomalies.map((a) => a.type).sort(), ['overloaded_router', 'silent_node']);
   assert.deepStrictEqual(snapshot.metrics, {
-    score: 85, zigbeeNodes: 14, zwaveNodes: 2, anomalies: 2,
+    score: 85, zigbeeNodes: 14, zwaveNodes: 2, matterNodes: 0, anomalies: 2,
   });
   const [file] = await fs.readdir(dir);
   assert.doesNotMatch(await fs.readFile(path.join(dir, file), 'utf8'), /SECRET/);
@@ -116,7 +116,7 @@ test('a scan works when both radios throw', async (t) => {
   };
   const storage = new StorageManager({ dir: await tempDir(t) });
   const snapshot = await new MeshService({ api, storage }).scan();
-  assert.deepStrictEqual(snapshot.radios, { zigbee: false, zwave: false });
+  assert.deepStrictEqual(snapshot.radios, { zigbee: false, zwave: false, matter: false });
   assert.strictEqual(snapshot.metrics.score, null);
 });
 

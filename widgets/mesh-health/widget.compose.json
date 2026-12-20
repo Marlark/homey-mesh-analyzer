@@ -1,6 +1,25 @@
 {
   "name": { "en": "Mesh health", "sv": "Nätets hälsa" },
-  "height": 150,
+  "settings": [
+    {
+      "id": "view",
+      "type": "dropdown",
+      "title": { "en": "Show", "sv": "Visa" },
+      "value": "both",
+      "values": [
+        { "id": "both", "title": { "en": "Health and problems", "sv": "Hälsa och problem" } },
+        { "id": "health", "title": { "en": "Health only", "sv": "Bara hälsa" } },
+        { "id": "problems", "title": { "en": "Problems only", "sv": "Bara problem" } },
+        { "id": "node", "title": { "en": "One node", "sv": "En nod" } }
+      ]
+    },
+    {
+      "id": "node",
+      "type": "autocomplete",
+      "title": { "en": "Node to watch", "sv": "Nod att bevaka" },
+      "hint": { "en": "Used when you show one node.", "sv": "Används när du visar en nod." }
+    }
+  ],
   "api": {
     "getStatus": { "method": "GET", "path": "/" }
   }

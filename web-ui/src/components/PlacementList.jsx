@@ -1,3 +1,4 @@
+import { radioName } from '../radio.js';
 import { placementSuggestions } from '../placement.js';
 
 export default function PlacementList({ snapshot, t }) {
@@ -12,7 +13,7 @@ export default function PlacementList({ snapshot, t }) {
         {list.map((z) => (
           <li key={`${z.protocol}-${z.zone}`}>
             <span className="font-medium">
-              {`${z.zone}: ${t('ui.addRouter', { radio: z.protocol === 'zigbee' ? 'Zigbee' : 'Z-Wave' })}`}
+              {`${z.zone}: ${t('ui.addRouter', { radio: radioName(z.protocol) })}`}
             </span>
             <ul className="text-slate-600">
               {z.reasons.map(({ key, names }) => (

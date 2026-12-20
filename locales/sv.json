@@ -149,7 +149,56 @@
       "read": "kunde läsas",
       "notRead": "kunde inte läsas",
       "nodes": "__count__ noder"
-    }
+    },
+    "battery": "Batteri",
+    "batteryLow": "lågt",
+    "batteryOk": "inte lågt",
+    "batteryMeasured": "__value__, uppmätt __date__",
+    "advice": {
+      "addRouter": "Förslag: sätt en till strömansluten router i närheten, så delas lasten.",
+      "flapping": "Förslag: rutten är osäker. En router närmare noden, eller en annan placering, brukar hjälpa.",
+      "sendsBattery": "Förslag: kontrollera batteriet och flytta enheten eller en router så att de kommer närmare varandra.",
+      "sendsMains": "Förslag: flytta enheten eller en router så att de kommer närmare varandra.",
+      "battery": "Förslag: byt batteri. Hjälper inte det, flytta en router närmare enheten.",
+      "power": "Förslag: kontrollera att enheten har ström. Används den inte just nu kan du ignorera noden."
+    },
+    "nodeHistory": {
+      "show": "Visa historik",
+      "covers": "Sedan __since__ (__count__ skanningar).",
+      "empty": "Ingen sparad skanning har noden.",
+      "quiet": "Inga tysta perioder eller ruttbyten.",
+      "silentAtStart": "Var redan tyst",
+      "silent": "Blev tyst",
+      "answers": "Svarade igen",
+      "route": "Ny rutt: via __to__ i stället för __from__"
+    },
+    "ownSilent": "Egen tystnadstid",
+    "nodeSilent": {
+      "label": "Tyst efter (timmar)",
+      "reset": "Använd standard (__hours__ h)",
+      "resetShort": "Använd standard"
+    },
+    "marks": {
+      "title": "Före och efter",
+      "help": "Markera en ändring, till exempel att du flyttade en router. Appen jämför hälsan 24 timmar före och 24 timmar efter. Den sparar skanningar i 7 dagar.",
+      "note": "Vad ändrade du?",
+      "add": "Markera nu",
+      "none": "Inga markeringar.",
+      "remove": "Ta bort",
+      "health": "Hälsa",
+      "problems": "Problem, medel",
+      "scans": "Skanningar",
+      "before": "Före",
+      "after": "Efter",
+      "complete": "Hela 24 timmarna efter markeringen har gått.",
+      "partial": "Efter: __hours__ av 24 timmar hittills. Resultatet kan ändras.",
+      "noBefore": "Ingen skanning finns före markeringen.",
+      "cleared": "Löstes",
+      "appeared": "Nya",
+      "caution": "En skillnad kan ha andra orsaker, till exempel batteribyten eller ändrade gränsvärden."
+    },
+    "network": "Nät",
+    "matterNote": "Matter visas utan rutter. Homey ger inte ut vägen för Thread-enheter som sover, så linjen till Homey är bara en markering."
   },
   "notification": {
     "new": "Meshanalys, nya problem (__count__): __list__",

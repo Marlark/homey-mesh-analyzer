@@ -12,7 +12,7 @@ export function nodeDetails({
     node,
     parent: (up && nodes.find((n) => n.id === up.target)) || null,
     // null: the routes were not read, so the number is not known.
-    children: node.protocol === 'zwave' && !zwaveRoutes
+    children: (node.protocol === 'zwave' && !zwaveRoutes) || node.protocol === 'matter'
       ? null
       : edges.filter((e) => e.target === id && e.routeKnown).length,
     failureRate: rate(stats),

@@ -1,3 +1,5 @@
+import { adviceKey } from '../../../lib/advice.mjs';
+import batteryText from '../battery.js';
 import describe from '../describe.js';
 
 export default function HealthList({ snapshot, t }) {
@@ -5,15 +7,24 @@ export default function HealthList({ snapshot, t }) {
   const all = snapshot.anomalies || [];
   const anomalies = all.filter((a) => !a.ignored);
   const ignored = all.length - anomalies.length;
+  const nodes = new Map(snapshot.nodes.map((n) => [n.id, n]));
+  const hint = (a) => {
+    const node = nodes.get(a.nodeId);
+    const battery = a.type === 'silent_node' && batteryText(node, t);
+    const advice = t(`ui.advice.${adviceKey(a, node)}`);
+    return battery ? `${t('ui.battery')}: ${battery}. ${advice}` : advice;
+  };
   const cards = [
     [t('ui.health'), metrics.score === null ? '–' : `${metrics.score} %`],
     ['Zigbee', radios.zigbee ? `${metrics.zigbeeNodes} ${t('ui.nodes')}` : t('ui.off')],
     ['Z-Wave', radios.zwave ? `${metrics.zwaveNodes} ${t('ui.nodes')}` : t('ui.off')],
+    // Matter is only shown when the home has Matter devices.
+    ...(radios.matter ? [['Matter', `${metrics.matterNodes} ${t('ui.nodes')}`]] : []),
   ];
 
   return (
     <section className="space-y-3">
-      <dl className="grid grid-cols-3 gap-2">
+      <dl className={`grid gap-2 ${cards.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
         {cards.map(([label, value]) => (
           <div key={label} className="rounded-lg border border-slate-200 p-3">
             <dt className="text-xs text-slate-500">{label}</dt>
@@ -28,10 +39,11 @@ export default function HealthList({ snapshot, t }) {
       {anomalies.length === 0 && <p className="text-sm text-slate-500">{t('ui.none')}</p>}
       <ul className="divide-y divide-slate-100">
         {anomalies.map((a) => (
-          <li key={`${a.type}-${a.nodeId}`} className="flex gap-2 py-2 text-sm">
+          <li key={`${a.type}-${a.nodeId}`} className="flex flex-wrap gap-x-2 py-2 text-sm">
             <span className={a.severity === 'critical' ? 'text-red-600' : 'text-amber-500'}>●</span>
             <span className="font-medium">{a.nodeName}</span>
             <span className="text-slate-600">{describe(a, t)}</span>
+            <span className="w-full pl-5 text-xs text-slate-500">{hint(a)}</span>
           </li>
         ))}
       </ul>

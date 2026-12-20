@@ -10,7 +10,7 @@ const FIELDS = [
 
 /** Thresholds, notifications and the ignored nodes. */
 export default function SettingsForm({
-  config, nodes, onSave, onUnignore, onReport, busy, t,
+  config, nodes, onSave, onUnignore, onResetSilent, onReport, busy, t,
 }) {
   const [report, setReport] = useState(null);
   const sendReport = async () => {
@@ -75,6 +75,19 @@ export default function SettingsForm({
               <li key={id} className="flex justify-between gap-3 py-1">
                 <span>{names.get(id) ?? id}</span>
                 <button type="button" disabled={busy} onClick={() => onUnignore(id)} className="text-blue-600">{t('ui.unignore')}</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {Object.keys(config.silentHoursByNode).length > 0 && (
+        <div className="mt-3">
+          <h3 className="font-medium">{t('ui.ownSilent')}</h3>
+          <ul>
+            {Object.entries(config.silentHoursByNode).map(([id, hours]) => (
+              <li key={id} className="flex justify-between gap-3 py-1">
+                <span>{`${names.get(id) ?? id}: ${hours} h`}</span>
+                <button type="button" disabled={busy} onClick={() => onResetSilent(id)} className="text-blue-600">{t('ui.nodeSilent.resetShort')}</button>
               </li>
             ))}
           </ul>

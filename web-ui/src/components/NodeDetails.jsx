@@ -1,9 +1,14 @@
+import { adviceKey } from '../../../lib/advice.mjs';
+import batteryText from '../battery.js';
 import describe from '../describe.js';
+import NodeHistory from './NodeHistory.jsx';
+import NodeSilent from './NodeSilent.jsx';
+import { networkName, radioName } from '../radio.js';
 import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  snapshot, nodeId, ignored, onIgnore, busy, onClose, t,
+  api, snapshot, nodeId, ignored, onIgnore, config, onSilent, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
 
@@ -30,7 +35,8 @@ export default function NodeDetails({
     const recent = node.stats ? recentText(info) : '–';
     return [
       ['zone', node.zone || '–'],
-      ['protocol', node.protocol === 'zigbee' ? 'Zigbee' : 'Z-Wave'],
+      ['protocol', radioName(node.protocol)],
+      ...(node.network ? [['network', networkName(node.network)]] : []),
       ['address', node.address],
       ['role', t(`ui.roles.${node.role}`)],
       ['parent', node.role === 'coordinator' ? '–' : (parent?.name ?? t('ui.unknown'))],
@@ -42,6 +48,7 @@ export default function NodeDetails({
       ['sends', failureRate === null ? '–' : share(node.stats, failureRate)],
       ['device', node.deviceId ? t('ui.hasDevice') : t('ui.noDevice')],
       ['power', node.sleepy ? t('ui.sleepy') : t('ui.awake')],
+      ['battery', batteryText(node, t) ?? '–'],
       ['reachable', node.unreachable ? t('ui.noAnswer') : t('ui.ok')],
     ];
   };
@@ -64,7 +71,10 @@ export default function NodeDetails({
             ))}
           </dl>
           {info.anomalies.map((a) => (
-            <p key={a.type} className="mt-2 text-red-600">{describe(a, t)}</p>
+            <div key={a.type} className="mt-2">
+              <p className="text-red-600">{describe(a, t)}</p>
+              <p>{t(`ui.advice.${adviceKey(a, info.node)}`)}</p>
+            </div>
           ))}
           {onIgnore && info.node.role !== 'coordinator' && (
             <div className="mt-2">
@@ -74,6 +84,11 @@ export default function NodeDetails({
               {ignored && <span className="ml-2 text-slate-500">{t('ui.isIgnored')}</span>}
             </div>
           )}
+          {onSilent && info.node.protocol === 'zigbee' && info.node.role !== 'coordinator' && (
+            <NodeSilent key={nodeId} config={config} node={info.node} busy={busy} onSave={onSilent} t={t} />
+          )}
+          <NodeHistory key={nodeId} api={api} nodeId={nodeId} t={t} />
+          {info.node.protocol === 'matter' && info.node.role !== 'coordinator' && <p className="mt-2 text-xs text-slate-500">{t('ui.matterNote')}</p>}
           {info.failureRate !== null && <p className="mt-2 text-xs text-slate-500">{t('ui.sendsNote')}</p>}
         </>
       )}

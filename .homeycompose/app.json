@@ -25,6 +25,11 @@
   "api": {
     "getLatest": { "method": "GET", "path": "/latest" },
     "getDiagnostics": { "method": "GET", "path": "/diagnostics" },
+    "setSilentHours": { "method": "PUT", "path": "/silent-hours" },
+    "getMarks": { "method": "GET", "path": "/marks" },
+    "addMark": { "method": "POST", "path": "/marks" },
+    "deleteMark": { "method": "DELETE", "path": "/marks" },
+    "getNodeHistory": { "method": "GET", "path": "/node-history" },
     "getHistory": { "method": "GET", "path": "/history" },
     "getAnomalies": { "method": "GET", "path": "/anomalies" },
     "scanNow": { "method": "POST", "path": "/scan-now" },

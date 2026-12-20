@@ -1,3 +1,4 @@
+import { radioName } from '../radio.js';
 import { nodesWithoutDevice } from '../nodeInfo.js';
 
 export default function GhostList({ snapshot, onSelect, t }) {
@@ -14,7 +15,7 @@ export default function GhostList({ snapshot, onSelect, t }) {
         {nodes.map((n) => (
           <li key={n.id}>
             <button type="button" onClick={() => onSelect(n.id)} className="flex w-full gap-3 py-1 text-left">
-              <span className="w-16">{n.protocol === 'zigbee' ? 'Zigbee' : 'Z-Wave'}</span>
+              <span className="w-16">{radioName(n.protocol)}</span>
               <span className="font-medium">{n.name}</span>
               <span className="text-slate-500">{t(`ui.roles.${n.role}`)}</span>
               {n.unreachable && <span className="text-red-600">{t('ui.noAnswer')}</span>}

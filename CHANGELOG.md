@@ -6,17 +6,26 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ### Rättat
 
+- "Svarar igen" kom även när du hade höjt tystnadstiden och noden inte hade svarat. Nu kommer det bara när noden har hörts av.
 - En ny installation utan historik kraschade vid första skanningen och visade aldrig något resultat.
 - Homeys stilmall skrev över knapparnas färger på inställningssidan.
 - Fältet för API-nyckeln var för smalt på mobil.
 
 ### Ändrat
 
+- Flow och notiser för nya problem väntar tills problemet finns kvar i en senare skanning, minst 10 minuter senare (nr 28). Sidan visar problemet direkt.
 - Appens id är nu `io.github.marlark.mesh.analyzer`. Homey ser den som en ny app.
 - Kräver Homey 12.1 eller senare, på grund av widgeten.
 
 ### Tillagt
 
+- Matter: varje Matter-enhet visas som en nod med nät (Thread, Wi-Fi) och status. En enhet som Homey markerar som otillgänglig räknas som tyst och ger larm. Rutter visas inte, eftersom Homey inte ger ut dem för Thread-enheter som sover (nr 24).
+- Widgeten har fått: färg efter hälsa, de tre värsta problemen, trendpil, ett litet diagram över 24 timmar, val av vy och nod att bevaka, direktuppdatering efter varje skanning och en varning när skanningarna har slutat (nr 56–63).
+- Egen tystnadstid för en Zigbee-nod, till exempel för en dörrsensor som rapporterar sällan (nr 33).
+- Före och efter: markera en ändring och se hälsan 24 timmar före och efter (nr 35).
+- Batterinivå med datum för noder som har batteri (nr 26).
+- Förslag på åtgärd vid varje problem (nr 27).
+- Historik per nod: tysta perioder och ruttbyten (nr 29).
 - Diagnostik på inställningssidan: senaste skanningen, om radionäten kunde läsas, fel och logg, med knappen Kopiera (nr 25).
 - Ignorera en nod, så att dess problem inte räknas (nr 7).
 - Notis i Homeys tidslinje vid nya problem, som kan stängas av (nr 13).

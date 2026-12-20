@@ -1,3 +1,4 @@
+import { radioName } from '../radio.js';
 import { useState } from 'react';
 import { NO_ZONE, searchNodes } from '../graphFilter.js';
 
@@ -27,6 +28,7 @@ export default function GraphFilter({
           <option value="all">{t('ui.allRadios')}</option>
           <option value="zigbee">Zigbee</option>
           <option value="zwave">Z-Wave</option>
+          <option value="matter">Matter</option>
         </select>
         <select value={filter.zone} onChange={(e) => change('zone', e.target.value)} className={FIELD} aria-label={t('ui.zone')}>
           <option value="all">{t('ui.allZones')}</option>
@@ -53,7 +55,7 @@ export default function GraphFilter({
               >
                 <span className="font-medium">{n.name}</span>
                 <span className="text-slate-500">{n.zone}</span>
-                <span className="text-slate-500">{n.protocol === 'zigbee' ? 'Zigbee' : 'Z-Wave'}</span>
+                <span className="text-slate-500">{radioName(n.protocol)}</span>
               </button>
             </li>
           ))}

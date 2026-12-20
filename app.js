@@ -5,6 +5,8 @@ const { HomeyAPI } = require('homey-api');
 const MeshService = require('./lib/MeshService');
 const RouteAccess = require('./lib/RouteAccess');
 const Config = require('./lib/Config');
+const Marks = require('./lib/Marks');
+const { nodeChoices } = require('./lib/widgetStatus');
 const { updateKnown, knownFrom } = require('./lib/changes');
 const { localTime, isReportDue, healthSummary } = require('./lib/report');
 const { matchesType } = require('./lib/flow');
@@ -13,6 +15,8 @@ const Diagnostics = require('./lib/Diagnostics');
 
 const SCAN_INTERVAL_MS = 15 * 60 * 1000;
 const FIRST_SCAN_DELAY_MS = 30 * 1000;
+// A problem is announced when a later scan, at least this much later, still has it.
+const CONFIRM_MS = 10 * 60 * 1000;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 class MeshAnalyzerApp extends Homey.App {
@@ -35,6 +39,7 @@ class MeshAnalyzerApp extends Homey.App {
       log,
     });
     this.config = new Config(this.homey.settings);
+    this.marksStore = new Marks(this.homey.settings);
     this.service = new MeshService({
       api, storage: this.storage, routes: this.routes, config: this.config, log,
     });
@@ -54,7 +59,27 @@ class MeshAnalyzerApp extends Homey.App {
     const scan = () => this.scanNow().catch((err) => this.error('Scan failed:', err));
     this.firstScan = this.homey.setTimeout(scan, FIRST_SCAN_DELAY_MS);
     this.interval = this.homey.setInterval(scan, SCAN_INTERVAL_MS);
+    this.registerWidget();
     this.log('Mesh Analyzer started');
+  }
+
+  /** The node picker in the settings of the widget. A failure must not stop the app. */
+  registerWidget() {
+    try {
+      this.homey.dashboards.getWidget('mesh-health')
+        .registerSettingAutocompleteListener('node', async (query) => nodeChoices(this.latest, query));
+    } catch (err) {
+      this.error('Widget settings not available:', err);
+    }
+  }
+
+  /** Tells open widgets that there is a new scan. Never fails a scan. */
+  async tellWidgets() {
+    try {
+      await this.homey.api.realtime('snapshot', { timestamp: this.latest.timestamp });
+    } catch (err) {
+      this.log('Could not tell the widgets:', err.message);
+    }
   }
 
   async onUninit() {
@@ -78,11 +103,12 @@ class MeshAnalyzerApp extends Homey.App {
     if (snapshot !== this.published) {
       this.published = snapshot;
       const previous = this.homey.settings.get('knownAnomalies')
-        || knownFrom(this.latest?.anomalies);
-      const changes = updateKnown(previous, snapshot);
+        || knownFrom(this.latest?.anomalies, this.latest?.nodes);
+      const changes = updateKnown(previous, snapshot, { confirmMs: CONFIRM_MS });
       this.homey.settings.set('knownAnomalies', changes.known);
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
+      await this.tellWidgets();
       await this.announce(changes);
       await this.reportIfDue().catch((err) => this.fail('Weekly report failed:', err));
     }
@@ -104,7 +130,7 @@ class MeshAnalyzerApp extends Homey.App {
     return {
       appVersion: this.homey.manifest?.version ?? null,
       homeyVersion: this.homey.version ?? null,
-      radios: { zigbee: radio('zigbee'), zwave: radio('zwave') },
+      radios: { zigbee: radio('zigbee'), zwave: radio('zwave'), matter: radio('matter') },
       routes: this.routes.status(),
       history: { count: times.length, oldest: times[0] ?? null, newest: times.at(-1) ?? null },
       ...this.diag.report(),
@@ -122,6 +148,40 @@ class MeshAnalyzerApp extends Homey.App {
     if (due && this.config.get().weeklyReport) await this.sendReport();
   }
 
+  /** A snapshot without the problems of ignored nodes. */
+  counted(snapshot) {
+    const ignored = new Set(this.config.get().ignored);
+    return { ...snapshot, anomalies: (snapshot.anomalies || []).filter((a) => !ignored.has(a.nodeId)) };
+  }
+
+  /** The marks, each with the health before and after it. */
+  async marks() {
+    const list = this.marksStore.list();
+    if (list.length === 0) return [];
+    const { compareWindows, WINDOW_MS } = await import('./lib/beforeAfter.mjs');
+    const { diffSnapshots } = await import('./lib/compare.mjs');
+    const now = Date.now();
+    const points = await this.storage.series(list.at(-1).at - WINDOW_MS);
+    const times = await this.storage.list();
+    const names = (items) => [...new Set(items.map((a) => a.nodeName))].slice(0, 10);
+    const result = [];
+    for (const { at, note } of list) {
+      const olderAt = times.filter((t) => t < at).at(-1);
+      const newerAt = times.filter((t) => t >= at && t <= at + WINDOW_MS).at(-1);
+      const [older, newer] = olderAt !== undefined && newerAt !== undefined
+        ? await Promise.all([this.storage.load(olderAt), this.storage.load(newerAt)])
+        : [null, null];
+      const diff = older && newer ? diffSnapshots(this.counted(older), this.counted(newer)) : null;
+      result.push({
+        at,
+        note,
+        ...compareWindows(points, at, now),
+        problems: diff && { appeared: names(diff.appeared), cleared: names(diff.cleared) },
+      });
+    }
+    return result;
+  }
+
   /** One timeline notification about the last 7 days. */
   async sendReport() {
     const points = await this.storage.series(Date.now() - WEEK_MS);
@@ -130,9 +190,7 @@ class MeshAnalyzerApp extends Homey.App {
     if (!newer || !older) return { sent: false };
 
     const { diffSnapshots } = await import('./lib/compare.mjs');
-    const ignored = new Set(this.config.get().ignored);
-    const counted = (s) => ({ ...s, anomalies: (s.anomalies || []).filter((a) => !ignored.has(a.nodeId)) });
-    const diff = diffSnapshots(counted(older), counted(newer));
+    const diff = diffSnapshots(this.counted(older), this.counted(newer));
     const { since, start, end, lowest } = healthSummary(points);
     const names = (list) => (list.length
       ? [...new Set(list.map((a) => a.nodeName))].slice(0, 5).join(', ')

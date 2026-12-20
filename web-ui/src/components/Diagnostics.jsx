@@ -13,6 +13,7 @@ function asText(data, t) {
       : `${t('ui.diag.lastScan')}: ${t('ui.diag.noScan')}`,
     radio('Zigbee', radios.zigbee),
     radio('Z-Wave', radios.zwave),
+    ...(radios.matter?.available ? [radio('Matter', radios.matter)] : []),
     `${t('ui.diag.routeKey')}: ${t(`ui.state.${data.routes.state}`)}`,
     `${t('ui.diag.history')}: ${data.history.count}${data.history.count ? ` (${time(data.history.oldest)} – ${time(data.history.newest)})` : ''}`,
     `${t('ui.diag.lastError')}: ${lastError ? `${time(lastError.at)} ${lastError.text}` : t('notification.none')}`,

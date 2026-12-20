@@ -1,13 +1,21 @@
 'use strict';
 
+const { widgetStatus } = require('../../lib/widgetStatus');
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 module.exports = {
 
-  /** null before the first scan. */
-  async getStatus({ homey }) {
-    const { latest } = homey.app;
+  /** GET /?node=<id>. Null before the first scan. */
+  async getStatus({ homey, query }) {
+    const { latest, storage } = homey.app;
     if (!latest) return null;
-    const { timestamp, metrics } = latest;
-    return { timestamp, score: metrics.score, anomalies: metrics.anomalies };
+    return widgetStatus({
+      latest,
+      points: await storage.series(Date.now() - DAY_MS - 60 * 60 * 1000),
+      nodeId: (query && query.node) || null,
+      text: (type) => homey.__(`notification.${type}`),
+    });
   },
 
 };

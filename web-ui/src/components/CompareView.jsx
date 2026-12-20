@@ -1,3 +1,4 @@
+import { radioName } from '../radio.js';
 import { useState } from 'react';
 import { diffSnapshots } from '../../../lib/compare.mjs';
 import describe from '../describe.js';
@@ -47,7 +48,7 @@ export default function CompareView({ api, snapshot, t }) {
         <div className="mt-2 space-y-2">
           <p className="font-medium">{`${time(diff.older)} → ${time(diff.newer)}`}</p>
           {diff.skipped.map((p) => (
-            <p key={p} className="text-slate-500">{t('ui.notCompared', { radio: p === 'zigbee' ? 'Zigbee' : 'Z-Wave' })}</p>
+            <p key={p} className="text-slate-500">{t('ui.notCompared', { radio: radioName(p) })}</p>
           ))}
           {diff.routesSkipped && <p className="text-slate-500">{t('ui.routesNotCompared')}</p>}
           {sections.length === 0 && <p className="text-slate-500">{t('ui.noChanges')}</p>}

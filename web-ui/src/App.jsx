@@ -3,6 +3,7 @@ import {
 } from 'react';
 import CompareView from './components/CompareView.jsx';
 import Diagnostics from './components/Diagnostics.jsx';
+import Marks from './components/Marks.jsx';
 import ExportScan from './components/ExportScan.jsx';
 import HealthChart from './components/HealthChart.jsx';
 import GraphFilter from './components/GraphFilter.jsx';
@@ -65,6 +66,7 @@ export default function App({ client }) {
     await load(() => api('POST', '/scan-now'));
   });
   const ignore = (nodeId, ignored) => change('/ignore', { nodeId, ignored });
+  const silentHours = (nodeId, hours) => change('/silent-hours', { nodeId, hours });
   const view = useMemo(() => snapshot && filterSnapshot(snapshot, filter), [snapshot, filter]);
   // A search result can be hidden by the filter, so the filter is cleared then.
   const pick = (id) => {
@@ -115,10 +117,13 @@ export default function App({ client }) {
           <p className="text-xs text-slate-500">{t('ui.legend')}</p>
           {selectedId && (
             <NodeDetails
+              api={api}
               snapshot={snapshot}
               nodeId={selectedId}
               ignored={config?.ignored.includes(selectedId)}
               onIgnore={config ? ignore : null}
+              config={config}
+              onSilent={config ? silentHours : null}
               busy={busy}
               onClose={() => setSelectedId(null)}
               t={t}
@@ -131,6 +136,7 @@ export default function App({ client }) {
           <PlacementList snapshot={snapshot} t={t} />
           <GhostList snapshot={snapshot} onSelect={pick} t={t} />
           <CompareView api={api} snapshot={snapshot} t={t} />
+          <Marks api={api} t={t} />
           <ExportScan snapshot={snapshot} t={t} />
         </>
       )}
@@ -140,6 +146,7 @@ export default function App({ client }) {
           nodes={snapshot?.nodes ?? []}
           onSave={(changes) => change('/config', changes)}
           onUnignore={(id) => ignore(id, false)}
+          onResetSilent={(id) => silentHours(id, null)}
           onReport={() => api('POST', '/report')}
           busy={busy}
           t={t}

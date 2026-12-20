@@ -43,7 +43,8 @@ function fakeHomey(sent) {
     notifications: { createNotification: async () => sent.push('notification') },
     clock: { getTimezone: () => 'Europe/Stockholm' },
     i18n: { getLanguage: () => 'sv' },
-    api: { getLocalUrl: async () => 'http://homey' },
+    api: { getLocalUrl: async () => 'http://homey', realtime: async () => {} },
+    dashboards: { getWidget: () => ({ registerSettingAutocompleteListener: () => {} }) },
     __: (key) => key,
     emit: () => {},
     setTimeout: () => {},
@@ -93,7 +94,12 @@ test('a new installation without history scans, publishes and announces', async 
 
   const snapshot = await app.scanNow();
   assert.strictEqual(app.latest, snapshot);
+  assert.deepStrictEqual(sent, []); // waits for a later scan
+  const later = Date.now() + 15 * 60 * 1000;
+  t.mock.method(Date, 'now', () => later);
+  await app.scanNow();
   assert.deepStrictEqual(sent, ['anomaly_detected', 'anomaly_of_type', 'notification']);
+  t.mock.method(Date, 'now', () => later + 15 * 60 * 1000);
   await app.scanNow();
   assert.strictEqual(sent.length, 3);
   assert.deepStrictEqual(await app.sendReport(), { sent: true });

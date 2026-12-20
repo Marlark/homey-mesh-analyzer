@@ -10,6 +10,7 @@ const STYLE = [
   },
   { selector: 'node[protocol = "zigbee"]', style: { 'background-color': '#2563eb' } },
   { selector: 'node[protocol = "zwave"]', style: { 'background-color': '#0d9488' } },
+  { selector: 'node[protocol = "matter"]', style: { 'background-color': '#7c3aed' } },
   { selector: 'node[role = "coordinator"]', style: { width: 30, height: 30, shape: 'diamond' } },
   { selector: 'node[role = "router"]', style: { shape: 'round-rectangle' } },
   { selector: 'node.anomaly', style: { 'background-color': '#dc2626' } },
