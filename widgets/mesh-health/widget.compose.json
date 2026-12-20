@@ -1,0 +1,7 @@
+{
+  "name": { "en": "Mesh health", "sv": "Nätets hälsa" },
+  "height": 150,
+  "api": {
+    "getStatus": { "method": "GET", "path": "/" }
+  }
+}

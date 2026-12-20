@@ -61,6 +61,17 @@ module.exports = {
     return homey.app.config.setIgnored(body && body.nodeId, Boolean(body && body.ignored));
   },
 
+  /** GET /metrics?hours=168: health of the stored snapshots, oldest first. */
+  async getMetrics({ homey, query }) {
+    const hours = Number(query.hours) || 168;
+    return homey.app.storage.series(Date.now() - hours * 60 * 60 * 1000);
+  },
+
+  /** POST /report: send the weekly report now. */
+  async sendReport({ homey }) {
+    return homey.app.sendReport();
+  },
+
   /** POST /scan-now */
   async scanNow({ homey }) {
     return homey.app.scanNow();

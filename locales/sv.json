@@ -101,19 +101,47 @@
       "silentHours": "Tyst efter (timmar, Zigbee)",
       "flapChanges": "Ruttbyten som räknas som instabilt",
       "txErrorPercent": "Misslyckade sändningar som ger varning (%)",
-      "notify": "Notis i tidslinjen vid nya problem"
+      "notify": "Notis i tidslinjen vid nya problem",
+      "silentHoursSleepy": "Tyst efter, batterinoder (timmar, Zigbee)",
+      "weeklyReport": "Veckorapport i tidslinjen (måndagar)"
     },
     "routesNotCompared": "Z-Wave-rutterna lästes inte i båda skanningarna.",
     "theme": "Tema",
     "themeAuto": "Auto",
     "themeLight": "Ljust",
-    "themeDark": "Mörkt"
+    "themeDark": "Mörkt",
+    "healthChart": "Hälsa, senaste 7 dagarna",
+    "asTable": "Visa som tabell",
+    "time": "Tid",
+    "export": "Exportera skanningen",
+    "exportHint": "Filen har enhetsnamn, zoner och adresser, men inga nycklar.",
+    "download": "Ladda ner",
+    "copy": "Kopiera",
+    "copied": "Kopierad",
+    "sendReport": "Skicka veckorapporten nu",
+    "reportSent": "Skickad till tidslinjen.",
+    "reportEmpty": "Det finns ingen skanning att rapportera än.",
+    "reportFailed": "Rapporten kunde inte skickas.",
+    "placement": "Förslag på ny router",
+    "placementHint": "Zoner med tecken på svag täckning. Homey vet inte avstånd eller var väggarna går, så se det som en plats att börja på. En strömansluten enhet som skickar vidare trafik fungerar som router.",
+    "placementNone": "Ingen zon sticker ut just nu.",
+    "addRouter": "prova en till __radio__-router",
+    "mainsInZone": "Strömanslutna noder i zonen i dag: __count__",
+    "reason": {
+      "tx_failure": "Misslyckade sändningar",
+      "route_flapping": "Instabil rutt",
+      "silent_node": "Tyst",
+      "longRoute": "Lång väg till Homey",
+      "busyParent": "Går via en överbelastad router"
+    }
   },
   "notification": {
     "new": "Meshanalys, nya problem (__count__): __list__",
     "overloaded_router": "överbelastad",
     "route_flapping": "instabil rutt",
     "silent_node": "tyst",
-    "tx_failure": "misslyckade sändningar"
+    "tx_failure": "misslyckade sändningar",
+    "report": "Meshanalys sedan __date__: hälsa __start__ → __end__ (lägst __lowest__). Nya problem: __appeared__. Lösta: __cleared__.",
+    "none": "inga"
   }
 }

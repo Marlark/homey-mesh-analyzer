@@ -101,19 +101,47 @@
       "silentHours": "Silent after (hours, Zigbee)",
       "flapChanges": "Route changes that count as unstable",
       "txErrorPercent": "Failed sends that give a warning (%)",
-      "notify": "Timeline notification for new problems"
+      "notify": "Timeline notification for new problems",
+      "silentHoursSleepy": "Silent after, battery nodes (hours, Zigbee)",
+      "weeklyReport": "Weekly report in the timeline (Mondays)"
     },
     "routesNotCompared": "Z-Wave routes were not read in both scans.",
     "theme": "Theme",
     "themeAuto": "Auto",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "healthChart": "Health, last 7 days",
+    "asTable": "Show as table",
+    "time": "Time",
+    "export": "Export this scan",
+    "exportHint": "The file has device names, zones and addresses, but no keys.",
+    "download": "Download",
+    "copy": "Copy",
+    "copied": "Copied",
+    "sendReport": "Send the weekly report now",
+    "reportSent": "Sent to the timeline.",
+    "reportEmpty": "There is no scan to report yet.",
+    "reportFailed": "The report could not be sent.",
+    "placement": "Where to add a router",
+    "placementHint": "Zones with signs of weak coverage. Homey does not know distances or walls, so treat this as a place to start. A mains powered device that forwards traffic works as a router.",
+    "placementNone": "No zone stands out right now.",
+    "addRouter": "try another __radio__ router",
+    "mainsInZone": "Mains powered nodes in the zone today: __count__",
+    "reason": {
+      "tx_failure": "Failed sends",
+      "route_flapping": "Unstable route",
+      "silent_node": "Silent",
+      "longRoute": "Long route to Homey",
+      "busyParent": "Goes through an overloaded router"
+    }
   },
   "notification": {
     "new": "Mesh Analyzer, new problems (__count__): __list__",
     "overloaded_router": "overloaded",
     "route_flapping": "unstable route",
     "silent_node": "silent",
-    "tx_failure": "failed sends"
+    "tx_failure": "failed sends",
+    "report": "Mesh Analyzer since __date__: health __start__ → __end__ (lowest __lowest__). New problems: __appeared__. Solved: __cleared__.",
+    "none": "none"
   }
 }

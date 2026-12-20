@@ -1,9 +1,9 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
-  "id": "com.mesh.analyzer",
+  "id": "io.github.marlark.mesh.analyzer",
   "version": "0.1.0",
   "sdk": 3,
-  "compatibility": ">=12.0.0",
+  "compatibility": ">=12.1.0",
   "platforms": [
     "local"
   ],
@@ -60,6 +60,14 @@
     "scanNow": {
       "method": "POST",
       "path": "/scan-now"
+    },
+    "getMetrics": {
+      "method": "GET",
+      "path": "/metrics"
+    },
+    "sendReport": {
+      "method": "POST",
+      "path": "/report"
     },
     "getConfig": {
       "method": "GET",
@@ -120,6 +128,79 @@
           }
         ],
         "id": "anomaly_detected"
+      },
+      {
+        "title": {
+          "en": "A certain kind of anomaly was detected",
+          "sv": "En viss typ av avvikelse upptäcktes"
+        },
+        "titleFormatted": {
+          "en": "Anomaly detected: [[type]]",
+          "sv": "Avvikelse upptäckt: [[type]]"
+        },
+        "args": [
+          {
+            "name": "type",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "overloaded_router",
+                "title": {
+                  "en": "Overloaded router",
+                  "sv": "Överbelastad router"
+                }
+              },
+              {
+                "id": "route_flapping",
+                "title": {
+                  "en": "Unstable route",
+                  "sv": "Instabil rutt"
+                }
+              },
+              {
+                "id": "silent_node",
+                "title": {
+                  "en": "Silent node",
+                  "sv": "Tyst nod"
+                }
+              },
+              {
+                "id": "tx_failure",
+                "title": {
+                  "en": "Failed sends",
+                  "sv": "Misslyckade sändningar"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "node",
+            "type": "string",
+            "title": {
+              "en": "Node",
+              "sv": "Nod"
+            },
+            "example": {
+              "en": "Kitchen lamp",
+              "sv": "Kökslampan"
+            }
+          },
+          {
+            "name": "zone",
+            "type": "string",
+            "title": {
+              "en": "Zone",
+              "sv": "Zon"
+            },
+            "example": {
+              "en": "Kitchen",
+              "sv": "Köket"
+            }
+          }
+        ],
+        "id": "anomaly_of_type"
       },
       {
         "title": {
@@ -222,6 +303,23 @@
       "id": "mesh-monitor"
     }
   ],
+  "widgets": {
+    "mesh-health": {
+      "name": {
+        "en": "Mesh health",
+        "sv": "Nätets hälsa"
+      },
+      "height": 150,
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "mesh-health",
+      "settings": []
+    }
+  },
   "capabilities": {
     "measure_anomalies": {
       "type": "number",

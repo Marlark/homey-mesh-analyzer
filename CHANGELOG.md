@@ -4,6 +4,11 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ## Kommande version
 
+### Ändrat
+
+- Appens id är nu `io.github.marlark.mesh.analyzer`. Homey ser den som en ny app.
+- Kräver Homey 12.1 eller senare, på grund av widgeten.
+
 ### Tillagt
 
 - Ignorera en nod, så att dess problem inte räknas (nr 7).
@@ -14,6 +19,13 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 - Egna gränsvärden på inställningssidan (nr 5).
 - Sårbara punkter: hur många noder som går via varje nod (nr 9).
 - Jämför två skanningar (nr 18).
+- Längre tystnadstid för batterinoder, 72 timmar (nr 6).
+- Flow-kort för en viss typ av avvikelse (nr 12).
+- Veckorapport i tidslinjen på måndagar, och en knapp för att skicka den direkt (nr 14).
+- Diagram över hälsan de senaste 7 dagarna (nr 17).
+- Widget för Homeys dashboard (nr 19).
+- Export av en skanning (nr 20).
+- Förslag på i vilken zon en ny router kan hjälpa (nr 10).
 - Mörkt läge på inställningssidan, med valen Auto, Ljust och Mörkt.
 
 ## 0.1.0 (inte publicerad)

@@ -1,8 +1,8 @@
 {
-  "id": "com.mesh.analyzer",
+  "id": "io.github.marlark.mesh.analyzer",
   "version": "0.1.0",
   "sdk": 3,
-  "compatibility": ">=12.0.0",
+  "compatibility": ">=12.1.0",
   "platforms": ["local"],
   "name": { "en": "Mesh Analyzer", "sv": "Meshanalys" },
   "description": {
@@ -27,6 +27,8 @@
     "getHistory": { "method": "GET", "path": "/history" },
     "getAnomalies": { "method": "GET", "path": "/anomalies" },
     "scanNow": { "method": "POST", "path": "/scan-now" },
+    "getMetrics": { "method": "GET", "path": "/metrics" },
+    "sendReport": { "method": "POST", "path": "/report" },
     "getConfig": { "method": "GET", "path": "/config" },
     "setConfig": { "method": "PUT", "path": "/config" },
     "setIgnore": { "method": "PUT", "path": "/ignore" },

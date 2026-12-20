@@ -3,14 +3,23 @@ import { useState } from 'react';
 const FIELDS = [
   ['maxChildren', 1, 100],
   ['silentHours', 1, 720],
+  ['silentHoursSleepy', 1, 720],
   ['flapChanges', 1, 20],
   ['txErrorPercent', 1, 99],
 ];
 
 /** Thresholds, notifications and the ignored nodes. */
 export default function SettingsForm({
-  config, nodes, onSave, onUnignore, busy, t,
+  config, nodes, onSave, onUnignore, onReport, busy, t,
 }) {
+  const [report, setReport] = useState(null);
+  const sendReport = async () => {
+    try {
+      setReport((await onReport()).sent ? 'reportSent' : 'reportEmpty');
+    } catch {
+      setReport('reportFailed');
+    }
+  };
   // Only what the user has typed. Everything else shows the stored value.
   const [edits, setEdits] = useState({});
   const value = (key) => edits[key] ?? config[key];
@@ -19,7 +28,7 @@ export default function SettingsForm({
   const submit = async (event) => {
     event.preventDefault();
     const changes = Object.fromEntries(Object.entries(edits)
-      .map(([key, v]) => [key, key === 'notify' ? v : Number(v)]));
+      .map(([key, v]) => [key, typeof v === 'boolean' ? v : Number(v)]));
     await onSave(changes);
     setEdits({});
   };
@@ -46,10 +55,18 @@ export default function SettingsForm({
           <input type="checkbox" checked={value('notify')} onChange={(e) => setEdits({ ...edits, notify: e.target.checked })} />
           {t('ui.config.notify')}
         </label>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={value('weeklyReport')} onChange={(e) => setEdits({ ...edits, weeklyReport: e.target.checked })} />
+          {t('ui.config.weeklyReport')}
+        </label>
         <button type="submit" disabled={busy || Object.keys(edits).length === 0} className="rounded-md bg-blue-600 px-3 py-1 text-white disabled:opacity-50">
           {t('ui.save')}
         </button>
       </form>
+      <div className="mt-3 flex items-center gap-3">
+        <button type="button" onClick={sendReport} className="rounded-md border border-slate-300 px-3 py-1">{t('ui.sendReport')}</button>
+        {report && <span className="text-slate-500">{t(`ui.${report}`)}</span>}
+      </div>
       {config.ignored.length > 0 && (
         <div className="mt-3">
           <h3 className="font-medium">{t('ui.ignoredNodes')}</h3>

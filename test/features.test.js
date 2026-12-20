@@ -39,7 +39,14 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     maxChildren: 0, silentHours: 'x', flapChanges: 2.5, txErrorPercent: 70, notify: false, ignored: ['z'],
   });
   assert.deepStrictEqual(config.get(), {
-    maxChildren: 12, silentHours: 24, flapChanges: 2, txErrorPercent: 70, notify: false, ignored: [],
+    maxChildren: 12,
+    silentHours: 24,
+    silentHoursSleepy: 72,
+    flapChanges: 2,
+    txErrorPercent: 70,
+    notify: false,
+    weeklyReport: true,
+    ignored: [],
   });
   assert.strictEqual(config.detectorOptions().maxTxErrorRate, 0.7);
   config.setIgnored('zigbee:a', true);
@@ -137,7 +144,7 @@ test('the filter keeps the route to the controller and no loose edges', async ()
 });
 
 test('comparison reports real changes only', async () => {
-  const { diffSnapshots } = await import('../web-ui/src/compare.js');
+  const { diffSnapshots } = await import('../lib/compare.mjs');
   const older = snap({
     edges: [edge('zigbee:a', 'zigbee:p'), edge('zwave:b', 'zwave:c')],
     anomalies: [anomaly('silent_node', 'zigbee:a')],
@@ -162,7 +169,7 @@ test('an ignored node that answers again gives no news', () => {
 });
 
 test('Z-Wave route problems are not compared without routes in both scans', async () => {
-  const { diffSnapshots } = await import('../web-ui/src/compare.js');
+  const { diffSnapshots } = await import('../lib/compare.mjs');
   const older = snap({ zwaveRoutes: false });
   const newer = snap({
     timestamp: 2,

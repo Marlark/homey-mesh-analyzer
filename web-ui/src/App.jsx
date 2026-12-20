@@ -2,8 +2,11 @@ import {
   useCallback, useEffect, useMemo, useState,
 } from 'react';
 import CompareView from './components/CompareView.jsx';
+import ExportScan from './components/ExportScan.jsx';
+import HealthChart from './components/HealthChart.jsx';
 import GraphFilter from './components/GraphFilter.jsx';
 import SettingsForm from './components/SettingsForm.jsx';
+import PlacementList from './components/PlacementList.jsx';
 import VulnerableList from './components/VulnerableList.jsx';
 import { filterSnapshot } from './graphFilter.js';
 import { useTheme } from './theme.js';
@@ -122,9 +125,12 @@ export default function App({ client }) {
           )}
           <TimeSlider timestamps={timestamps} selected={snapshot.timestamp} onSelect={select} t={t} />
           <HealthList snapshot={snapshot} t={t} />
+          <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
           <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
+          <PlacementList snapshot={snapshot} t={t} />
           <GhostList snapshot={snapshot} onSelect={pick} t={t} />
           <CompareView api={api} snapshot={snapshot} t={t} />
+          <ExportScan snapshot={snapshot} t={t} />
         </>
       )}
       {config && (
@@ -133,6 +139,7 @@ export default function App({ client }) {
           nodes={snapshot?.nodes ?? []}
           onSave={(changes) => change('/config', changes)}
           onUnignore={(id) => ignore(id, false)}
+          onReport={() => api('POST', '/report')}
           busy={busy}
           t={t}
         />

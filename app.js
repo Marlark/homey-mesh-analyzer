@@ -6,10 +6,13 @@ const MeshService = require('./lib/MeshService');
 const RouteAccess = require('./lib/RouteAccess');
 const Config = require('./lib/Config');
 const { updateKnown, knownFrom } = require('./lib/changes');
+const { localTime, isReportDue, healthSummary } = require('./lib/report');
+const { matchesType } = require('./lib/flow');
 const StorageManager = require('./lib/engine/StorageManager');
 
 const SCAN_INTERVAL_MS = 15 * 60 * 1000;
 const FIRST_SCAN_DELAY_MS = 30 * 1000;
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 class MeshAnalyzerApp extends Homey.App {
 
@@ -32,6 +35,8 @@ class MeshAnalyzerApp extends Homey.App {
 
     this.anomalyTrigger = this.homey.flow.getTriggerCard('anomaly_detected');
     this.recoveredTrigger = this.homey.flow.getTriggerCard('node_recovered');
+    this.typedTrigger = this.homey.flow.getTriggerCard('anomaly_of_type');
+    this.typedTrigger.registerRunListener(matchesType);
     this.homey.flow.getConditionCard('health_below')
       .registerRunListener(async ({ threshold }) => {
         const score = this.latest && this.latest.metrics.score;
@@ -62,15 +67,63 @@ class MeshAnalyzerApp extends Homey.App {
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
       await this.announce(changes);
+      await this.reportIfDue().catch((err) => this.error('Weekly report failed:', err));
     }
     return snapshot;
+  }
+
+  /** Sends the weekly report when a new week has begun. */
+  async reportIfDue() {
+    const now = Date.now();
+    const timeZone = this.homey.clock.getTimezone();
+    const last = this.homey.settings.get('reportWeek');
+    const due = isReportDue(now, last, timeZone);
+    if (last && !due) return;
+    this.homey.settings.set('reportWeek', localTime(now, timeZone).week);
+    if (due && this.config.get().weeklyReport) await this.sendReport();
+  }
+
+  /** One timeline notification about the last 7 days. */
+  async sendReport() {
+    const points = await this.storage.series(Date.now() - WEEK_MS);
+    const newer = this.latest;
+    const older = points.length ? await this.storage.load(points[0].timestamp) : null;
+    if (!newer || !older) return { sent: false };
+
+    const { diffSnapshots } = await import('./lib/compare.mjs');
+    const ignored = new Set(this.config.get().ignored);
+    const counted = (s) => ({ ...s, anomalies: (s.anomalies || []).filter((a) => !ignored.has(a.nodeId)) });
+    const diff = diffSnapshots(counted(older), counted(newer));
+    const { since, start, end, lowest } = healthSummary(points);
+    const names = (list) => (list.length
+      ? [...new Set(list.map((a) => a.nodeName))].slice(0, 5).join(', ')
+      : this.homey.__('notification.none'));
+    const date = new Intl.DateTimeFormat(this.homey.i18n.getLanguage(), {
+      timeZone: this.homey.clock.getTimezone(), day: 'numeric', month: 'long',
+    }).format(since);
+
+    await this.homey.notifications.createNotification({
+      excerpt: this.homey.__('notification.report', {
+        date,
+        start: start ?? '–',
+        end: end ?? '–',
+        lowest: lowest ?? '–',
+        appeared: names(diff.appeared),
+        cleared: names(diff.cleared),
+      }),
+    });
+    return { sent: true };
   }
 
   /** Flow cards for each change, and one timeline notification per scan. */
   async announce({ appeared, recovered }) {
     const failed = (err) => this.error(err);
-    for (const { type, nodeName } of appeared) {
+    const zones = new Map(this.latest.nodes.map((n) => [n.id, n.zone]));
+    for (const { type, nodeId, nodeName } of appeared) {
       await this.anomalyTrigger.trigger({ type, node: nodeName }).catch(failed);
+      await this.typedTrigger
+        .trigger({ node: nodeName, zone: zones.get(nodeId) || '' }, { type })
+        .catch(failed);
     }
     for (const { name, zone } of recovered) {
       await this.recoveredTrigger.trigger({ node: name, zone: zone || '' }).catch(failed);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { diffSnapshots } from '../compare.js';
+import { diffSnapshots } from '../../../lib/compare.mjs';
 import describe from '../describe.js';
 
 /** Compares the shown snapshot with a stored one from the last 7 days. */

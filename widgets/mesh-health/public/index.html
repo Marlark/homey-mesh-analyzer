@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      .row { display: flex; gap: var(--homey-su-6); align-items: baseline; }
+      .big { font-size: 40px; font-weight: 700; color: var(--homey-text-color); }
+      .dim { color: var(--homey-text-color-light); }
+    </style>
+  </head>
+  <body class="homey-widget">
+    <div class="row">
+      <div><div class="big" id="score">–</div><div class="dim" data-text="health"></div></div>
+      <div><div class="big" id="anomalies">–</div><div class="dim" data-text="anomalies"></div></div>
+    </div>
+    <p class="dim" id="time"></p>
+
+    <script type="text/javascript">
+      function onHomeyReady(Homey) {
+        var texts = {
+          en: { health: 'Mesh health', anomalies: 'Anomalies', waiting: 'No scan yet', scanned: 'Scanned ' },
+          sv: { health: 'Nätets hälsa', anomalies: 'Avvikelser', waiting: 'Ingen skanning ännu', scanned: 'Skannat ' }
+        };
+        var language = 'en';
+        var put = function (id, value) { document.getElementById(id).textContent = value; };
+
+        function show(status) {
+          var text = texts[language] || texts.en;
+          document.querySelectorAll('[data-text]').forEach(function (el) { el.textContent = text[el.dataset.text]; });
+          put('score', status && status.score !== null ? status.score + ' %' : '–');
+          put('anomalies', status ? status.anomalies : '–');
+          put('time', status ? text.scanned + new Date(status.timestamp).toLocaleString() : text.waiting);
+        }
+
+        function refresh() {
+          Homey.api('GET', '/', {}).then(show).catch(console.error);
+        }
+
+        Homey.ready();
+        language = (navigator.language || 'en').slice(0, 2);
+        show(null);
+        refresh();
+        setInterval(refresh, 5 * 60 * 1000);
+      }
+    </script>
+  </body>
+</html>

@@ -27,7 +27,7 @@ function snapshot(timestamp) {
     node('zigbee', 0, 'Homey', 'coordinator'),
     node('zigbee', 1, 'Hallway plug', 'router'),
     node('zigbee', 2, 'Kitchen plug', 'router'),
-    node('zigbee', 30, 'Cellar sensor', 'endDevice', { lastSeen: timestamp - 72 * HOUR }),
+    node('zigbee', 30, 'Cellar sensor', 'endDevice', { lastSeen: timestamp - 96 * HOUR }),
     node('zwave', 1, 'Homey', 'coordinator'),
     node('zwave', 2, 'Porch dimmer', 'unknown'),
     node('zwave', 3, 'Garage door', 'endDevice'),
@@ -63,7 +63,7 @@ function snapshot(timestamp) {
 
   const anomalies = [
     anomaly('overloaded_router', 'warning', 'zigbee:1', { children: 13 }),
-    anomaly('silent_node', 'critical', 'zigbee:30', { reason: 'not_seen', hoursSilent: 72 }),
+    anomaly('silent_node', 'critical', 'zigbee:30', { reason: 'not_seen', hoursSilent: 96 }),
     anomaly('silent_node', 'critical', 'zwave:4', { reason: 'no_ack', hoursSilent: null }),
     anomaly('tx_failure', 'warning', 'zwave:5', { failed: 36, sent: 40, since: timestamp - 24 * HOUR }),
   ];
@@ -93,7 +93,14 @@ export function createMockApi() {
 
   let saved = false;
   let config = {
-    maxChildren: 12, silentHours: 24, flapChanges: 2, txErrorPercent: 50, notify: true, ignored: [],
+    maxChildren: 12,
+    silentHours: 24,
+    silentHoursSleepy: 72,
+    flapChanges: 2,
+    txErrorPercent: 50,
+    notify: true,
+    weeklyReport: true,
+    ignored: [],
   };
 
   return async (method, path, body) => {
@@ -114,6 +121,14 @@ export function createMockApi() {
       const others = config.ignored.filter((id) => id !== body.nodeId);
       config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
       return config;
+    }
+    if (route === '/report') return { sent: true };
+    if (route === '/metrics') {
+      // Scans every 15 minutes, with one pause while the app was stopped.
+      const scores = [90, 90, 90, 85, 85, 85, 70, 70, 75, 80, 80, 75];
+      return scores.map((score, i) => ({
+        timestamp: timestamps.at(-1) - ((11 - i) * 15 + (i < 4 ? 90 : 0)) * 60 * 1000, score, anomalies: 4,
+      }));
     }
     if (route === '/latest') return latest();
     if (route === '/anomalies') return latest().anomalies;
