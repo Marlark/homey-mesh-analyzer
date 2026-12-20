@@ -1,0 +1,7 @@
+{
+  "title": { "en": "Mesh health !{{is|is not}} below ...", "sv": "Nätets hälsa !{{är|är inte}} under ..." },
+  "titleFormatted": { "en": "Mesh health !{{is|is not}} below [[threshold]] %", "sv": "Nätets hälsa !{{är|är inte}} under [[threshold]] %" },
+  "args": [
+    { "name": "threshold", "type": "number", "min": 0, "max": 100, "step": 1, "placeholder": { "en": "Percent", "sv": "Procent" } }
+  ]
+}

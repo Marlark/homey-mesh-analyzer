@@ -1,0 +1,34 @@
+{
+  "id": "com.mesh.analyzer",
+  "version": "0.1.0",
+  "sdk": 3,
+  "compatibility": ">=12.0.0",
+  "platforms": ["local"],
+  "name": { "en": "Mesh Analyzer", "sv": "Meshanalys" },
+  "description": {
+    "en": "See the health of your Zigbee and Z-Wave mesh",
+    "sv": "Se hur ditt Zigbee- och Z-Wave-nät mår"
+  },
+  "tags": {
+    "en": ["zigbee", "z-wave", "mesh", "network"],
+    "sv": ["zigbee", "z-wave", "mesh", "nätverk"]
+  },
+  "category": ["tools"],
+  "brandColor": "#1F6FEB",
+  "permissions": ["homey:manager:api"],
+  "author": { "name": "Ted Dÿring" },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "api": {
+    "getLatest": { "method": "GET", "path": "/latest" },
+    "getHistory": { "method": "GET", "path": "/history" },
+    "getAnomalies": { "method": "GET", "path": "/anomalies" },
+    "scanNow": { "method": "POST", "path": "/scan-now" },
+    "getRoutesToken": { "method": "GET", "path": "/routes-token" },
+    "setRoutesToken": { "method": "PUT", "path": "/routes-token" },
+    "deleteRoutesToken": { "method": "DELETE", "path": "/routes-token" }
+  }
+}

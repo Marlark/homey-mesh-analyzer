@@ -1,0 +1,7 @@
+{
+  "title": { "en": "A mesh anomaly was detected", "sv": "En avvikelse i nätet upptäcktes" },
+  "tokens": [
+    { "name": "type", "type": "string", "title": { "en": "Type", "sv": "Typ" }, "example": { "en": "silent_node", "sv": "silent_node" } },
+    { "name": "node", "type": "string", "title": { "en": "Node", "sv": "Nod" }, "example": { "en": "Kitchen lamp", "sv": "Kökslampan" } }
+  ]
+}

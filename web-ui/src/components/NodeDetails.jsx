@@ -1,0 +1,65 @@
+import describe from '../describe.js';
+import { nodeDetails } from '../nodeInfo.js';
+
+export default function NodeDetails({
+  snapshot, nodeId, onClose, t,
+}) {
+  const info = nodeDetails(snapshot, nodeId);
+
+  const share = ({ txError, tx }, rate) => `${txError} / ${tx} (${Math.round(rate * 100)} %)`;
+  const recentText = ({ node, recentRate }) => {
+    if (!node.recent) return t('ui.noRecent');
+    const since = new Date(node.recent.since).toLocaleString();
+    return recentRate === null
+      ? t('ui.noSends', { since })
+      : `${share(node.recent, recentRate)} ${t('ui.since', { since })}`;
+  };
+
+  const rows = () => {
+    const {
+      node, parent, children, failureRate,
+    } = info;
+    const recent = node.stats ? recentText(info) : '–';
+    return [
+      ['zone', node.zone || '–'],
+      ['protocol', node.protocol === 'zigbee' ? 'Zigbee' : 'Z-Wave'],
+      ['address', node.address],
+      ['role', t(`ui.roles.${node.role}`)],
+      ['parent', node.role === 'coordinator' ? '–' : (parent?.name ?? t('ui.unknown'))],
+      ['children', children ?? t('ui.unknown')],
+      ['neighbors', node.neighbors ?? '–'],
+      ['lastSeen', node.lastSeen ? new Date(node.lastSeen).toLocaleString() : t('ui.unknown')],
+      ['recent', recent],
+      ['sends', failureRate === null ? '–' : share(node.stats, failureRate)],
+      ['device', node.deviceId ? t('ui.hasDevice') : t('ui.noDevice')],
+      ['power', node.sleepy ? t('ui.sleepy') : t('ui.awake')],
+      ['reachable', node.unreachable ? t('ui.noAnswer') : t('ui.ok')],
+    ];
+  };
+
+  return (
+    <section className="rounded-lg border border-slate-300 p-3 text-sm">
+      <div className="flex items-start justify-between gap-2">
+        <h2 className="font-semibold">{info ? info.node.name : t('ui.details')}</h2>
+        <button type="button" onClick={onClose} className="text-blue-600">{t('ui.close')}</button>
+      </div>
+      {!info && <p className="text-slate-500">{t('ui.gone')}</p>}
+      {info && (
+        <>
+          <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
+            {rows().map(([key, value]) => (
+              <div key={key} className="contents">
+                <dt className="text-slate-500">{t(`ui.${key}`)}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {info.anomalies.map((a) => (
+            <p key={a.type} className="mt-2 text-red-600">{describe(a, t)}</p>
+          ))}
+          {info.failureRate !== null && <p className="mt-2 text-xs text-slate-500">{t('ui.sendsNote')}</p>}
+        </>
+      )}
+    </section>
+  );
+}

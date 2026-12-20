@@ -1,0 +1,68 @@
+import { useEffect, useRef } from 'react';
+import cytoscape from 'cytoscape';
+
+const STYLE = [
+  {
+    selector: 'node',
+    style: {
+      label: 'data(label)', 'font-size': 9, width: 18, height: 18, 'text-valign': 'bottom', color: '#334155',
+    },
+  },
+  { selector: 'node[protocol = "zigbee"]', style: { 'background-color': '#2563eb' } },
+  { selector: 'node[protocol = "zwave"]', style: { 'background-color': '#0d9488' } },
+  { selector: 'node[role = "coordinator"]', style: { width: 30, height: 30, shape: 'diamond' } },
+  { selector: 'node[role = "router"]', style: { shape: 'round-rectangle' } },
+  { selector: 'node.anomaly', style: { 'background-color': '#dc2626' } },
+  { selector: 'node:selected', style: { 'border-width': 4, 'border-color': '#f59e0b' } },
+  { selector: 'edge', style: { width: 1.5, 'line-color': '#94a3b8', 'curve-style': 'straight' } },
+  { selector: 'edge[!routeKnown]', style: { 'line-style': 'dashed', opacity: 0.5 } },
+];
+
+function toElements({ nodes, edges, anomalies = [] }) {
+  const flagged = new Set(anomalies.map((a) => a.nodeId));
+  return [
+    ...nodes.map((n) => ({
+      data: {
+        id: n.id, label: n.name, protocol: n.protocol, role: n.role,
+      },
+      classes: flagged.has(n.id) ? 'anomaly' : '',
+    })),
+    ...edges.map((e) => ({
+      data: {
+        id: `${e.source}>${e.target}`, source: e.source, target: e.target, routeKnown: e.routeKnown,
+      },
+    })),
+  ];
+}
+
+export default function MeshGraph({ snapshot, selectedId, onSelect }) {
+  const container = useRef(null);
+  const graph = useRef(null);
+
+  useEffect(() => {
+    const cy = cytoscape({
+      container: container.current,
+      elements: toElements(snapshot),
+      style: STYLE,
+      layout: {
+        name: 'cose', animate: false, nodeRepulsion: 8000, idealEdgeLength: 60, padding: 20,
+      },
+    });
+    cy.on('tap', 'node', (event) => onSelect(event.target.id()));
+    cy.on('tap', (event) => {
+      if (event.target === cy) onSelect(null);
+    });
+    graph.current = cy;
+    return () => cy.destroy();
+    // onSelect is a state setter and never changes, so the layout stays put.
+  }, [snapshot, onSelect]);
+
+  // Highlight without a new layout. Also runs after the graph is redrawn.
+  useEffect(() => {
+    const cy = graph.current;
+    cy.nodes().unselect();
+    if (selectedId) cy.getElementById(selectedId).select();
+  }, [snapshot, selectedId]);
+
+  return <div ref={container} className="h-[28rem] w-full rounded-lg border border-slate-200 bg-white" />;
+}

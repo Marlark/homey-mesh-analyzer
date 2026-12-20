@@ -1,0 +1,105 @@
+// Invented data for development. It follows the MeshSnapshot type in lib/types.js.
+const HOUR = 60 * 60 * 1000;
+
+function node(protocol, address, name, role, extra = {}) {
+  return {
+    id: `${protocol}:${address}`,
+    protocol,
+    address,
+    name,
+    zone: null,
+    deviceId: `mock-${protocol}-${address}`,
+    role,
+    sleepy: role === 'endDevice',
+    unreachable: false,
+    lastSeen: Date.now(),
+    stats: null,
+    ...extra,
+  };
+}
+
+const edge = (source, target, routeKnown = true) => ({
+  source, target, protocol: source.split(':')[0], routeKnown,
+});
+
+function snapshot(timestamp) {
+  const nodes = [
+    node('zigbee', 0, 'Homey', 'coordinator'),
+    node('zigbee', 1, 'Hallway plug', 'router'),
+    node('zigbee', 2, 'Kitchen plug', 'router'),
+    node('zigbee', 30, 'Cellar sensor', 'endDevice', { lastSeen: timestamp - 72 * HOUR }),
+    node('zwave', 1, 'Homey', 'coordinator'),
+    node('zwave', 2, 'Porch dimmer', 'unknown'),
+    node('zwave', 3, 'Garage door', 'endDevice'),
+    node('zwave', 4, 'Old socket', 'unknown', { unreachable: true, deviceId: null }),
+    node('zwave', 5, 'Node 5', 'unknown', {
+      deviceId: null, stats: { tx: 100, txError: 90 }, recent: { tx: 40, txError: 36, since: timestamp - 24 * HOUR },
+    }),
+  ];
+  const edges = [
+    edge('zigbee:1', 'zigbee:0'),
+    edge('zigbee:2', 'zigbee:0'),
+    edge('zigbee:30', 'zigbee:2'),
+    edge('zwave:2', 'zwave:1', false),
+    edge('zwave:3', 'zwave:1', false),
+    edge('zwave:4', 'zwave:1', false),
+    edge('zwave:5', 'zwave:1', false),
+  ];
+  // Garage door reaches Homey through Porch dimmer. The other routes are unknown.
+  edges.splice(edges.findIndex((e) => e.source === 'zwave:2'), 2,
+    edge('zwave:2', 'zwave:1'), edge('zwave:3', 'zwave:2'));
+  Object.assign(nodes.find((n) => n.id === 'zwave:2'), { role: 'router', neighbors: 3 });
+  for (let i = 10; i < 23; i++) {
+    nodes.push(node('zigbee', i, `Sensor ${i - 9}`, 'endDevice'));
+    edges.push(edge(`zigbee:${i}`, 'zigbee:1'));
+  }
+
+  const anomaly = (type, severity, nodeId, details) => ({
+    type, severity, nodeId, nodeName: nodes.find((n) => n.id === nodeId).name, timestamp, details,
+  });
+  const anomalies = [
+    anomaly('overloaded_router', 'warning', 'zigbee:1', { children: 13 }),
+    anomaly('silent_node', 'critical', 'zigbee:30', { reason: 'not_seen', hoursSilent: 72 }),
+    anomaly('silent_node', 'critical', 'zwave:4', { reason: 'no_ack', hoursSilent: null }),
+    anomaly('tx_failure', 'warning', 'zwave:5', { failed: 36, sent: 40, since: timestamp - 24 * HOUR }),
+  ];
+
+  return {
+    timestamp,
+    radios: { zigbee: true, zwave: true },
+    zwaveRoutes: true,
+    nodes,
+    edges,
+    anomalies,
+    metrics: {
+      score: 75, zigbeeNodes: 16, zwaveNodes: 4, anomalies: anomalies.length,
+    },
+  };
+}
+
+/** Answers the same paths as api.js. */
+export function createMockApi() {
+  let timestamps = Array.from({ length: 12 }, (_, i) => Date.now() - (11 - i) * HOUR);
+  const latest = () => snapshot(timestamps.at(-1));
+
+  let saved = false;
+
+  return async (method, path) => {
+    const [route, query] = path.split('?');
+    if (route === '/routes-token') {
+      if (method !== 'GET') saved = method === 'PUT';
+      return { saved, state: saved ? 'ok' : 'no_token' };
+    }
+    if (method === 'POST' && route === '/scan-now') {
+      timestamps = [...timestamps, Date.now()];
+      return latest();
+    }
+    if (route === '/latest') return latest();
+    if (route === '/anomalies') return latest().anomalies;
+    if (route === '/history') {
+      const at = new URLSearchParams(query).get('at');
+      return at ? snapshot(Number(at)) : { timestamps };
+    }
+    throw new Error(`Unknown path ${path}`);
+  };
+}

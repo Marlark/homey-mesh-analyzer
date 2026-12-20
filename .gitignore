@@ -1,0 +1,5 @@
+node_modules/
+web-ui/node_modules/
+.homeybuild/
+env.json
+.claude/settings.local.json
