@@ -46,6 +46,21 @@ module.exports = {
     return homey.app.routes.remove();
   },
 
+  /** GET /config: thresholds, ignored nodes and the notification choice. */
+  async getConfig({ homey }) {
+    return homey.app.config.get();
+  },
+
+  /** PUT /config {maxChildren?, silentHours?, flapChanges?, txErrorPercent?, notify?} */
+  async setConfig({ homey, body }) {
+    return homey.app.config.set(body || {});
+  },
+
+  /** PUT /ignore {nodeId, ignored} */
+  async setIgnore({ homey, body }) {
+    return homey.app.config.setIgnored(body && body.nodeId, Boolean(body && body.ignored));
+  },
+
   /** POST /scan-now */
   async scanNow({ homey }) {
     return homey.app.scanNow();

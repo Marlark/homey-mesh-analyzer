@@ -1,1 +1,22 @@
 @import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  background: #fff;
+}
+
+/* The components use the slate scale, so turning it around themes them all. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  background: #0f172a;
+  color: #e2e8f0;
+  --color-slate-100: #1e293b;
+  --color-slate-200: #334155;
+  --color-slate-300: #475569;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-amber-100: #451a03;
+  --color-red-100: #450a0a;
+  --color-blue-600: #3b82f6;
+}

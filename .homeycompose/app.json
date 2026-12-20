@@ -27,6 +27,9 @@
     "getHistory": { "method": "GET", "path": "/history" },
     "getAnomalies": { "method": "GET", "path": "/anomalies" },
     "scanNow": { "method": "POST", "path": "/scan-now" },
+    "getConfig": { "method": "GET", "path": "/config" },
+    "setConfig": { "method": "PUT", "path": "/config" },
+    "setIgnore": { "method": "PUT", "path": "/ignore" },
     "getRoutesToken": { "method": "GET", "path": "/routes-token" },
     "setRoutesToken": { "method": "PUT", "path": "/routes-token" },
     "deleteRoutesToken": { "method": "DELETE", "path": "/routes-token" }

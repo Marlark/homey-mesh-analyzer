@@ -1,0 +1,68 @@
+import { useState } from 'react';
+
+const FIELDS = [
+  ['maxChildren', 1, 100],
+  ['silentHours', 1, 720],
+  ['flapChanges', 1, 20],
+  ['txErrorPercent', 1, 99],
+];
+
+/** Thresholds, notifications and the ignored nodes. */
+export default function SettingsForm({
+  config, nodes, onSave, onUnignore, busy, t,
+}) {
+  // Only what the user has typed. Everything else shows the stored value.
+  const [edits, setEdits] = useState({});
+  const value = (key) => edits[key] ?? config[key];
+  const names = new Map(nodes.map((n) => [n.id, n.name]));
+
+  const submit = async (event) => {
+    event.preventDefault();
+    const changes = Object.fromEntries(Object.entries(edits)
+      .map(([key, v]) => [key, key === 'notify' ? v : Number(v)]));
+    await onSave(changes);
+    setEdits({});
+  };
+
+  return (
+    <details className="rounded-lg border border-slate-200 p-3 text-sm">
+      <summary className="cursor-pointer font-semibold">{t('ui.settings')}</summary>
+      <form onSubmit={submit} className="mt-2 space-y-2">
+        {FIELDS.map(([key, min, max]) => (
+          <label key={key} className="flex items-center justify-between gap-3">
+            <span>{t(`ui.config.${key}`)}</span>
+            <input
+              type="number"
+              required
+              min={min}
+              max={max}
+              value={value(key)}
+              onChange={(e) => setEdits({ ...edits, [key]: e.target.value })}
+              className="w-20 rounded-md border border-slate-300 px-2 py-1"
+            />
+          </label>
+        ))}
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={value('notify')} onChange={(e) => setEdits({ ...edits, notify: e.target.checked })} />
+          {t('ui.config.notify')}
+        </label>
+        <button type="submit" disabled={busy || Object.keys(edits).length === 0} className="rounded-md bg-blue-600 px-3 py-1 text-white disabled:opacity-50">
+          {t('ui.save')}
+        </button>
+      </form>
+      {config.ignored.length > 0 && (
+        <div className="mt-3">
+          <h3 className="font-medium">{t('ui.ignoredNodes')}</h3>
+          <ul>
+            {config.ignored.map((id) => (
+              <li key={id} className="flex justify-between gap-3 py-1">
+                <span>{names.get(id) ?? id}</span>
+                <button type="button" disabled={busy} onClick={() => onUnignore(id)} className="text-blue-600">{t('ui.unignore')}</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </details>
+  );
+}

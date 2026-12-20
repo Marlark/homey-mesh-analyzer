@@ -1,7 +1,10 @@
 import describe from '../describe.js';
 
 export default function HealthList({ snapshot, t }) {
-  const { metrics, radios, anomalies = [] } = snapshot;
+  const { metrics, radios } = snapshot;
+  const all = snapshot.anomalies || [];
+  const anomalies = all.filter((a) => !a.ignored);
+  const ignored = all.length - anomalies.length;
   const cards = [
     [t('ui.health'), metrics.score === null ? '–' : `${metrics.score} %`],
     ['Zigbee', radios.zigbee ? `${metrics.zigbeeNodes} ${t('ui.nodes')}` : t('ui.off')],
@@ -32,6 +35,7 @@ export default function HealthList({ snapshot, t }) {
           </li>
         ))}
       </ul>
+      {ignored > 0 && <p className="text-xs text-slate-500">{t('ui.ignoredCount', { count: ignored })}</p>}
     </section>
   );
 }

@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import {
+  useCallback, useEffect, useMemo, useState,
+} from 'react';
+import CompareView from './components/CompareView.jsx';
+import GraphFilter from './components/GraphFilter.jsx';
+import SettingsForm from './components/SettingsForm.jsx';
+import VulnerableList from './components/VulnerableList.jsx';
+import { filterSnapshot } from './graphFilter.js';
+import { useTheme } from './theme.js';
 import GhostList from './components/GhostList.jsx';
 import HealthList from './components/HealthList.jsx';
 import MeshGraph from './components/MeshGraph.jsx';
@@ -6,11 +14,17 @@ import NodeDetails from './components/NodeDetails.jsx';
 import RouteKey from './components/RouteKey.jsx';
 import TimeSlider from './components/TimeSlider.jsx';
 
+const NO_FILTER = { radio: 'all', zone: 'all', problemsOnly: false };
+
 export default function App({ client }) {
   const { api, t } = client;
   const [snapshot, setSnapshot] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
   const [timestamps, setTimestamps] = useState([]);
+  const theme = useTheme();
+  const [config, setConfig] = useState(null);
+  const [filter, setFilter] = useState(NO_FILTER);
+  const [focus, setFocus] = useState(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState(null);
 
@@ -37,6 +51,23 @@ export default function App({ client }) {
   }, [api, load, run]);
 
   const scan = () => run(() => load(() => api('POST', '/scan-now')));
+  useEffect(() => {
+    api('GET', '/config').then(setConfig, (err) => setError(err.message || String(err)));
+  }, [api]);
+
+  // Save, then scan so the result shows the new settings.
+  const change = (path, body) => run(async () => {
+    setConfig(await api('PUT', path, body));
+    await load(() => api('POST', '/scan-now'));
+  });
+  const ignore = (nodeId, ignored) => change('/ignore', { nodeId, ignored });
+  const view = useMemo(() => snapshot && filterSnapshot(snapshot, filter), [snapshot, filter]);
+  // A search result can be hidden by the filter, so the filter is cleared then.
+  const pick = (id) => {
+    if (!view.nodes.some((n) => n.id === id)) setFilter(NO_FILTER);
+    setSelectedId(id);
+    setFocus({ id });
+  };
   const select = (timestamp) => run(async () => {
     const stored = await api('GET', `/history?at=${timestamp}`);
     if (stored) setSnapshot(stored);
@@ -46,6 +77,17 @@ export default function App({ client }) {
     <main className="mx-auto max-w-4xl space-y-4 p-4 text-slate-800">
       <header className="flex items-center justify-between gap-2">
         <h1 className="text-xl font-semibold">{t('ui.title')}</h1>
+        <select
+          value={theme.choice}
+          onChange={(e) => theme.choose(e.target.value)}
+          aria-label={t('ui.theme')}
+          title={t('ui.theme')}
+          className="ml-auto rounded-md border border-slate-300 px-2 py-1 text-sm"
+        >
+          <option value="auto">{t('ui.themeAuto')}</option>
+          <option value="light">{t('ui.themeLight')}</option>
+          <option value="dark">{t('ui.themeDark')}</option>
+        </select>
         <button
           type="button"
           onClick={scan}
@@ -64,15 +106,36 @@ export default function App({ client }) {
 
       {snapshot && (
         <>
-          <MeshGraph snapshot={snapshot} selectedId={selectedId} onSelect={setSelectedId} />
+          <GraphFilter snapshot={snapshot} filter={filter} onChange={setFilter} onPick={pick} t={t} />
+          <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} />
           <p className="text-xs text-slate-500">{t('ui.legend')}</p>
           {selectedId && (
-            <NodeDetails snapshot={snapshot} nodeId={selectedId} onClose={() => setSelectedId(null)} t={t} />
+            <NodeDetails
+              snapshot={snapshot}
+              nodeId={selectedId}
+              ignored={config?.ignored.includes(selectedId)}
+              onIgnore={config ? ignore : null}
+              busy={busy}
+              onClose={() => setSelectedId(null)}
+              t={t}
+            />
           )}
           <TimeSlider timestamps={timestamps} selected={snapshot.timestamp} onSelect={select} t={t} />
           <HealthList snapshot={snapshot} t={t} />
-          <GhostList snapshot={snapshot} onSelect={setSelectedId} t={t} />
+          <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
+          <GhostList snapshot={snapshot} onSelect={pick} t={t} />
+          <CompareView api={api} snapshot={snapshot} t={t} />
         </>
+      )}
+      {config && (
+        <SettingsForm
+          config={config}
+          nodes={snapshot?.nodes ?? []}
+          onSave={(changes) => change('/config', changes)}
+          onUnignore={(id) => ignore(id, false)}
+          busy={busy}
+          t={t}
+        />
       )}
       <RouteKey api={api} t={t} onSaved={scan} />
     </main>

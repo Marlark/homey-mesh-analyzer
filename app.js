@@ -4,6 +4,8 @@ const Homey = require('homey');
 const { HomeyAPI } = require('homey-api');
 const MeshService = require('./lib/MeshService');
 const RouteAccess = require('./lib/RouteAccess');
+const Config = require('./lib/Config');
+const { updateKnown, knownFrom } = require('./lib/changes');
 const StorageManager = require('./lib/engine/StorageManager');
 
 const SCAN_INTERVAL_MS = 15 * 60 * 1000;
@@ -21,13 +23,15 @@ class MeshAnalyzerApp extends Homey.App {
       createApi: (options) => HomeyAPI.createLocalAPI(options),
       log,
     });
+    this.config = new Config(this.homey.settings);
     this.service = new MeshService({
-      api, storage: this.storage, routes: this.routes, log,
+      api, storage: this.storage, routes: this.routes, config: this.config, log,
     });
     [this.latest = null] = await this.storage.loadLatest(1);
     this.published = this.latest;
 
     this.anomalyTrigger = this.homey.flow.getTriggerCard('anomaly_detected');
+    this.recoveredTrigger = this.homey.flow.getTriggerCard('node_recovered');
     this.homey.flow.getConditionCard('health_below')
       .registerRunListener(async ({ threshold }) => {
         const score = this.latest && this.latest.metrics.score;
@@ -47,27 +51,40 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** @returns {Promise<import('./lib/types').MeshSnapshot>} */
   async scanNow() {
-    const snapshot = await this.service.scan();
+    const snapshot = await this.service.scanFresh();
     // Two callers can share one scan. Publish each snapshot only once.
     if (snapshot !== this.published) {
       this.published = snapshot;
-      const previous = this.latest;
+      const previous = this.homey.settings.get('knownAnomalies')
+        || knownFrom(this.latest && this.latest.anomalies);
+      const changes = updateKnown(previous, snapshot);
+      this.homey.settings.set('knownAnomalies', changes.known);
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
-      await this.triggerNewAnomalies(previous, snapshot);
+      await this.announce(changes);
     }
     return snapshot;
   }
 
-  /** Triggers the flow card once per anomaly, when it first appears. */
-  async triggerNewAnomalies(previous, snapshot) {
-    const key = (a) => `${a.type}|${a.nodeId}`;
-    const known = new Set(((previous && previous.anomalies) || []).map(key));
-    for (const anomaly of snapshot.anomalies.filter((a) => !known.has(key(a)))) {
-      await this.anomalyTrigger
-        .trigger({ type: anomaly.type, node: anomaly.nodeName })
-        .catch((err) => this.error(err));
+  /** Flow cards for each change, and one timeline notification per scan. */
+  async announce({ appeared, recovered }) {
+    const failed = (err) => this.error(err);
+    for (const { type, nodeName } of appeared) {
+      await this.anomalyTrigger.trigger({ type, node: nodeName }).catch(failed);
     }
+    for (const { name, zone } of recovered) {
+      await this.recoveredTrigger.trigger({ node: name, zone: zone || '' }).catch(failed);
+    }
+    if (appeared.length === 0 || !this.config.get().notify) return;
+
+    const shown = appeared.slice(0, 5)
+      .map((a) => `${a.nodeName} (${this.homey.__(`notification.${a.type}`)})`);
+    if (appeared.length > shown.length) shown.push('…');
+    await this.homey.notifications
+      .createNotification({
+        excerpt: this.homey.__('notification.new', { count: appeared.length, list: shown.join(', ') }),
+      })
+      .catch(failed);
   }
 
 }

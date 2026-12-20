@@ -69,6 +69,51 @@
       "missing_scope": "Nyckeln har inte full systemåtkomst.",
       "invalid": "Homey godtar inte nyckeln.",
       "error": "Rutterna kunde inte läsas. Appen försöker igen vid nästa skanning."
-    }
+    },
+    "search": "Sök namn, zon eller adress",
+    "allRadios": "Båda radionäten",
+    "allZones": "Alla zoner",
+    "noZone": "Utan zon",
+    "problemsOnly": "Bara problem",
+    "noMatch": "Ingen nod matchar.",
+    "vulnerable": "Sårbara punkter",
+    "vulnerableHint": "Hur många noder som går via varje nod just nu. Nätet kan hitta andra vägar om den försvinner.",
+    "via": "Noder via den här: __count__",
+    "dependents": "Går via den här noden",
+    "compare": "Jämför två skanningar",
+    "compareHint": "Jämför den visade skanningen (__time__) med en annan.",
+    "pickScan": "Välj en skanning",
+    "notCompared": "__radio__ lästes inte i båda skanningarna.",
+    "noChanges": "Inget har ändrats.",
+    "changedRoutes": "Ändrade rutter",
+    "newNodes": "Nya noder",
+    "goneNodes": "Försvunna noder",
+    "newProblems": "Nya problem",
+    "solvedProblems": "Lösta problem",
+    "settings": "Inställningar",
+    "ignoredNodes": "Ignorerade noder",
+    "unignore": "Sluta ignorera",
+    "ignore": "Ignorera noden",
+    "isIgnored": "Nodens problem räknas inte.",
+    "ignoredCount": "__count__ problem på ignorerade noder visas inte.",
+    "config": {
+      "maxChildren": "Högst antal barnnoder per router",
+      "silentHours": "Tyst efter (timmar, Zigbee)",
+      "flapChanges": "Ruttbyten som räknas som instabilt",
+      "txErrorPercent": "Misslyckade sändningar som ger varning (%)",
+      "notify": "Notis i tidslinjen vid nya problem"
+    },
+    "routesNotCompared": "Z-Wave-rutterna lästes inte i båda skanningarna.",
+    "theme": "Tema",
+    "themeAuto": "Auto",
+    "themeLight": "Ljust",
+    "themeDark": "Mörkt"
+  },
+  "notification": {
+    "new": "Meshanalys, nya problem (__count__): __list__",
+    "overloaded_router": "överbelastad",
+    "route_flapping": "instabil rutt",
+    "silent_node": "tyst",
+    "tx_failure": "misslyckade sändningar"
   }
 }

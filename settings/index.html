@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mesh Analyzer</title>
     <script>
+      (function () {
+        var choice = null;
+        try { choice = localStorage.getItem('theme'); } catch (e) { /* blocked */ }
+        var dark = choice === 'dark' || (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <script>
       // Must exist before homey.js loads. Homey calls onHomeyReady(Homey).
       window.homeyReady = new Promise(function (resolve) {
         window.onHomeyReady = resolve;
@@ -12,8 +20,8 @@
       });
     </script>
     <script type="text/javascript" src="/homey.js" data-origin="settings" onerror="window.onHomeyMissing()" ></script>
-    <script type="module" crossorigin src="./assets/index-DjKNzric.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DrAeJp5M.css">
+    <script type="module" crossorigin src="./assets/index-CHrQJNBy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-tNejxRsQ.css">
   </head>
   <body>
     <div id="root"></div>

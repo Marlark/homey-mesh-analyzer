@@ -69,6 +69,51 @@
       "missing_scope": "The key does not have full system access.",
       "invalid": "Homey does not accept the key.",
       "error": "The routes could not be read. The app tries again at the next scan."
-    }
+    },
+    "search": "Search name, zone or address",
+    "allRadios": "Both radios",
+    "allZones": "All zones",
+    "noZone": "No zone",
+    "problemsOnly": "Only problems",
+    "noMatch": "No node matches.",
+    "vulnerable": "Vulnerable points",
+    "vulnerableHint": "How many nodes route through each node right now. The mesh may find other routes if it disappears.",
+    "via": "Nodes through this one: __count__",
+    "dependents": "Go through this node",
+    "compare": "Compare two scans",
+    "compareHint": "Compare the shown scan (__time__) with another one.",
+    "pickScan": "Choose a scan",
+    "notCompared": "__radio__ was not read in both scans.",
+    "noChanges": "Nothing has changed.",
+    "changedRoutes": "Changed routes",
+    "newNodes": "New nodes",
+    "goneNodes": "Missing nodes",
+    "newProblems": "New problems",
+    "solvedProblems": "Solved problems",
+    "settings": "Settings",
+    "ignoredNodes": "Ignored nodes",
+    "unignore": "Stop ignoring",
+    "ignore": "Ignore this node",
+    "isIgnored": "Its problems are not counted.",
+    "ignoredCount": "__count__ problems on ignored nodes are not shown.",
+    "config": {
+      "maxChildren": "Max child nodes per router",
+      "silentHours": "Silent after (hours, Zigbee)",
+      "flapChanges": "Route changes that count as unstable",
+      "txErrorPercent": "Failed sends that give a warning (%)",
+      "notify": "Timeline notification for new problems"
+    },
+    "routesNotCompared": "Z-Wave routes were not read in both scans.",
+    "theme": "Theme",
+    "themeAuto": "Auto",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "notification": {
+    "new": "Mesh Analyzer, new problems (__count__): __list__",
+    "overloaded_router": "overloaded",
+    "route_flapping": "unstable route",
+    "silent_node": "silent",
+    "tx_failure": "failed sends"
   }
 }

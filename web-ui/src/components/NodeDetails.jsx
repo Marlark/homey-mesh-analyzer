@@ -1,8 +1,9 @@
 import describe from '../describe.js';
+import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  snapshot, nodeId, onClose, t,
+  snapshot, nodeId, ignored, onIgnore, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
 
@@ -13,6 +14,13 @@ export default function NodeDetails({
     return recentRate === null
       ? t('ui.noSends', { since })
       : `${share(node.recent, recentRate)} ${t('ui.since', { since })}`;
+  };
+
+  const dependentNames = () => {
+    const ids = dependents(snapshot).get(nodeId);
+    if (!ids) return null;
+    const names = new Map(snapshot.nodes.map((n) => [n.id, n.name]));
+    return `${ids.length}: ${ids.map((id) => names.get(id)).join(', ')}`;
   };
 
   const rows = () => {
@@ -27,6 +35,7 @@ export default function NodeDetails({
       ['role', t(`ui.roles.${node.role}`)],
       ['parent', node.role === 'coordinator' ? '–' : (parent?.name ?? t('ui.unknown'))],
       ['children', children ?? t('ui.unknown')],
+      ['dependents', dependentNames() || '–'],
       ['neighbors', node.neighbors ?? '–'],
       ['lastSeen', node.lastSeen ? new Date(node.lastSeen).toLocaleString() : t('ui.unknown')],
       ['recent', recent],
@@ -57,6 +66,14 @@ export default function NodeDetails({
           {info.anomalies.map((a) => (
             <p key={a.type} className="mt-2 text-red-600">{describe(a, t)}</p>
           ))}
+          {onIgnore && info.node.role !== 'coordinator' && (
+            <div className="mt-2">
+              <button type="button" disabled={busy} onClick={() => onIgnore(nodeId, !ignored)} className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-50">
+                {ignored ? t('ui.unignore') : t('ui.ignore')}
+              </button>
+              {ignored && <span className="ml-2 text-slate-500">{t('ui.isIgnored')}</span>}
+            </div>
+          )}
           {info.failureRate !== null && <p className="mt-2 text-xs text-slate-500">{t('ui.sendsNote')}</p>}
         </>
       )}

@@ -1,0 +1,7 @@
+{
+  "title": { "en": "A silent node answers again", "sv": "En tyst nod svarar igen" },
+  "tokens": [
+    { "name": "node", "type": "string", "title": { "en": "Node", "sv": "Nod" }, "example": { "en": "Kitchen lamp", "sv": "Kökslampan" } },
+    { "name": "zone", "type": "string", "title": { "en": "Zone", "sv": "Zon" }, "example": { "en": "Kitchen", "sv": "Köket" } }
+  ]
+}

@@ -19,7 +19,7 @@ const STYLE = [
 ];
 
 function toElements({ nodes, edges, anomalies = [] }) {
-  const flagged = new Set(anomalies.map((a) => a.nodeId));
+  const flagged = new Set(anomalies.filter((a) => !a.ignored).map((a) => a.nodeId));
   return [
     ...nodes.map((n) => ({
       data: {
@@ -35,7 +35,9 @@ function toElements({ nodes, edges, anomalies = [] }) {
   ];
 }
 
-export default function MeshGraph({ snapshot, selectedId, onSelect }) {
+export default function MeshGraph({
+  snapshot, selectedId, focus, onSelect, dark,
+}) {
   const container = useRef(null);
   const graph = useRef(null);
 
@@ -64,5 +66,21 @@ export default function MeshGraph({ snapshot, selectedId, onSelect }) {
     if (selectedId) cy.getElementById(selectedId).select();
   }, [snapshot, selectedId]);
 
-  return <div ref={container} className="h-[28rem] w-full rounded-lg border border-slate-200 bg-white" />;
+  // Only a search or a list moves the view, not a click in the graph.
+  // Labels follow the theme without a new layout. Also runs after a redraw.
+  useEffect(() => {
+    graph.current.nodes().style('color', dark ? '#e2e8f0' : '#334155');
+  }, [snapshot, dark]);
+
+  // It depends on focus alone: a later filter change shows the whole graph again.
+  useEffect(() => {
+    if (!focus) return;
+    const cy = graph.current;
+    const node = cy.getElementById(focus.id);
+    cy.fit(node.closedNeighborhood(), 60);
+    if (cy.zoom() > 1.5) cy.zoom(1.5);
+    cy.center(node);
+  }, [focus]);
+
+  return <div ref={container} className="h-[28rem] w-full rounded-lg border border-slate-200" />;
 }

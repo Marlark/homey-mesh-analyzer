@@ -57,12 +57,21 @@ function snapshot(timestamp) {
   const anomaly = (type, severity, nodeId, details) => ({
     type, severity, nodeId, nodeName: nodes.find((n) => n.id === nodeId).name, timestamp, details,
   });
+  for (const n of nodes) {
+    if (n.role !== 'coordinator') n.zone = n.protocol === 'zigbee' && n.address < 16 ? 'Hallway' : 'Outside';
+  }
+
   const anomalies = [
     anomaly('overloaded_router', 'warning', 'zigbee:1', { children: 13 }),
     anomaly('silent_node', 'critical', 'zigbee:30', { reason: 'not_seen', hoursSilent: 72 }),
     anomaly('silent_node', 'critical', 'zwave:4', { reason: 'no_ack', hoursSilent: null }),
     anomaly('tx_failure', 'warning', 'zwave:5', { failed: 36, sent: 40, since: timestamp - 24 * HOUR }),
   ];
+
+  if (Date.now() - timestamp > 2 * HOUR) {
+    edges.find((e) => e.source === 'zigbee:10').target = 'zigbee:2';
+    anomalies.splice(1, 1);
+  }
 
   return {
     timestamp,
@@ -83,8 +92,11 @@ export function createMockApi() {
   const latest = () => snapshot(timestamps.at(-1));
 
   let saved = false;
+  let config = {
+    maxChildren: 12, silentHours: 24, flapChanges: 2, txErrorPercent: 50, notify: true, ignored: [],
+  };
 
-  return async (method, path) => {
+  return async (method, path, body) => {
     const [route, query] = path.split('?');
     if (route === '/routes-token') {
       if (method !== 'GET') saved = method === 'PUT';
@@ -93,6 +105,15 @@ export function createMockApi() {
     if (method === 'POST' && route === '/scan-now') {
       timestamps = [...timestamps, Date.now()];
       return latest();
+    }
+    if (route === '/config') {
+      if (method === 'PUT') config = { ...config, ...body };
+      return config;
+    }
+    if (route === '/ignore') {
+      const others = config.ignored.filter((id) => id !== body.nodeId);
+      config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
+      return config;
     }
     if (route === '/latest') return latest();
     if (route === '/anomalies') return latest().anomalies;

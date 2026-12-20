@@ -2,6 +2,20 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK.md](IDEBANK.md).
 
+## Kommande version
+
+### Tillagt
+
+- Ignorera en nod, så att dess problem inte räknas (nr 7).
+- Notis i Homeys tidslinje vid nya problem, som kan stängas av (nr 13).
+- Filter i grafen på radio, zon och "bara problem" (nr 15).
+- Sök efter nod (nr 16).
+- Triggerkort "En tyst nod svarar igen" (nr 11).
+- Egna gränsvärden på inställningssidan (nr 5).
+- Sårbara punkter: hur många noder som går via varje nod (nr 9).
+- Jämför två skanningar (nr 18).
+- Mörkt läge på inställningssidan, med valen Auto, Ljust och Mörkt.
+
 ## 0.1.0 (inte publicerad)
 
 Första versionen.
