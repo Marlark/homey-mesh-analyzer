@@ -57,7 +57,7 @@
     "noSends": "nothing sent since __since__",
     "neighbors": "Nodes in range",
     "routesTitle": "Z-Wave routes",
-    "routesHelp": "The app needs an API key with full system access to read the routes. Create it in the Homey web app (Settings, API keys). Such a key can change a lot on your Homey. The app only uses it to read routes. To revoke it, delete it in the web app.",
+    "routesHelp": "The app needs an API key with full system access to read the routes. Create it in the Homey web app (Settings, API keys). Such a key can change a lot on your Homey. The app only uses it to read the routes, and to ping one Z-Wave node when you press the button. To revoke it, delete it in the web app.",
     "keyLabel": "API key",
     "save": "Save",
     "remove": "Remove from app",

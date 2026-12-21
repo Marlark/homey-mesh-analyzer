@@ -57,7 +57,7 @@
     "noSends": "inget skickat sedan __since__",
     "neighbors": "Noder inom räckhåll",
     "routesTitle": "Z-Wave-rutter",
-    "routesHelp": "Appen behöver en API-nyckel med full systemåtkomst för att läsa rutterna. Skapa den i Homeys webbapp (Inställningar, API-nycklar). En sådan nyckel kan ändra mycket i din Homey. Appen använder den bara för att läsa rutter. Vill du spärra den tar du bort den i webbappen.",
+    "routesHelp": "Appen behöver en API-nyckel med full systemåtkomst för att läsa rutterna. Skapa den i Homeys webbapp (Inställningar, API-nycklar). En sådan nyckel kan ändra mycket i din Homey. Appen använder den bara för att läsa rutterna och för att pinga en Z-Wave-nod när du trycker på knappen. Vill du spärra den tar du bort den i webbappen.",
     "keyLabel": "API-nyckel",
     "save": "Spara",
     "remove": "Ta bort ur appen",
