@@ -107,6 +107,13 @@ test('a refused key is reported and stops later use, and the key is never in the
   assert.deepStrictEqual(await pinger.ping('zwave:115'), { result: 'missing_scope' });
 });
 
+test('a radio that says the node did not confirm counts as no answer', async () => {
+  for (const message of ['TRANSMIT_COMPLETE_NO_ACK', 'TRANSMIT_COMPLETE_FAIL']) {
+    const { pinger } = setup({ behave: async () => { throw new Error(message); } });
+    assert.deepStrictEqual(await pinger.ping('zwave:115'), { result: 'no_answer' }, message);
+  }
+});
+
 test('other errors are reported as an error', async () => {
   const { pinger } = setup({ behave: async () => { throw new Error('boom'); } });
   assert.deepStrictEqual(await pinger.ping('zwave:115'), { result: 'error' });
