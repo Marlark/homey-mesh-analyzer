@@ -14,59 +14,59 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 ### Ändrat
 
 - Inställningssidan är delad i fyra flikar: Nät, Hälsa, Analys och Inställningar, så att man slipper bläddra långt. Fliken Hälsa visar antal avvikelser. Tidsreglaget ligger kvar ovanför flikarna. Ett klick på en nod i en lista går till fliken Nät. Den valda fliken kommer ihåg.
-- Flow och notiser för nya problem väntar tills problemet finns kvar i en senare skanning, minst 10 minuter senare (nr 28). Sidan visar problemet direkt.
+- Flow och notiser för nya problem väntar tills problemet finns kvar i en senare skanning, minst 10 minuter senare (nr 56). Sidan visar problemet direkt.
 - Widgeten har ny layout: en statusetikett, tre jämna värden, en kurva med fylld yta som följer datats skala, och problemrader med färgprick och typ. Raderna bryts snyggt i smala widgetar. Förhandsbilderna är nya. Höjden anpassas nu efter innehållet.
 - Appens id är nu `io.github.marlark.mesh.analyzer`. Homey ser den som en ny app.
 - Kräver Homey 12.1 eller senare, på grund av widgeten.
 
 ### Tillagt
 
-- Batteriprognos i batterilistan och noddetaljerna: "Räcker ungefär 6 veckor till". Appen sparar en batterinivå per nod och dag i upp till 180 dagar, och visar en prognos när nivån har sjunkit minst 5 procentenheter under minst 14 dagar (nr 45).
-- Felrapport utan namn under Diagnostik: diagnostiken och den senaste skanningen, med bokstäver i stället för namn och zoner (nr 54).
-- Diagrammet "Misslyckade sändningar över tid" i nodens historik, en stapel per timme (nr 43).
-- Listan "Noder med bara en väg" på fliken Hälsa: Z-Wave-noder med högst en granne (nr 51).
-- Rutan "Vad händer om?" på fliken Analys: välj en nod och se vilka som saknar annan väg om den tas bort (nr 52).
-- Rutan "Problem per tid på dygnet" på fliken Analys: nya problem och andel misslyckade sändningar per timme (nr 53).
-- Flödeskortet "Skanna nätet nu" (nr 39).
-- Flödesvillkoret "En nod är tyst" (nr 40).
-- Flödeskorten "En ny nod har kommit in i nätet" och "En nod har försvunnit ur nätet" (nr 46 och 47).
-- Veckorapporten säger om snitthälsan är bättre eller sämre än förra veckan (nr 49).
-- Listan "Ruttstabilitet" och antalet ruttbyten i nodens historik (nr 42).
-- Rutan "Gör detta först" visar de tre noder som påverkar nätet mest (nr 37).
-- Tillverkare, modell och Homey-app i noddetaljerna (nr 48).
-- Listan "Hälsa per zon" (nr 38).
-- Utan enheten "Nätövervakare" sparar appen hälsan i en egen Insights-logg (nr 41).
-- Tysta timmar: inga notiser mellan två klockslag du väljer (nr 44).
-- Listan "Batterier" visar alla batterinoder, lägst nivå först (nr 31).
-- Varning för lågt batteri, med egen gräns under Inställningar (nr 32). Befintliga flöden för nya avvikelser startar även för lågt batteri.
-- Flödeskortet "Nätets hälsa sjönk under ..." (nr 34).
-- Rutan "Jämfört med för ett dygn sedan" överst på fliken Hälsa (nr 36).
-- Flödeskortet "En radio kan inte längre läsas" och en notis för Zigbee och Z-Wave (nr 50).
-- Zigbee-kanalen visas under korten på inställningssidan, med de Wi-Fi-kanaler (2,4 GHz) den kan överlappa. Bara kanalnumret läses ur radions data (nr 55).
-- Knappen "Mät svarstid" i noddetaljerna för Z-Wave-noder som inte sover. Den skickar en tom ram till en nod och visar svarstiden, bara när du trycker. Kräver din sparade API-nyckel. Nyckeln används bara för detta och för rutterna. Zigbee och Matter har ingen knapp (nr 22).
-- Matter: varje Matter-enhet visas som en nod med nät (Thread, Wi-Fi) och status. En enhet som Homey markerar som otillgänglig räknas som tyst och ger larm. Rutter visas inte, eftersom Homey inte ger ut dem för Thread-enheter som sover (nr 24).
-- Widgeten har fått: färg efter hälsa, de tre värsta problemen, trendpil, ett litet diagram över 24 timmar, val av vy och nod att bevaka, direktuppdatering efter varje skanning och en varning när skanningarna har slutat (nr 56–63).
-- Egen tystnadstid för en Zigbee-nod, till exempel för en dörrsensor som rapporterar sällan (nr 33).
-- Före och efter: markera en ändring och se hälsan 24 timmar före och efter (nr 35).
-- Batterinivå med datum för noder som har batteri (nr 26).
-- Förslag på åtgärd vid varje problem (nr 27).
-- Historik per nod: tysta perioder och ruttbyten (nr 29).
-- Diagnostik på inställningssidan: senaste skanningen, om radionäten kunde läsas, fel och logg, med knappen Kopiera (nr 25).
-- Ignorera en nod, så att dess problem inte räknas (nr 7).
-- Notis i Homeys tidslinje vid nya problem, som kan stängas av (nr 13).
-- Filter i grafen på radio, zon och "bara problem" (nr 15).
-- Sök efter nod (nr 16).
-- Triggerkort "En tyst nod svarar igen" (nr 11).
-- Egna gränsvärden på inställningssidan (nr 5).
-- Sårbara punkter: hur många noder som går via varje nod (nr 9).
-- Jämför två skanningar (nr 18).
-- Längre tystnadstid för batterinoder, 72 timmar (nr 6).
-- Flow-kort för en viss typ av avvikelse (nr 12).
-- Veckorapport i tidslinjen på måndagar, och en knapp för att skicka den direkt (nr 14).
-- Diagram över hälsan de senaste 7 dagarna (nr 17).
-- Widget för Homeys dashboard (nr 19).
-- Export av en skanning (nr 20).
-- Förslag på i vilken zon en ny router kan hjälpa (nr 10).
+- Batteriprognos i batterilistan och noddetaljerna: "Räcker ungefär 6 veckor till". Appen sparar en batterinivå per nod och dag i upp till 180 dagar, och visar en prognos när nivån har sjunkit minst 5 procentenheter under minst 14 dagar (nr 72).
+- Felrapport utan namn under Diagnostik: diagnostiken och den senaste skanningen, med bokstäver i stället för namn och zoner (nr 81).
+- Diagrammet "Misslyckade sändningar över tid" i nodens historik, en stapel per timme (nr 70).
+- Listan "Noder med bara en väg" på fliken Hälsa: Z-Wave-noder med högst en granne (nr 78).
+- Rutan "Vad händer om?" på fliken Analys: välj en nod och se vilka som saknar annan väg om den tas bort (nr 79).
+- Rutan "Problem per tid på dygnet" på fliken Analys: nya problem och andel misslyckade sändningar per timme (nr 80).
+- Flödeskortet "Skanna nätet nu" (nr 66).
+- Flödesvillkoret "En nod är tyst" (nr 67).
+- Flödeskorten "En ny nod har kommit in i nätet" och "En nod har försvunnit ur nätet" (nr 73 och 74).
+- Veckorapporten säger om snitthälsan är bättre eller sämre än förra veckan (nr 76).
+- Listan "Ruttstabilitet" och antalet ruttbyten i nodens historik (nr 69).
+- Rutan "Gör detta först" visar de tre noder som påverkar nätet mest (nr 64).
+- Tillverkare, modell och Homey-app i noddetaljerna (nr 75).
+- Listan "Hälsa per zon" (nr 65).
+- Utan enheten "Nätövervakare" sparar appen hälsan i en egen Insights-logg (nr 68).
+- Tysta timmar: inga notiser mellan två klockslag du väljer (nr 71).
+- Listan "Batterier" visar alla batterinoder, lägst nivå först (nr 58).
+- Varning för lågt batteri, med egen gräns under Inställningar (nr 59). Befintliga flöden för nya avvikelser startar även för lågt batteri.
+- Flödeskortet "Nätets hälsa sjönk under ..." (nr 61).
+- Rutan "Jämfört med för ett dygn sedan" överst på fliken Hälsa (nr 63).
+- Flödeskortet "En radio kan inte längre läsas" och en notis för Zigbee och Z-Wave (nr 77).
+- Zigbee-kanalen visas under korten på inställningssidan, med de Wi-Fi-kanaler (2,4 GHz) den kan överlappa. Bara kanalnumret läses ur radions data (nr 82).
+- Knappen "Mät svarstid" i noddetaljerna för Z-Wave-noder som inte sover. Den skickar en tom ram till en nod och visar svarstiden, bara när du trycker. Kräver din sparade API-nyckel. Nyckeln används bara för detta och för rutterna. Zigbee och Matter har ingen knapp (nr 51).
+- Matter: varje Matter-enhet visas som en nod med nät (Thread, Wi-Fi) och status. En enhet som Homey markerar som otillgänglig räknas som tyst och ger larm. Rutter visas inte, eftersom Homey inte ger ut dem för Thread-enheter som sover (nr 52).
+- Widgeten har fått: färg efter hälsa, de tre värsta problemen, trendpil, ett litet diagram över 24 timmar, val av vy och nod att bevaka, direktuppdatering efter varje skanning och en varning när skanningarna har slutat (nr 83–90).
+- Egen tystnadstid för en Zigbee-nod, till exempel för en dörrsensor som rapporterar sällan (nr 60).
+- Före och efter: markera en ändring och se hälsan 24 timmar före och efter (nr 62).
+- Batterinivå med datum för noder som har batteri (nr 54).
+- Förslag på åtgärd vid varje problem (nr 55).
+- Historik per nod: tysta perioder och ruttbyten (nr 57).
+- Diagnostik på inställningssidan: senaste skanningen, om radionäten kunde läsas, fel och logg, med knappen Kopiera (nr 53).
+- Ignorera en nod, så att dess problem inte räknas (nr 36).
+- Notis i Homeys tidslinje vid nya problem, som kan stängas av (nr 42).
+- Filter i grafen på radio, zon och "bara problem" (nr 44).
+- Sök efter nod (nr 45).
+- Triggerkort "En tyst nod svarar igen" (nr 40).
+- Egna gränsvärden på inställningssidan (nr 34).
+- Sårbara punkter: hur många noder som går via varje nod (nr 38).
+- Jämför två skanningar (nr 47).
+- Längre tystnadstid för batterinoder, 72 timmar (nr 35).
+- Flow-kort för en viss typ av avvikelse (nr 41).
+- Veckorapport i tidslinjen på måndagar, och en knapp för att skicka den direkt (nr 43).
+- Diagram över hälsan de senaste 7 dagarna (nr 46).
+- Widget för Homeys dashboard (nr 48).
+- Export av en skanning (nr 49).
+- Förslag på i vilken zon en ny router kan hjälpa (nr 39).
 - Mörkt läge på inställningssidan, med valen Auto, Ljust och Mörkt.
 
 ## 0.1.0 (inte publicerad)
@@ -85,14 +85,14 @@ Första versionen.
 
 ### Tillagt
 
-- Varning för misslyckade sändningar (nr 2).
-- Lista över noder utan enhet (nr 3).
-- Noddetaljer när man väljer en nod (nr 4).
-- Z-Wave-rutter och noder inom räckhåll, om du ger appen en API-nyckel med full systemåtkomst (nr 21). Kommandot som används är inte dokumenterat av Athom.
+- Varning för misslyckade sändningar (nr 31).
+- Lista över noder utan enhet (nr 32).
+- Noddetaljer när man väljer en nod (nr 33).
+- Z-Wave-rutter och noder inom räckhåll, om du ger appen en API-nyckel med full systemåtkomst (nr 50). Kommandot som används är inte dokumenterat av Athom.
 
 ### Ändrat
 
-- Varningen för misslyckade sändningar räknar det senaste dygnet, inte totalen sedan radion startade (nr 8).
+- Varningen för misslyckade sändningar räknar det senaste dygnet, inte totalen sedan radion startade (nr 37).
 
 ### Kända begränsningar
 
