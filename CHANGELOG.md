@@ -20,6 +20,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ### Tillagt
 
+- Knappen "Mät svarstid" i noddetaljerna för Z-Wave-noder som inte sover. Den skickar en tom ram till en nod och visar svarstiden, bara när du trycker. Kräver din sparade API-nyckel. Nyckeln används bara för detta och för rutterna. Zigbee och Matter har ingen knapp (nr 22).
 - Matter: varje Matter-enhet visas som en nod med nät (Thread, Wi-Fi) och status. En enhet som Homey markerar som otillgänglig räknas som tyst och ger larm. Rutter visas inte, eftersom Homey inte ger ut dem för Thread-enheter som sover (nr 24).
 - Widgeten har fått: färg efter hälsa, de tre värsta problemen, trendpil, ett litet diagram över 24 timmar, val av vy och nod att bevaka, direktuppdatering efter varje skanning och en varning när skanningarna har slutat (nr 56–63).
 - Egen tystnadstid för en Zigbee-nod, till exempel för en dörrsensor som rapporterar sällan (nr 33).

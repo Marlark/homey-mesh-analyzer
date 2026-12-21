@@ -79,7 +79,7 @@ test('the health line breaks at gaps and missing scores', async () => {
 });
 
 test('the server never imports files that are left out of the app', async () => {
-  const files = ['app.js', 'api.js', 'widgets/mesh-health/api.js', 'lib/MeshService.js', 'lib/RouteAccess.js'];
+  const files = ['app.js', 'api.js', 'widgets/mesh-health/api.js', 'lib/MeshService.js', 'lib/RouteAccess.js', 'lib/Pinger.js'];
   for (const file of files) {
     const source = await fs.readFile(path.join(__dirname, '..', file), 'utf8');
     assert.doesNotMatch(source, /(require|import)\(['"][^'"]*(web-ui|test)\//, file);

@@ -4,6 +4,7 @@ const Homey = require('homey');
 const { HomeyAPI } = require('homey-api');
 const MeshService = require('./lib/MeshService');
 const RouteAccess = require('./lib/RouteAccess');
+const Pinger = require('./lib/Pinger');
 const Config = require('./lib/Config');
 const Marks = require('./lib/Marks');
 const { nodeChoices } = require('./lib/widgetStatus');
@@ -38,6 +39,7 @@ class MeshAnalyzerApp extends Homey.App {
       createApi: (options) => HomeyAPI.createLocalAPI(options),
       log,
     });
+    this.pinger = new Pinger({ access: this.routes, getLatest: () => this.latest });
     this.config = new Config(this.homey.settings);
     this.marksStore = new Marks(this.homey.settings);
     this.service = new MeshService({

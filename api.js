@@ -78,6 +78,14 @@ module.exports = {
     return homey.app.routes.remove();
   },
 
+  /**
+   * POST /ping {nodeId}: one ping to one Z-Wave node, when the user presses the
+   * button. Only the node id is used from the body.
+   */
+  async pingNode({ homey, body }) {
+    return homey.app.pinger.ping(body && body.nodeId);
+  },
+
   /** GET /config: thresholds, ignored nodes and the notification choice. */
   async getConfig({ homey }) {
     return homey.app.config.get();

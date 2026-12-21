@@ -57,6 +57,10 @@
       "method": "PUT",
       "path": "/silent-hours"
     },
+    "pingNode": {
+      "method": "POST",
+      "path": "/ping"
+    },
     "getMarks": {
       "method": "GET",
       "path": "/marks"

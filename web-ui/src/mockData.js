@@ -155,6 +155,9 @@ export function createMockApi() {
         ],
       };
     }
+    if (route === '/ping') {
+      return new Promise((resolve) => { setTimeout(() => resolve({ result: 'answered', ms: 48 }), 600); });
+    }
     if (route === '/silent-hours') {
       const own = { ...config.silentHoursByNode };
       if (body.hours === null) delete own[body.nodeId];

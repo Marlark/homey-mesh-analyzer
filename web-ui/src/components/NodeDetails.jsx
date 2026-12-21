@@ -3,6 +3,7 @@ import batteryText from '../battery.js';
 import describe from '../describe.js';
 import NodeHistory from './NodeHistory.jsx';
 import NodeSilent from './NodeSilent.jsx';
+import NodePing from './NodePing.jsx';
 import { networkName, radioName } from '../radio.js';
 import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
@@ -87,6 +88,7 @@ export default function NodeDetails({
           {onSilent && info.node.protocol === 'zigbee' && info.node.role !== 'coordinator' && (
             <NodeSilent key={nodeId} config={config} node={info.node} busy={busy} onSave={onSilent} t={t} />
           )}
+          <NodePing key={nodeId} api={api} node={info.node} t={t} />
           <NodeHistory key={nodeId} api={api} nodeId={nodeId} t={t} />
           {info.node.protocol === 'matter' && info.node.role !== 'coordinator' && <p className="mt-2 text-xs text-slate-500">{t('ui.matterNote')}</p>}
           {info.failureRate !== null && <p className="mt-2 text-xs text-slate-500">{t('ui.sendsNote')}</p>}

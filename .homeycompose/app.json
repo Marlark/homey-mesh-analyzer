@@ -26,6 +26,7 @@
     "getLatest": { "method": "GET", "path": "/latest" },
     "getDiagnostics": { "method": "GET", "path": "/diagnostics" },
     "setSilentHours": { "method": "PUT", "path": "/silent-hours" },
+    "pingNode": { "method": "POST", "path": "/ping" },
     "getMarks": { "method": "GET", "path": "/marks" },
     "addMark": { "method": "POST", "path": "/marks" },
     "deleteMark": { "method": "DELETE", "path": "/marks" },

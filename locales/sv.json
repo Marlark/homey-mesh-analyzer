@@ -198,7 +198,20 @@
       "caution": "En skillnad kan ha andra orsaker, till exempel batteribyten eller ändrade gränsvärden."
     },
     "network": "Nät",
-    "matterNote": "Matter visas utan rutter. Homey ger inte ut vägen för Thread-enheter som sover, så linjen till Homey är bara en markering."
+    "matterNote": "Matter visas utan rutter. Homey ger inte ut vägen för Thread-enheter som sover, så linjen till Homey är bara en markering.",
+    "ping": {
+      "show": "Mät svarstid",
+      "busy": "Mäter…",
+      "note": "Skickar en tom ram till noden. Bara när du trycker på knappen.",
+      "answered": "Noden svarade på __ms__ ms. Cirka 10 ms av det är vägen till Homey.",
+      "no_answer": "Inget svar inom 15 sekunder. Det bevisar inte att noden är trasig.",
+      "no_token": "Det här kräver din API-nyckel. Spara den i inställningarna för Z-Wave-rutter.",
+      "missing_scope": "Homey godtar inte den sparade API-nyckeln.",
+      "invalid": "Homey godtar inte den sparade API-nyckeln.",
+      "wait": "Vänta några sekunder och försök igen.",
+      "error": "Mätningen misslyckades.",
+      "sleepy": "Den här noden sover mellan rapporter. Den går inte att mäta."
+    }
   },
   "notification": {
     "new": "Meshanalys, nya problem (__count__): __list__",

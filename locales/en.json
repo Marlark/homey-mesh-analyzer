@@ -198,7 +198,20 @@
       "caution": "A difference can have other causes, such as new batteries or changed thresholds."
     },
     "network": "Network",
-    "matterNote": "Matter is shown without routes. Homey does not give out the path of Thread devices that sleep, so the line to Homey is only a marker."
+    "matterNote": "Matter is shown without routes. Homey does not give out the path of Thread devices that sleep, so the line to Homey is only a marker.",
+    "ping": {
+      "show": "Measure response time",
+      "busy": "Measuring…",
+      "note": "Sends one empty frame to this node. Only when you press the button.",
+      "answered": "The node answered in __ms__ ms. About 10 ms of that is the way to Homey.",
+      "no_answer": "No answer within 15 seconds. This does not prove that the node is broken.",
+      "no_token": "This needs your API key. Save it in the settings for Z-Wave routes.",
+      "missing_scope": "Homey does not accept the saved API key.",
+      "invalid": "Homey does not accept the saved API key.",
+      "wait": "Wait a few seconds and try again.",
+      "error": "The measurement failed.",
+      "sleepy": "This node sleeps between reports. It cannot be measured."
+    }
   },
   "notification": {
     "new": "Mesh Analyzer, new problems (__count__): __list__",
