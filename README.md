@@ -22,7 +22,9 @@ The app scans every 15 minutes. It is available in English and Swedish.
 
 ## Install
 
-The app is not in the Homey App Store yet. To install it from source you need Node.js and the [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started).
+Install the [test version from the Homey App Store](https://homey.app/a/io.github.marlark.mesh.analyzer/test/).
+
+To install from source instead, you need Node.js and the [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started).
 
 ```sh
 npm install --global homey
