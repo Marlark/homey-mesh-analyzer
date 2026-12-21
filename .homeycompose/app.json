@@ -19,6 +19,7 @@
   "author": { "name": "Ted Dÿring", "email": "teddyhq@hotmail.com" },
   "source": "https://github.com/Marlark/homey-mesh-analyzer",
   "homepage": "https://github.com/Marlark/homey-mesh-analyzer",
+  "homeyCommunityTopicId": 163932,
   "support": "https://github.com/Marlark/homey-mesh-analyzer/issues",
   "bugs": { "url": "https://github.com/Marlark/homey-mesh-analyzer/issues" },
   "images": {
