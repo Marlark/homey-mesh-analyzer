@@ -22,3 +22,14 @@
   --color-red-100: #450a0a;
   --color-blue-600: #3b82f6;
 }
+
+/* Homey gives buttons a light background of their own. A button without a
+   background class must be see-through, or it stays light in dark mode. */
+button:not([class*='bg-']) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+button:not([class*='text-blue']):not([class*='text-white']):not([class*='text-slate']) {
+  color: inherit !important;
+}
