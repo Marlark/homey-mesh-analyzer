@@ -3,46 +3,68 @@
   <head>
     <meta charset="utf-8" />
     <style>
-      .row { display: flex; gap: var(--homey-su-6); align-items: baseline; flex-wrap: wrap; }
-      .big { font-size: 40px; font-weight: 700; color: var(--homey-text-color); line-height: 1.1; }
+      body { padding: 0; }
+      .head { display: flex; justify-content: space-between; align-items: center; gap: var(--homey-su-2); }
+      .title { font-weight: 600; color: var(--homey-text-color); }
+      .chip { font-weight: 600; font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+      .chip:empty { display: none; }
+      @supports (background: color-mix(in srgb, red 10%, transparent)) {
+        .chip { border-color: transparent; background: color-mix(in srgb, currentColor 16%, transparent); }
+      }
+      .stats { display: flex; flex-wrap: wrap; gap: var(--homey-su-2) var(--homey-su-6); align-items: flex-end; margin-top: var(--homey-su-2); }
+      .big { font-size: 40px; font-weight: 700; color: var(--homey-text-color); line-height: 1; white-space: nowrap; }
+      .mid { font-size: 24px; font-weight: 700; color: var(--homey-text-color); line-height: 1.1; white-space: nowrap; }
+      .cap { font-size: 12px; margin-top: 4px; }
       .dim { color: var(--homey-text-color-light); }
       .ok { color: var(--homey-text-color-success); }
       .warn { color: var(--homey-text-color-warning); }
       .bad { color: var(--homey-text-color-danger); }
-      .level { font-weight: 600; }
-      .spark { display: block; width: 100%; height: 36px; margin-top: var(--homey-su-2); }
-      .spark path { fill: none; stroke: var(--homey-color-blue-500, #2563eb); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
-      .spark line { stroke: var(--homey-line-color-light, #ccc); stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .spark { display: block; width: 100%; height: 48px; margin-top: var(--homey-su-4); overflow: visible; }
+      .spark .area { fill: var(--homey-color-blue-500, #3b82f6); opacity: 0.14; stroke: none; }
+      .spark .stroke { fill: none; stroke: var(--homey-color-blue-500, #3b82f6); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+      .axis { display: flex; justify-content: space-between; font-size: 11px; margin-top: 2px; }
+      .rule { border: 0; border-top: 1px solid var(--homey-line-color-light, #ddd); margin: var(--homey-su-4) 0 var(--homey-su-2); }
       ul { list-style: none; margin: var(--homey-su-1) 0 0; padding: 0; }
-      li { padding: 2px 0; }
+      li.problem { font-size: 14px; display: flex; align-items: center; gap: var(--homey-su-2); padding: 3px 0; }
+      li.problem .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+      li.problem .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--homey-text-color); }
+      li.problem .kind { font-size: 12px; white-space: nowrap; }
+      li.fact { font-size: 14px; padding: 3px 0; }
+      .label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+      #time { font-size: 11px; margin: var(--homey-su-2) 0 0; }
       section + section { margin-top: var(--homey-su-2); }
-      [hidden] { display: none; }
+      [hidden] { display: none !important; }
     </style>
   </head>
   <body class="homey-widget">
     <section id="health">
-      <div class="row">
+      <div class="head">
+        <div class="title" data-text="health"></div>
+        <div class="chip" id="level"></div>
+      </div>
+      <div class="stats">
         <div>
           <div class="big" id="score">–</div>
-          <div class="dim"><span data-text="health"></span> <span id="level" class="level"></span></div>
         </div>
         <div>
-          <div class="big" id="anomalies">–</div>
-          <div class="dim" data-text="anomalies"></div>
+          <div class="mid" id="anomalies">–</div>
+          <div class="dim cap" data-text="anomalies"></div>
         </div>
         <div id="trendBox" hidden>
-          <div class="big" id="trend"></div>
-          <div class="dim" data-text="trend"></div>
+          <div class="mid" id="trend"></div>
+          <div class="dim cap" data-text="trend"></div>
         </div>
       </div>
       <svg class="spark" id="spark" viewBox="0 0 100 30" preserveAspectRatio="none" role="img"></svg>
+      <div class="axis dim" id="axis"><span data-text="ago"></span><span data-text="nowLabel"></span></div>
     </section>
     <section id="problems" hidden>
-      <div class="dim" data-text="worst"></div>
+      <hr class="rule" id="rule" />
+      <div class="dim label" data-text="worst"></div>
       <ul id="problemList"></ul>
     </section>
     <section id="node" hidden>
-      <div class="big" id="nodeName"></div>
+      <div class="big" id="nodeName" style="font-size:24px;line-height:1.2"></div>
       <ul id="nodeFacts"></ul>
     </section>
     <p class="dim" id="time"></p>
@@ -56,7 +78,7 @@
           ok: '✓ Good', warn: '! Check', bad: '✕ Poor', none_level: '',
           pick: 'Choose a node in the widget settings.', gone: 'The node is not in the last scan.',
           answers: '✓ Answers', silent: '✕ Silent', heard: 'Last heard: ', never: 'unknown',
-          battery: 'Battery: ', low: 'low', fine: 'not low', measured: ', measured ', chart: 'Health, last 24 hours',
+          battery: 'Battery: ', low: 'low', fine: 'not low', measured: ', measured ', chart: 'Health, last 24 hours', ago: '24 h ago', nowLabel: 'now',
         },
         sv: {
           health: 'Nätets hälsa', anomalies: 'Problem', waiting: 'Ingen skanning ännu', scanned: 'Skannat ',
@@ -64,7 +86,7 @@
           ok: '✓ Bra', warn: '! Se över', bad: '✕ Dålig', none_level: '',
           pick: 'Välj en nod i widgetens inställningar.', gone: 'Noden finns inte i den senaste skanningen.',
           answers: '✓ Svarar', silent: '✕ Tyst', heard: 'Senast hörd: ', never: 'okänd',
-          battery: 'Batteri: ', low: 'lågt', fine: 'inte lågt', measured: ', uppmätt ', chart: 'Hälsa, senaste 24 timmarna',
+          battery: 'Batteri: ', low: 'lågt', fine: 'inte lågt', measured: ', uppmätt ', chart: 'Hälsa, senaste 24 timmarna', ago: '24 h sedan', nowLabel: 'nu',
         }
       };
       var language = (navigator.language || 'en').slice(0, 2);
@@ -77,6 +99,7 @@
       function put(id, value) { el(id).textContent = value; }
       function line(parent, value) {
         var item = document.createElement('li');
+        item.className = 'fact';
         item.textContent = value;
         parent.appendChild(item);
         return item;
@@ -84,41 +107,54 @@
       function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
       // The score line is cut where a scan is missing or has no score.
-      function sparkPath(points, now) {
-        var parts = [];
-        var open = false;
+      // The vertical scale follows the data (at least 20 points tall), so a small change can be seen.
+      function sparkShape(points, now) {
+        var scores = points.filter(function (p) { return p.score !== null; }).map(function (p) { return p.score; });
+        if (scores.length === 0) return null;
+        var lo = Math.min.apply(null, scores);
+        var hi = Math.max.apply(null, scores);
+        if (hi - lo < 20) { var pad = (20 - (hi - lo)) / 2; lo -= pad; hi += pad; }
+        if (hi > 100) { lo -= hi - 100; hi = 100; }
+        if (lo < 0) { hi -= lo; lo = 0; }
+        var segments = [];
+        var current = null;
         var last = null;
         points.forEach(function (p) {
-          var x = Math.max(0, Math.min(100, 100 - ((now - p.timestamp) / DAY) * 100));
           var gap = last !== null && p.timestamp - last > 45 * 60 * 1000;
-          if (p.score === null || gap) open = false;
+          if (p.score === null || gap) current = null;
           last = p.timestamp;
           if (p.score === null) return;
-          parts.push((open ? 'L' : 'M') + x.toFixed(1) + ' ' + (29 - (p.score / 100) * 28).toFixed(1));
-          open = true;
+          var x = Math.max(0, Math.min(100, 100 - ((now - p.timestamp) / DAY) * 100));
+          var y = 28 - ((p.score - lo) / (hi - lo)) * 26;
+          if (!current) { current = []; segments.push(current); }
+          current.push([x, y]);
         });
-        return parts.join('');
+        var stroke = '';
+        var area = '';
+        segments.forEach(function (seg) {
+          var d = seg.map(function (c, i) { return (i ? 'L' : 'M') + c[0].toFixed(1) + ' ' + c[1].toFixed(1); }).join('');
+          stroke += d;
+          if (seg.length > 1) area += d + 'L' + seg[seg.length - 1][0].toFixed(1) + ' 30L' + seg[0][0].toFixed(1) + ' 30Z';
+        });
+        return { stroke: stroke, area: area };
       }
 
       function drawSpark(status) {
         var svg = el('spark');
         clear(svg);
-        var d = sparkPath(status.points, status.timestamp);
+        var shape = sparkShape(status.points, status.timestamp);
         // An SVG element has no hidden property, so the style is used.
-        var show = d && status.points.length >= 2;
-        svg.style.display = show ? "block" : "none";
+        var show = shape && status.points.length >= 2;
+        svg.style.display = show ? 'block' : 'none';
+        el('axis').style.display = show ? 'flex' : 'none';
         if (!show) return;
         svg.setAttribute('aria-label', text.chart);
-        [0, 100].forEach(function (score) {
-          var y = 29 - (score / 100) * 28;
-          var base = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          base.setAttribute('x1', '0'); base.setAttribute('x2', '100');
-          base.setAttribute('y1', y); base.setAttribute('y2', y);
-          svg.appendChild(base);
+        [['area', shape.area], ['stroke', shape.stroke]].forEach(function (part) {
+          var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('class', part[0]);
+          path.setAttribute('d', part[1]);
+          svg.appendChild(path);
         });
-        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', d);
-        svg.appendChild(path);
       }
 
       function drawHealth(status) {
@@ -127,12 +163,14 @@
         score.className = 'big ' + status.level;
         var level = el('level');
         level.textContent = text[status.level] || '';
-        level.className = 'level ' + status.level;
+        level.className = 'chip ' + status.level;
         put('anomalies', status.anomalies);
         el('trendBox').hidden = status.trend === null;
         if (status.trend !== null) {
-          var arrow = status.trend > 1 ? '▲ +' + status.trend : status.trend < -1 ? '▼ ' + status.trend : '► 0';
+          var shown = Math.abs(status.trend);
+          var arrow = status.trend > 1 ? '▲ +' + shown : status.trend < -1 ? '▼ −' + shown : '► 0';
           put('trend', arrow);
+          el('trend').className = 'mid ' + (status.trend > 1 ? 'ok' : status.trend < -1 ? 'bad' : '');
         }
         drawSpark(status);
       }
@@ -140,10 +178,15 @@
       function drawProblems(status) {
         var list = el('problemList');
         clear(list);
-        if (status.problems.length === 0) line(list, text.none).className = 'ok';
+        if (status.problems.length === 0) line(list, text.none).className = 'fact ok';
         status.problems.forEach(function (p) {
-          var item = line(list, p.name + ': ' + p.type);
-          item.className = p.severity === 'critical' ? 'bad' : 'warn';
+          var item = document.createElement('li');
+          item.className = 'problem ' + (p.severity === 'critical' ? 'bad' : 'warn');
+          var dot = document.createElement('span'); dot.className = 'dot';
+          var name = document.createElement('span'); name.className = 'name'; name.textContent = p.name;
+          var kind = document.createElement('span'); kind.className = 'kind'; kind.textContent = p.type;
+          item.appendChild(dot); item.appendChild(name); item.appendChild(kind);
+          list.appendChild(item);
         });
       }
 
@@ -162,7 +205,7 @@
         if (!node) { put('nodeName', ''); line(list, text.gone); return; }
         put('nodeName', node.name);
         var down = node.silent || node.unreachable;
-        line(list, down ? text.silent : text.answers).className = down ? 'bad' : 'ok';
+        line(list, down ? text.silent : text.answers).className = 'fact ' + (down ? 'bad' : 'ok');
         line(list, text.heard + (node.lastSeen ? new Date(node.lastSeen).toLocaleString() : text.never));
         var battery = batteryText(node.battery);
         if (battery) line(list, battery);
@@ -173,7 +216,8 @@
         el('health').hidden = !(view === 'both' || view === 'health');
         el('problems').hidden = !(view === 'both' || view === 'problems');
         el('node').hidden = view !== 'node';
-        if (!current) { put('time', text.waiting); return; }
+        el('rule').hidden = view !== 'both';
+        if (!current) { put('time', text.waiting); fit(); return; }
         drawHealth(current);
         drawProblems(current);
         if (view === 'node') drawNode(current);
@@ -182,10 +226,18 @@
         var when = new Date(current.timestamp).toLocaleString();
         put('time', (old ? '! ' + text.stale : text.scanned) + when);
         el('time').className = old ? 'warn' : 'dim';
+        fit();
       }
 
-      function heightFor() {
-        return { health: 180, problems: 170, both: 300, node: 170 }[view] || 180;
+      // The widget height follows the content. Homey remembers it, so later loads do not jump.
+      var shownHeight = 0;
+      var api = null;
+      function fit() {
+        if (!api || typeof api.setHeight !== 'function') return;
+        var wanted = Math.ceil(el('time').getBoundingClientRect().bottom + window.scrollY) + 12;
+        if (Math.abs(wanted - shownHeight) < 2) return;
+        shownHeight = wanted;
+        api.setHeight(wanted);
       }
 
       function onHomeyReady(Homey) {
@@ -193,13 +245,24 @@
         view = settings.view || 'both';
         var chosen = settings.node;
         nodeId = chosen ? (chosen.id || (chosen.data && chosen.data.id) || null) : null;
-        // Set once, before the first draw, so that the widget does not jump.
-        Homey.ready({ height: heightFor() });
+        api = Homey;
+        // ready() is called after the first answer, once the height is known. The timer is a fallback.
+        var started = false;
+        function start() {
+          if (started) return;
+          started = true;
+          Homey.ready();
+          // ready() can reset the height, so it is set again.
+          shownHeight = 0;
+          fit();
+          setTimeout(fit, 300);
+        }
+        setTimeout(start, 4000);
         render();
 
         function refresh() {
           var path = view === 'node' && nodeId ? '/?node=' + encodeURIComponent(nodeId) : '/';
-          Homey.api('GET', path, {}).then(function (status) { current = status; render(); }).catch(console.error);
+          Homey.api('GET', path, {}).then(function (status) { current = status; render(); start(); }).catch(function (error) { console.error(error); start(); });
         }
 
         refresh();
@@ -207,6 +270,7 @@
         Homey.on('snapshot', refresh);
         setInterval(refresh, 5 * 60 * 1000);
         setInterval(render, 60 * 1000);
+        window.addEventListener('resize', fit);
       }
     </script>
   </body>

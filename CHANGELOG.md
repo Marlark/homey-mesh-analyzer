@@ -14,6 +14,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 ### Ändrat
 
 - Flow och notiser för nya problem väntar tills problemet finns kvar i en senare skanning, minst 10 minuter senare (nr 28). Sidan visar problemet direkt.
+- Widgeten har ny layout: en statusetikett, tre jämna värden, en kurva med fylld yta som följer datats skala, och problemrader med färgprick och typ. Raderna bryts snyggt i smala widgetar. Förhandsbilderna är nya. Höjden anpassas nu efter innehållet.
 - Appens id är nu `io.github.marlark.mesh.analyzer`. Homey ser den som en ny app.
 - Kräver Homey 12.1 eller senare, på grund av widgeten.
 
