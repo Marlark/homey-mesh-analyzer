@@ -19,6 +19,8 @@ import NodeDetails from './components/NodeDetails.jsx';
 import RouteKey from './components/RouteKey.jsx';
 import TimeSlider from './components/TimeSlider.jsx';
 import Tabs, { tabId, panelId } from './components/Tabs.jsx';
+import BatteryList from './components/BatteryList.jsx';
+import Summary from './components/Summary.jsx';
 
 const NO_FILTER = { radio: 'all', zone: 'all', problemsOnly: false };
 const TABS = ['network', 'health', 'analysis', 'settings'];
@@ -177,8 +179,10 @@ export default function App({ client }) {
       <div role="tabpanel" id={panelId('health')} aria-labelledby={tabId('health')} hidden={tab !== 'health'} className="space-y-4">
         {snapshot && (
           <>
+            <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} t={t} />
             <HealthList snapshot={snapshot} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
+            <BatteryList snapshot={snapshot} onSelect={pick} t={t} />
             <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
             <Marks api={api} t={t} />
           </>

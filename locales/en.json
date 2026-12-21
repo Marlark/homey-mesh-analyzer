@@ -103,7 +103,8 @@
       "txErrorPercent": "Failed sends that give a warning (%)",
       "notify": "Timeline notification for new problems",
       "silentHoursSleepy": "Silent after, battery nodes (hours, Zigbee)",
-      "weeklyReport": "Weekly report in the timeline (Mondays)"
+      "weeklyReport": "Weekly report in the timeline (Mondays)",
+      "batteryPercent": "Low battery at this level or lower (%)"
     },
     "routesNotCompared": "Z-Wave routes were not read in both scans.",
     "theme": "Theme",
@@ -160,7 +161,8 @@
       "sendsBattery": "Try: check the battery, and move the device or a router so they are closer.",
       "sendsMains": "Try: move the device or a router so they are closer.",
       "battery": "Try: change the battery. If that does not help, move a router closer to the device.",
-      "power": "Try: check that the device has power. If you do not use it now, you can ignore the node."
+      "power": "Try: check that the device has power. If you do not use it now, you can ignore the node.",
+      "replaceBattery": "Advice: change or charge the battery soon."
     },
     "nodeHistory": {
       "show": "Show history",
@@ -223,6 +225,22 @@
       "health": "Health",
       "analysis": "Analysis",
       "settings": "Settings"
+    },
+    "low_battery": "Low battery: __level__ %",
+    "low_battery_alarm": "The battery alarm is on",
+    "batteries": {
+      "title": "Batteries",
+      "help": "Battery nodes in Zigbee, Z-Wave and Matter, the lowest first. Look at the date: an old value can be wrong.",
+      "none": "No node reports a battery."
+    },
+    "summary": {
+      "title": "Compared with a day ago",
+      "since": "The newest scan compared with the one from __time__.",
+      "health": "Health: __from__ → __to__ %",
+      "appeared": "New problems (__count__): __names__",
+      "cleared": "Solved problems (__count__): __names__",
+      "routes": "Changed routes: __count__",
+      "quiet": "No new or solved problems and no changed routes."
     }
   },
   "notification": {
@@ -232,6 +250,8 @@
     "silent_node": "silent",
     "tx_failure": "failed sends",
     "report": "Mesh Analyzer since __date__: health __start__ → __end__ (lowest __lowest__). New problems: __appeared__. Solved: __cleared__.",
-    "none": "none"
+    "none": "none",
+    "low_battery": "low battery",
+    "radio": "Mesh analyzer can no longer read __radio__."
   }
 }

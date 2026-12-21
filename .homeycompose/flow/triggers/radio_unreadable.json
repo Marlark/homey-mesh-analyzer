@@ -1,0 +1,7 @@
+{
+  "title": { "en": "A radio can no longer be read", "sv": "En radio kan inte längre läsas" },
+  "hint": { "en": "Zigbee or Z-Wave was readable and has not been for at least 10 minutes.", "sv": "Zigbee eller Z-Wave kunde läsas och har inte kunnat läsas på minst 10 minuter." },
+  "tokens": [
+    { "name": "radio", "type": "string", "title": { "en": "Radio", "sv": "Radio" }, "example": "Zigbee" }
+  ]
+}

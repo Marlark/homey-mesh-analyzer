@@ -30,6 +30,7 @@ function snapshot(timestamp) {
     node('zigbee', 30, 'Cellar sensor', 'endDevice', {
       lastSeen: timestamp - 96 * HOUR, battery: { level: 80, alarm: false, updatedAt: timestamp - 90 * 24 * HOUR },
     }),
+    node('zigbee', 31, 'Attic sensor', 'endDevice', { battery: { level: 12, alarm: false, updatedAt: timestamp } }),
     node('zwave', 1, 'Homey', 'coordinator'),
     node('zwave', 2, 'Porch dimmer', 'unknown'),
     node('zwave', 3, 'Garage door', 'endDevice', { battery: { level: 45, alarm: false, updatedAt: timestamp } }),
@@ -42,6 +43,7 @@ function snapshot(timestamp) {
     edge('zigbee:1', 'zigbee:0'),
     edge('zigbee:2', 'zigbee:0'),
     edge('zigbee:30', 'zigbee:2'),
+    edge('zigbee:31', 'zigbee:0'),
     edge('zwave:2', 'zwave:1', false),
     edge('zwave:3', 'zwave:1', false),
     edge('zwave:4', 'zwave:1', false),
@@ -76,6 +78,7 @@ function snapshot(timestamp) {
     anomaly('silent_node', 'critical', 'zwave:4', { reason: 'no_ack', hoursSilent: null }),
     anomaly('silent_node', 'critical', 'matter:lock1', { reason: 'no_ack', hoursSilent: null }),
     anomaly('tx_failure', 'warning', 'zwave:5', { failed: 36, sent: 40, since: timestamp - 24 * HOUR }),
+    anomaly('low_battery', 'warning', 'zigbee:31', { level: 12, alarm: false, updatedAt: timestamp }),
   ];
 
   if (Date.now() - timestamp > 2 * HOUR) {
@@ -92,7 +95,7 @@ function snapshot(timestamp) {
     edges,
     anomalies,
     metrics: {
-      score: 70, zigbeeNodes: 16, zwaveNodes: 4, matterNodes: 2, anomalies: anomalies.length,
+      score: 70, zigbeeNodes: 17, zwaveNodes: 4, matterNodes: 2, anomalies: anomalies.length,
     },
   };
 }
@@ -109,6 +112,7 @@ export function createMockApi() {
     silentHoursSleepy: 72,
     flapChanges: 2,
     txErrorPercent: 50,
+    batteryPercent: 20,
     notify: true,
     weeklyReport: true,
     ignored: [],

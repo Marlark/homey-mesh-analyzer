@@ -21,6 +21,11 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ### Tillagt
 
+- Listan "Batterier" visar alla batterinoder, lägst nivå först (nr 31).
+- Varning för lågt batteri, med egen gräns under Inställningar (nr 32). Befintliga flöden för nya avvikelser startar även för lågt batteri.
+- Flödeskortet "Nätets hälsa sjönk under ..." (nr 34).
+- Rutan "Jämfört med för ett dygn sedan" överst på fliken Hälsa (nr 36).
+- Flödeskortet "En radio kan inte längre läsas" och en notis för Zigbee och Z-Wave (nr 50).
 - Zigbee-kanalen visas under korten på inställningssidan, med de Wi-Fi-kanaler (2,4 GHz) den kan överlappa. Bara kanalnumret läses ur radions data (nr 55).
 - Knappen "Mät svarstid" i noddetaljerna för Z-Wave-noder som inte sover. Den skickar en tom ram till en nod och visar svarstiden, bara när du trycker. Kräver din sparade API-nyckel. Nyckeln används bara för detta och för rutterna. Zigbee och Matter har ingen knapp (nr 22).
 - Matter: varje Matter-enhet visas som en nod med nät (Thread, Wi-Fi) och status. En enhet som Homey markerar som otillgänglig räknas som tyst och ger larm. Rutter visas inte, eftersom Homey inte ger ut dem för Thread-enheter som sover (nr 24).

@@ -105,3 +105,31 @@ test('a new installation without history scans, publishes and announces', async 
   assert.deepStrictEqual(await app.sendReport(), { sent: true });
   assert.deepStrictEqual(app.errors, []);
 });
+
+test('a lost radio is warned about once, through the whole app', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const sent = [];
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey(sent);
+  await app.onInit();
+  app.storage.dir = dir;
+  app.latest = null;
+  const { getState } = api.zigbee;
+  t.after(() => { api.zigbee.getState = getState; });
+  const start = Date.now();
+  const scanAt = async (minutes) => {
+    t.mock.method(Date, 'now', () => start + minutes * 60 * 1000);
+    await app.scanNow();
+  };
+
+  await scanAt(0);
+  api.zigbee.getState = async () => null;
+  await scanAt(15);
+  assert.ok(!sent.includes('radio_unreadable'));
+  await scanAt(30);
+  await scanAt(45);
+  assert.strictEqual(sent.filter((s) => s === 'radio_unreadable').length, 1);
+  assert.deepStrictEqual(app.errors.filter((e) => /Radio|Health|Announcement/.test(String(e))), []);
+});

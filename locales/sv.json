@@ -103,7 +103,8 @@
       "txErrorPercent": "Misslyckade sändningar som ger varning (%)",
       "notify": "Notis i tidslinjen vid nya problem",
       "silentHoursSleepy": "Tyst efter, batterinoder (timmar, Zigbee)",
-      "weeklyReport": "Veckorapport i tidslinjen (måndagar)"
+      "weeklyReport": "Veckorapport i tidslinjen (måndagar)",
+      "batteryPercent": "Lågt batteri vid denna nivå eller lägre (%)"
     },
     "routesNotCompared": "Z-Wave-rutterna lästes inte i båda skanningarna.",
     "theme": "Tema",
@@ -160,7 +161,8 @@
       "sendsBattery": "Förslag: kontrollera batteriet och flytta enheten eller en router så att de kommer närmare varandra.",
       "sendsMains": "Förslag: flytta enheten eller en router så att de kommer närmare varandra.",
       "battery": "Förslag: byt batteri. Hjälper inte det, flytta en router närmare enheten.",
-      "power": "Förslag: kontrollera att enheten har ström. Används den inte just nu kan du ignorera noden."
+      "power": "Förslag: kontrollera att enheten har ström. Används den inte just nu kan du ignorera noden.",
+      "replaceBattery": "Förslag: byt eller ladda batteriet snart."
     },
     "nodeHistory": {
       "show": "Visa historik",
@@ -223,6 +225,22 @@
       "health": "Hälsa",
       "analysis": "Analys",
       "settings": "Inställningar"
+    },
+    "low_battery": "Lågt batteri: __level__ %",
+    "low_battery_alarm": "Batterilarmet är på",
+    "batteries": {
+      "title": "Batterier",
+      "help": "Batterinoder i Zigbee, Z-Wave och Matter, lägst först. Titta på datumet: ett gammalt värde kan vara fel.",
+      "none": "Ingen nod rapporterar batteri."
+    },
+    "summary": {
+      "title": "Jämfört med för ett dygn sedan",
+      "since": "Den senaste skanningen jämförd med den från __time__.",
+      "health": "Hälsa: __from__ → __to__ %",
+      "appeared": "Nya problem (__count__): __names__",
+      "cleared": "Lösta problem (__count__): __names__",
+      "routes": "Ändrade rutter: __count__",
+      "quiet": "Inga nya eller lösta problem och inga ändrade rutter."
     }
   },
   "notification": {
@@ -232,6 +250,8 @@
     "silent_node": "tyst",
     "tx_failure": "misslyckade sändningar",
     "report": "Meshanalys sedan __date__: hälsa __start__ → __end__ (lägst __lowest__). Nya problem: __appeared__. Lösta: __cleared__.",
-    "none": "inga"
+    "none": "inga",
+    "low_battery": "lågt batteri",
+    "radio": "Meshanalys kan inte längre läsa __radio__."
   }
 }

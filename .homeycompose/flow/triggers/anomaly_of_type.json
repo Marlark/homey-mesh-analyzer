@@ -9,7 +9,8 @@
         { "id": "overloaded_router", "title": { "en": "Overloaded router", "sv": "Överbelastad router" } },
         { "id": "route_flapping", "title": { "en": "Unstable route", "sv": "Instabil rutt" } },
         { "id": "silent_node", "title": { "en": "Silent node", "sv": "Tyst nod" } },
-        { "id": "tx_failure", "title": { "en": "Failed sends", "sv": "Misslyckade sändningar" } }
+        { "id": "tx_failure", "title": { "en": "Failed sends", "sv": "Misslyckade sändningar" } },
+        { "id": "low_battery", "title": { "en": "Low battery", "sv": "Lågt batteri" } }
       ]
     }
   ],

@@ -1,0 +1,11 @@
+{
+  "title": { "en": "Mesh health dropped below ...", "sv": "Nätets hälsa sjönk under ..." },
+  "titleFormatted": { "en": "Mesh health dropped below [[threshold]] %", "sv": "Nätets hälsa sjönk under [[threshold]] %" },
+  "hint": { "en": "Starts when the health has been below the value for at least 10 minutes.", "sv": "Startar när hälsan har varit under värdet i minst 10 minuter." },
+  "args": [
+    { "name": "threshold", "type": "number", "min": 1, "max": 100, "step": 1, "placeholder": { "en": "Percent", "sv": "Procent" } }
+  ],
+  "tokens": [
+    { "name": "score", "type": "number", "title": { "en": "Health", "sv": "Hälsa" }, "example": 70 }
+  ]
+}

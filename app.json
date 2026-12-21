@@ -198,6 +198,13 @@
                   "en": "Failed sends",
                   "sv": "Misslyckade sändningar"
                 }
+              },
+              {
+                "id": "low_battery",
+                "title": {
+                  "en": "Low battery",
+                  "sv": "Lågt batteri"
+                }
               }
             ]
           }
@@ -232,6 +239,45 @@
       },
       {
         "title": {
+          "en": "Mesh health dropped below ...",
+          "sv": "Nätets hälsa sjönk under ..."
+        },
+        "titleFormatted": {
+          "en": "Mesh health dropped below [[threshold]] %",
+          "sv": "Nätets hälsa sjönk under [[threshold]] %"
+        },
+        "hint": {
+          "en": "Starts when the health has been below the value for at least 10 minutes.",
+          "sv": "Startar när hälsan har varit under värdet i minst 10 minuter."
+        },
+        "args": [
+          {
+            "name": "threshold",
+            "type": "number",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Percent",
+              "sv": "Procent"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "score",
+            "type": "number",
+            "title": {
+              "en": "Health",
+              "sv": "Hälsa"
+            },
+            "example": 70
+          }
+        ],
+        "id": "health_dropped"
+      },
+      {
+        "title": {
           "en": "A silent node answers again",
           "sv": "En tyst nod svarar igen"
         },
@@ -262,6 +308,28 @@
           }
         ],
         "id": "node_recovered"
+      },
+      {
+        "title": {
+          "en": "A radio can no longer be read",
+          "sv": "En radio kan inte längre läsas"
+        },
+        "hint": {
+          "en": "Zigbee or Z-Wave was readable and has not been for at least 10 minutes.",
+          "sv": "Zigbee eller Z-Wave kunde läsas och har inte kunnat läsas på minst 10 minuter."
+        },
+        "tokens": [
+          {
+            "name": "radio",
+            "type": "string",
+            "title": {
+              "en": "Radio",
+              "sv": "Radio"
+            },
+            "example": "Zigbee"
+          }
+        ],
+        "id": "radio_unreadable"
       }
     ],
     "conditions": [

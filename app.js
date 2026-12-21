@@ -11,6 +11,8 @@ const { nodeChoices } = require('./lib/widgetStatus');
 const { updateKnown, knownFrom } = require('./lib/changes');
 const { localTime, isReportDue, healthSummary } = require('./lib/report');
 const { matchesType } = require('./lib/flow');
+const { watchRadios } = require('./lib/radioWatch');
+const { watchHealth, droppedBelow } = require('./lib/healthWatch');
 const StorageManager = require('./lib/engine/StorageManager');
 const Diagnostics = require('./lib/Diagnostics');
 
@@ -52,6 +54,9 @@ class MeshAnalyzerApp extends Homey.App {
     this.recoveredTrigger = this.homey.flow.getTriggerCard('node_recovered');
     this.typedTrigger = this.homey.flow.getTriggerCard('anomaly_of_type');
     this.typedTrigger.registerRunListener(matchesType);
+    this.radioTrigger = this.homey.flow.getTriggerCard('radio_unreadable');
+    this.healthTrigger = this.homey.flow.getTriggerCard('health_dropped');
+    this.healthTrigger.registerRunListener(async ({ threshold }, state) => droppedBelow(threshold, state));
     this.homey.flow.getConditionCard('health_below')
       .registerRunListener(async ({ threshold }) => {
         const score = this.latest && this.latest.metrics.score;
@@ -112,6 +117,8 @@ class MeshAnalyzerApp extends Homey.App {
       this.homey.emit('mesh:snapshot', snapshot);
       await this.tellWidgets();
       await this.announce(changes);
+      await this.announceHealth().catch((err) => this.fail('Health trigger failed:', err));
+      await this.announceRadios().catch((err) => this.fail('Radio warning failed:', err));
       await this.reportIfDue().catch((err) => this.fail('Weekly report failed:', err));
     }
     return snapshot;
@@ -212,6 +219,34 @@ class MeshAnalyzerApp extends Homey.App {
       }),
     });
     return { sent: true };
+  }
+
+  /** The trigger for a health score that has stayed lower for a while. */
+  async announceHealth() {
+    const state = watchHealth(
+      this.homey.settings.get('healthState'), this.latest.metrics.score, this.latest.timestamp, CONFIRM_MS,
+    );
+    const { points, settled, before } = state;
+    this.homey.settings.set('healthState', { points, settled });
+    if (typeof before !== 'number' || settled >= before) return;
+    await this.healthTrigger.trigger({ score: settled }, { before, settled });
+  }
+
+  /** Warns once when Zigbee or Z-Wave can no longer be read. */
+  async announceRadios() {
+    const { state, lost } = watchRadios(
+      this.homey.settings.get('radioState'), this.latest.radios, this.latest.timestamp, CONFIRM_MS,
+    );
+    this.homey.settings.set('radioState', state);
+    for (const radio of lost) {
+      const name = radio === 'zigbee' ? 'Zigbee' : 'Z-Wave';
+      this.diag.add('error', [`${name} cannot be read`]);
+      await this.radioTrigger.trigger({ radio: name }).catch((err) => this.fail('Announcement failed:', err));
+      if (!this.config.get().notify) continue;
+      await this.homey.notifications
+        .createNotification({ excerpt: this.homey.__('notification.radio', { radio: name }) })
+        .catch((err) => this.fail('Announcement failed:', err));
+    }
   }
 
   /** Flow cards for each change, and one timeline notification per scan. */

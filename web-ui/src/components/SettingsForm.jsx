@@ -6,6 +6,7 @@ const FIELDS = [
   ['silentHoursSleepy', 1, 720],
   ['flapChanges', 1, 20],
   ['txErrorPercent', 1, 99],
+  ['batteryPercent', 1, 90],
 ];
 
 /** Thresholds, notifications and the ignored nodes. */
