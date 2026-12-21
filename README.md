@@ -54,7 +54,6 @@ npm run validate             # Homey validation at publish level
 | `lib/` | Collectors for the radios, analysis and storage |
 | `web-ui/` | Source of the settings page (React, Vite, Cytoscape.js) |
 | `widgets/`, `drivers/` | Dashboard widget and Mesh monitor device |
-| `docs/` | [Idea list](docs/IDEBANK.md) and [publishing notes](docs/PUBLICERING.md), in Swedish |
 
 See [CHANGELOG.md](CHANGELOG.md) (in Swedish) for changes.
 

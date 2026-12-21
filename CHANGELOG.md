@@ -1,6 +1,6 @@
 # Changelog
 
-Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK.md](docs/IDEBANK.md).
+Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
 ## Kommande version
 
