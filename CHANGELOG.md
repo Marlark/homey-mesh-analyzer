@@ -13,6 +13,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ### Ändrat
 
+- Inställningssidan är delad i fyra flikar: Nät, Hälsa, Analys och Inställningar, så att man slipper bläddra långt. Fliken Hälsa visar antal avvikelser. Tidsreglaget ligger kvar ovanför flikarna. Ett klick på en nod i en lista går till fliken Nät. Den valda fliken kommer ihåg.
 - Flow och notiser för nya problem väntar tills problemet finns kvar i en senare skanning, minst 10 minuter senare (nr 28). Sidan visar problemet direkt.
 - Widgeten har ny layout: en statusetikett, tre jämna värden, en kurva med fylld yta som följer datats skala, och problemrader med färgprick och typ. Raderna bryts snyggt i smala widgetar. Förhandsbilderna är nya. Höjden anpassas nu efter innehållet.
 - Appens id är nu `io.github.marlark.mesh.analyzer`. Homey ser den som en ny app.
@@ -20,6 +21,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ### Tillagt
 
+- Zigbee-kanalen visas under korten på inställningssidan, med de Wi-Fi-kanaler (2,4 GHz) den kan överlappa. Bara kanalnumret läses ur radions data (nr 55).
 - Knappen "Mät svarstid" i noddetaljerna för Z-Wave-noder som inte sover. Den skickar en tom ram till en nod och visar svarstiden, bara när du trycker. Kräver din sparade API-nyckel. Nyckeln används bara för detta och för rutterna. Zigbee och Matter har ingen knapp (nr 22).
 - Matter: varje Matter-enhet visas som en nod med nät (Thread, Wi-Fi) och status. En enhet som Homey markerar som otillgänglig räknas som tyst och ger larm. Rutter visas inte, eftersom Homey inte ger ut dem för Thread-enheter som sover (nr 24).
 - Widgeten har fått: färg efter hälsa, de tre värsta problemen, trendpil, ett litet diagram över 24 timmar, val av vy och nod att bevaka, direktuppdatering efter varje skanning och en varning när skanningarna har slutat (nr 56–63).

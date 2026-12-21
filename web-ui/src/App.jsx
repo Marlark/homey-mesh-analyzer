@@ -18,8 +18,21 @@ import MeshGraph from './components/MeshGraph.jsx';
 import NodeDetails from './components/NodeDetails.jsx';
 import RouteKey from './components/RouteKey.jsx';
 import TimeSlider from './components/TimeSlider.jsx';
+import Tabs, { tabId, panelId } from './components/Tabs.jsx';
 
 const NO_FILTER = { radio: 'all', zone: 'all', problemsOnly: false };
+const TABS = ['network', 'health', 'analysis', 'settings'];
+const TAB_KEY = 'tab'; // one choice per browser
+
+/** Storage can be blocked in a web view. The choice then lasts for this visit. */
+function storedTab() {
+  try {
+    const tab = localStorage.getItem(TAB_KEY);
+    return TABS.includes(tab) ? tab : TABS[0];
+  } catch {
+    return TABS[0];
+  }
+}
 
 export default function App({ client }) {
   const { api, t } = client;
@@ -32,6 +45,13 @@ export default function App({ client }) {
   const [focus, setFocus] = useState(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState(null);
+  const [tab, setTabState] = useState(storedTab);
+  const setTab = (next) => {
+    setTabState(next);
+    try {
+      localStorage.setItem(TAB_KEY, next);
+    } catch { /* see storedTab() */ }
+  };
 
   const run = useCallback(async (task) => {
     setBusy(true);
@@ -71,6 +91,7 @@ export default function App({ client }) {
   // A search result can be hidden by the filter, so the filter is cleared then.
   const pick = (id) => {
     if (!view.nodes.some((n) => n.id === id)) setFilter(NO_FILTER);
+    setTab('network'); // the graph and the details are on that tab
     setSelectedId(id);
     setFocus({ id });
   };
@@ -110,50 +131,87 @@ export default function App({ client }) {
         <p className="text-sm text-slate-500">{busy ? t('ui.loading') : t('ui.empty')}</p>
       )}
 
-      {snapshot && (
-        <>
-          <GraphFilter snapshot={snapshot} filter={filter} onChange={setFilter} onPick={pick} t={t} />
-          <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} />
-          <p className="text-xs text-slate-500">{t('ui.legend')}</p>
-          {selectedId && (
-            <NodeDetails
-              api={api}
-              snapshot={snapshot}
-              nodeId={selectedId}
-              ignored={config?.ignored.includes(selectedId)}
-              onIgnore={config ? ignore : null}
-              config={config}
-              onSilent={config ? silentHours : null}
-              busy={busy}
-              onClose={() => setSelectedId(null)}
-              t={t}
-            />
-          )}
-          <TimeSlider timestamps={timestamps} selected={snapshot.timestamp} onSelect={select} t={t} />
-          <HealthList snapshot={snapshot} t={t} />
-          <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
-          <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
-          <PlacementList snapshot={snapshot} t={t} />
-          <GhostList snapshot={snapshot} onSelect={pick} t={t} />
-          <CompareView api={api} snapshot={snapshot} t={t} />
-          <Marks api={api} t={t} />
-          <ExportScan snapshot={snapshot} t={t} />
-        </>
+      <Tabs
+        label={t('ui.tabs.label')}
+        active={tab}
+        onChange={setTab}
+        tabs={TABS.map((id) => ({
+          id,
+          label: t(`ui.tabs.${id}`),
+          badge: id === 'health' ? (snapshot?.anomalies || []).filter((a) => !a.ignored).length : 0,
+        }))}
+      />
+
+      {/* The time slider chooses the scan that every tab but the last one shows. */}
+      {snapshot && tab !== 'settings' && (
+        <TimeSlider timestamps={timestamps} selected={snapshot.timestamp} onSelect={select} t={t} />
       )}
-      {config && (
-        <SettingsForm
-          config={config}
-          nodes={snapshot?.nodes ?? []}
-          onSave={(changes) => change('/config', changes)}
-          onUnignore={(id) => ignore(id, false)}
-          onResetSilent={(id) => silentHours(id, null)}
-          onReport={() => api('POST', '/report')}
-          busy={busy}
-          t={t}
-        />
-      )}
-      <RouteKey api={api} t={t} onSaved={scan} />
-      <Diagnostics api={api} t={t} />
+
+      {/* All panels stay in the page and are only hidden, so what you typed is kept. The graph is drawn only when it is seen. */}
+      <div role="tabpanel" id={panelId('network')} aria-labelledby={tabId('network')} hidden={tab !== 'network'} className="space-y-4">
+        {snapshot && (
+          <>
+            <GraphFilter snapshot={snapshot} filter={filter} onChange={setFilter} onPick={pick} t={t} />
+            {tab === 'network' && (
+              <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} />
+            )}
+            <p className="text-xs text-slate-500">{t('ui.legend')}</p>
+            {selectedId && (
+              <NodeDetails
+                api={api}
+                snapshot={snapshot}
+                nodeId={selectedId}
+                ignored={config?.ignored.includes(selectedId)}
+                onIgnore={config ? ignore : null}
+                config={config}
+                onSilent={config ? silentHours : null}
+                busy={busy}
+                onClose={() => setSelectedId(null)}
+                t={t}
+              />
+            )}
+          </>
+        )}
+      </div>
+
+      <div role="tabpanel" id={panelId('health')} aria-labelledby={tabId('health')} hidden={tab !== 'health'} className="space-y-4">
+        {snapshot && (
+          <>
+            <HealthList snapshot={snapshot} t={t} />
+            <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
+            <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
+            <Marks api={api} t={t} />
+          </>
+        )}
+      </div>
+
+      <div role="tabpanel" id={panelId('analysis')} aria-labelledby={tabId('analysis')} hidden={tab !== 'analysis'} className="space-y-4">
+        {snapshot && (
+          <>
+            <PlacementList snapshot={snapshot} t={t} />
+            <GhostList snapshot={snapshot} onSelect={pick} t={t} />
+            <CompareView api={api} snapshot={snapshot} t={t} />
+            <ExportScan snapshot={snapshot} t={t} />
+          </>
+        )}
+      </div>
+
+      <div role="tabpanel" id={panelId('settings')} aria-labelledby={tabId('settings')} hidden={tab !== 'settings'} className="space-y-4">
+        {config && (
+          <SettingsForm
+            config={config}
+            nodes={snapshot?.nodes ?? []}
+            onSave={(changes) => change('/config', changes)}
+            onUnignore={(id) => ignore(id, false)}
+            onResetSilent={(id) => silentHours(id, null)}
+            onReport={() => api('POST', '/report')}
+            busy={busy}
+            t={t}
+          />
+        )}
+        <RouteKey api={api} t={t} onSaved={scan} />
+        <Diagnostics api={api} t={t} />
+      </div>
     </main>
   );
 }

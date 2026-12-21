@@ -86,6 +86,7 @@ function snapshot(timestamp) {
   return {
     timestamp,
     radios: { zigbee: true, zwave: true, matter: true },
+    zigbeeChannel: 25,
     zwaveRoutes: true,
     nodes,
     edges,

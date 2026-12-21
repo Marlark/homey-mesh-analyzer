@@ -1,6 +1,7 @@
 import { adviceKey } from '../../../lib/advice.mjs';
 import batteryText from '../battery.js';
 import describe from '../describe.js';
+import { wifiOverlap, range } from '../zigbeeChannel.js';
 
 export default function HealthList({ snapshot, t }) {
   const { metrics, radios } = snapshot;
@@ -22,6 +23,15 @@ export default function HealthList({ snapshot, t }) {
     ...(radios.matter ? [['Matter', `${metrics.matterNodes} ${t('ui.nodes')}`]] : []),
   ];
 
+  // Old scans have no channel.
+  const wifi = wifiOverlap(snapshot.zigbeeChannel);
+  const overlap = wifi && range(wifi.overlaps);
+  const channelText = wifi && (
+    wifi.clear
+      ? t(overlap ? 'ui.channel.clear' : 'ui.channel.free', { channel: snapshot.zigbeeChannel, range: overlap })
+      : t('ui.channel.overlap', { channel: snapshot.zigbeeChannel, range: overlap })
+  );
+
   return (
     <section className="space-y-3">
       <dl className={`grid gap-2 ${cards.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
@@ -32,6 +42,7 @@ export default function HealthList({ snapshot, t }) {
           </div>
         ))}
       </dl>
+      {channelText && <p className="text-xs text-slate-500">{channelText}</p>}
       <h2 className="font-semibold">
         {t('ui.anomalies')}
         {` (${anomalies.length})`}

@@ -211,6 +211,18 @@
       "wait": "Vänta några sekunder och försök igen.",
       "error": "Mätningen misslyckades.",
       "sleepy": "Den här noden sover mellan rapporter. Den går inte att mäta."
+    },
+    "channel": {
+      "clear": "Zigbee-kanal __channel__. Den överlappar inte Wi-Fi-kanal 1, 6 eller 11 (2,4 GHz). Den kan överlappa Wi-Fi-kanal __range__.",
+      "free": "Zigbee-kanal __channel__. Den överlappar ingen Wi-Fi-kanal från 1 till 13 (2,4 GHz).",
+      "overlap": "Zigbee-kanal __channel__. Den kan överlappa Wi-Fi-kanal __range__ (2,4 GHz). Kontrollera vilken kanal din router använder."
+    },
+    "tabs": {
+      "label": "Avsnitt",
+      "network": "Nät",
+      "health": "Hälsa",
+      "analysis": "Analys",
+      "settings": "Inställningar"
     }
   },
   "notification": {

@@ -211,6 +211,18 @@
       "wait": "Wait a few seconds and try again.",
       "error": "The measurement failed.",
       "sleepy": "This node sleeps between reports. It cannot be measured."
+    },
+    "channel": {
+      "clear": "Zigbee channel __channel__. It does not overlap Wi-Fi channels 1, 6 or 11 (2.4 GHz). It can overlap Wi-Fi channel __range__.",
+      "free": "Zigbee channel __channel__. It does not overlap any Wi-Fi channel from 1 to 13 (2.4 GHz).",
+      "overlap": "Zigbee channel __channel__. It can overlap Wi-Fi channel __range__ (2.4 GHz). Check which channel your router uses."
+    },
+    "tabs": {
+      "label": "Sections",
+      "network": "Network",
+      "health": "Health",
+      "analysis": "Analysis",
+      "settings": "Settings"
     }
   },
   "notification": {
