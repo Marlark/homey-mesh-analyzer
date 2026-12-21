@@ -16,7 +16,11 @@
   "category": ["tools"],
   "brandColor": "#1F6FEB",
   "permissions": ["homey:manager:api"],
-  "author": { "name": "Ted Dÿring" },
+  "author": { "name": "Ted Dÿring", "email": "teddyhq@hotmail.com" },
+  "source": "https://github.com/Marlark/homey-mesh-analyzer",
+  "homepage": "https://github.com/Marlark/homey-mesh-analyzer",
+  "support": "https://github.com/Marlark/homey-mesh-analyzer/issues",
+  "bugs": { "url": "https://github.com/Marlark/homey-mesh-analyzer/issues" },
   "images": {
     "small": "/assets/images/small.png",
     "large": "/assets/images/large.png",
