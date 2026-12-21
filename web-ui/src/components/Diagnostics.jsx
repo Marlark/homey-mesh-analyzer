@@ -27,12 +27,17 @@ export default function Diagnostics({ api, t }) {
   const [text, setText] = useState('');
   const [error, setError] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [anonymous, setAnonymous] = useState(false);
 
-  const load = async () => {
+  const load = async (withoutNames = anonymous) => {
+    setAnonymous(withoutNames);
+    setText('');
     setError(null);
     setCopied(false);
     try {
-      setText(asText(await api('GET', '/diagnostics'), t));
+      setText(withoutNames
+        ? JSON.stringify(await api('GET', '/report-anonymous'), null, 2)
+        : asText(await api('GET', '/diagnostics'), t));
     } catch (err) {
       setError(err.message || String(err));
     }
@@ -52,6 +57,10 @@ export default function Diagnostics({ api, t }) {
     <details className="rounded-lg border border-slate-200 p-3 text-sm" onToggle={(e) => e.target.open && load()}>
       <summary className="cursor-pointer font-semibold">{t('ui.diag.title')}</summary>
       <p className="my-2 text-slate-600">{t('ui.diag.help')}</p>
+      <label className="mb-2 flex items-start gap-2">
+        <input type="checkbox" className="mt-1" checked={anonymous} onChange={(e) => load(e.target.checked)} />
+        <span>{t('ui.diag.anonymous')}</span>
+      </label>
       {error && <p className="mb-2 text-red-600">{t('ui.error', { message: error })}</p>}
       <textarea
         readOnly
@@ -61,7 +70,7 @@ export default function Diagnostics({ api, t }) {
         className="w-full rounded-md border border-slate-300 p-2 font-mono text-xs"
       />
       <div className="mt-2 flex gap-2">
-        <button type="button" onClick={load} className="rounded-md border border-slate-300 px-3 py-1">
+        <button type="button" onClick={() => load()} className="rounded-md border border-slate-300 px-3 py-1">
           {t('ui.diag.refresh')}
         </button>
         <button type="button" onClick={copy} disabled={!text} className="rounded-md bg-blue-600 px-3 py-1 text-white disabled:opacity-50">

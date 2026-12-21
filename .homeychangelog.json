@@ -1,6 +1,6 @@
 {
   "0.1.0": {
-    "en": "First version: see your Zigbee and Z-Wave mesh, its routes and its problems.",
-    "sv": "Första versionen: se ditt Zigbee- och Z-Wave-nät, dess rutter och problem."
+    "en": "First version: see your Zigbee, Z-Wave and Matter network, its routes, batteries and problems.",
+    "sv": "Första versionen: se ditt Zigbee-, Z-Wave- och Matter-nät, dess rutter, batterier och problem."
   }
 }

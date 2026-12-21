@@ -4,6 +4,7 @@
   "description": "Homey Network & RF Mesh Analyzer",
   "main": "app.js",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "test": "node --test",
     "build:ui": "npm --prefix web-ui run build",

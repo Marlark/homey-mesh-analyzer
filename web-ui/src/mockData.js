@@ -53,6 +53,13 @@ function snapshot(timestamp) {
   edges.splice(edges.findIndex((e) => e.source === 'zwave:2'), 2,
     edge('zwave:2', 'zwave:1'), edge('zwave:3', 'zwave:2'));
   Object.assign(nodes.find((n) => n.id === 'zwave:2'), { role: 'router', neighbors: 3 });
+  const inRange = {
+    1: [2, 5], 2: [1, 3, 5], 3: [2], 4: [], 5: [1, 2],
+  };
+  for (const n of nodes.filter((other) => other.protocol === 'zwave')) {
+    n.neighborIds = inRange[n.address].map((a) => `zwave:${a}`);
+    n.neighbors = n.neighborIds.length;
+  }
   for (let i = 10; i < 23; i++) {
     nodes.push(node('zigbee', i, `Sensor ${i - 9}`, 'endDevice'));
     edges.push(edge(`zigbee:${i}`, 'zigbee:1'));
@@ -71,6 +78,8 @@ function snapshot(timestamp) {
   for (const n of nodes) {
     if (n.role !== 'coordinator') n.zone = n.protocol === 'zigbee' && n.address < 16 ? 'Hallway' : 'Outside';
   }
+
+  Object.assign(nodes.find((n) => n.id === 'zigbee:30'), { manufacturer: 'LUMI', model: 'lumi.sensor_ht.agl02', app: 'Aqara & Xiaomi' });
 
   const anomalies = [
     anomaly('overloaded_router', 'warning', 'zigbee:1', { children: 13 }),
@@ -100,6 +109,18 @@ function snapshot(timestamp) {
   };
 }
 
+/** Five days of hours, with more trouble in the evenings. */
+function hourly() {
+  const now = Math.floor(Date.now() / HOUR) * HOUR;
+  return Array.from({ length: 120 }, (_, i) => {
+    const at = now - (119 - i) * HOUR;
+    const evening = [18, 19, 20, 21].includes(new Date(at).getHours());
+    return {
+      at, tx: 40, failed: evening ? 9 + (i % 5) : (i % 7 === 0 ? 2 : 0), problems: evening && i % 3 === 0 ? 2 : 0,
+    };
+  });
+}
+
 /** Answers the same paths as api.js. */
 export function createMockApi() {
   let timestamps = Array.from({ length: 12 }, (_, i) => Date.now() - (11 - i) * HOUR);
@@ -113,6 +134,8 @@ export function createMockApi() {
     flapChanges: 2,
     txErrorPercent: 50,
     batteryPercent: 20,
+    quietFrom: 22,
+    quietTo: 7,
     notify: true,
     weeklyReport: true,
     ignored: [],
@@ -148,11 +171,22 @@ export function createMockApi() {
       config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
       return config;
     }
+    if (route === '/route-stability') {
+      return {
+        since: Date.now() - 6 * 24 * 60 * 60 * 1000,
+        known: 9,
+        nodes: latest().nodes.filter((n) => n.role !== 'coordinator').slice(0, 3)
+          .map((n, i) => ({ id: n.id, name: n.name, changes: 7 - i * 3 })),
+      };
+    }
+    if (route === '/timeline') return { since: hourly()[0].at, hours: hourly() };
     if (route === '/node-history') {
       const at = Date.now();
       return {
         since: at - 3 * 60 * 60 * 1000,
         scans: 12,
+        routeChanges: 1,
+        sends: hourly().slice(-48).map(({ at: hour, tx, failed }) => ({ at: hour, tx, failed })),
         events: [
           { at: at - 30 * 60 * 1000, type: 'answers' },
           { at: at - 90 * 60 * 1000, type: 'silent' },
@@ -187,6 +221,10 @@ export function createMockApi() {
         lastError: null,
         log: [{ at, level: 'info', text: 'Mesh Analyzer started' }],
       };
+    }
+    if (route === '/battery-forecast') return { 'zigbee:31': 24, 'zwave:3': 210 };
+    if (route === '/report-anonymous') {
+      return { appVersion: '0.1.0', scan: { nodes: [{ id: 'Node A', zone: 'Zone A', protocol: 'zigbee' }] } };
     }
     if (route === '/report') return { sent: true };
     if (route === '/metrics') {

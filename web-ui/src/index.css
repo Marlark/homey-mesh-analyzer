@@ -33,3 +33,16 @@ button:not([class*='bg-']) {
 button:not([class*='text-blue']):not([class*='text-white']):not([class*='text-slate']) {
   color: inherit !important;
 }
+
+/* Homey also gives text fields a white background with a picture in it, and
+   writes labels in grey capitals. */
+input:not([type='checkbox']):not([type='range']),
+textarea {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+label {
+  color: inherit !important;
+  text-transform: none !important;
+}

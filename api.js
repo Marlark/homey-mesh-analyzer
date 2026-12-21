@@ -36,6 +36,16 @@ module.exports = {
     return homey.app.storage.nodeHistory(String(query.id || ''));
   },
 
+  /** GET /route-stability: how often each node has changed route. */
+  async getRouteStability({ homey }) {
+    return homey.app.storage.routeStability();
+  },
+
+  /** GET /timeline: new problems and failed sends per hour. */
+  async getTimeline({ homey }) {
+    return homey.app.storage.timeline(homey.app.config.get().ignored);
+  },
+
   /** PUT /silent-hours {nodeId, hours}: own silent time. hours null removes it. */
   async setSilentHours({ homey, body }) {
     return homey.app.config.setSilentHours(body && body.nodeId, body ? body.hours : null);
@@ -61,6 +71,16 @@ module.exports = {
   /** GET /diagnostics: how the app is doing, for fault reports. */
   async getDiagnostics({ homey }) {
     return homey.app.diagnostics();
+  },
+
+  /** GET /report-anonymous: diagnostics and the latest scan without names. */
+  async getAnonymousReport({ homey }) {
+    return homey.app.anonymousReport();
+  },
+
+  /** GET /battery-forecast: days left per node, where it can be told. */
+  async getBatteryForecast({ homey }) {
+    return homey.app.storage.batteryForecasts();
   },
 
   /** GET /routes-token: whether a key is saved. Never returns the key. */

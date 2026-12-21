@@ -104,7 +104,9 @@
       "notify": "Timeline notification for new problems",
       "silentHoursSleepy": "Silent after, battery nodes (hours, Zigbee)",
       "weeklyReport": "Weekly report in the timeline (Mondays)",
-      "batteryPercent": "Low battery at this level or lower (%)"
+      "batteryPercent": "Low battery at this level or lower (%)",
+      "quietFrom": "Quiet hours from (hour 0–23)",
+      "quietTo": "Quiet hours to (hour 0–23)"
     },
     "routesNotCompared": "Z-Wave routes were not read in both scans.",
     "theme": "Theme",
@@ -149,7 +151,8 @@
       "lastError": "Last error",
       "read": "read",
       "notRead": "could not be read",
-      "nodes": "__count__ nodes"
+      "nodes": "__count__ nodes",
+      "anonymous": "Without names, with the latest scan. Names and zones become letters, so the report can be shared. Still look through it before you share it."
     },
     "battery": "Battery",
     "batteryLow": "low",
@@ -172,7 +175,8 @@
       "silentAtStart": "Was already silent",
       "silent": "Went silent",
       "answers": "Answered again",
-      "route": "New route: via __to__ instead of __from__"
+      "route": "New route: via __to__ instead of __from__",
+      "changes": "Route changes: __count__"
     },
     "ownSilent": "Own silent time",
     "nodeSilent": {
@@ -241,7 +245,80 @@
       "cleared": "Solved problems (__count__): __names__",
       "routes": "Changed routes: __count__",
       "quiet": "No new or solved problems and no changed routes."
-    }
+    },
+    "quietHint": "No timeline notifications are sent during quiet hours. Afterwards one notification lists what is still wrong. Problems that have cleared are left out. Flow cards start as usual. The same hour in both fields: no quiet hours.",
+    "manufacturer": "Manufacturer",
+    "model": "Model",
+    "app": "Homey app",
+    "priority": {
+      "title": "Do this first",
+      "help": "At the top is what lowers the health most. When equal, the node with most nodes behind it comes first.",
+      "none": "Nothing to do right now.",
+      "points": "Lowers the health by __points__ points",
+      "noPoints": "Does not lower the health",
+      "behind": "nodes going through this one: __count__",
+      "behindUnknown": "unknown how many go through this one"
+    },
+    "zones": {
+      "title": "Health per zone",
+      "help": "The share of nodes in the zone without a problem in the mesh. A low battery does not count, and ignored nodes are not shown.",
+      "row": "__ok__ of __nodes__ without problems"
+    },
+    "routeStability": {
+      "title": "Route stability",
+      "help": "How often the nodes have changed route since __since__. Nodes without a known route are not counted.",
+      "row": "Route changes: __count__",
+      "stable": "No node has changed route.",
+      "unknown": "No route is known yet."
+    },
+    "most": "Most __value__",
+    "singlePath": {
+      "title": "Nodes with only one way",
+      "help": "Z-Wave nodes with at most one node in range. If that neighbour goes away, there is no other way.",
+      "none": "All Z-Wave nodes with known neighbours have at least two.",
+      "unknown": "The neighbours are not known. They are read with the API key, see Settings.",
+      "only": "Only neighbour: __name__",
+      "nobody": "No node in range"
+    },
+    "whatIf": {
+      "title": "What if?",
+      "help": "Pick a node to see which nodes are affected if it is removed. Nothing changes in the mesh. The answer uses the neighbours and routes of the latest scan, so it is an estimate.",
+      "label": "Remove the node",
+      "pick": "Pick a node",
+      "nothing": "No node goes through this one, so none is affected.",
+      "none": "No other way found (__count__)",
+      "other": "Has another way (__count__)",
+      "unknown": "Goes through it today, but it cannot be told if there is another way (__count__)"
+    },
+    "timeOfDay": {
+      "title": "Problems by time of day",
+      "help": "All scans since __since__, at most 7 days. Low battery is not counted. Neither is a pause between scans.",
+      "problems": "New problems per hour of the day",
+      "failed": "Share of failed sends per hour of the day",
+      "noProblems": "No new problems in this period.",
+      "noSends": "There are too few sends to count.",
+      "empty": "At least two scans are needed.",
+      "hour": "Hour",
+      "count": "New problems",
+      "share": "Failed"
+    },
+    "sendHistory": {
+      "title": "Failed sends over time",
+      "none": "No failed sends (__sends__ sends).",
+      "noSends": "No sends in this period.",
+      "total": "__failed__ of __sends__ failed, per hour",
+      "time": "Time",
+      "failed": "Failed",
+      "sent": "Sent"
+    },
+    "forecast": {
+      "soon": "Lasts less than 2 more weeks",
+      "weeks": "Lasts about __count__ more weeks",
+      "months": "Lasts about __count__ more months",
+      "year": "Lasts more than a year",
+      "help": "A forecast is shown when the level has fallen at least 5 points over at least 14 days. It counts until the battery is empty and is an estimate."
+    },
+    "batteryLeft": "Battery forecast"
   },
   "notification": {
     "new": "Mesh Analyzer, new problems (__count__): __list__",
@@ -252,6 +329,16 @@
     "report": "Mesh Analyzer since __date__: health __start__ → __end__ (lowest __lowest__). New problems: __appeared__. Solved: __cleared__.",
     "none": "none",
     "low_battery": "low battery",
-    "radio": "Mesh analyzer can no longer read __radio__."
+    "radio": "Mesh analyzer can no longer read __radio__.",
+    "trend_better": "The average health is better than last week (__now__ against __before__).",
+    "trend_worse": "The average health is worse than last week (__now__ against __before__).",
+    "trend_same": "The average health is about the same as last week (__now__ against __before__)."
+  },
+  "insights": {
+    "health": "Mesh health"
+  },
+  "report": {
+    "node": "Node",
+    "zone": "Zone"
   }
 }

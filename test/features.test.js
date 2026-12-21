@@ -51,6 +51,8 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     flapChanges: 2,
     txErrorPercent: 70,
     batteryPercent: 20,
+    quietFrom: 0,
+    quietTo: 0,
     notify: false,
     weeklyReport: true,
     ignored: [],

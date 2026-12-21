@@ -7,6 +7,8 @@ const FIELDS = [
   ['flapChanges', 1, 20],
   ['txErrorPercent', 1, 99],
   ['batteryPercent', 1, 90],
+  ['quietFrom', 0, 23],
+  ['quietTo', 0, 23],
 ];
 
 /** Thresholds, notifications and the ignored nodes. */
@@ -52,6 +54,7 @@ export default function SettingsForm({
             />
           </label>
         ))}
+        <p className="text-slate-500">{t('ui.quietHint')}</p>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={value('notify')} onChange={(e) => setEdits({ ...edits, notify: e.target.checked })} />
           {t('ui.config.notify')}

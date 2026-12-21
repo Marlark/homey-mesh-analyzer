@@ -1,6 +1,6 @@
 # Changelog
 
-Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK.md](IDEBANK.md).
+Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK.md](docs/IDEBANK.md).
 
 ## Kommande version
 
@@ -21,6 +21,22 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) syftar på [IDEBANK
 
 ### Tillagt
 
+- Batteriprognos i batterilistan och noddetaljerna: "Räcker ungefär 6 veckor till". Appen sparar en batterinivå per nod och dag i upp till 180 dagar, och visar en prognos när nivån har sjunkit minst 5 procentenheter under minst 14 dagar (nr 45).
+- Felrapport utan namn under Diagnostik: diagnostiken och den senaste skanningen, med bokstäver i stället för namn och zoner (nr 54).
+- Diagrammet "Misslyckade sändningar över tid" i nodens historik, en stapel per timme (nr 43).
+- Listan "Noder med bara en väg" på fliken Hälsa: Z-Wave-noder med högst en granne (nr 51).
+- Rutan "Vad händer om?" på fliken Analys: välj en nod och se vilka som saknar annan väg om den tas bort (nr 52).
+- Rutan "Problem per tid på dygnet" på fliken Analys: nya problem och andel misslyckade sändningar per timme (nr 53).
+- Flödeskortet "Skanna nätet nu" (nr 39).
+- Flödesvillkoret "En nod är tyst" (nr 40).
+- Flödeskorten "En ny nod har kommit in i nätet" och "En nod har försvunnit ur nätet" (nr 46 och 47).
+- Veckorapporten säger om snitthälsan är bättre eller sämre än förra veckan (nr 49).
+- Listan "Ruttstabilitet" och antalet ruttbyten i nodens historik (nr 42).
+- Rutan "Gör detta först" visar de tre noder som påverkar nätet mest (nr 37).
+- Tillverkare, modell och Homey-app i noddetaljerna (nr 48).
+- Listan "Hälsa per zon" (nr 38).
+- Utan enheten "Nätövervakare" sparar appen hälsan i en egen Insights-logg (nr 41).
+- Tysta timmar: inga notiser mellan två klockslag du väljer (nr 44).
 - Listan "Batterier" visar alla batterinoder, lägst nivå först (nr 31).
 - Varning för lågt batteri, med egen gräns under Inställningar (nr 32). Befintliga flöden för nya avvikelser startar även för lågt batteri.
 - Flödeskortet "Nätets hälsa sjönk under ..." (nr 34).

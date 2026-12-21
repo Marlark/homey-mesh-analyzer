@@ -27,7 +27,7 @@ export default function Tabs({
   };
 
   return (
-    <div role="tablist" aria-label={label} onKeyDown={move} className="flex gap-1 overflow-x-auto border-b border-slate-200">
+    <div role="tablist" aria-label={label} onKeyDown={move} className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-slate-200">
       {tabs.map((tab) => {
         const selected = tab.id === active;
         return (
@@ -41,7 +41,7 @@ export default function Tabs({
             aria-controls={panelId(tab.id)}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(tab.id)}
-            className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${selected ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500'}`}
+            className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-2.5 py-2 text-sm font-medium ${selected ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500'}`}
           >
             {tab.label}
             {tab.badge > 0 && <span className="ml-1.5 rounded-full bg-slate-200 px-1.5 text-xs text-slate-800">{tab.badge}</span>}

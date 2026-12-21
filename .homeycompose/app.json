@@ -6,12 +6,12 @@
   "platforms": ["local"],
   "name": { "en": "Mesh Analyzer", "sv": "Meshanalys" },
   "description": {
-    "en": "See the health of your Zigbee and Z-Wave mesh",
-    "sv": "Se hur ditt Zigbee- och Z-Wave-nät mår"
+    "en": "Find the weak spots in your smart home network",
+    "sv": "Hitta de svaga punkterna i hemmets nät"
   },
   "tags": {
-    "en": ["zigbee", "z-wave", "mesh", "network"],
-    "sv": ["zigbee", "z-wave", "mesh", "nätverk"]
+    "en": ["zigbee", "z-wave", "matter", "mesh", "network", "battery"],
+    "sv": ["zigbee", "z-wave", "matter", "mesh", "nätverk", "batteri"]
   },
   "category": ["tools"],
   "brandColor": "#1F6FEB",
@@ -25,12 +25,16 @@
   "api": {
     "getLatest": { "method": "GET", "path": "/latest" },
     "getDiagnostics": { "method": "GET", "path": "/diagnostics" },
+    "getAnonymousReport": { "method": "GET", "path": "/report-anonymous" },
+    "getBatteryForecast": { "method": "GET", "path": "/battery-forecast" },
     "setSilentHours": { "method": "PUT", "path": "/silent-hours" },
     "pingNode": { "method": "POST", "path": "/ping" },
     "getMarks": { "method": "GET", "path": "/marks" },
     "addMark": { "method": "POST", "path": "/marks" },
     "deleteMark": { "method": "DELETE", "path": "/marks" },
     "getNodeHistory": { "method": "GET", "path": "/node-history" },
+    "getRouteStability": { "method": "GET", "path": "/route-stability" },
+    "getTimeline": { "method": "GET", "path": "/timeline" },
     "getHistory": { "method": "GET", "path": "/history" },
     "getAnomalies": { "method": "GET", "path": "/anomalies" },
     "scanNow": { "method": "POST", "path": "/scan-now" },

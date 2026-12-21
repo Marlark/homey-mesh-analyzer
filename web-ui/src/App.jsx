@@ -21,6 +21,12 @@ import TimeSlider from './components/TimeSlider.jsx';
 import Tabs, { tabId, panelId } from './components/Tabs.jsx';
 import BatteryList from './components/BatteryList.jsx';
 import Summary from './components/Summary.jsx';
+import PriorityList from './components/PriorityList.jsx';
+import ZoneList from './components/ZoneList.jsx';
+import RouteList from './components/RouteList.jsx';
+import SinglePathList from './components/SinglePathList.jsx';
+import WhatIf from './components/WhatIf.jsx';
+import TimeOfDay from './components/TimeOfDay.jsx';
 
 const NO_FILTER = { radio: 'all', zone: 'all', problemsOnly: false };
 const TABS = ['network', 'health', 'analysis', 'settings'];
@@ -43,6 +49,7 @@ export default function App({ client }) {
   const [timestamps, setTimestamps] = useState([]);
   const theme = useTheme();
   const [config, setConfig] = useState(null);
+  const [forecast, setForecast] = useState({});
   const [filter, setFilter] = useState(NO_FILTER);
   const [focus, setFocus] = useState(null);
   const [busy, setBusy] = useState(true);
@@ -78,6 +85,11 @@ export default function App({ client }) {
   }, [api, load, run]);
 
   const scan = () => run(() => load(() => api('POST', '/scan-now')));
+  const newest = timestamps.at(-1);
+  useEffect(() => {
+    // Without a forecast the lists still show the levels, so no error is shown.
+    api('GET', '/battery-forecast').then(setForecast, () => setForecast({}));
+  }, [api, newest]);
   useEffect(() => {
     api('GET', '/config').then(setConfig, (err) => setError(err.message || String(err)));
   }, [api]);
@@ -89,6 +101,8 @@ export default function App({ client }) {
   });
   const ignore = (nodeId, ignored) => change('/ignore', { nodeId, ignored });
   const silentHours = (nodeId, hours) => change('/silent-hours', { nodeId, hours });
+  // The forecast is about now, so it is not shown beside an older scan.
+  const shownForecast = snapshot && snapshot.timestamp === newest ? forecast : {};
   const view = useMemo(() => snapshot && filterSnapshot(snapshot, filter), [snapshot, filter]);
   // A search result can be hidden by the filter, so the filter is cleared then.
   const pick = (id) => {
@@ -163,6 +177,7 @@ export default function App({ client }) {
                 api={api}
                 snapshot={snapshot}
                 nodeId={selectedId}
+                forecast={shownForecast[selectedId]}
                 ignored={config?.ignored.includes(selectedId)}
                 onIgnore={config ? ignore : null}
                 config={config}
@@ -180,10 +195,14 @@ export default function App({ client }) {
         {snapshot && (
           <>
             <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} t={t} />
+            <PriorityList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthList snapshot={snapshot} t={t} />
+            <ZoneList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
-            <BatteryList snapshot={snapshot} onSelect={pick} t={t} />
+            <BatteryList snapshot={snapshot} forecast={shownForecast} onSelect={pick} t={t} />
+            <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
+            <SinglePathList snapshot={snapshot} onSelect={pick} t={t} />
             <Marks api={api} t={t} />
           </>
         )}
@@ -192,6 +211,8 @@ export default function App({ client }) {
       <div role="tabpanel" id={panelId('analysis')} aria-labelledby={tabId('analysis')} hidden={tab !== 'analysis'} className="space-y-4">
         {snapshot && (
           <>
+            <WhatIf snapshot={snapshot} onSelect={pick} t={t} />
+            <TimeOfDay api={api} scannedAt={timestamps.at(-1)} t={t} />
             <PlacementList snapshot={snapshot} t={t} />
             <GhostList snapshot={snapshot} onSelect={pick} t={t} />
             <CompareView api={api} snapshot={snapshot} t={t} />

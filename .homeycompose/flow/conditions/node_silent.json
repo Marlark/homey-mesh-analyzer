@@ -1,0 +1,20 @@
+{
+  "title": {
+    "en": "A node !{{is|is not}} silent",
+    "sv": "En nod !{{är|är inte}} tyst"
+  },
+  "titleFormatted": {
+    "en": "[[node]] !{{is|is not}} silent",
+    "sv": "[[node]] !{{är|är inte}} tyst"
+  },
+  "args": [
+    {
+      "name": "node",
+      "type": "autocomplete",
+      "placeholder": {
+        "en": "Node",
+        "sv": "Nod"
+      }
+    }
+  ]
+}

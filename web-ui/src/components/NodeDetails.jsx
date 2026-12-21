@@ -1,5 +1,6 @@
 import { adviceKey } from '../../../lib/advice.mjs';
 import batteryText from '../battery.js';
+import forecastText from '../forecast.js';
 import describe from '../describe.js';
 import NodeHistory from './NodeHistory.jsx';
 import NodeSilent from './NodeSilent.jsx';
@@ -9,7 +10,7 @@ import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, ignored, onIgnore, config, onSilent, busy, onClose, t,
+  api, snapshot, nodeId, forecast, ignored, onIgnore, config, onSilent, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
 
@@ -39,6 +40,9 @@ export default function NodeDetails({
       ['protocol', radioName(node.protocol)],
       ...(node.network ? [['network', networkName(node.network)]] : []),
       ['address', node.address],
+      ['manufacturer', node.manufacturer || '–'],
+      ['model', node.model || '–'],
+      ['app', node.app || '–'],
       ['role', t(`ui.roles.${node.role}`)],
       ['parent', node.role === 'coordinator' ? '–' : (parent?.name ?? t('ui.unknown'))],
       ['children', children ?? t('ui.unknown')],
@@ -50,6 +54,7 @@ export default function NodeDetails({
       ['device', node.deviceId ? t('ui.hasDevice') : t('ui.noDevice')],
       ['power', node.sleepy ? t('ui.sleepy') : t('ui.awake')],
       ['battery', batteryText(node, t) ?? '–'],
+      ...(node.battery && forecast !== undefined ? [['batteryLeft', forecastText(forecast, t)]] : []),
       ['reachable', node.unreachable ? t('ui.noAnswer') : t('ui.ok')],
     ];
   };

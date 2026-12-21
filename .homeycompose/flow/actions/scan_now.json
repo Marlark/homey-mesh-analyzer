@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Scan the mesh now",
+    "sv": "Skanna nätet nu"
+  },
+  "hint": {
+    "en": "Does nothing if the last scan is less than a minute old.",
+    "sv": "Gör ingenting om den senaste skanningen är yngre än en minut."
+  }
+}

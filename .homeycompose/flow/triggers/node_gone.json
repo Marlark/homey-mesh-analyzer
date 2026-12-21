@@ -1,0 +1,44 @@
+{
+  "title": {
+    "en": "A node has left the mesh",
+    "sv": "En nod har försvunnit ur nätet"
+  },
+  "tokens": [
+    {
+      "name": "node",
+      "type": "string",
+      "title": {
+        "en": "Node",
+        "sv": "Nod"
+      },
+      "example": {
+        "en": "Kitchen lamp",
+        "sv": "Kökslampan"
+      }
+    },
+    {
+      "name": "zone",
+      "type": "string",
+      "title": {
+        "en": "Zone",
+        "sv": "Zon"
+      },
+      "example": {
+        "en": "Kitchen",
+        "sv": "Köket"
+      }
+    },
+    {
+      "name": "radio",
+      "type": "string",
+      "title": {
+        "en": "Radio",
+        "sv": "Radio"
+      },
+      "example": {
+        "en": "Zigbee",
+        "sv": "Zigbee"
+      }
+    }
+  ]
+}

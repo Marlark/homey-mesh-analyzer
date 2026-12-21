@@ -1,2 +1,3 @@
-Analyzes the Zigbee and Z-Wave mesh on Homey Pro and warns about overloaded
-routers, flapping routes and silent nodes.
+Is a device slow or not answering? Mesh Analyzer draws your Zigbee, Z-Wave and Matter network on Homey Pro, keeps track of how it changes and tells you where the weak spots are, such as silent devices, overloaded routers, routes that keep changing and low batteries. Each problem comes with a suggestion for what to do.
+
+Open the app settings to see the map and the history, add the Mesh monitor device or the widget for a quick look, and use Flows to be warned. The Z-Wave routes can optionally be read with an API key that you create yourself.

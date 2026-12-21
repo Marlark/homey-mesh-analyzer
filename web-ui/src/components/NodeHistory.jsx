@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import SendHistory from './SendHistory.jsx';
 
 const time = (at) => new Date(at).toLocaleString();
 
@@ -34,6 +35,7 @@ export default function NodeHistory({ api, nodeId, t }) {
               : t('ui.nodeHistory.empty')}
           </p>
           {history.since && history.events.length === 0 && <p>{t('ui.nodeHistory.quiet')}</p>}
+          {history.routeChanges != null && <p>{t('ui.nodeHistory.changes', { count: history.routeChanges })}</p>}
           <ul className="max-h-48 overflow-y-auto">
             {history.events.map((e) => (
               <li key={`${e.at}-${e.type}`}>
@@ -43,6 +45,7 @@ export default function NodeHistory({ api, nodeId, t }) {
               </li>
             ))}
           </ul>
+          <SendHistory sends={history.sends} t={t} />
         </>
       )}
     </div>

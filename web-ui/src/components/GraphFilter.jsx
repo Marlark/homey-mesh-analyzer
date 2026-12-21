@@ -22,7 +22,7 @@ export default function GraphFilter({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('ui.search')}
           aria-label={t('ui.search')}
-          className={`${FIELD} min-w-0 flex-1`}
+          className={`${FIELD} w-full`}
         />
         <select value={filter.radio} onChange={(e) => change('radio', e.target.value)} className={FIELD} aria-label={t('ui.protocol')}>
           <option value="all">{t('ui.allRadios')}</option>

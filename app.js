@@ -9,18 +9,26 @@ const Config = require('./lib/Config');
 const Marks = require('./lib/Marks');
 const { nodeChoices } = require('./lib/widgetStatus');
 const { updateKnown, knownFrom } = require('./lib/changes');
-const { localTime, isReportDue, healthSummary } = require('./lib/report');
-const { matchesType } = require('./lib/flow');
+const {
+  localTime, isReportDue, healthSummary, weekAverage, weekTrend,
+} = require('./lib/report');
+const { matchesType, isSilent } = require('./lib/flow');
+const { watchNodes } = require('./lib/nodeWatch');
 const { watchRadios } = require('./lib/radioWatch');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
+const { isQuiet, holdProblems, stillThere } = require('./lib/quietHours');
 const StorageManager = require('./lib/engine/StorageManager');
 const Diagnostics = require('./lib/Diagnostics');
+const { anonymousReport } = require('./lib/anonymize');
 
 const SCAN_INTERVAL_MS = 15 * 60 * 1000;
 const FIRST_SCAN_DELAY_MS = 30 * 1000;
 // A problem is announced when a later scan, at least this much later, still has it.
 const CONFIRM_MS = 10 * 60 * 1000;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+// The flow card "scan now" does not scan again this soon after a scan.
+const FLOW_SCAN_GAP_MS = 60 * 1000;
+const RADIO_NAMES = { zigbee: 'Zigbee', zwave: 'Z-Wave', matter: 'Matter' };
 
 class MeshAnalyzerApp extends Homey.App {
 
@@ -63,6 +71,19 @@ class MeshAnalyzerApp extends Homey.App {
         return typeof score === 'number' && score < threshold;
       });
 
+    this.addedTrigger = this.homey.flow.getTriggerCard('node_added');
+    this.goneTrigger = this.homey.flow.getTriggerCard('node_gone');
+    this.homey.flow.getActionCard('scan_now')
+      .registerRunListener(async () => {
+        await this.scanIfOld();
+        return true;
+      });
+    const silentCard = this.homey.flow.getConditionCard('node_silent');
+    silentCard.registerRunListener(async ({ node }) => isSilent(
+      this.latest, this.homey.settings.get('knownAnomalies'), this.config.get().ignored, node.id,
+    ));
+    silentCard.registerArgumentAutocompleteListener('node', async (query) => nodeChoices(this.latest, query));
+
     const scan = () => this.scanNow().catch((err) => this.error('Scan failed:', err));
     this.firstScan = this.homey.setTimeout(scan, FIRST_SCAN_DELAY_MS);
     this.interval = this.homey.setInterval(scan, SCAN_INTERVAL_MS);
@@ -94,6 +115,12 @@ class MeshAnalyzerApp extends Homey.App {
     this.homey.clearInterval(this.interval);
   }
 
+  /** Frequent scans would fill the storage and shorten the time the route check covers. */
+  async scanIfOld() {
+    if (this.latest && Date.now() - this.latest.timestamp < FLOW_SCAN_GAP_MS) return;
+    await this.scanNow();
+  }
+
   /** @returns {Promise<import('./lib/types').MeshSnapshot>} */
   async scanNow() {
     const startedAt = Date.now();
@@ -115,10 +142,15 @@ class MeshAnalyzerApp extends Homey.App {
       this.homey.settings.set('knownAnomalies', changes.known);
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
+      // Before the widgets are told, so a page that reloads gets the new forecast.
+      await this.storage.recordBatteries(snapshot).catch((err) => this.fail('Battery history failed:', err));
       await this.tellWidgets();
       await this.announce(changes);
+      await this.announceNodes().catch((err) => this.fail('Node trigger failed:', err));
       await this.announceHealth().catch((err) => this.fail('Health trigger failed:', err));
       await this.announceRadios().catch((err) => this.fail('Radio warning failed:', err));
+      await this.notifyHeld(changes).catch((err) => this.fail('Notification failed:', err));
+      await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
       await this.reportIfDue().catch((err) => this.fail('Weekly report failed:', err));
     }
     return snapshot;
@@ -146,6 +178,17 @@ class MeshAnalyzerApp extends Homey.App {
     };
   }
 
+  /** The diagnostics and the latest scan without names, to share with others. */
+  async anonymousReport() {
+    const states = await this.storage.allStates();
+    return anonymousReport({
+      diagnostics: await this.diagnostics(),
+      snapshot: this.latest,
+      oldNames: states.flatMap((s) => [...s.nodes.values()].map((n) => n.name)),
+      words: { node: this.homey.__('report.node'), zone: this.homey.__('report.zone') },
+    });
+  }
+
   /** Sends the weekly report when a new week has begun. */
   async reportIfDue() {
     const now = Date.now();
@@ -153,8 +196,17 @@ class MeshAnalyzerApp extends Homey.App {
     const last = this.homey.settings.get('reportWeek');
     const due = isReportDue(now, last, timeZone);
     if (last && !due) return;
-    this.homey.settings.set('reportWeek', localTime(now, timeZone).week);
-    if (due && this.config.get().weeklyReport) await this.sendReport();
+    // Wait for the quiet hours to end. The week is not marked, so it stays due.
+    if (due && this.quiet()) return;
+    const { week } = localTime(now, timeZone);
+    this.homey.settings.set('reportWeek', week);
+    try {
+      if (due && this.config.get().weeklyReport) await this.sendReport();
+    } finally {
+      // After the report, which compares with the week before.
+      const average = weekAverage(await this.storage.series(now - WEEK_MS), now);
+      if (average !== null) this.homey.settings.set('reportAverage', { week, average });
+    }
   }
 
   /** A snapshot without the problems of ignored nodes. */
@@ -208,16 +260,23 @@ class MeshAnalyzerApp extends Homey.App {
       timeZone: this.homey.clock.getTimezone(), day: 'numeric', month: 'long',
     }).format(since);
 
-    await this.homey.notifications.createNotification({
-      excerpt: this.homey.__('notification.report', {
-        date,
-        start: start ?? '–',
-        end: end ?? '–',
-        lowest: lowest ?? '–',
-        appeared: names(diff.appeared),
-        cleared: names(diff.cleared),
-      }),
+    const now = Date.now();
+    const change = weekTrend(
+      this.homey.settings.get('reportAverage'), weekAverage(points, now), now, this.homey.clock.getTimezone(),
+    );
+    const excerpt = this.homey.__('notification.report', {
+      date,
+      start: start ?? '–',
+      end: end ?? '–',
+      lowest: lowest ?? '–',
+      appeared: names(diff.appeared),
+      cleared: names(diff.cleared),
     });
+    const trend = change
+      ? ` ${this.homey.__(`notification.trend_${change.trend}`, { now: change.now, before: change.before })}`
+      : '';
+
+    await this.homey.notifications.createNotification({ excerpt: excerpt + trend });
     return { sent: true };
   }
 
@@ -232,6 +291,24 @@ class MeshAnalyzerApp extends Homey.App {
     await this.healthTrigger.trigger({ score: settled }, { before, settled });
   }
 
+  /** Flow cards for nodes that have joined or left the mesh. */
+  async announceNodes() {
+    const { state, added, gone } = watchNodes(
+      this.homey.settings.get('nodeState'), this.latest, { confirmMs: CONFIRM_MS },
+    );
+    this.homey.settings.set('nodeState', state);
+    const ignored = new Set(this.config.get().ignored);
+    const send = async (card, nodes) => {
+      for (const { id, name, zone, protocol } of nodes) {
+        if (ignored.has(id)) continue;
+        await card.trigger({ node: name, zone: zone || '', radio: RADIO_NAMES[protocol] })
+          .catch((err) => this.fail('Announcement failed:', err));
+      }
+    };
+    await send(this.addedTrigger, added);
+    await send(this.goneTrigger, gone);
+  }
+
   /** Warns once when Zigbee or Z-Wave can no longer be read. */
   async announceRadios() {
     const { state, lost } = watchRadios(
@@ -243,13 +320,85 @@ class MeshAnalyzerApp extends Homey.App {
       this.diag.add('error', [`${name} cannot be read`]);
       await this.radioTrigger.trigger({ radio: name }).catch((err) => this.fail('Announcement failed:', err));
       if (!this.config.get().notify) continue;
-      await this.homey.notifications
-        .createNotification({ excerpt: this.homey.__('notification.radio', { radio: name }) })
-        .catch((err) => this.fail('Announcement failed:', err));
+      const held = this.held();
+      this.hold({ ...held, radios: [...new Set([...held.radios, radio])] });
     }
   }
 
-  /** Flow cards for each change, and one timeline notification per scan. */
+  /** Is it quiet hours now, in the time zone of Homey? */
+  quiet() {
+    const { quietFrom, quietTo } = this.config.get();
+    if (quietFrom === quietTo) return false;
+    const { hour } = localTime(Date.now(), this.homey.clock.getTimezone());
+    return isQuiet(hour, quietFrom, quietTo);
+  }
+
+  /** The notifications that wait to be sent. Stored, so a restart keeps them. */
+  held() {
+    const { problems = [], radios = [] } = this.homey.settings.get('heldNotices') || {};
+    return { problems, radios };
+  }
+
+  hold(held) {
+    this.homey.settings.set('heldNotices', held);
+  }
+
+  /**
+   * Timeline notifications for new problems and lost radios. During quiet hours
+   * they wait. Afterwards only what is still wrong is sent.
+   */
+  async notifyHeld({ appeared, known }) {
+    const held = this.held();
+    const problems = holdProblems(held.problems, appeared);
+    const { radios } = held;
+    if (problems.length === 0 && radios.length === 0) return;
+    if (!this.config.get().notify) {
+      this.hold({ problems: [], radios: [] });
+      return;
+    }
+    if (this.quiet()) {
+      this.hold({ problems, radios });
+      return;
+    }
+
+    // A radio that can be read again needs no warning. What could not be sent
+    // stays for the next scan.
+    const lost = radios.filter((radio) => !this.latest.radios[radio]);
+    const waiting = stillThere(problems, known);
+    this.hold({ problems: waiting, radios: lost });
+    for (const radio of lost) {
+      const name = radio === 'zigbee' ? 'Zigbee' : 'Z-Wave';
+      await this.homey.notifications
+        .createNotification({ excerpt: this.homey.__('notification.radio', { radio: name }) });
+      this.hold({ problems: waiting, radios: this.held().radios.filter((r) => r !== radio) });
+    }
+    if (waiting.length === 0) return;
+
+    const shown = waiting.slice(0, 5)
+      .map((w) => `${w.nodeName} (${this.homey.__(`notification.${w.type}`)})`);
+    if (waiting.length > shown.length) shown.push('…');
+    await this.homey.notifications.createNotification({
+      excerpt: this.homey.__('notification.new', { count: waiting.length, list: shown.join(', ') }),
+    });
+    this.hold({ problems: [], radios: this.held().radios });
+  }
+
+  /**
+   * The health in Insights. The mesh monitor device already logs it there, so
+   * the app keeps its own log only when there is no such device.
+   */
+  async logHealth() {
+    const { score } = this.latest.metrics;
+    if (typeof score !== 'number') return;
+    if (this.homey.drivers.getDriver('mesh-monitor').getDevices().length > 0) return;
+    const log = await this.homey.insights.getLog('meshhealth')
+      .catch(() => this.homey.insights.createLog('meshhealth', {
+        title: this.homey.__('insights.health'), type: 'number', units: '%', decimals: 0,
+      }));
+    await log.createEntry(score);
+  }
+
+  /** Flow cards for each change. The notification is sent by notifyHeld. */
   async announce({ appeared, recovered }) {
     const failed = (err) => this.fail('Announcement failed:', err);
     const zones = new Map(this.latest.nodes.map((n) => [n.id, n.zone]));
@@ -262,16 +411,6 @@ class MeshAnalyzerApp extends Homey.App {
     for (const { name, zone } of recovered) {
       await this.recoveredTrigger.trigger({ node: name, zone: zone || '' }).catch(failed);
     }
-    if (appeared.length === 0 || !this.config.get().notify) return;
-
-    const shown = appeared.slice(0, 5)
-      .map((a) => `${a.nodeName} (${this.homey.__(`notification.${a.type}`)})`);
-    if (appeared.length > shown.length) shown.push('…');
-    await this.homey.notifications
-      .createNotification({
-        excerpt: this.homey.__('notification.new', { count: appeared.length, list: shown.join(', ') }),
-      })
-      .catch(failed);
   }
 
 }

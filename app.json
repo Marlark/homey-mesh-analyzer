@@ -12,21 +12,25 @@
     "sv": "Meshanalys"
   },
   "description": {
-    "en": "See the health of your Zigbee and Z-Wave mesh",
-    "sv": "Se hur ditt Zigbee- och Z-Wave-nät mår"
+    "en": "Find the weak spots in your smart home network",
+    "sv": "Hitta de svaga punkterna i hemmets nät"
   },
   "tags": {
     "en": [
       "zigbee",
       "z-wave",
+      "matter",
       "mesh",
-      "network"
+      "network",
+      "battery"
     ],
     "sv": [
       "zigbee",
       "z-wave",
+      "matter",
       "mesh",
-      "nätverk"
+      "nätverk",
+      "batteri"
     ]
   },
   "category": [
@@ -53,6 +57,14 @@
       "method": "GET",
       "path": "/diagnostics"
     },
+    "getAnonymousReport": {
+      "method": "GET",
+      "path": "/report-anonymous"
+    },
+    "getBatteryForecast": {
+      "method": "GET",
+      "path": "/battery-forecast"
+    },
     "setSilentHours": {
       "method": "PUT",
       "path": "/silent-hours"
@@ -76,6 +88,14 @@
     "getNodeHistory": {
       "method": "GET",
       "path": "/node-history"
+    },
+    "getRouteStability": {
+      "method": "GET",
+      "path": "/route-stability"
+    },
+    "getTimeline": {
+      "method": "GET",
+      "path": "/timeline"
     },
     "getHistory": {
       "method": "GET",
@@ -278,6 +298,96 @@
       },
       {
         "title": {
+          "en": "A new node has joined the mesh",
+          "sv": "En ny nod har kommit in i nätet"
+        },
+        "tokens": [
+          {
+            "name": "node",
+            "type": "string",
+            "title": {
+              "en": "Node",
+              "sv": "Nod"
+            },
+            "example": {
+              "en": "Kitchen lamp",
+              "sv": "Kökslampan"
+            }
+          },
+          {
+            "name": "zone",
+            "type": "string",
+            "title": {
+              "en": "Zone",
+              "sv": "Zon"
+            },
+            "example": {
+              "en": "Kitchen",
+              "sv": "Köket"
+            }
+          },
+          {
+            "name": "radio",
+            "type": "string",
+            "title": {
+              "en": "Radio",
+              "sv": "Radio"
+            },
+            "example": {
+              "en": "Zigbee",
+              "sv": "Zigbee"
+            }
+          }
+        ],
+        "id": "node_added"
+      },
+      {
+        "title": {
+          "en": "A node has left the mesh",
+          "sv": "En nod har försvunnit ur nätet"
+        },
+        "tokens": [
+          {
+            "name": "node",
+            "type": "string",
+            "title": {
+              "en": "Node",
+              "sv": "Nod"
+            },
+            "example": {
+              "en": "Kitchen lamp",
+              "sv": "Kökslampan"
+            }
+          },
+          {
+            "name": "zone",
+            "type": "string",
+            "title": {
+              "en": "Zone",
+              "sv": "Zon"
+            },
+            "example": {
+              "en": "Kitchen",
+              "sv": "Köket"
+            }
+          },
+          {
+            "name": "radio",
+            "type": "string",
+            "title": {
+              "en": "Radio",
+              "sv": "Radio"
+            },
+            "example": {
+              "en": "Zigbee",
+              "sv": "Zigbee"
+            }
+          }
+        ],
+        "id": "node_gone"
+      },
+      {
+        "title": {
           "en": "A silent node answers again",
           "sv": "En tyst nod svarar igen"
         },
@@ -356,6 +466,40 @@
           }
         ],
         "id": "health_below"
+      },
+      {
+        "title": {
+          "en": "A node !{{is|is not}} silent",
+          "sv": "En nod !{{är|är inte}} tyst"
+        },
+        "titleFormatted": {
+          "en": "[[node]] !{{is|is not}} silent",
+          "sv": "[[node]] !{{är|är inte}} tyst"
+        },
+        "args": [
+          {
+            "name": "node",
+            "type": "autocomplete",
+            "placeholder": {
+              "en": "Node",
+              "sv": "Nod"
+            }
+          }
+        ],
+        "id": "node_silent"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Scan the mesh now",
+          "sv": "Skanna nätet nu"
+        },
+        "hint": {
+          "en": "Does nothing if the last scan is less than a minute old.",
+          "sv": "Gör ingenting om den senaste skanningen är yngre än en minut."
+        },
+        "id": "scan_now"
       }
     ]
   },
