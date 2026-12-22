@@ -128,6 +128,20 @@ class MeshAnalyzerApp extends Homey.App {
         return typeof score === 'number' && score < threshold;
       });
 
+    this.homey.flow.getConditionCard('alarms_paused').registerRunListener(async () => this.paused());
+    this.homey.flow.getActionCard('pause_alarms').registerRunListener(async ({ hours }) => {
+      this.pauseForHours(hours);
+      return true;
+    });
+    this.homey.flow.getActionCard('resume_alarms').registerRunListener(async () => {
+      this.setPause(0);
+      return true;
+    });
+    this.homey.flow.getActionCard('mark_change').registerRunListener(async ({ note }) => {
+      this.marksStore.add(note);
+      return true;
+    });
+
     const zoneCard = this.homey.flow.getConditionCard('zone_health_below');
     zoneCard.registerRunListener(async ({ zone, threshold }) => zoneBelow(this.latest, zone?.id, threshold));
     zoneCard.registerArgumentAutocompleteListener('zone', async (query) => zoneChoices(this.latest, query));
@@ -282,6 +296,17 @@ class MeshAnalyzerApp extends Homey.App {
   /** @returns {{until: number|null}} When the pause ends, or null when there is none */
   pauseStatus() {
     return { until: this.paused() ? Number(this.homey.settings.get('pausedUntil')) : null };
+  }
+
+  /**
+   * The flow card "Pause the alarms": a whole number of hours from 1 to 24. A pause
+   * that already runs longer is kept, so a flow cannot shorten a day of pause.
+   */
+  pauseForHours(hours) {
+    const h = Math.min(24, Math.max(1, Math.round(Number(hours)) || 1));
+    const until = Math.max(Date.now() + h * 60 * 60 * 1000, Number(this.homey.settings.get('pausedUntil')) || 0);
+    this.homey.settings.set('pausedUntil', until);
+    return this.pauseStatus();
   }
 
   /**

@@ -7,6 +7,8 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 ### Tillagt
 
 - Appen finns nu även på nederländska, tyska, norska och danska: inställningssidan, notiser, flödeskort, widgeten och namnet på enheten (nr 1). Översättningarna är inte genomlästa av någon med språket som modersmål ännu, så säg gärna till om något låter fel.
+- Tre nya flödeskort för larmpausen: "Pausa larmen" (1–24 timmar, en längre paus som redan pågår behålls), "Återuppta larmen" och villkoret "Larmen är pausade" (nr 121, 127). Flödeskortet "Markera en ändring" lägger en markering under "Före och efter" (nr 122).
+- Rättat: i noddetaljerna kunde knappen "Mät svarstid" och andra delar visas flera gånger efter att man bytt nod.
 - Appen finns nu även på franska, spanska och italienska (nr 113). Finska ingår inte, eftersom Homey inte stöder finska som appspråk. Översättningarna är inte genomlästa av någon med språket som modersmål.
 - Nytt flödeskort "En nod bytte väg": startar när en nod har fått en annan förälder än vid förra skanningen. Du väljer en nod eller "Alla viktiga noder". Högst ett kort i timmen per nod, inget under paus eller skyddstid, och noder som just har fått routerna ombyggda (heal) eller som du ignorerar ger inget kort. Ingen notis skickas (nr 105).
 - Demo-läge under Inställningar: sidan visar påhittad data i stället för ditt hem, så att du kan ta skärmdumpar eller visa appen utan dina namn. Inget läses från eller ändras i din Homey. Widgeten på dashboarden påverkas inte (nr 2).

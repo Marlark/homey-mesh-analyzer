@@ -1,0 +1,52 @@
+{
+  "title": {
+    "en": "Mark a change",
+    "sv": "Markera en ändring",
+    "nl": "Markeer een wijziging",
+    "de": "Änderung markieren",
+    "no": "Marker en endring",
+    "da": "Marker en ændring",
+    "fr": "Marquer un changement",
+    "es": "Marcar un cambio",
+    "it": "Segna una modifica"
+  },
+  "titleFormatted": {
+    "en": "Mark a change: [[note]]",
+    "sv": "Markera en ändring: [[note]]",
+    "nl": "Markeer een wijziging: [[note]]",
+    "de": "Änderung markieren: [[note]]",
+    "no": "Marker en endring: [[note]]",
+    "da": "Marker en ændring: [[note]]",
+    "fr": "Marquer un changement : [[note]]",
+    "es": "Marcar un cambio: [[note]]",
+    "it": "Segna una modifica: [[note]]"
+  },
+  "hint": {
+    "en": "Adds a mark under \"Before and after\" in the app, so that you can compare the health before and after. The text can be 200 characters at most.",
+    "sv": "Lägger en markering under \"Före och efter\" i appen, så att du kan jämföra hälsan före och efter. Texten får vara högst 200 tecken.",
+    "nl": "Voegt een markering toe onder \"Voor en na\" in de app, zodat je de gezondheid ervoor en erna kunt vergelijken. De tekst mag maximaal 200 tekens zijn.",
+    "de": "Fügt unter „Vorher und nachher“ in der App eine Markierung hinzu, damit du die Gesundheit davor und danach vergleichen kannst. Der Text darf höchstens 200 Zeichen lang sein.",
+    "no": "Legger til en markering under «Før og etter» i appen, slik at du kan sammenligne helsen før og etter. Teksten kan være høyst 200 tegn.",
+    "da": "Tilføjer en markering under \"Før og efter\" i appen, så du kan sammenligne sundheden før og efter. Teksten må højst være 200 tegn.",
+    "fr": "Ajoute un marqueur sous « Avant et après » dans l'application, pour comparer la santé avant et après. Le texte peut compter 200 caractères au plus.",
+    "es": "Añade una marca en «Antes y después» en la aplicación, para que puedas comparar la salud antes y después. El texto puede tener 200 caracteres como máximo.",
+    "it": "Aggiunge un segno in «Prima e dopo» nell'app, così puoi confrontare la salute prima e dopo. Il testo può avere al massimo 200 caratteri."
+  },
+  "args": [
+    {
+      "name": "note",
+      "type": "text",
+      "placeholder": {
+        "en": "What changed?",
+        "sv": "Vad ändrades?",
+        "nl": "Wat is er gewijzigd?",
+        "de": "Was wurde geändert?",
+        "no": "Hva ble endret?",
+        "da": "Hvad blev ændret?",
+        "fr": "Qu'est-ce qui a changé ?",
+        "es": "¿Qué cambió?",
+        "it": "Cosa è cambiato?"
+      }
+    }
+  ]
+}

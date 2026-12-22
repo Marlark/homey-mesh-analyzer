@@ -932,3 +932,39 @@ test('a flow card is sent when a node has another parent than in the scan before
   await app.announceRouteMoves(scan('zigbee:r1'));
   assert.strictEqual(sent.length, 2, 'healed');
 });
+
+test('the flow cards pause the alarms, end the pause, mark a change and tell if the alarms are paused', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  const listeners = {};
+  app.homey = fakeHomey([]);
+  for (const name of ['getActionCard', 'getConditionCard']) {
+    const make = app.homey.flow[name];
+    app.homey.flow[name] = (id) => ({ ...make(id), registerRunListener: (run) => { listeners[id] = run; } });
+  }
+  await app.onInit();
+  app.storage.dir = dir;
+  const start = Date.now();
+  t.mock.method(Date, 'now', () => start);
+
+  assert.strictEqual(await listeners.alarms_paused(), false);
+  assert.strictEqual(await listeners.pause_alarms({ hours: 2 }), true);
+  assert.strictEqual(await listeners.alarms_paused(), true);
+  assert.strictEqual(app.pauseStatus().until, start + 2 * 60 * 60 * 1000);
+
+  // A shorter pause does not shorten a longer one, and the hours are kept between 1 and 24.
+  await listeners.pause_alarms({ hours: 1 });
+  assert.strictEqual(app.pauseStatus().until, start + 2 * 60 * 60 * 1000);
+  await listeners.pause_alarms({ hours: 99 });
+  assert.strictEqual(app.pauseStatus().until, start + 24 * 60 * 60 * 1000);
+
+  await listeners.resume_alarms();
+  assert.strictEqual(await listeners.alarms_paused(), false);
+  assert.strictEqual(app.pauseStatus().until, null);
+
+  await listeners.mark_change({ note: '  Moved the router  ' });
+  await listeners.mark_change({ note: '   ' });
+  assert.deepStrictEqual(app.marksStore.list().map((m) => m.note), ['Moved the router']);
+});

@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Pause the alarms",
+    "sv": "Pausa larmen",
+    "nl": "Pauzeer de alarmen",
+    "de": "Alarme pausieren",
+    "no": "Sett alarmene på pause",
+    "da": "Sæt alarmerne på pause",
+    "fr": "Suspendre les alarmes",
+    "es": "Pausar las alarmas",
+    "it": "Metti in pausa gli allarmi"
+  },
+  "titleFormatted": {
+    "en": "Pause the alarms for [[hours]] hours",
+    "sv": "Pausa larmen i [[hours]] timmar",
+    "nl": "Pauzeer de alarmen voor [[hours]] uur",
+    "de": "Alarme für [[hours]] Stunden pausieren",
+    "no": "Sett alarmene på pause i [[hours]] timer",
+    "da": "Sæt alarmerne på pause i [[hours]] timer",
+    "fr": "Suspendre les alarmes pendant [[hours]] heures",
+    "es": "Pausar las alarmas durante [[hours]] horas",
+    "it": "Metti in pausa gli allarmi per [[hours]] ore"
+  },
+  "hint": {
+    "en": "The same pause as the buttons in the settings. A problem that is still there afterwards is announced once. If a longer pause is already running, it is kept.",
+    "sv": "Samma paus som knapparna under Inställningar. Ett problem som finns kvar efteråt larmas en gång. Om en längre paus redan pågår behålls den.",
+    "nl": "Dezelfde pauze als de knoppen in de instellingen. Een probleem dat daarna nog bestaat, wordt één keer gemeld. Loopt er al een langere pauze, dan blijft die behouden.",
+    "de": "Dieselbe Pause wie die Schaltflächen in den Einstellungen. Ein Problem, das danach noch besteht, wird einmal gemeldet. Läuft schon eine längere Pause, bleibt sie bestehen.",
+    "no": "Den samme pausen som knappene i innstillingene. Et problem som fortsatt finnes etterpå, varsles én gang. Hvis en lengre pause allerede pågår, beholdes den.",
+    "da": "Samme pause som knapperne under Indstillinger. Et problem, der stadig findes bagefter, meldes én gang. Kører der allerede en længere pause, bevares den.",
+    "fr": "La même pause que les boutons des réglages. Un problème encore présent ensuite est annoncé une fois. Si une pause plus longue est déjà en cours, elle est conservée.",
+    "es": "La misma pausa que los botones de los ajustes. Un problema que sigue ahí después se anuncia una vez. Si ya hay una pausa más larga en marcha, se mantiene.",
+    "it": "La stessa pausa dei pulsanti nelle impostazioni. Un problema ancora presente dopo viene annunciato una volta. Se è già in corso una pausa più lunga, viene mantenuta."
+  },
+  "args": [
+    {
+      "name": "hours",
+      "type": "number",
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "placeholder": {
+        "en": "Hours (1–24)",
+        "sv": "Timmar (1–24)",
+        "nl": "Uren (1–24)",
+        "de": "Stunden (1–24)",
+        "no": "Timer (1–24)",
+        "da": "Timer (1–24)",
+        "fr": "Heures (1–24)",
+        "es": "Horas (1–24)",
+        "it": "Ore (1–24)"
+      }
+    }
+  ]
+}

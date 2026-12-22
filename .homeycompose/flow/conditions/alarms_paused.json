@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "The alarms !{{are|are not}} paused",
+    "sv": "Larmen !{{är|är inte}} pausade",
+    "nl": "De alarmen !{{zijn|zijn niet}} gepauzeerd",
+    "de": "Die Alarme !{{sind|sind nicht}} pausiert",
+    "no": "Alarmene !{{er|er ikke}} satt på pause",
+    "da": "Alarmerne !{{er|er ikke}} sat på pause",
+    "fr": "Les alarmes !{{sont|ne sont pas}} suspendues",
+    "es": "Las alarmas !{{están|no están}} en pausa",
+    "it": "Gli allarmi !{{sono|non sono}} in pausa"
+  },
+  "hint": {
+    "en": "True during a pause that you started in the app or with the card \"Pause the alarms\". The quiet hours and the guard after a start do not count.",
+    "sv": "Sant under en paus som du har startat i appen eller med kortet \"Pausa larmen\". Tysta timmar och skyddstiden efter en start räknas inte.",
+    "nl": "Waar tijdens een pauze die je in de app of met de kaart \"Pauzeer de alarmen\" hebt gestart. De stille uren en de beveiligingstijd na een start tellen niet mee.",
+    "de": "Wahr während einer Pause, die du in der App oder mit der Karte „Alarme pausieren“ gestartet hast. Die Ruhezeiten und die Schutzzeit nach einem Start zählen nicht.",
+    "no": "Sann under en pause som du har startet i appen eller med kortet «Sett alarmene på pause». Stille timer og beskyttelsestiden etter en start regnes ikke med.",
+    "da": "Sand under en pause, som du har startet i appen eller med kortet \"Sæt alarmerne på pause\". Stille timer og beskyttelsestiden efter en start tæller ikke med.",
+    "fr": "Vrai pendant une pause démarrée dans l'application ou avec la carte « Suspendre les alarmes ». Les heures calmes et la protection après un démarrage ne comptent pas.",
+    "es": "Verdadero durante una pausa iniciada en la aplicación o con la tarjeta «Pausar las alarmas». Las horas de silencio y la protección tras un arranque no cuentan.",
+    "it": "Vero durante una pausa avviata nell'app o con la card «Metti in pausa gli allarmi». Le ore di silenzio e la protezione dopo un avvio non contano."
+  }
+}

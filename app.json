@@ -1251,6 +1251,31 @@
     "conditions": [
       {
         "title": {
+          "en": "The alarms !{{are|are not}} paused",
+          "sv": "Larmen !{{är|är inte}} pausade",
+          "nl": "De alarmen !{{zijn|zijn niet}} gepauzeerd",
+          "de": "Die Alarme !{{sind|sind nicht}} pausiert",
+          "no": "Alarmene !{{er|er ikke}} satt på pause",
+          "da": "Alarmerne !{{er|er ikke}} sat på pause",
+          "fr": "Les alarmes !{{sont|ne sont pas}} suspendues",
+          "es": "Las alarmas !{{están|no están}} en pausa",
+          "it": "Gli allarmi !{{sono|non sono}} in pausa"
+        },
+        "hint": {
+          "en": "True during a pause that you started in the app or with the card \"Pause the alarms\". The quiet hours and the guard after a start do not count.",
+          "sv": "Sant under en paus som du har startat i appen eller med kortet \"Pausa larmen\". Tysta timmar och skyddstiden efter en start räknas inte.",
+          "nl": "Waar tijdens een pauze die je in de app of met de kaart \"Pauzeer de alarmen\" hebt gestart. De stille uren en de beveiligingstijd na een start tellen niet mee.",
+          "de": "Wahr während einer Pause, die du in der App oder mit der Karte „Alarme pausieren“ gestartet hast. Die Ruhezeiten und die Schutzzeit nach einem Start zählen nicht.",
+          "no": "Sann under en pause som du har startet i appen eller med kortet «Sett alarmene på pause». Stille timer og beskyttelsestiden etter en start regnes ikke med.",
+          "da": "Sand under en pause, som du har startet i appen eller med kortet \"Sæt alarmerne på pause\". Stille timer og beskyttelsestiden efter en start tæller ikke med.",
+          "fr": "Vrai pendant une pause démarrée dans l'application ou avec la carte « Suspendre les alarmes ». Les heures calmes et la protection après un démarrage ne comptent pas.",
+          "es": "Verdadero durante una pausa iniciada en la aplicación o con la tarjeta «Pausar las alarmas». Las horas de silencio y la protección tras un arranque no cuentan.",
+          "it": "Vero durante una pausa avviata nell'app o con la card «Metti in pausa gli allarmi». Le ore di silenzio e la protezione dopo un avvio non contano."
+        },
+        "id": "alarms_paused"
+      },
+      {
+        "title": {
           "en": "Mesh health !{{is|is not}} below ...",
           "sv": "Nätets hälsa !{{är|är inte}} under ...",
           "nl": "Netwerkgezondheid !{{is|is niet}} lager dan ...",
@@ -1431,6 +1456,140 @@
       }
     ],
     "actions": [
+      {
+        "title": {
+          "en": "Mark a change",
+          "sv": "Markera en ändring",
+          "nl": "Markeer een wijziging",
+          "de": "Änderung markieren",
+          "no": "Marker en endring",
+          "da": "Marker en ændring",
+          "fr": "Marquer un changement",
+          "es": "Marcar un cambio",
+          "it": "Segna una modifica"
+        },
+        "titleFormatted": {
+          "en": "Mark a change: [[note]]",
+          "sv": "Markera en ändring: [[note]]",
+          "nl": "Markeer een wijziging: [[note]]",
+          "de": "Änderung markieren: [[note]]",
+          "no": "Marker en endring: [[note]]",
+          "da": "Marker en ændring: [[note]]",
+          "fr": "Marquer un changement : [[note]]",
+          "es": "Marcar un cambio: [[note]]",
+          "it": "Segna una modifica: [[note]]"
+        },
+        "hint": {
+          "en": "Adds a mark under \"Before and after\" in the app, so that you can compare the health before and after. The text can be 200 characters at most.",
+          "sv": "Lägger en markering under \"Före och efter\" i appen, så att du kan jämföra hälsan före och efter. Texten får vara högst 200 tecken.",
+          "nl": "Voegt een markering toe onder \"Voor en na\" in de app, zodat je de gezondheid ervoor en erna kunt vergelijken. De tekst mag maximaal 200 tekens zijn.",
+          "de": "Fügt unter „Vorher und nachher“ in der App eine Markierung hinzu, damit du die Gesundheit davor und danach vergleichen kannst. Der Text darf höchstens 200 Zeichen lang sein.",
+          "no": "Legger til en markering under «Før og etter» i appen, slik at du kan sammenligne helsen før og etter. Teksten kan være høyst 200 tegn.",
+          "da": "Tilføjer en markering under \"Før og efter\" i appen, så du kan sammenligne sundheden før og efter. Teksten må højst være 200 tegn.",
+          "fr": "Ajoute un marqueur sous « Avant et après » dans l'application, pour comparer la santé avant et après. Le texte peut compter 200 caractères au plus.",
+          "es": "Añade una marca en «Antes y después» en la aplicación, para que puedas comparar la salud antes y después. El texto puede tener 200 caracteres como máximo.",
+          "it": "Aggiunge un segno in «Prima e dopo» nell'app, così puoi confrontare la salute prima e dopo. Il testo può avere al massimo 200 caratteri."
+        },
+        "args": [
+          {
+            "name": "note",
+            "type": "text",
+            "placeholder": {
+              "en": "What changed?",
+              "sv": "Vad ändrades?",
+              "nl": "Wat is er gewijzigd?",
+              "de": "Was wurde geändert?",
+              "no": "Hva ble endret?",
+              "da": "Hvad blev ændret?",
+              "fr": "Qu'est-ce qui a changé ?",
+              "es": "¿Qué cambió?",
+              "it": "Cosa è cambiato?"
+            }
+          }
+        ],
+        "id": "mark_change"
+      },
+      {
+        "title": {
+          "en": "Pause the alarms",
+          "sv": "Pausa larmen",
+          "nl": "Pauzeer de alarmen",
+          "de": "Alarme pausieren",
+          "no": "Sett alarmene på pause",
+          "da": "Sæt alarmerne på pause",
+          "fr": "Suspendre les alarmes",
+          "es": "Pausar las alarmas",
+          "it": "Metti in pausa gli allarmi"
+        },
+        "titleFormatted": {
+          "en": "Pause the alarms for [[hours]] hours",
+          "sv": "Pausa larmen i [[hours]] timmar",
+          "nl": "Pauzeer de alarmen voor [[hours]] uur",
+          "de": "Alarme für [[hours]] Stunden pausieren",
+          "no": "Sett alarmene på pause i [[hours]] timer",
+          "da": "Sæt alarmerne på pause i [[hours]] timer",
+          "fr": "Suspendre les alarmes pendant [[hours]] heures",
+          "es": "Pausar las alarmas durante [[hours]] horas",
+          "it": "Metti in pausa gli allarmi per [[hours]] ore"
+        },
+        "hint": {
+          "en": "The same pause as the buttons in the settings. A problem that is still there afterwards is announced once. If a longer pause is already running, it is kept.",
+          "sv": "Samma paus som knapparna under Inställningar. Ett problem som finns kvar efteråt larmas en gång. Om en längre paus redan pågår behålls den.",
+          "nl": "Dezelfde pauze als de knoppen in de instellingen. Een probleem dat daarna nog bestaat, wordt één keer gemeld. Loopt er al een langere pauze, dan blijft die behouden.",
+          "de": "Dieselbe Pause wie die Schaltflächen in den Einstellungen. Ein Problem, das danach noch besteht, wird einmal gemeldet. Läuft schon eine längere Pause, bleibt sie bestehen.",
+          "no": "Den samme pausen som knappene i innstillingene. Et problem som fortsatt finnes etterpå, varsles én gang. Hvis en lengre pause allerede pågår, beholdes den.",
+          "da": "Samme pause som knapperne under Indstillinger. Et problem, der stadig findes bagefter, meldes én gang. Kører der allerede en længere pause, bevares den.",
+          "fr": "La même pause que les boutons des réglages. Un problème encore présent ensuite est annoncé une fois. Si une pause plus longue est déjà en cours, elle est conservée.",
+          "es": "La misma pausa que los botones de los ajustes. Un problema que sigue ahí después se anuncia una vez. Si ya hay una pausa más larga en marcha, se mantiene.",
+          "it": "La stessa pausa dei pulsanti nelle impostazioni. Un problema ancora presente dopo viene annunciato una volta. Se è già in corso una pausa più lunga, viene mantenuta."
+        },
+        "args": [
+          {
+            "name": "hours",
+            "type": "number",
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "placeholder": {
+              "en": "Hours (1–24)",
+              "sv": "Timmar (1–24)",
+              "nl": "Uren (1–24)",
+              "de": "Stunden (1–24)",
+              "no": "Timer (1–24)",
+              "da": "Timer (1–24)",
+              "fr": "Heures (1–24)",
+              "es": "Horas (1–24)",
+              "it": "Ore (1–24)"
+            }
+          }
+        ],
+        "id": "pause_alarms"
+      },
+      {
+        "title": {
+          "en": "Resume the alarms",
+          "sv": "Återuppta larmen",
+          "nl": "Hervat de alarmen",
+          "de": "Alarme fortsetzen",
+          "no": "Gjenoppta alarmene",
+          "da": "Genoptag alarmerne",
+          "fr": "Reprendre les alarmes",
+          "es": "Reanudar las alarmas",
+          "it": "Riprendi gli allarmi"
+        },
+        "hint": {
+          "en": "Ends a pause of the alarms. Does nothing if there is no pause. It also ends a pause that you started in the app.",
+          "sv": "Avslutar en paus av larmen. Gör ingenting om det inte finns någon paus. Den avslutar också en paus som du har startat i appen.",
+          "nl": "Beëindigt een pauze van de alarmen. Doet niets als er geen pauze is. Het beëindigt ook een pauze die je in de app hebt gestart.",
+          "de": "Beendet eine Pause der Alarme. Tut nichts, wenn keine Pause läuft. Sie beendet auch eine Pause, die du in der App gestartet hast.",
+          "no": "Avslutter en pause av alarmene. Gjør ingenting hvis det ikke er noen pause. Den avslutter også en pause som du har startet i appen.",
+          "da": "Afslutter en pause af alarmerne. Gør ingenting, hvis der ikke er nogen pause. Den afslutter også en pause, som du har startet i appen.",
+          "fr": "Met fin à une pause des alarmes. Ne fait rien s'il n'y a pas de pause. Elle met aussi fin à une pause démarrée dans l'application.",
+          "es": "Termina una pausa de las alarmas. No hace nada si no hay pausa. También termina una pausa que iniciaste en la aplicación.",
+          "it": "Termina una pausa degli allarmi. Non fa nulla se non c'è una pausa. Termina anche una pausa avviata nell'app."
+        },
+        "id": "resume_alarms"
+      },
       {
         "title": {
           "en": "Scan the mesh now",
