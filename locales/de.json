@@ -106,7 +106,8 @@
       "weeklyReport": "Wochenbericht in der Zeitleiste (montags)",
       "batteryPercent": "Batterie schwach ab diesem Stand (%)",
       "quietFrom": "Ruhezeit von (Stunde 0–23)",
-      "quietTo": "Ruhezeit bis (Stunde 0–23)"
+      "quietTo": "Ruhezeit bis (Stunde 0–23)",
+      "startupGraceMinutes": "Meldungen nach einem Start zurückhalten (Minuten, 0 = aus)"
     },
     "routesNotCompared": "Z-Wave-Routen wurden nicht in beiden Scans gelesen.",
     "theme": "Design",
@@ -326,6 +327,38 @@
       "banner": "Demo-Modus: Das sind erfundene Daten, nicht dein Zuhause.",
       "off": "Mein Zuhause anzeigen",
       "blocked": "Dieser Browser erlaubt es nicht, die Wahl zu speichern."
+    },
+    "startupGraceHint": "Nachdem Homey oder die App gestartet ist, können viele Knoten eine Weile still wirken. In dieser Zeit scannt die App weiter und die Seite zeigt jedes Problem, aber sie sendet selbst keine Mitteilungen oder Flow-Karten. Die Werte des Geräts Netzwerk-Monitor werden wie gewohnt aktualisiert. Ein Problem, das danach noch besteht, wird einmal gemeldet. Eines, das verschwunden ist, wird nie gemeldet.",
+    "scoreExplain": {
+      "title": "Warum der Zustand __score__ ist",
+      "help": "Der Zustand beginnt bei 100. Jedes Problem zieht Punkte ab. Ignorierte Knoten zählen nicht.",
+      "none": "Nichts zieht Punkte ab.",
+      "row": "__type__: __count__ × __points__ = −__loss__",
+      "capped": "__type__: __count__ × __points__ = __total__, aber höchstens __max__ Punkte werden abgezogen: −__loss__",
+      "noPoints": "__type__: __count__, zieht keine Punkte ab",
+      "floor": "Der Zustand wird nie niedriger als 0.",
+      "noRadio": "Der Zustand wird nicht berechnet, weil kein Funkstandard gelesen werden konnte.",
+      "type": {
+        "overloaded_router": "Überlastete Router",
+        "silent_node": "Stille Knoten",
+        "route_flapping": "Instabile Routen",
+        "tx_failure": "Fehlgeschlagene Sendungen",
+        "low_battery": "Batterie schwach"
+      }
+    },
+    "batteryReplaced": "Batteriewechsel",
+    "replaced": {
+      "whole": "__date__. Die alte Batterie hielt __days__ Tage.",
+      "partial": "__date__. Die App beobachtete die alte Batterie __days__ Tage lang.",
+      "unknown": "__date__.",
+      "help": "Ein Batteriewechsel wird vermerkt, wenn der Stand zwischen zwei Scans um mehr als 30 Punkte steigt. Die Prognose beginnt schon bei einem Anstieg von mehr als 10 neu. Wie lange eine Batterie hielt, wird ab dem vorigen Wechsel gezählt."
+    },
+    "pause": {
+      "hour": "Alarme 1 Stunde pausieren",
+      "day": "Alarme 1 Tag pausieren",
+      "active": "Die Alarme sind bis __time__ pausiert. Die Scans laufen weiter und diese Seite zeigt jedes Problem. Ein Problem, das danach noch besteht, wird einmal gemeldet.",
+      "resume": "Fortsetzen",
+      "hint": "Nutze dies, wenn du Geräte umstellst oder Batterien wechselst. Die Werte des Geräts Netzwerk-Monitor werden trotzdem aktualisiert, daher können Karten, die Homey daraus macht, weiterhin Flows starten."
     }
   },
   "notification": {

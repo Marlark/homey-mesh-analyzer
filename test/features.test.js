@@ -53,6 +53,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     batteryPercent: 20,
     quietFrom: 0,
     quietTo: 0,
+    startupGraceMinutes: 30,
     notify: false,
     weeklyReport: true,
     ignored: [],

@@ -23,6 +23,8 @@ import TimeSlider from './components/TimeSlider.jsx';
 import Tabs, { tabId, panelId } from './components/Tabs.jsx';
 import BatteryList from './components/BatteryList.jsx';
 import Summary from './components/Summary.jsx';
+import ScoreExplain from './components/ScoreExplain.jsx';
+import PauseAlarms from './components/PauseAlarms.jsx';
 import PriorityList from './components/PriorityList.jsx';
 import ZoneList from './components/ZoneList.jsx';
 import RouteList from './components/RouteList.jsx';
@@ -52,6 +54,7 @@ export default function App({ client }) {
   const theme = useTheme();
   const [config, setConfig] = useState(null);
   const [forecast, setForecast] = useState({});
+  const [replaced, setReplaced] = useState({});
   const [filter, setFilter] = useState(NO_FILTER);
   const [focus, setFocus] = useState(null);
   const [busy, setBusy] = useState(true);
@@ -91,6 +94,7 @@ export default function App({ client }) {
   useEffect(() => {
     // Without a forecast the lists still show the levels, so no error is shown.
     api('GET', '/battery-forecast').then(setForecast, () => setForecast({}));
+    api('GET', '/battery-replaced').then(setReplaced, () => setReplaced({}));
   }, [api, newest]);
   useEffect(() => {
     api('GET', '/config').then(setConfig, (err) => setError(err.message || String(err)));
@@ -156,6 +160,7 @@ export default function App({ client }) {
           </button>
         </p>
       )}
+      <PauseAlarms api={api} t={t} />
       {error && <p className="rounded-md bg-red-100 p-2 text-sm">{t('ui.error', { message: error })}</p>}
       {!snapshot && !error && (
         <p className="text-sm text-slate-500">{busy ? t('ui.loading') : t('ui.empty')}</p>
@@ -192,6 +197,7 @@ export default function App({ client }) {
                 snapshot={snapshot}
                 nodeId={selectedId}
                 forecast={shownForecast[selectedId]}
+                replaced={replaced[selectedId]}
                 ignored={config?.ignored.includes(selectedId)}
                 onIgnore={config ? ignore : null}
                 config={config}
@@ -209,11 +215,12 @@ export default function App({ client }) {
         {snapshot && (
           <>
             <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} t={t} />
+            <ScoreExplain snapshot={snapshot} t={t} />
             <PriorityList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthList snapshot={snapshot} t={t} />
             <ZoneList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
-            <BatteryList snapshot={snapshot} forecast={shownForecast} onSelect={pick} t={t} />
+            <BatteryList snapshot={snapshot} forecast={shownForecast} replaced={replaced} onSelect={pick} t={t} />
             <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
             <SinglePathList snapshot={snapshot} onSelect={pick} t={t} />

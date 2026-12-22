@@ -145,6 +145,7 @@ export function createMockApi() {
     batteryPercent: 20,
     quietFrom: 22,
     quietTo: 7,
+    startupGraceMinutes: 30,
     notify: true,
     weeklyReport: true,
     ignored: [],
@@ -159,6 +160,7 @@ export function createMockApi() {
     complete: false,
     problems: { appeared: [], cleared: ['Old socket'] },
   });
+  let pausedUntil = null;
   let marks = [mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000)];
 
   return async (method, path, body) => {
@@ -230,6 +232,13 @@ export function createMockApi() {
         lastError: null,
         log: [{ at, level: 'info', text: 'Mesh Analyzer started' }],
       };
+    }
+    if (route === '/pause') {
+      if (method === 'PUT') pausedUntil = body.minutes ? Date.now() + body.minutes * 60000 : null;
+      return { until: pausedUntil };
+    }
+    if (route === '/battery-replaced') {
+      return { 'zigbee:31': { at: Date.now() - 40 * 86400000, followedDays: 410, whole: true } };
     }
     if (route === '/battery-forecast') return { 'zigbee:31': 24, 'zwave:3': 210 };
     if (route === '/report-anonymous') {

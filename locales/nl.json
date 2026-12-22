@@ -106,7 +106,8 @@
       "weeklyReport": "Weekrapport in de tijdlijn (maandag)",
       "batteryPercent": "Batterij bijna leeg op dit niveau of lager (%)",
       "quietFrom": "Stille uren vanaf (uur 0–23)",
-      "quietTo": "Stille uren tot (uur 0–23)"
+      "quietTo": "Stille uren tot (uur 0–23)",
+      "startupGraceMinutes": "Meldingen vasthouden na een start (minuten, 0 = uit)"
     },
     "routesNotCompared": "Z-Wave-routes zijn niet in beide scans gelezen.",
     "theme": "Thema",
@@ -326,6 +327,38 @@
       "banner": "Demomodus: dit zijn verzonnen gegevens, niet je huis.",
       "off": "Mijn huis tonen",
       "blocked": "Deze browser staat niet toe dat de keuze wordt bewaard."
+    },
+    "startupGraceHint": "Nadat Homey of de app is gestart, kunnen veel nodes een tijdje stil lijken. In die tijd scant de app gewoon door en toont de pagina elk probleem, maar verstuurt zelf geen meldingen of flowkaarten. De waarden van het apparaat Netwerkmonitor worden zoals gewoonlijk bijgewerkt. Een probleem dat daarna nog bestaat, wordt één keer gemeld. Een probleem dat is verdwenen, wordt nooit gemeld.",
+    "scoreExplain": {
+      "title": "Waarom de gezondheid __score__ is",
+      "help": "De gezondheid begint bij 100. Elk probleem trekt punten af. Genegeerde nodes tellen niet mee.",
+      "none": "Niets trekt punten af.",
+      "row": "__type__: __count__ × __points__ = −__loss__",
+      "capped": "__type__: __count__ × __points__ = __total__, maar hooguit __max__ punten worden afgetrokken: −__loss__",
+      "noPoints": "__type__: __count__, trekt geen punten af",
+      "floor": "De gezondheid wordt nooit lager dan 0.",
+      "noRadio": "De gezondheid wordt niet berekend, omdat er geen radio kon worden gelezen.",
+      "type": {
+        "overloaded_router": "Overbelaste routers",
+        "silent_node": "Stille nodes",
+        "route_flapping": "Onstabiele routes",
+        "tx_failure": "Mislukte verzendingen",
+        "low_battery": "Batterij bijna leeg"
+      }
+    },
+    "batteryReplaced": "Batterij vervangen",
+    "replaced": {
+      "whole": "__date__. De oude batterij hield __days__ dagen mee.",
+      "partial": "__date__. De app volgde de oude batterij __days__ dagen.",
+      "unknown": "__date__.",
+      "help": "Een batterijwissel wordt genoteerd als het niveau tussen twee scans met meer dan 30 punten stijgt. De prognose begint al opnieuw bij een stijging van meer dan 10. Hoe lang een batterij meeging wordt geteld vanaf de vorige wissel."
+    },
+    "pause": {
+      "hour": "Meldingen 1 uur pauzeren",
+      "day": "Meldingen 1 dag pauzeren",
+      "active": "De meldingen zijn gepauzeerd tot __time__. De scans gaan door en deze pagina toont elk probleem. Een probleem dat daarna nog bestaat, wordt één keer gemeld.",
+      "resume": "Hervatten",
+      "hint": "Gebruik dit als je apparaten verplaatst of batterijen vervangt. De waarden van het apparaat Netwerkmonitor worden wel bijgewerkt, dus kaarten die Homey daarvan maakt kunnen nog flows starten."
     }
   },
   "notification": {

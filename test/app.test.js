@@ -91,6 +91,7 @@ test('a new installation without history scans, publishes and announces', async 
   app.errors = [];
   app.homey = fakeHomey(sent);
   await app.onInit();
+  app.config.set({ startupGraceMinutes: 0 }); // this test is not about the guard
   app.storage.dir = dir; // the same object that the scan service uses
   app.latest = null; // as with an empty /userdata
 
@@ -121,6 +122,7 @@ test('a lost radio is warned about once, through the whole app', async (t) => {
   const { getState } = api.zigbee;
   t.after(() => { api.zigbee.getState = getState; });
   const start = Date.now();
+  app.uptimeMs = () => Date.now() - start; // the test moves the clock, so it moves the uptime too
   const scanAt = async (minutes) => {
     t.mock.method(Date, 'now', () => start + minutes * 60 * 1000);
     await app.scanNow();
@@ -144,6 +146,7 @@ test('quiet hours hold the notification, but not the flow cards', async (t) => {
   app.errors = [];
   app.homey = fakeHomey(sent);
   await app.onInit();
+  app.config.set({ startupGraceMinutes: 0 }); // this test is not about the guard
   app.storage.dir = dir;
   app.latest = null;
   // 23:00 in Stockholm (winter time).
@@ -225,6 +228,7 @@ test('the new flow cards are wired to scans, and the report gets a trend', async
   app.homey.__ = (key) => key;
   app.homey.notifications.createNotification = async ({ excerpt }) => excerpts.push(excerpt);
   await app.onInit();
+  app.config.set({ startupGraceMinutes: 0 }); // this test is not about the guard
   app.storage.dir = dir;
   app.latest = null;
 
@@ -255,4 +259,185 @@ test('the new flow cards are wired to scans, and the report gets a trend', async
   await app.sendReport();
   assert.match(excerpts.at(-1), /notification\.trend_/);
   assert.deepStrictEqual(app.errors, []);
+});
+
+test('after a start nothing is announced until the guard time has passed, and then once', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const sent = [];
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey(sent);
+  await app.onInit(); // the guard is 30 minutes by default
+  app.storage.dir = dir;
+  app.latest = null;
+  const start = Date.now();
+  app.uptimeMs = () => Date.now() - start; // the test moves the clock, so it moves the uptime too
+  const scanAt = async (minutes) => {
+    t.mock.method(Date, 'now', () => start + minutes * 60 * 1000);
+    await app.scanNow();
+  };
+
+  await scanAt(0);
+  await scanAt(15); // the problem is older than the 10 minute wait, but the guard is on
+  assert.deepStrictEqual(sent, []);
+  assert.ok(app.latest.anomalies.length > 0, 'the page still shows the problem');
+  await scanAt(30);
+  assert.deepStrictEqual(sent, ['anomaly_detected', 'anomaly_of_type', 'notification']);
+  await scanAt(45);
+  assert.strictEqual(sent.length, 3);
+  assert.deepStrictEqual(app.errors, []);
+});
+
+test('a guard of 0 minutes announces as before', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const sent = [];
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey(sent);
+  await app.onInit();
+  app.config.set({ startupGraceMinutes: 0 });
+  app.storage.dir = dir;
+  app.latest = null;
+  const start = Date.now();
+  await app.scanNow();
+  t.mock.method(Date, 'now', () => start + 15 * 60 * 1000);
+  await app.scanNow();
+  assert.deepStrictEqual(sent, ['anomaly_detected', 'anomaly_of_type', 'notification']);
+});
+
+test('a jump of the wall clock after a start does not end the guard', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const sent = [];
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey(sent);
+  await app.onInit(); // the guard is 30 minutes by default
+  app.storage.dir = dir;
+  app.latest = null;
+  const start = Date.now();
+
+  await app.scanNow();
+  // Homey sets its clock one hour forward, as after a start with a clock that was wrong.
+  // The app has run for a moment only, so the guard is still on.
+  t.mock.method(Date, 'now', () => start + 60 * 60 * 1000);
+  await app.scanNow();
+  assert.deepStrictEqual(sent, []);
+  // The guard ends when the app has run for 30 minutes, whatever the wall clock says.
+  app.uptimeMs = () => 31 * 60 * 1000;
+  t.mock.method(Date, 'now', () => start + 75 * 60 * 1000);
+  await app.scanNow();
+  assert.deepStrictEqual(sent, ['anomaly_detected', 'anomaly_of_type', 'notification']);
+});
+
+async function startApp(t, sent = []) {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey(sent);
+  await app.onInit();
+  app.config.set({ startupGraceMinutes: 0 }); // these tests are not about the guard
+  app.storage.dir = dir;
+  app.latest = null;
+  return app;
+}
+
+test('a problem that starts in a pause is announced once after it, if it is still there', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  const start = Date.now();
+  const scanAt = async (minutes) => {
+    t.mock.method(Date, 'now', () => start + minutes * 60 * 1000);
+    await app.scanNow();
+  };
+  await scanAt(0);
+  assert.deepStrictEqual(app.setPause(60), { until: start + 60 * 60 * 1000 });
+  await scanAt(15);
+  await scanAt(30);
+  assert.deepStrictEqual(sent, []);
+  assert.ok(app.latest.anomalies.length > 0, 'the page still shows the problem');
+  await scanAt(60); // the pause ends at exactly 60 minutes
+  assert.deepStrictEqual(sent, ['anomaly_detected', 'anomaly_of_type', 'notification']);
+  await scanAt(75);
+  assert.strictEqual(sent.length, 3);
+  assert.deepStrictEqual(app.errors, []);
+});
+
+test('ending the pause lets the next scan announce, and the pause is read back after a restart', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  const start = Date.now();
+  await app.scanNow();
+  app.setPause(1440);
+  const restarted = new MeshAnalyzerApp();
+  restarted.errors = [];
+  restarted.homey = app.homey; // the settings are kept by Homey
+  await restarted.onInit();
+  assert.strictEqual(restarted.paused(), true);
+  assert.strictEqual(restarted.notBefore(), Infinity);
+
+  t.mock.method(Date, 'now', () => start + 15 * 60 * 1000);
+  await app.scanNow();
+  assert.deepStrictEqual(sent, []);
+  assert.deepStrictEqual(app.setPause(0), { until: null });
+  assert.strictEqual(app.paused(), false);
+  t.mock.method(Date, 'now', () => start + 30 * 60 * 1000);
+  await app.scanNow();
+  assert.deepStrictEqual(sent, ['anomaly_detected', 'anomaly_of_type', 'notification']);
+});
+
+test('only 0, 60 and 1440 minutes are accepted for a pause', async (t) => {
+  const app = await startApp(t);
+  for (const minutes of [-1, 5, 61, NaN, undefined, 1e9]) assert.throws(() => app.setPause(minutes));
+  assert.strictEqual(app.paused(), false);
+});
+
+test('a notice held in quiet hours is not sent in a pause, and is sent when the pause is over', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  await app.scanNow();
+  const [problem] = app.latest.anomalies;
+  const known = { [`${problem.type}|${problem.nodeId}`]: problem };
+  app.hold({ problems: [{ type: problem.type, nodeId: problem.nodeId, nodeName: 'Node' }], radios: [] });
+  app.setPause(60);
+  await app.notifyHeld({ appeared: [], known });
+  assert.deepStrictEqual(sent, []);
+  assert.strictEqual(app.held().problems.length, 1, 'it still waits');
+  app.setPause(0);
+  await app.notifyHeld({ appeared: [], known });
+  assert.deepStrictEqual(sent, ['notification']);
+});
+
+test('a node that answers again is still announced in a pause', async (t) => {
+  const { updateKnown, knownFrom } = require('../lib/changes');
+  const silent = { type: 'silent_node', nodeId: 'zigbee:a', nodeName: 'A' };
+  const node = {
+    id: 'zigbee:a', name: 'A', protocol: 'zigbee', lastSeen: 2000,
+  };
+  const before = knownFrom([silent], [{ ...node, lastSeen: 1000 }]);
+  const result = updateKnown(before, {
+    timestamp: 3000, nodes: [node], anomalies: [], radios: { zigbee: true, zwave: true },
+  }, { confirmMs: 0, notBefore: Infinity });
+  assert.deepStrictEqual(result.recovered.map((n) => n.id), ['zigbee:a']);
+});
+
+test('a weekly report that is due in a pause is sent after it', async (t) => {
+  const app = await startApp(t);
+  app.config.set({ quietFrom: 0, quietTo: 0 });
+  app.homey.settings.set('reportWeek', '2026-W02');
+  let reports = 0;
+  app.sendReport = async () => { reports += 1; };
+
+  t.mock.method(Date, 'now', () => Date.parse('2026-01-12T08:00:00Z')); // Monday of week 03
+  app.setPause(60);
+  await app.reportIfDue();
+  assert.strictEqual(reports, 0);
+  assert.strictEqual(app.homey.settings.get('reportWeek'), '2026-W02', 'the week is not marked, so it stays due');
+  app.setPause(0);
+  await app.reportIfDue();
+  assert.strictEqual(reports, 1);
+  assert.strictEqual(app.homey.settings.get('reportWeek'), '2026-W03');
 });

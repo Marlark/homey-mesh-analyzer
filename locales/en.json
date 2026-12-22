@@ -106,7 +106,8 @@
       "weeklyReport": "Weekly report in the timeline (Mondays)",
       "batteryPercent": "Low battery at this level or lower (%)",
       "quietFrom": "Quiet hours from (hour 0–23)",
-      "quietTo": "Quiet hours to (hour 0–23)"
+      "quietTo": "Quiet hours to (hour 0–23)",
+      "startupGraceMinutes": "Hold alerts after a start (minutes, 0 = off)"
     },
     "routesNotCompared": "Z-Wave routes were not read in both scans.",
     "theme": "Theme",
@@ -326,6 +327,38 @@
       "banner": "Demo mode: this is invented data, not your home.",
       "off": "Show my home",
       "blocked": "This browser does not allow the choice to be saved."
+    },
+    "startupGraceHint": "After Homey or the app starts, many nodes can look silent for a while. During this time the app still scans and shows every problem on this page, but it sends none of its own notifications or flow cards. The values of the Mesh monitor device update as usual. A problem that is still there afterwards is announced once. One that has gone is never announced.",
+    "scoreExplain": {
+      "title": "Why the health is __score__",
+      "help": "The health starts at 100. Each problem takes points off. Ignored nodes are not counted.",
+      "none": "Nothing takes points off.",
+      "row": "__type__: __count__ × __points__ = −__loss__",
+      "capped": "__type__: __count__ × __points__ = __total__, but at most __max__ points are taken: −__loss__",
+      "noPoints": "__type__: __count__, takes no points",
+      "floor": "The health is never lower than 0.",
+      "noRadio": "The health is not counted, because no radio could be read.",
+      "type": {
+        "overloaded_router": "Overloaded routers",
+        "silent_node": "Silent nodes",
+        "route_flapping": "Unstable routes",
+        "tx_failure": "Failed sends",
+        "low_battery": "Low battery"
+      }
+    },
+    "batteryReplaced": "Battery changed",
+    "replaced": {
+      "whole": "__date__. The old battery lasted __days__ days.",
+      "partial": "__date__. The app followed the old battery for __days__ days.",
+      "unknown": "__date__.",
+      "help": "A battery change is noted when the level rises by more than 30 points between two scans. The forecast starts again at a rise of more than 10. How long a battery lasted is counted from the earlier change."
+    },
+    "pause": {
+      "hour": "Pause alarms for 1 hour",
+      "day": "Pause alarms for 1 day",
+      "active": "The alarms are paused until __time__. Scans go on and this page shows every problem. A problem that is still there afterwards is announced once.",
+      "resume": "Resume",
+      "hint": "Use this when you move devices or change batteries. The values of the Mesh monitor device still update, so cards that Homey makes from them can still start flows."
     }
   },
   "notification": {

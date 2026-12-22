@@ -33,6 +33,11 @@ const RADIO_NAMES = { zigbee: 'Zigbee', zwave: 'Z-Wave', matter: 'Matter' };
 class MeshAnalyzerApp extends Homey.App {
 
   async onInit() {
+    // How long the app has run. It does not use the wall clock, which can be wrong
+    // or jump just after a restart of Homey. The app starts again when Homey
+    // restarts or the app is updated.
+    const startedAt = performance.now();
+    this.uptimeMs = () => performance.now() - startedAt;
     this.diag = new Diagnostics({
       settings: this.homey.settings,
       getSecret: () => this.routes?.token(),
@@ -121,6 +126,46 @@ class MeshAnalyzerApp extends Homey.App {
     await this.scanNow();
   }
 
+  /**
+   * The earliest time at which a new problem, node change, lost radio or health
+   * drop is announced: never while the guard after the start lasts or the user
+   * has paused the alarms, then any time. After a start many nodes can look silent for a while. The scans go on
+   * and the page shows everything, but a problem that is gone before the guard
+   * ends is never announced, and one that is still there is announced once.
+   * The device values are not held, so they do not go stale.
+   *
+   * @returns {number} Infinity during the guard or a pause, otherwise 0
+   */
+  notBefore() {
+    if (this.paused()) return Infinity;
+    const guardMs = this.config.get().startupGraceMinutes * 60 * 1000;
+    return this.uptimeMs && this.uptimeMs() < guardMs ? Infinity : 0;
+  }
+
+  /** Has the user paused the alarms, and has the pause not ended yet? */
+  paused() {
+    return Date.now() < (Number(this.homey.settings.get('pausedUntil')) || 0);
+  }
+
+  /** @returns {{until: number|null}} When the pause ends, or null when there is none */
+  pauseStatus() {
+    return { until: this.paused() ? Number(this.homey.settings.get('pausedUntil')) : null };
+  }
+
+  /**
+   * Pauses the alarms for a time, or ends the pause. The pause is kept over a
+   * restart. Problems that start in the pause wait, and one that is still there
+   * afterwards is announced once. Flow cards for a node that answers again are
+   * not paused, since a flow can wait for them.
+   *
+   * @param {number} minutes 60 or 1440 to pause, 0 to end the pause
+   */
+  setPause(minutes) {
+    if (![0, 60, 1440].includes(minutes)) throw new Error('The pause must be 0, 60 or 1440 minutes.');
+    this.homey.settings.set('pausedUntil', minutes ? Date.now() + minutes * 60 * 1000 : 0);
+    return this.pauseStatus();
+  }
+
   /** @returns {Promise<import('./lib/types').MeshSnapshot>} */
   async scanNow() {
     const startedAt = Date.now();
@@ -138,7 +183,7 @@ class MeshAnalyzerApp extends Homey.App {
       this.published = snapshot;
       const previous = this.homey.settings.get('knownAnomalies')
         || knownFrom(this.latest?.anomalies, this.latest?.nodes);
-      const changes = updateKnown(previous, snapshot, { confirmMs: CONFIRM_MS });
+      const changes = updateKnown(previous, snapshot, { confirmMs: CONFIRM_MS, notBefore: this.notBefore() });
       this.homey.settings.set('knownAnomalies', changes.known);
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
@@ -197,7 +242,7 @@ class MeshAnalyzerApp extends Homey.App {
     const due = isReportDue(now, last, timeZone);
     if (last && !due) return;
     // Wait for the quiet hours to end. The week is not marked, so it stays due.
-    if (due && this.quiet()) return;
+    if (due && (this.quiet() || this.paused())) return;
     const { week } = localTime(now, timeZone);
     this.homey.settings.set('reportWeek', week);
     try {
@@ -284,6 +329,7 @@ class MeshAnalyzerApp extends Homey.App {
   async announceHealth() {
     const state = watchHealth(
       this.homey.settings.get('healthState'), this.latest.metrics.score, this.latest.timestamp, CONFIRM_MS,
+      this.notBefore(),
     );
     const { points, settled, before } = state;
     this.homey.settings.set('healthState', { points, settled });
@@ -294,7 +340,7 @@ class MeshAnalyzerApp extends Homey.App {
   /** Flow cards for nodes that have joined or left the mesh. */
   async announceNodes() {
     const { state, added, gone } = watchNodes(
-      this.homey.settings.get('nodeState'), this.latest, { confirmMs: CONFIRM_MS },
+      this.homey.settings.get('nodeState'), this.latest, { confirmMs: CONFIRM_MS, notBefore: this.notBefore() },
     );
     this.homey.settings.set('nodeState', state);
     const ignored = new Set(this.config.get().ignored);
@@ -313,6 +359,7 @@ class MeshAnalyzerApp extends Homey.App {
   async announceRadios() {
     const { state, lost } = watchRadios(
       this.homey.settings.get('radioState'), this.latest.radios, this.latest.timestamp, CONFIRM_MS,
+      this.notBefore(),
     );
     this.homey.settings.set('radioState', state);
     for (const radio of lost) {
@@ -356,7 +403,7 @@ class MeshAnalyzerApp extends Homey.App {
       this.hold({ problems: [], radios: [] });
       return;
     }
-    if (this.quiet()) {
+    if (this.quiet() || this.paused()) {
       this.hold({ problems, radios });
       return;
     }

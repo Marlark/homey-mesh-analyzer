@@ -83,6 +83,21 @@ module.exports = {
     return homey.app.storage.batteryForecasts();
   },
 
+  /** GET /pause: {until} is when the pause of the alarms ends, or null. */
+  async getPause({ homey }) {
+    return homey.app.pauseStatus();
+  },
+
+  /** PUT /pause {minutes}: 60 or 1440 pauses the alarms, 0 ends the pause. */
+  async setPause({ homey, body }) {
+    return homey.app.setPause(Number(body && body.minutes));
+  },
+
+  /** GET /battery-replaced: the latest battery change per node. */
+  async getBatteryReplaced({ homey }) {
+    return homey.app.storage.batteryChanges();
+  },
+
   /** GET /routes-token: whether a key is saved. Never returns the key. */
   async getRoutesToken({ homey }) {
     return homey.app.routes.status();

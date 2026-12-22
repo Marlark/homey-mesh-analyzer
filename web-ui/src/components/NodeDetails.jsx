@@ -1,6 +1,7 @@
 import { adviceKey } from '../../../lib/advice.mjs';
 import batteryText from '../battery.js';
 import forecastText from '../forecast.js';
+import replacedText from '../replaced.js';
 import describe from '../describe.js';
 import NodeHistory from './NodeHistory.jsx';
 import NodeSilent from './NodeSilent.jsx';
@@ -10,7 +11,7 @@ import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, forecast, ignored, onIgnore, config, onSilent, busy, onClose, t,
+  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, config, onSilent, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
 
@@ -55,6 +56,7 @@ export default function NodeDetails({
       ['power', node.sleepy ? t('ui.sleepy') : t('ui.awake')],
       ['battery', batteryText(node, t) ?? '–'],
       ...(node.battery && forecast !== undefined ? [['batteryLeft', forecastText(forecast, t)]] : []),
+      ...(node.battery && replaced ? [['batteryReplaced', replacedText(replaced, t)]] : []),
       ['reachable', node.unreachable ? t('ui.noAnswer') : t('ui.ok')],
     ];
   };

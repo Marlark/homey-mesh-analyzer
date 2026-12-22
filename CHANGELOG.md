@@ -8,6 +8,10 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 - Appen finns nu även på nederländska, tyska, norska och danska: inställningssidan, notiser, flödeskort, widgeten och namnet på enheten (nr 1). Översättningarna är inte genomlästa av någon med språket som modersmål ännu, så säg gärna till om något låter fel.
 - Demo-läge under Inställningar: sidan visar påhittad data i stället för ditt hem, så att du kan ta skärmdumpar eller visa appen utan dina namn. Inget läses från eller ändras i din Homey. Widgeten på dashboarden påverkas inte (nr 2).
+- Skyddstid efter en start: efter att Homey eller appen har startat skickar appen inga egna notiser eller flödeskort på 30 minuter. Tiden går att ändra eller stänga av under Inställningar. Skanningarna går som vanligt, sidan visar problemen direkt och värdena på enheten Nätövervakare uppdateras som vanligt. Ett problem som finns kvar efteråt larmas en gång, och ett som har försvunnit larmas aldrig (nr 5).
+- Förklaring av hälsopoängen: under fliken Hälsa visar en ruta varje avdrag, till exempel "Tysta noder: 2 × 5 = −10", och säger till när taket på 15 poäng för misslyckade sändningar har slagit till (nr 10).
+- Batteribyte upptäcks av sig själv: stiger nivån mer än 30 procentenheter sparar appen datumet. Det visas under Batterier och i noddetaljerna, tillsammans med hur länge det förra batteriet höll (nr 17).
+- Pausa larm tillfälligt: två knappar på inställningssidan tystar notiser och flödeskort i 1 timme eller 1 dygn, till exempel när du flyttar enheter eller byter batterier. Ett problem som finns kvar efteråt larmas en gång. Kortet "En nod svarar igen" skickas ändå (nr 6).
 
 ### Ändrat
 

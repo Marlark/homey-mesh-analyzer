@@ -106,7 +106,8 @@
       "weeklyReport": "Veckorapport i tidslinjen (måndagar)",
       "batteryPercent": "Lågt batteri vid denna nivå eller lägre (%)",
       "quietFrom": "Tysta timmar från (klockslag 0–23)",
-      "quietTo": "Tysta timmar till (klockslag 0–23)"
+      "quietTo": "Tysta timmar till (klockslag 0–23)",
+      "startupGraceMinutes": "Vänta med larm efter en start (minuter, 0 = av)"
     },
     "routesNotCompared": "Z-Wave-rutterna lästes inte i båda skanningarna.",
     "theme": "Tema",
@@ -326,6 +327,38 @@
       "banner": "Demo-läge: det här är påhittad data, inte ditt hem.",
       "off": "Visa mitt hem",
       "blocked": "Den här webbläsaren tillåter inte att valet sparas."
+    },
+    "startupGraceHint": "Efter att Homey eller appen har startat kan många noder se tysta ut en stund. Under tiden skannar appen som vanligt och sidan visar alla problem, men appen skickar inga egna notiser eller flödeskort. Värdena på enheten Nätövervakare uppdateras som vanligt. Ett problem som finns kvar efteråt larmas en gång. Ett som har försvunnit larmas aldrig.",
+    "scoreExplain": {
+      "title": "Därför är hälsan __score__",
+      "help": "Hälsan börjar på 100. Varje problem drar av poäng. Ignorerade noder räknas inte.",
+      "none": "Inget drar av poäng.",
+      "row": "__type__: __count__ × __points__ = −__loss__",
+      "capped": "__type__: __count__ × __points__ = __total__, men högst __max__ poäng dras av: −__loss__",
+      "noPoints": "__type__: __count__, drar inga poäng",
+      "floor": "Hälsan blir aldrig lägre än 0.",
+      "noRadio": "Hälsan räknas inte, eftersom ingen radio kunde läsas.",
+      "type": {
+        "overloaded_router": "Överbelastade routrar",
+        "silent_node": "Tysta noder",
+        "route_flapping": "Instabila rutter",
+        "tx_failure": "Misslyckade sändningar",
+        "low_battery": "Lågt batteri"
+      }
+    },
+    "batteryReplaced": "Batteribyte",
+    "replaced": {
+      "whole": "__date__. Det förra batteriet höll i __days__ dagar.",
+      "partial": "__date__. Appen följde det förra batteriet i __days__ dagar.",
+      "unknown": "__date__.",
+      "help": "Ett batteribyte noteras när nivån stiger mer än 30 procentenheter mellan två skanningar. Prognosen börjar om redan vid en stigning på mer än 10. Hur länge ett batteri höll räknas från det förra bytet."
+    },
+    "pause": {
+      "hour": "Pausa larm i 1 timme",
+      "day": "Pausa larm i 1 dygn",
+      "active": "Larmen är pausade till __time__. Skanningarna går vidare och sidan visar alla problem. Ett problem som finns kvar efteråt larmas en gång.",
+      "resume": "Återuppta",
+      "hint": "Använd detta när du flyttar enheter eller byter batterier. Värdena på enheten Nätövervakare uppdateras ändå, så kort som Homey gör av dem kan fortfarande starta flöden."
     }
   },
   "notification": {

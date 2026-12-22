@@ -106,7 +106,8 @@
       "weeklyReport": "Ugerapport i tidslinjen (mandage)",
       "batteryPercent": "Lavt batteri ved dette niveau eller lavere (%)",
       "quietFrom": "Stille timer fra (time 0–23)",
-      "quietTo": "Stille timer til (time 0–23)"
+      "quietTo": "Stille timer til (time 0–23)",
+      "startupGraceMinutes": "Vent med advarsler efter en start (minutter, 0 = fra)"
     },
     "routesNotCompared": "Z-Wave-ruterne blev ikke læst i begge scanninger.",
     "theme": "Tema",
@@ -326,6 +327,38 @@
       "banner": "Demotilstand: det her er opdigtede data, ikke dit hjem.",
       "off": "Vis mit hjem",
       "blocked": "Denne browser tillader ikke, at valget gemmes."
+    },
+    "startupGraceHint": "Efter at Homey eller appen er startet, kan mange noder se stille ud et stykke tid. I mellemtiden scanner appen som sædvanlig, og siden viser alle problemer, men sender ingen egne beskeder eller flowkort. Værdierne på enheden Netværksmonitor opdateres som sædvanlig. Et problem, der stadig findes bagefter, meldes én gang. Et, der er forsvundet, meldes aldrig.",
+    "scoreExplain": {
+      "title": "Hvorfor sundheden er __score__",
+      "help": "Sundheden starter på 100. Hvert problem trækker point. Ignorerede noder tælles ikke med.",
+      "none": "Intet trækker point.",
+      "row": "__type__: __count__ × __points__ = −__loss__",
+      "capped": "__type__: __count__ × __points__ = __total__, men højst __max__ point trækkes: −__loss__",
+      "noPoints": "__type__: __count__, trækker ingen point",
+      "floor": "Sundheden bliver aldrig lavere end 0.",
+      "noRadio": "Sundheden beregnes ikke, fordi ingen radio kunne læses.",
+      "type": {
+        "overloaded_router": "Overbelastede routere",
+        "silent_node": "Stille noder",
+        "route_flapping": "Ustabile ruter",
+        "tx_failure": "Mislykkede afsendelser",
+        "low_battery": "Lavt batteri"
+      }
+    },
+    "batteryReplaced": "Batteriskift",
+    "replaced": {
+      "whole": "__date__. Det forrige batteri holdt i __days__ dage.",
+      "partial": "__date__. Appen fulgte det forrige batteri i __days__ dage.",
+      "unknown": "__date__.",
+      "help": "Et batteriskift noteres, når niveauet stiger mere end 30 point mellem to scanninger. Prognosen starter igen allerede ved en stigning på mere end 10. Hvor længe et batteri holdt, regnes fra det forrige skift."
+    },
+    "pause": {
+      "hour": "Sæt advarsler på pause i 1 time",
+      "day": "Sæt advarsler på pause i 1 døgn",
+      "active": "Advarslerne er sat på pause indtil __time__. Scanningerne fortsætter, og siden viser alle problemer. Et problem, der stadig findes bagefter, meldes én gang.",
+      "resume": "Genoptag",
+      "hint": "Brug dette, når du flytter enheder eller skifter batterier. Værdierne på enheden Netværksmonitor opdateres stadig, så kort, som Homey laver af dem, kan stadig starte flows."
     }
   },
   "notification": {

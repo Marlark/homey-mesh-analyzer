@@ -36,25 +36,29 @@ export default function SettingsForm({
     setEdits({});
   };
 
+  const numberField = ([key, min, max]) => (
+    <label key={key} className="flex items-center justify-between gap-3">
+      <span>{t(`ui.config.${key}`)}</span>
+      <input
+        type="number"
+        required
+        min={min}
+        max={max}
+        value={value(key)}
+        onChange={(e) => setEdits({ ...edits, [key]: e.target.value })}
+        className="w-20 rounded-md border border-slate-300 px-2 py-1"
+      />
+    </label>
+  );
+
   return (
     <details className="rounded-lg border border-slate-200 p-3 text-sm">
       <summary className="cursor-pointer font-semibold">{t('ui.settings')}</summary>
       <form onSubmit={submit} className="mt-2 space-y-2">
-        {FIELDS.map(([key, min, max]) => (
-          <label key={key} className="flex items-center justify-between gap-3">
-            <span>{t(`ui.config.${key}`)}</span>
-            <input
-              type="number"
-              required
-              min={min}
-              max={max}
-              value={value(key)}
-              onChange={(e) => setEdits({ ...edits, [key]: e.target.value })}
-              className="w-20 rounded-md border border-slate-300 px-2 py-1"
-            />
-          </label>
-        ))}
+        {FIELDS.map(numberField)}
         <p className="text-slate-500">{t('ui.quietHint')}</p>
+        {numberField(['startupGraceMinutes', 0, 120])}
+        <p className="text-slate-500">{t('ui.startupGraceHint')}</p>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={value('notify')} onChange={(e) => setEdits({ ...edits, notify: e.target.checked })} />
           {t('ui.config.notify')}

@@ -113,6 +113,18 @@
       "method": "GET",
       "path": "/battery-forecast"
     },
+    "getPause": {
+      "method": "GET",
+      "path": "/pause"
+    },
+    "setPause": {
+      "method": "PUT",
+      "path": "/pause"
+    },
+    "getBatteryReplaced": {
+      "method": "GET",
+      "path": "/battery-replaced"
+    },
     "setSilentHours": {
       "method": "PUT",
       "path": "/silent-hours"
