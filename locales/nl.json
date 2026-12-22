@@ -57,7 +57,7 @@
     "noSends": "niets verzonden sinds __since__",
     "neighbors": "Nodes binnen bereik",
     "routesTitle": "Z-Wave-routes",
-    "routesHelp": "De app heeft een API-sleutel met volledige systeemtoegang nodig om de routes te lezen. Maak die aan in de Homey-webapp (Instellingen, API-sleutels). Zo'n sleutel kan veel op je Homey wijzigen. De app gebruikt hem alleen om de routes te lezen, om één Z-Wave-node te pingen wanneer je op de knop drukt en om de Z-Wave-nodes te pingen die je kiest te volgen, één keer per uur. Om hem in te trekken, verwijder je hem in de webapp.",
+    "routesHelp": "De app heeft een API-sleutel met volledige systeemtoegang nodig om de routes te lezen. Maak die aan in de Homey-webapp (Instellingen, API-sleutels). Zo'n sleutel kan veel op je Homey wijzigen. De app gebruikt hem alleen om de routes te lezen, om één Z-Wave-node te pingen wanneer je op de knop drukt, om de Z-Wave-nodes te pingen die je kiest te volgen, één keer per uur, en om Homey de routes van één node te laten opbouwen wanneer je op de knop drukt en bevestigt. Om hem in te trekken, verwijder je hem in de webapp.",
     "keyLabel": "API-sleutel",
     "save": "Opslaan",
     "remove": "Uit de app verwijderen",
@@ -530,6 +530,19 @@
         "sleepy": "Overgeslagen: een node die slaapt kan niet worden gepingd.",
         "other": "Overgeslagen: deze node kan niet worden gepingd."
       }
+    },
+    "heal": {
+      "show": "Routes van deze node opnieuw opbouwen",
+      "note": "Vraagt Homey nieuwe routes voor deze node te zoeken. Dit kan enkele minuten duren. Andere radiocommando's van deze app wachten zolang.",
+      "confirm": "Homey stuurt radiocommando's naar deze node en zijn buren. De node kan enkele minuten traag of stil zijn. Doe dit niet terwijl de node in gebruik is. Doorgaan?",
+      "yes": "Nu opbouwen",
+      "cancel": "Annuleren",
+      "running": "Routes worden opnieuw opgebouwd… Dit kan enkele minuten duren. Je kunt deze pagina verlaten.",
+      "elsewhere": "Er loopt een andere herbouw voor een andere node. Wacht tot die klaar is.",
+      "done": "Homey heeft de routes van deze node opnieuw opgebouwd. De grafiek wordt bijgewerkt na de volgende scan.",
+      "timeout": "Homey was niet klaar binnen 5 minuten. Controleer de node en probeer het later opnieuw.",
+      "error": "Het opnieuw opbouwen is mislukt.",
+      "wait": "Er loopt een ander radiocommando. Wacht even en probeer het opnieuw."
     }
   },
   "notification": {

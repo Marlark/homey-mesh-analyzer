@@ -57,7 +57,7 @@
     "noSends": "intet sendt siden __since__",
     "neighbors": "Noder inden for rækkevidde",
     "routesTitle": "Z-Wave-ruter",
-    "routesHelp": "Appen skal bruge en API-nøgle med fuld systemadgang for at læse ruterne. Opret den i Homey-webappen (Indstillinger, API-nøgler). En sådan nøgle kan ændre meget på din Homey. Appen bruger den kun til at læse ruterne, til at pinge én Z-Wave-node, når du trykker på knappen, og til at pinge de Z-Wave-noder, du vælger at følge, én gang i timen. For at tilbagekalde den skal du slette den i webappen.",
+    "routesHelp": "Appen skal bruge en API-nøgle med fuld systemadgang for at læse ruterne. Opret den i Homey-webappen (Indstillinger, API-nøgler). En sådan nøgle kan ændre meget på din Homey. Appen bruger den kun til at læse ruterne, til at pinge én Z-Wave-node, når du trykker på knappen, til at pinge de Z-Wave-noder, du vælger at følge, én gang i timen, og til at bede Homey genopbygge ruterne for én node, når du trykker på knappen og bekræfter. For at tilbagekalde den skal du slette den i webappen.",
     "keyLabel": "API-nøgle",
     "save": "Gem",
     "remove": "Fjern fra appen",
@@ -530,6 +530,19 @@
         "sleepy": "Springes over: en node, der sover, kan ikke pinges.",
         "other": "Springes over: denne node kan ikke pinges."
       }
+    },
+    "heal": {
+      "show": "Genopbyg ruterne for noden",
+      "note": "Beder Homey finde nye ruter til noden. Det kan tage flere minutter. Appens andre radiokommandoer venter imens.",
+      "confirm": "Homey sender radiokommandoer til noden og dens naboer. Noden kan være langsom eller tavs i nogle minutter. Gør ikke dette, mens noden er i brug. Vil du fortsætte?",
+      "yes": "Genopbyg nu",
+      "cancel": "Annuller",
+      "running": "Genopbygger ruterne… Det kan tage flere minutter. Du kan forlade siden.",
+      "elsewhere": "En anden genopbygning kører for en anden node. Vent, til den er færdig.",
+      "done": "Homey har genopbygget ruterne for noden. Grafen opdateres ved næste scanning.",
+      "timeout": "Homey blev ikke færdig inden for 5 minutter. Tjek noden, og prøv igen senere.",
+      "error": "Genopbygningen mislykkedes.",
+      "wait": "En anden radiokommando kører. Vent lidt, og prøv igen."
     }
   },
   "notification": {

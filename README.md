@@ -39,7 +39,7 @@ homey app install
 
 The app asks for `homey:manager:api`, which gives it access to the whole Homey Web API. It needs this to read the radio state, device and zone names and battery levels.
 
-To show the real Z-Wave routes, you can create an API key with full system access in the Homey web app (Settings, API keys) and save it in the app. Such a key can change a lot on your Homey. The app uses it for two fixed commands: reading the routes, and pinging one node when you press the button, and pinging up to three nodes you choose once an hour (off by default). Delete the key in the web app to revoke it.
+To show the real Z-Wave routes, you can create an API key with full system access in the Homey web app (Settings, API keys) and save it in the app. Such a key can change a lot on your Homey. The app uses it for three fixed commands: reading the routes, pinging a node (when you press the button, and once an hour for up to three nodes you choose, which is off by default), and asking Homey to rebuild the routes of one node, only after you press the button and confirm. Delete the key in the web app to revoke it.
 
 ## Development
 

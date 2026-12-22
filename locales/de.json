@@ -57,7 +57,7 @@
     "noSends": "seit __since__ nichts gesendet",
     "neighbors": "Knoten in Reichweite",
     "routesTitle": "Z-Wave-Routen",
-    "routesHelp": "Zum Lesen der Routen braucht die App einen API-Schlüssel mit vollem Systemzugriff. Erstelle ihn in der Homey-Web-App (Einstellungen, API-Schlüssel). Ein solcher Schlüssel kann viel auf deinem Homey ändern. Die App nutzt ihn nur, um die Routen zu lesen, um einen Z-Wave-Knoten anzupingen, wenn du die Schaltfläche drückst, und um die Z-Wave-Knoten anzupingen, die du verfolgen möchtest, einmal pro Stunde. Zum Widerrufen löschst du ihn in der Web-App.",
+    "routesHelp": "Zum Lesen der Routen braucht die App einen API-Schlüssel mit vollem Systemzugriff. Erstelle ihn in der Homey-Web-App (Einstellungen, API-Schlüssel). Ein solcher Schlüssel kann viel auf deinem Homey ändern. Die App nutzt ihn nur, um die Routen zu lesen, um einen Z-Wave-Knoten anzupingen, wenn du die Schaltfläche drückst, um die Z-Wave-Knoten anzupingen, die du verfolgen möchtest, einmal pro Stunde, und um Homey die Routen eines Knotens neu aufbauen zu lassen, wenn du die Schaltfläche drückst und bestätigst. Zum Widerrufen löschst du ihn in der Web-App.",
     "keyLabel": "API-Schlüssel",
     "save": "Speichern",
     "remove": "Aus der App entfernen",
@@ -530,6 +530,19 @@
         "sleepy": "Übersprungen: ein schlafender Knoten kann nicht angepingt werden.",
         "other": "Übersprungen: dieser Knoten kann nicht angepingt werden."
       }
+    },
+    "heal": {
+      "show": "Routen dieses Knotens neu aufbauen",
+      "note": "Bittet Homey, neue Routen für diesen Knoten zu suchen. Das kann mehrere Minuten dauern. Andere Funkbefehle dieser App warten solange.",
+      "confirm": "Homey sendet Funkbefehle an diesen Knoten und seine Nachbarn. Der Knoten kann einige Minuten langsam oder still sein. Mach das nicht, während der Knoten benutzt wird. Fortfahren?",
+      "yes": "Jetzt aufbauen",
+      "cancel": "Abbrechen",
+      "running": "Routen werden neu aufgebaut… Das kann mehrere Minuten dauern. Du kannst diese Seite verlassen.",
+      "elsewhere": "Für einen anderen Knoten läuft gerade ein Neuaufbau. Warte, bis er fertig ist.",
+      "done": "Homey hat die Routen dieses Knotens neu aufgebaut. Das Diagramm wird mit dem nächsten Scan aktualisiert.",
+      "timeout": "Homey wurde innerhalb von 5 Minuten nicht fertig. Prüfe den Knoten und versuche es später erneut.",
+      "error": "Der Neuaufbau ist fehlgeschlagen.",
+      "wait": "Ein anderer Funkbefehl läuft. Warte einen Moment und versuche es erneut."
     }
   },
   "notification": {

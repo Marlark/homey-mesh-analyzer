@@ -146,6 +146,21 @@ module.exports = {
     return homey.app.pinger.ping(body && body.nodeId);
   },
 
+  /**
+   * POST /heal {nodeId, confirm: true}: asks Homey to rebuild the routes of one
+   * Z-Wave node. It returns at once; the heal runs in the background. Without
+   * confirm: true nothing is sent. Only the node id is used from the body.
+   */
+  async healNode({ homey, body }) {
+    if (!body || body.confirm !== true) return { result: 'unconfirmed' };
+    return homey.app.pinger.heal(body.nodeId);
+  },
+
+  /** GET /heal: the heal that runs now, and the result of the latest one. */
+  async getHeal({ homey }) {
+    return homey.app.pinger.healStatus();
+  },
+
   /** GET /config: thresholds, ignored nodes and the notification choice. */
   async getConfig({ homey }) {
     return homey.app.config.get();

@@ -168,6 +168,8 @@ export function createMockApi() {
   });
   let pausedUntil = null;
   let marks = [mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000)];
+  let healing = null;
+  let healed = null;
 
   return async (method, path, body) => {
     const [route, query] = path.split('?');
@@ -215,6 +217,12 @@ export function createMockApi() {
           { at: at - 120 * 60 * 1000, type: 'route', from: 'Homey', to: 'Node 2' },
         ],
       };
+    }
+    if (route === '/heal') {
+      if (method === 'GET') return { running: healing, last: healed };
+      healing = { nodeId: body.nodeId, startedAt: Date.now() };
+      setTimeout(() => { healed = { nodeId: body.nodeId, result: 'done', at: Date.now() }; healing = null; }, 8000);
+      return { result: 'started' };
     }
     if (route === '/ping') {
       return new Promise((resolve) => { setTimeout(() => resolve({ result: 'answered', ms: 48 }), 600); });

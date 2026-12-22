@@ -10,6 +10,7 @@ import describe from '../describe.js';
 import NodeHistory from './NodeHistory.jsx';
 import NodeSilent from './NodeSilent.jsx';
 import NodePing from './NodePing.jsx';
+import NodeHeal from './NodeHeal.jsx';
 import { networkName, radioName } from '../radio.js';
 import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
@@ -112,6 +113,7 @@ export default function NodeDetails({
             <NodeSilent key={nodeId} config={config} node={info.node} busy={busy} onSave={onSilent} t={t} />
           )}
           <NodePing key={nodeId} api={api} node={info.node} t={t} />
+          <NodeHeal key={`heal-${nodeId}`} api={api} node={info.node} t={t} />
           {onLatency && info.node.protocol === 'zwave' && info.node.role !== 'coordinator' && !info.node.sleepy && (
             <div className="mt-2">
               <label className="flex items-center gap-2">

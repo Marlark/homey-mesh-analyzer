@@ -52,6 +52,8 @@
     "getBatteryReplaced": { "method": "GET", "path": "/battery-replaced" },
     "setSilentHours": { "method": "PUT", "path": "/silent-hours" },
     "pingNode": { "method": "POST", "path": "/ping" },
+    "healNode": { "method": "POST", "path": "/heal" },
+    "getHeal": { "method": "GET", "path": "/heal" },
     "getMarks": { "method": "GET", "path": "/marks" },
     "addMark": { "method": "POST", "path": "/marks" },
     "deleteMark": { "method": "DELETE", "path": "/marks" },

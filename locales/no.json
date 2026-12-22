@@ -57,7 +57,7 @@
     "noSends": "ingenting sendt siden __since__",
     "neighbors": "Noder innen rekkevidde",
     "routesTitle": "Z-Wave-ruter",
-    "routesHelp": "Appen trenger en API-nøkkel med full systemtilgang for å lese rutene. Lag den i Homey-nettappen (Innstillinger, API-nøkler). En slik nøkkel kan endre mye på Homey-en din. Appen bruker den bare til å lese rutene, til å pinge én Z-Wave-node når du trykker på knappen og til å pinge Z-Wave-nodene du velger å følge, én gang i timen. For å trekke den tilbake sletter du den i nettappen.",
+    "routesHelp": "Appen trenger en API-nøkkel med full systemtilgang for å lese rutene. Lag den i Homey-nettappen (Innstillinger, API-nøkler). En slik nøkkel kan endre mye på Homey-en din. Appen bruker den bare til å lese rutene, til å pinge én Z-Wave-node når du trykker på knappen, til å pinge Z-Wave-nodene du velger å følge, én gang i timen, og til å be Homey bygge om rutene til én node når du trykker på knappen og bekrefter. For å trekke den tilbake sletter du den i nettappen.",
     "keyLabel": "API-nøkkel",
     "save": "Lagre",
     "remove": "Fjern fra appen",
@@ -530,6 +530,19 @@
         "sleepy": "Hoppes over: en node som sover, kan ikke pinges.",
         "other": "Hoppes over: denne noden kan ikke pinges."
       }
+    },
+    "heal": {
+      "show": "Bygg om rutene til noden",
+      "note": "Ber Homey finne nye ruter for noden. Det kan ta flere minutter. Appens andre radiokommandoer venter så lenge.",
+      "confirm": "Homey sender radiokommandoer til noden og naboene. Noden kan være treg eller stille i noen minutter. Ikke gjør dette mens noden er i bruk. Vil du fortsette?",
+      "yes": "Bygg om nå",
+      "cancel": "Avbryt",
+      "running": "Bygger om rutene… Det kan ta flere minutter. Du kan forlate siden.",
+      "elsewhere": "En annen ombygging pågår for en annen node. Vent til den er ferdig.",
+      "done": "Homey har bygget om rutene til noden. Grafen oppdateres fra neste skanning.",
+      "timeout": "Homey ble ikke ferdig innen 5 minutter. Sjekk noden og prøv igjen senere.",
+      "error": "Ombyggingen mislyktes.",
+      "wait": "En annen radiokommando pågår. Vent litt og prøv igjen."
     }
   },
   "notification": {

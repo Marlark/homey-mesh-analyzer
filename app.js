@@ -68,11 +68,17 @@ class MeshAnalyzerApp extends Homey.App {
       createApi: (options) => HomeyAPI.createLocalAPI(options),
       log,
     });
-    this.pinger = new Pinger({ access: this.routes, getLatest: () => this.latest });
+    this.pinger = new Pinger({
+      access: this.routes,
+      getLatest: () => this.latest,
+      // Read the routes again, so the graph shows the result of a heal.
+      onHealed: () => this.scanNow().catch((err) => this.error('Scan after heal failed:', err)),
+    });
     this.config = new Config(this.homey.settings);
     this.marksStore = new Marks(this.homey.settings);
     this.service = new MeshService({
       api, storage: this.storage, routes: this.routes, config: this.config, log,
+      healScope: () => this.pinger.takeHealScope(),
     });
     [this.latest = null] = await this.storage.loadLatest(1);
     this.published = this.latest;

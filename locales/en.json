@@ -57,7 +57,7 @@
     "noSends": "nothing sent since __since__",
     "neighbors": "Nodes in range",
     "routesTitle": "Z-Wave routes",
-    "routesHelp": "The app needs an API key with full system access to read the routes. Create it in the Homey web app (Settings, API keys). Such a key can change a lot on your Homey. The app only uses it to read the routes, to ping one Z-Wave node when you press the button, and to ping the Z-Wave nodes that you choose to follow, once an hour. To revoke it, delete it in the web app.",
+    "routesHelp": "The app needs an API key with full system access to read the routes. Create it in the Homey web app (Settings, API keys). Such a key can change a lot on your Homey. The app only uses it to read the routes, to ping one Z-Wave node when you press the button, to ping the Z-Wave nodes that you choose to follow, once an hour, and to ask Homey to rebuild the routes of one node when you press the button and confirm. To revoke it, delete it in the web app.",
     "keyLabel": "API key",
     "save": "Save",
     "remove": "Remove from app",
@@ -530,6 +530,19 @@
         "sleepy": "Skipped: a node that sleeps cannot be pinged.",
         "other": "Skipped: this node cannot be pinged."
       }
+    },
+    "heal": {
+      "show": "Rebuild routes of this node",
+      "note": "Asks Homey to find new routes for this node. It can take several minutes. Other radio commands from this app wait meanwhile.",
+      "confirm": "Homey will send radio commands to this node and its neighbours. The node can be slow or silent for a few minutes. Do not do this while the node is in use. Continue?",
+      "yes": "Rebuild now",
+      "cancel": "Cancel",
+      "running": "Rebuilding routes… This can take several minutes. You can leave this page.",
+      "elsewhere": "Another rebuild is running for another node. Wait until it is done.",
+      "done": "Homey has rebuilt the routes of this node. The graph is updated from the next scan.",
+      "timeout": "Homey did not finish within 5 minutes. Check the node and try again later.",
+      "error": "The rebuild failed.",
+      "wait": "Another radio command is running. Wait a moment and try again."
     }
   },
   "notification": {
