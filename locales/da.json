@@ -107,7 +107,8 @@
       "batteryPercent": "Lavt batteri ved dette niveau eller lavere (%)",
       "quietFrom": "Stille timer fra (time 0–23)",
       "quietTo": "Stille timer til (time 0–23)",
-      "startupGraceMinutes": "Vent med advarsler efter en start (minutter, 0 = fra)"
+      "startupGraceMinutes": "Vent med advarsler efter en start (minutter, 0 = fra)",
+      "outageNodes": "Meld som strømafbrydelse fra så mange stille noder (0 = fra)"
     },
     "routesNotCompared": "Z-Wave-ruterne blev ikke læst i begge scanninger.",
     "theme": "Tema",
@@ -359,6 +360,39 @@
       "active": "Advarslerne er sat på pause indtil __time__. Scanningerne fortsætter, og siden viser alle problemer. Et problem, der stadig findes bagefter, meldes én gang.",
       "resume": "Genoptag",
       "hint": "Brug dette, når du flytter enheder eller skifter batterier. Værdierne på enheden Netværksmonitor opdateres stadig, så kort, som Homey laver af dem, kan stadig starte flows."
+    },
+    "naming": {
+      "title": "Navne og zoner at rette",
+      "help": "Gode navne og zoner gør sundheden pr. zone og alle lister mere nyttige. Ret dem i Homey, i enhedens indstillinger.",
+      "none": "Alle enheder har en zone og et eget navn.",
+      "noZone": "Ingen zone",
+      "defaultName": "Et navn, der ikke siger noget"
+    },
+    "offRouters": {
+      "title": "Routere, der ikke svarer",
+      "help": "En router kan være et smart stik eller en lampe. Hvis nogen har slukket den eller trukket stikket ud, mister nettet en vej. Appen kan ikke se, hvorfor den er stille, så tjek den først. Noderne nedenfor gik via den i den seneste scanning.",
+      "hours": "stille i __hours__ t",
+      "noAnswer": "svarer ikke",
+      "unknown": "Ruterne i denne radio er ikke kendt, så det er ukendt, hvem der bruger den.",
+      "nobody": "Ingen node gik via den i den seneste scanning.",
+      "behind": "Gik via den: __count__"
+    },
+    "outageHint": "Når så mange noder bliver stille og sidst blev hørt inden for 30 minutter af hinanden, bliver beskeden på tidslinjen én besked om en mulig strømafbrydelse i stedet for en liste. Flowkortene for hver node sendes som før.",
+    "shopping": {
+      "title": "Batterier at købe",
+      "help": "De batterier, der skal bruges til noder med lavt batteri, eller hvor prognosen siger, at det er tomt inden for __days__ dage. Typen kommer fra Homey-driveren og kan mangle eller være forkert.",
+      "unknown": "Batteritype ukendt (__count__ noder)"
+    },
+    "backup": {
+      "title": "Gem og gendan indstillinger",
+      "help": "Tryk på Vis for at få dine indstillinger som tekst. Gem teksten eller kopier den. På en anden Homey indsætter du den her og trykker på Læs ind. Den indeholder grænseværdierne, dine valg, de ignorerede noder og de egne stilletider. Den indeholder ikke nøglen til rutekontrollen. Z-Wave-nodenumre kan ændre sig på en ny Homey, så ignorerede noder og egne stilletider kan så blive forkerte.",
+      "show": "Vis",
+      "copy": "Kopier",
+      "load": "Læs ind",
+      "copied": "Kopieret.",
+      "notJson": "Teksten kan ikke læses. Indsæt hele den tekst, du gemte.",
+      "done": "Indstillingerne er læst ind.",
+      "doneSkipped": "Indstillingerne er læst ind, undtagen disse, som ikke var gyldige: __list__."
     }
   },
   "notification": {
@@ -373,7 +407,8 @@
     "radio": "Meshanalyse kan ikke længere læse __radio__.",
     "trend_better": "Den gennemsnitlige sundhed er bedre end i sidste uge (__now__ mod __before__).",
     "trend_worse": "Den gennemsnitlige sundhed er dårligere end i sidste uge (__now__ mod __before__).",
-    "trend_same": "Den gennemsnitlige sundhed er omtrent som i sidste uge (__now__ mod __before__)."
+    "trend_same": "Den gennemsnitlige sundhed er omtrent som i sidste uge (__now__ mod __before__).",
+    "outage": "Mesh Analyzer: sandsynligvis strømafbrydelse eller routerfejl. __count__ noder blev stille omtrent samtidig: __list__"
   },
   "insights": {
     "health": "Netværkssundhed"
@@ -384,5 +419,35 @@
   },
   "device": {
     "name": "Netværksmonitor"
+  },
+  "summary": {
+    "score": "Sundheden er __score__.",
+    "noScore": "Sundheden er ukendt.",
+    "clean": "Ingen problemer.",
+    "and": "og",
+    "more": "og __count__ til",
+    "overloaded_router": {
+      "one": "Én router er overbelastet: __list__.",
+      "many": "__count__ routere er overbelastet: __list__."
+    },
+    "silent_node": {
+      "one": "Én node er stille: __list__.",
+      "many": "__count__ noder er stille: __list__."
+    },
+    "route_flapping": {
+      "one": "Én node skifter ofte rute: __list__.",
+      "many": "__count__ noder skifter ofte rute: __list__."
+    },
+    "tx_failure": {
+      "one": "Én node har mislykkede afsendelser: __list__.",
+      "many": "__count__ noder har mislykkede afsendelser: __list__."
+    },
+    "low_battery": {
+      "one": "Ét batteri er lavt: __list__.",
+      "many": "__count__ batterier er lave: __list__."
+    }
+  },
+  "token": {
+    "summary": "Netværksoversigt"
   }
 }

@@ -59,6 +59,8 @@ export default function SettingsForm({
         <p className="text-slate-500">{t('ui.quietHint')}</p>
         {numberField(['startupGraceMinutes', 0, 120])}
         <p className="text-slate-500">{t('ui.startupGraceHint')}</p>
+        {numberField(['outageNodes', 0, 50])}
+        <p className="text-slate-500">{t('ui.outageHint')}</p>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={value('notify')} onChange={(e) => setEdits({ ...edits, notify: e.target.checked })} />
           {t('ui.config.notify')}

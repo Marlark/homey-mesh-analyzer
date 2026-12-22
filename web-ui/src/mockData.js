@@ -28,12 +28,12 @@ function snapshot(timestamp) {
     node('zigbee', 1, 'Hallway plug', 'router'),
     node('zigbee', 2, 'Kitchen plug', 'router'),
     node('zigbee', 30, 'Cellar sensor', 'endDevice', {
-      lastSeen: timestamp - 96 * HOUR, battery: { level: 80, alarm: false, updatedAt: timestamp - 90 * 24 * HOUR },
+      lastSeen: timestamp - 96 * HOUR, battery: { level: 80, alarm: false, updatedAt: timestamp - 90 * 24 * HOUR, types: ['CR2032'] },
     }),
-    node('zigbee', 31, 'Attic sensor', 'endDevice', { battery: { level: 12, alarm: false, updatedAt: timestamp } }),
+    node('zigbee', 31, 'Attic sensor', 'endDevice', { battery: { level: 12, alarm: false, updatedAt: timestamp, types: ['AAA', 'AAA'] } }),
     node('zwave', 1, 'Homey', 'coordinator'),
     node('zwave', 2, 'Porch dimmer', 'unknown'),
-    node('zwave', 3, 'Garage door', 'endDevice', { battery: { level: 45, alarm: false, updatedAt: timestamp } }),
+    node('zwave', 3, 'Garage door', 'endDevice', { battery: { level: 45, alarm: false, updatedAt: timestamp, types: ['CR123A'] } }),
     node('zwave', 4, 'Old socket', 'unknown', { unreachable: true, deviceId: null }),
     node('zwave', 5, 'Node 5', 'unknown', {
       deviceId: null, stats: { tx: 100, txError: 90 }, recent: { tx: 40, txError: 36, since: timestamp - 24 * HOUR },
@@ -146,6 +146,7 @@ export function createMockApi() {
     quietFrom: 22,
     quietTo: 7,
     startupGraceMinutes: 30,
+    outageNodes: 5,
     notify: true,
     weeklyReport: true,
     ignored: [],
@@ -176,6 +177,11 @@ export function createMockApi() {
     if (route === '/config') {
       if (method === 'PUT') config = { ...config, ...body };
       return config;
+    }
+    if (route === '/config-export') return { app: 'io.github.marlark.mesh.analyzer', format: 1, config };
+    if (route === '/config-import') {
+      config = { ...config, ...body.data.config };
+      return { config, skipped: [] };
     }
     if (route === '/ignore') {
       const others = config.ignored.filter((id) => id !== body.nodeId);

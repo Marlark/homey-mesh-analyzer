@@ -17,6 +17,8 @@ const { watchNodes } = require('./lib/nodeWatch');
 const { watchRadios } = require('./lib/radioWatch');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
 const { isQuiet, holdProblems, stillThere } = require('./lib/quietHours');
+const { splitOutage } = require('./lib/outage');
+const { summarize } = require('./lib/summary');
 const StorageManager = require('./lib/engine/StorageManager');
 const Diagnostics = require('./lib/Diagnostics');
 const { anonymousReport } = require('./lib/anonymize');
@@ -25,6 +27,8 @@ const SCAN_INTERVAL_MS = 15 * 60 * 1000;
 const FIRST_SCAN_DELAY_MS = 30 * 1000;
 // A problem is announced when a later scan, at least this much later, still has it.
 const CONFIRM_MS = 10 * 60 * 1000;
+// Silent nodes that were last heard within this time may share a cause, such as a power cut.
+const OUTAGE_WINDOW_MS = 30 * 60 * 1000;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 // The flow card "scan now" does not scan again this soon after a scan.
 const FLOW_SCAN_GAP_MS = 60 * 1000;
@@ -62,6 +66,11 @@ class MeshAnalyzerApp extends Homey.App {
     });
     [this.latest = null] = await this.storage.loadLatest(1);
     this.published = this.latest;
+
+    // One sentence about the mesh, for any flow. It is set after each scan.
+    this.summaryToken = await this.homey.flow
+      .createToken('mesh_summary', { type: 'string', title: this.homey.__('token.summary'), value: this.summaryText() })
+      .catch((err) => { this.fail('Summary token failed:', err); return null; });
 
     this.anomalyTrigger = this.homey.flow.getTriggerCard('anomaly_detected');
     this.recoveredTrigger = this.homey.flow.getTriggerCard('node_recovered');
@@ -190,6 +199,7 @@ class MeshAnalyzerApp extends Homey.App {
       // Before the widgets are told, so a page that reloads gets the new forecast.
       await this.storage.recordBatteries(snapshot).catch((err) => this.fail('Battery history failed:', err));
       await this.tellWidgets();
+      await this.updateSummary().catch((err) => this.fail('Summary token failed:', err));
       await this.announce(changes);
       await this.announceNodes().catch((err) => this.fail('Node trigger failed:', err));
       await this.announceHealth().catch((err) => this.fail('Health trigger failed:', err));
@@ -372,6 +382,15 @@ class MeshAnalyzerApp extends Homey.App {
     }
   }
 
+  /** The sentence about the latest scan, in the language of Homey. Empty before the first scan. */
+  summaryText() {
+    return this.latest ? summarize(this.latest, (key, tokens) => this.homey.__(key, tokens)) : '';
+  }
+
+  async updateSummary() {
+    if (this.summaryToken) await this.summaryToken.setValue(this.summaryText());
+  }
+
   /** Is it quiet hours now, in the time zone of Homey? */
   quiet() {
     const { quietFrom, quietTo } = this.config.get();
@@ -421,12 +440,27 @@ class MeshAnalyzerApp extends Homey.App {
     }
     if (waiting.length === 0) return;
 
-    const shown = waiting.slice(0, 5)
-      .map((w) => `${w.nodeName} (${this.homey.__(`notification.${w.type}`)})`);
-    if (waiting.length > shown.length) shown.push('…');
-    await this.homey.notifications.createNotification({
-      excerpt: this.homey.__('notification.new', { count: waiting.length, list: shown.join(', ') }),
+    // Many silent nodes that were last heard together are told as one possible power cut.
+    const { outage, rest } = splitOutage(waiting, this.latest.nodes, {
+      minNodes: this.config.get().outageNodes, windowMs: OUTAGE_WINDOW_MS,
     });
+    if (outage.length > 0) {
+      const names = outage.slice(0, 5).map((w) => w.nodeName);
+      if (outage.length > names.length) names.push('…');
+      await this.homey.notifications.createNotification({
+        excerpt: this.homey.__('notification.outage', { count: outage.length, list: names.join(', ') }),
+      });
+      // Sent, so a failure of the next notice does not send this one again.
+      this.hold({ problems: rest, radios: this.held().radios });
+    }
+    if (rest.length > 0) {
+      const shown = rest.slice(0, 5)
+        .map((w) => `${w.nodeName} (${this.homey.__(`notification.${w.type}`)})`);
+      if (rest.length > shown.length) shown.push('…');
+      await this.homey.notifications.createNotification({
+        excerpt: this.homey.__('notification.new', { count: rest.length, list: shown.join(', ') }),
+      });
+    }
     this.hold({ problems: [], radios: this.held().radios });
   }
 

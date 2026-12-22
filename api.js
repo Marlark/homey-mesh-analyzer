@@ -131,6 +131,16 @@ module.exports = {
     return homey.app.config.set(body || {});
   },
 
+  /** GET /config-export: the settings of the user, to save in a file. Never holds the route key. */
+  async getConfigExport({ homey }) {
+    return homey.app.config.exportAll();
+  },
+
+  /** POST /config-import {data}: reads such a file. Answers with the config and the keys left out. */
+  async importConfig({ homey, body }) {
+    return homey.app.config.importAll(body && body.data);
+  },
+
   /** PUT /ignore {nodeId, ignored} */
   async setIgnore({ homey, body }) {
     return homey.app.config.setIgnored(body && body.nodeId, Boolean(body && body.ignored));

@@ -40,7 +40,12 @@ function fakeHomey(sent) {
   });
   return {
     settings: { get: (k) => data.get(k), set: (k, v) => data.set(k, v), unset: (k) => data.delete(k) },
-    flow: { getTriggerCard: card, getConditionCard: card, getActionCard: card },
+    flow: {
+      getTriggerCard: card,
+      getConditionCard: card,
+      getActionCard: card,
+      createToken: async (id, options) => ({ id, options, value: options.value, setValue(value) { this.value = value; } }),
+    },
     notifications: { createNotification: async () => sent.push('notification') },
     clock: { getTimezone: () => 'Europe/Stockholm' },
     i18n: { getLanguage: () => 'sv' },
@@ -440,4 +445,51 @@ test('a weekly report that is due in a pause is sent after it', async (t) => {
   await app.reportIfDue();
   assert.strictEqual(reports, 1);
   assert.strictEqual(app.homey.settings.get('reportWeek'), '2026-W03');
+});
+
+test('many nodes that went silent together are one notification, the rest another', async (t) => {
+  const sent = [];
+  const excerpts = [];
+  const app = await startApp(t, sent);
+  app.homey.notifications.createNotification = async ({ excerpt }) => { sent.push('notification'); excerpts.push(excerpt); };
+  app.homey.__ = (key, tokens = {}) => `${key} ${tokens.count ?? ''}`.trim();
+  const MIN = 60 * 1000;
+  const ids = ['zigbee:a', 'zigbee:b', 'zigbee:c', 'zigbee:d', 'zigbee:e', 'zigbee:f'];
+  app.latest = {
+    radios: { zigbee: true },
+    nodes: ids.map((id, i) => ({ id, name: id, lastSeen: i < 5 ? 1000 + i * MIN : 1000 + 9 * 60 * MIN })),
+  };
+  const silent = ids.map((nodeId) => ({ type: 'silent_node', nodeId, nodeName: nodeId }));
+  const known = Object.fromEntries(silent.map((p) => [`${p.type}|${p.nodeId}`, p]));
+  await app.notifyHeld({ appeared: silent, known });
+  assert.deepStrictEqual(excerpts, ['notification.outage 5', 'notification.new 1']);
+
+  // A failed second notice does not send the first one again.
+  const failing = [];
+  let calls = 0;
+  app.homey.notifications.createNotification = async ({ excerpt }) => {
+    calls += 1;
+    if (calls === 2) throw new Error('no');
+    failing.push(excerpt);
+  };
+  app.hold({ problems: [], radios: [] });
+  await assert.rejects(app.notifyHeld({ appeared: silent, known }));
+  await app.notifyHeld({ appeared: [], known });
+  assert.deepStrictEqual(failing, ['notification.outage 5', 'notification.new 1']);
+  app.homey.notifications.createNotification = async ({ excerpt }) => { sent.push('notification'); excerpts.push(excerpt); };
+
+  // With the setting at 0 the notification is the list as before.
+  sent.length = 0;
+  excerpts.length = 0;
+  app.config.set({ outageNodes: 0 });
+  await app.notifyHeld({ appeared: silent, known });
+  assert.deepStrictEqual(excerpts, ['notification.new 6']);
+});
+
+test('the summary token follows the latest scan', async (t) => {
+  const app = await startApp(t);
+  assert.strictEqual(app.summaryToken.value, ''); // no scan yet
+  await app.scanNow();
+  assert.match(app.summaryToken.value, /^summary\.score/);
+  assert.deepStrictEqual(app.errors, []);
 });

@@ -54,6 +54,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     quietFrom: 0,
     quietTo: 0,
     startupGraceMinutes: 30,
+    outageNodes: 5,
     notify: false,
     weeklyReport: true,
     ignored: [],
@@ -234,7 +235,12 @@ test('battery reading and advice', async () => {
   );
   assert.strictEqual(mapped.nodes[0].battery.level, 50);
   const battery = batteryOf({ capabilitiesObj: { measure_battery: { value: 79.6, lastUpdated: 5 } } });
-  assert.deepStrictEqual(battery, { level: 80, alarm: false, updatedAt: 5 });
+  assert.deepStrictEqual(battery, { level: 80, alarm: false, updatedAt: 5, types: [] });
+  const withTypes = batteryOf({
+    energy: { batteries: ['AAA', 'AAA', 'bad type', 5, null, 'CR2032'] },
+    capabilitiesObj: { measure_battery: { value: 50, lastUpdated: 5 } },
+  });
+  assert.deepStrictEqual(withTypes.types, ['AAA', 'AAA', 'CR2032']);
   assert.strictEqual(batteryOf({ capabilitiesObj: {} }), null);
   const { adviceKey } = await import('../lib/advice.mjs');
   assert.strictEqual(adviceKey({ type: 'silent_node' }, { sleepy: true }), 'battery');

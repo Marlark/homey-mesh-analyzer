@@ -24,6 +24,10 @@ import Tabs, { tabId, panelId } from './components/Tabs.jsx';
 import BatteryList from './components/BatteryList.jsx';
 import Summary from './components/Summary.jsx';
 import ScoreExplain from './components/ScoreExplain.jsx';
+import NamingList from './components/NamingList.jsx';
+import OffRouters from './components/OffRouters.jsx';
+import BatteryShopping from './components/BatteryShopping.jsx';
+import SettingsBackup from './components/SettingsBackup.jsx';
 import PauseAlarms from './components/PauseAlarms.jsx';
 import PriorityList from './components/PriorityList.jsx';
 import ZoneList from './components/ZoneList.jsx';
@@ -216,11 +220,14 @@ export default function App({ client }) {
           <>
             <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} t={t} />
             <ScoreExplain snapshot={snapshot} t={t} />
+            <OffRouters snapshot={snapshot} onSelect={pick} t={t} />
             <PriorityList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthList snapshot={snapshot} t={t} />
             <ZoneList snapshot={snapshot} onSelect={pick} t={t} />
+            <NamingList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
             <BatteryList snapshot={snapshot} forecast={shownForecast} replaced={replaced} onSelect={pick} t={t} />
+            <BatteryShopping snapshot={snapshot} forecast={shownForecast} config={config} onSelect={pick} t={t} />
             <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
             <SinglePathList snapshot={snapshot} onSelect={pick} t={t} />
@@ -255,6 +262,7 @@ export default function App({ client }) {
             t={t}
           />
         )}
+        <SettingsBackup api={api} t={t} onImported={() => api('GET', '/config').then(setConfig)} />
         <RouteKey api={api} t={t} onSaved={scan} />
         <Diagnostics api={api} t={t} />
         {!client.isMock && <DemoMode t={t} />}

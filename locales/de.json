@@ -107,7 +107,8 @@
       "batteryPercent": "Batterie schwach ab diesem Stand (%)",
       "quietFrom": "Ruhezeit von (Stunde 0–23)",
       "quietTo": "Ruhezeit bis (Stunde 0–23)",
-      "startupGraceMinutes": "Meldungen nach einem Start zurückhalten (Minuten, 0 = aus)"
+      "startupGraceMinutes": "Meldungen nach einem Start zurückhalten (Minuten, 0 = aus)",
+      "outageNodes": "Als Stromausfall melden ab so vielen stillen Knoten (0 = aus)"
     },
     "routesNotCompared": "Z-Wave-Routen wurden nicht in beiden Scans gelesen.",
     "theme": "Design",
@@ -359,6 +360,39 @@
       "active": "Die Alarme sind bis __time__ pausiert. Die Scans laufen weiter und diese Seite zeigt jedes Problem. Ein Problem, das danach noch besteht, wird einmal gemeldet.",
       "resume": "Fortsetzen",
       "hint": "Nutze dies, wenn du Geräte umstellst oder Batterien wechselst. Die Werte des Geräts Netzwerk-Monitor werden trotzdem aktualisiert, daher können Karten, die Homey daraus macht, weiterhin Flows starten."
+    },
+    "naming": {
+      "title": "Namen und Zonen zum Korrigieren",
+      "help": "Gute Namen und Zonen machen den Zustand pro Zone und alle Listen nützlicher. Ändere sie in Homey, in den Einstellungen des Geräts.",
+      "none": "Jedes Gerät hat eine Zone und einen eigenen Namen.",
+      "noZone": "Keine Zone",
+      "defaultName": "Ein Name, der nichts sagt"
+    },
+    "offRouters": {
+      "title": "Router, die nicht antworten",
+      "help": "Ein Router kann eine smarte Steckdose oder eine Lampe sein. Hat jemand ihn ausgeschaltet oder ausgesteckt, verliert das Netz einen Weg. Die App kann nicht sehen, warum er still ist, prüfe ihn also zuerst. Die Knoten unten liefen im letzten Scan über ihn.",
+      "hours": "seit __hours__ Std. still",
+      "noAnswer": "antwortet nicht",
+      "unknown": "Die Routen dieses Funks sind nicht bekannt, daher ist unbekannt, wer ihn nutzt.",
+      "nobody": "Kein Knoten lief im letzten Scan über ihn.",
+      "behind": "Liefen über ihn: __count__"
+    },
+    "outageHint": "Werden so viele Knoten still und wurden zuletzt innerhalb von 30 Minuten voneinander gehört, ist die Mitteilung auf der Zeitleiste eine einzige Nachricht über einen möglichen Stromausfall statt einer Liste. Die Flow-Karten für jeden Knoten werden wie bisher gesendet.",
+    "shopping": {
+      "title": "Batterien zum Kaufen",
+      "help": "Die Batterien, die für Knoten mit schwacher Batterie gebraucht werden, oder bei denen die Prognose sagt, dass sie innerhalb von __days__ Tagen leer ist. Der Typ stammt vom Homey-Treiber und kann fehlen oder falsch sein.",
+      "unknown": "Batterietyp unbekannt (__count__ Knoten)"
+    },
+    "backup": {
+      "title": "Einstellungen sichern und wiederherstellen",
+      "help": "Drücke auf Anzeigen, um deine Einstellungen als Text zu erhalten. Speichere den Text oder kopiere ihn. Auf einem anderen Homey fügst du ihn hier ein und drückst auf Einlesen. Er enthält die Grenzwerte, deine Auswahl, die ignorierten Knoten und die eigenen Stillezeiten. Er enthält nicht den Schlüssel für die Routenprüfung. Z-Wave-Knotennummern können sich auf einem neuen Homey ändern, daher passen ignorierte Knoten und eigene Stillezeiten dann eventuell nicht.",
+      "show": "Anzeigen",
+      "copy": "Kopieren",
+      "load": "Einlesen",
+      "copied": "Kopiert.",
+      "notJson": "Der Text kann nicht gelesen werden. Füge den ganzen gespeicherten Text ein.",
+      "done": "Die Einstellungen sind eingelesen.",
+      "doneSkipped": "Die Einstellungen sind eingelesen, außer diesen, die nicht gültig waren: __list__."
     }
   },
   "notification": {
@@ -373,7 +407,8 @@
     "radio": "Die Mesh-Analyse kann __radio__ nicht mehr lesen.",
     "trend_better": "Der durchschnittliche Zustand ist besser als letzte Woche (__now__ gegenüber __before__).",
     "trend_worse": "Der durchschnittliche Zustand ist schlechter als letzte Woche (__now__ gegenüber __before__).",
-    "trend_same": "Der durchschnittliche Zustand ist etwa so wie letzte Woche (__now__ gegenüber __before__)."
+    "trend_same": "Der durchschnittliche Zustand ist etwa so wie letzte Woche (__now__ gegenüber __before__).",
+    "outage": "Mesh Analyzer: wahrscheinlich ein Stromausfall oder ein Routerfehler. __count__ Knoten wurden etwa gleichzeitig still: __list__"
   },
   "insights": {
     "health": "Netzwerkzustand"
@@ -384,5 +419,35 @@
   },
   "device": {
     "name": "Netzwerk-Monitor"
+  },
+  "summary": {
+    "score": "Der Zustand ist __score__.",
+    "noScore": "Der Zustand ist unbekannt.",
+    "clean": "Keine Probleme.",
+    "and": "und",
+    "more": "und __count__ weitere",
+    "overloaded_router": {
+      "one": "Ein Router ist überlastet: __list__.",
+      "many": "__count__ Router sind überlastet: __list__."
+    },
+    "silent_node": {
+      "one": "Ein Knoten ist still: __list__.",
+      "many": "__count__ Knoten sind still: __list__."
+    },
+    "route_flapping": {
+      "one": "Ein Knoten wechselt oft die Route: __list__.",
+      "many": "__count__ Knoten wechseln oft die Route: __list__."
+    },
+    "tx_failure": {
+      "one": "Ein Knoten hat fehlgeschlagene Sendungen: __list__.",
+      "many": "__count__ Knoten haben fehlgeschlagene Sendungen: __list__."
+    },
+    "low_battery": {
+      "one": "Eine Batterie ist schwach: __list__.",
+      "many": "__count__ Batterien sind schwach: __list__."
+    }
+  },
+  "token": {
+    "summary": "Netzwerk-Zusammenfassung"
   }
 }

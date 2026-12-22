@@ -141,3 +141,11 @@ test('the guard is a whole number of minutes from 0 to 120, 30 by default', () =
   assert.strictEqual(store({ startupGraceMinutes: -1 }).get().startupGraceMinutes, 30);
   assert.strictEqual(store({ startupGraceMinutes: 1.5 }).get().startupGraceMinutes, 30);
 });
+
+test('the outage setting is a whole number from 0 to 50, 5 by default', () => {
+  const Config = require('../lib/Config');
+  const store = (config) => new Config({ get: () => config, set: () => {} });
+  assert.strictEqual(store({}).get().outageNodes, 5);
+  assert.strictEqual(store({ outageNodes: 0 }).get().outageNodes, 0);
+  assert.strictEqual(store({ outageNodes: 51 }).get().outageNodes, 5);
+});

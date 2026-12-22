@@ -107,7 +107,8 @@
       "batteryPercent": "Low battery at this level or lower (%)",
       "quietFrom": "Quiet hours from (hour 0–23)",
       "quietTo": "Quiet hours to (hour 0–23)",
-      "startupGraceMinutes": "Hold alerts after a start (minutes, 0 = off)"
+      "startupGraceMinutes": "Hold alerts after a start (minutes, 0 = off)",
+      "outageNodes": "Tell as a power cut from this many silent nodes (0 = off)"
     },
     "routesNotCompared": "Z-Wave routes were not read in both scans.",
     "theme": "Theme",
@@ -359,6 +360,39 @@
       "active": "The alarms are paused until __time__. Scans go on and this page shows every problem. A problem that is still there afterwards is announced once.",
       "resume": "Resume",
       "hint": "Use this when you move devices or change batteries. The values of the Mesh monitor device still update, so cards that Homey makes from them can still start flows."
+    },
+    "naming": {
+      "title": "Names and zones to fix",
+      "help": "Good names and zones make the health per zone and every list more useful. Change them in Homey, in the settings of the device.",
+      "none": "Every device has a zone and a name of its own.",
+      "noZone": "No zone",
+      "defaultName": "A name that says nothing"
+    },
+    "offRouters": {
+      "title": "Routers that do not answer",
+      "help": "A router can be a smart plug or a lamp. If someone switched it off or unplugged it, the mesh loses a path. The app cannot see why it is silent, so check it first. The nodes below went through it in the latest scan.",
+      "hours": "silent for __hours__ h",
+      "noAnswer": "does not answer",
+      "unknown": "The routes of this radio are not known, so it is not known who uses it.",
+      "nobody": "No node went through it in the latest scan.",
+      "behind": "Went through it: __count__"
+    },
+    "outageHint": "When this many nodes go silent and were last heard within 30 minutes of each other, the notification in the timeline is one message about a possible power cut instead of a list. The flow cards for each node are sent as before.",
+    "shopping": {
+      "title": "Batteries to buy",
+      "help": "The batteries that will be needed for nodes with a low battery, or where the forecast says it is empty within __days__ days. The type comes from the Homey driver and may be missing or wrong.",
+      "unknown": "Battery type not known (__count__ nodes)"
+    },
+    "backup": {
+      "title": "Save and restore settings",
+      "help": "Press Show to get your settings as text. Keep the text, or copy it. On another Homey, paste it here and press Read in. It holds the limits, your choices, the ignored nodes and the own silent times. It does not hold the key for the route check. Z-Wave node numbers can change on a new Homey, so ignored nodes and own silent times may then not match.",
+      "show": "Show",
+      "copy": "Copy",
+      "load": "Read in",
+      "copied": "Copied.",
+      "notJson": "The text cannot be read. Paste all of the text you saved.",
+      "done": "The settings are read in.",
+      "doneSkipped": "The settings are read in, except these that were not valid: __list__."
     }
   },
   "notification": {
@@ -373,7 +407,8 @@
     "radio": "Mesh analyzer can no longer read __radio__.",
     "trend_better": "The average health is better than last week (__now__ against __before__).",
     "trend_worse": "The average health is worse than last week (__now__ against __before__).",
-    "trend_same": "The average health is about the same as last week (__now__ against __before__)."
+    "trend_same": "The average health is about the same as last week (__now__ against __before__).",
+    "outage": "Mesh Analyzer: probably a power cut or a router fault. __count__ nodes went silent at about the same time: __list__"
   },
   "insights": {
     "health": "Mesh health"
@@ -384,5 +419,35 @@
   },
   "device": {
     "name": "Mesh monitor"
+  },
+  "summary": {
+    "score": "Health is __score__.",
+    "noScore": "The health is not known.",
+    "clean": "No problems.",
+    "and": "and",
+    "more": "and __count__ more",
+    "overloaded_router": {
+      "one": "One router is overloaded: __list__.",
+      "many": "__count__ routers are overloaded: __list__."
+    },
+    "silent_node": {
+      "one": "One node is silent: __list__.",
+      "many": "__count__ nodes are silent: __list__."
+    },
+    "route_flapping": {
+      "one": "One node changes route often: __list__.",
+      "many": "__count__ nodes change route often: __list__."
+    },
+    "tx_failure": {
+      "one": "One node has failed sends: __list__.",
+      "many": "__count__ nodes have failed sends: __list__."
+    },
+    "low_battery": {
+      "one": "One battery is low: __list__.",
+      "many": "__count__ batteries are low: __list__."
+    }
+  },
+  "token": {
+    "summary": "Mesh summary"
   }
 }

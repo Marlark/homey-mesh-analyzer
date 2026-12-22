@@ -107,7 +107,8 @@
       "batteryPercent": "Lågt batteri vid denna nivå eller lägre (%)",
       "quietFrom": "Tysta timmar från (klockslag 0–23)",
       "quietTo": "Tysta timmar till (klockslag 0–23)",
-      "startupGraceMinutes": "Vänta med larm efter en start (minuter, 0 = av)"
+      "startupGraceMinutes": "Vänta med larm efter en start (minuter, 0 = av)",
+      "outageNodes": "Berätta som strömavbrott från så här många tysta noder (0 = av)"
     },
     "routesNotCompared": "Z-Wave-rutterna lästes inte i båda skanningarna.",
     "theme": "Tema",
@@ -359,6 +360,39 @@
       "active": "Larmen är pausade till __time__. Skanningarna går vidare och sidan visar alla problem. Ett problem som finns kvar efteråt larmas en gång.",
       "resume": "Återuppta",
       "hint": "Använd detta när du flyttar enheter eller byter batterier. Värdena på enheten Nätövervakare uppdateras ändå, så kort som Homey gör av dem kan fortfarande starta flöden."
+    },
+    "naming": {
+      "title": "Namn och zoner att rätta",
+      "help": "Bra namn och zoner gör hälsan per zon och alla listor mer användbara. Ändra dem i Homey, i enhetens inställningar.",
+      "none": "Alla enheter har en zon och ett eget namn.",
+      "noZone": "Ingen zon",
+      "defaultName": "Ett namn som inte säger något"
+    },
+    "offRouters": {
+      "title": "Routrar som inte svarar",
+      "help": "En router kan vara en smart plugg eller en lampa. Har någon stängt av den eller dragit ur den förlorar nätet en väg. Appen kan inte se varför den är tyst, så kontrollera den först. Noderna nedan gick via den i den senaste skanningen.",
+      "hours": "tyst i __hours__ tim",
+      "noAnswer": "svarar inte",
+      "unknown": "Rutterna i den här radion är inte kända, så det går inte att se vem som använder den.",
+      "nobody": "Ingen nod gick via den i den senaste skanningen.",
+      "behind": "Gick via den: __count__"
+    },
+    "outageHint": "När så här många noder blir tysta och senast hördes inom 30 minuter från varandra blir notisen på tidslinjen ett enda meddelande om ett möjligt strömavbrott i stället för en lista. Flödeskorten för varje nod skickas som förut.",
+    "shopping": {
+      "title": "Batterier att köpa",
+      "help": "Batterierna som behövs för noder med lågt batteri, eller där prognosen säger att det är tomt inom __days__ dagar. Typen kommer från Homeys drivrutin och kan saknas eller vara fel.",
+      "unknown": "Batterityp okänd (__count__ noder)"
+    },
+    "backup": {
+      "title": "Spara och återställ inställningar",
+      "help": "Tryck på Visa för att få dina inställningar som text. Spara texten eller kopiera den. På en annan Homey klistrar du in den här och trycker på Läs in. Den innehåller gränsvärdena, dina val, de ignorerade noderna och de egna tystnadstiderna. Den innehåller inte nyckeln för ruttkontrollen. Z-Wave-nodernas nummer kan ändras på en ny Homey, så ignorerade noder och egna tystnadstider kan då hamna fel.",
+      "show": "Visa",
+      "copy": "Kopiera",
+      "load": "Läs in",
+      "copied": "Kopierat.",
+      "notJson": "Texten går inte att läsa. Klistra in hela texten du sparade.",
+      "done": "Inställningarna är inlästa.",
+      "doneSkipped": "Inställningarna är inlästa, utom dessa som inte var giltiga: __list__."
     }
   },
   "notification": {
@@ -373,7 +407,8 @@
     "radio": "Meshanalys kan inte längre läsa __radio__.",
     "trend_better": "Snitthälsan är bättre än förra veckan (__now__ mot __before__).",
     "trend_worse": "Snitthälsan är sämre än förra veckan (__now__ mot __before__).",
-    "trend_same": "Snitthälsan är ungefär som förra veckan (__now__ mot __before__)."
+    "trend_same": "Snitthälsan är ungefär som förra veckan (__now__ mot __before__).",
+    "outage": "Mesh Analyzer: troligen strömavbrott eller routerfel. __count__ noder blev tysta ungefär samtidigt: __list__"
   },
   "insights": {
     "health": "Nätets hälsa"
@@ -384,5 +419,35 @@
   },
   "device": {
     "name": "Nätövervakare"
+  },
+  "summary": {
+    "score": "Hälsan är __score__.",
+    "noScore": "Hälsan är okänd.",
+    "clean": "Inga problem.",
+    "and": "och",
+    "more": "och __count__ till",
+    "overloaded_router": {
+      "one": "En router är överbelastad: __list__.",
+      "many": "__count__ routrar är överbelastade: __list__."
+    },
+    "silent_node": {
+      "one": "En nod är tyst: __list__.",
+      "many": "__count__ noder är tysta: __list__."
+    },
+    "route_flapping": {
+      "one": "En nod byter väg ofta: __list__.",
+      "many": "__count__ noder byter väg ofta: __list__."
+    },
+    "tx_failure": {
+      "one": "En nod har misslyckade sändningar: __list__.",
+      "many": "__count__ noder har misslyckade sändningar: __list__."
+    },
+    "low_battery": {
+      "one": "Ett batteri är lågt: __list__.",
+      "many": "__count__ batterier är låga: __list__."
+    }
+  },
+  "token": {
+    "summary": "Nätsammanfattning"
   }
 }

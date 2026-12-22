@@ -107,7 +107,8 @@
       "batteryPercent": "Batterij bijna leeg op dit niveau of lager (%)",
       "quietFrom": "Stille uren vanaf (uur 0–23)",
       "quietTo": "Stille uren tot (uur 0–23)",
-      "startupGraceMinutes": "Meldingen vasthouden na een start (minuten, 0 = uit)"
+      "startupGraceMinutes": "Meldingen vasthouden na een start (minuten, 0 = uit)",
+      "outageNodes": "Melden als stroomstoring vanaf zoveel stille nodes (0 = uit)"
     },
     "routesNotCompared": "Z-Wave-routes zijn niet in beide scans gelezen.",
     "theme": "Thema",
@@ -359,6 +360,39 @@
       "active": "De meldingen zijn gepauzeerd tot __time__. De scans gaan door en deze pagina toont elk probleem. Een probleem dat daarna nog bestaat, wordt één keer gemeld.",
       "resume": "Hervatten",
       "hint": "Gebruik dit als je apparaten verplaatst of batterijen vervangt. De waarden van het apparaat Netwerkmonitor worden wel bijgewerkt, dus kaarten die Homey daarvan maakt kunnen nog flows starten."
+    },
+    "naming": {
+      "title": "Namen en zones om te verbeteren",
+      "help": "Goede namen en zones maken de gezondheid per zone en alle lijsten bruikbaarder. Wijzig ze in Homey, in de instellingen van het apparaat.",
+      "none": "Elk apparaat heeft een zone en een eigen naam.",
+      "noZone": "Geen zone",
+      "defaultName": "Een naam die niets zegt"
+    },
+    "offRouters": {
+      "title": "Routers die niet antwoorden",
+      "help": "Een router kan een slimme stekker of een lamp zijn. Als iemand hem heeft uitgezet of uitgetrokken, verliest het netwerk een pad. De app kan niet zien waarom hij stil is, dus controleer hem eerst. De nodes hieronder liepen in de laatste scan via hem.",
+      "hours": "stil gedurende __hours__ u",
+      "noAnswer": "antwoordt niet",
+      "unknown": "De routes van deze radio zijn niet bekend, dus het is niet bekend wie hem gebruikt.",
+      "nobody": "Geen enkele node liep in de laatste scan via hem.",
+      "behind": "Liepen via hem: __count__"
+    },
+    "outageHint": "Wanneer zoveel nodes stil vallen en voor het laatst binnen 30 minuten van elkaar zijn gehoord, is de melding op de tijdlijn één bericht over een mogelijke stroomstoring in plaats van een lijst. De flowkaarten voor elke node worden verstuurd zoals eerder.",
+    "shopping": {
+      "title": "Batterijen om te kopen",
+      "help": "De batterijen die nodig zijn voor nodes met een lage batterij, of waar de prognose zegt dat hij binnen __days__ dagen leeg is. Het type komt van het Homey-stuurprogramma en kan ontbreken of onjuist zijn.",
+      "unknown": "Batterijtype onbekend (__count__ nodes)"
+    },
+    "backup": {
+      "title": "Instellingen opslaan en herstellen",
+      "help": "Druk op Tonen om je instellingen als tekst te krijgen. Bewaar de tekst of kopieer hem. Plak hem op een andere Homey hier en druk op Inlezen. De tekst bevat de grenzen, je keuzes, de genegeerde nodes en de eigen stiltetijden. Hij bevat niet de sleutel voor de routecontrole. Z-Wave-nodenummers kunnen op een nieuwe Homey veranderen, dus genegeerde nodes en eigen stiltetijden kunnen dan niet kloppen.",
+      "show": "Tonen",
+      "copy": "Kopiëren",
+      "load": "Inlezen",
+      "copied": "Gekopieerd.",
+      "notJson": "De tekst kan niet worden gelezen. Plak de hele tekst die je hebt opgeslagen.",
+      "done": "De instellingen zijn ingelezen.",
+      "doneSkipped": "De instellingen zijn ingelezen, behalve deze die niet geldig waren: __list__."
     }
   },
   "notification": {
@@ -373,7 +407,8 @@
     "radio": "Meshanalyse kan __radio__ niet meer lezen.",
     "trend_better": "De gemiddelde gezondheid is beter dan vorige week (__now__ tegen __before__).",
     "trend_worse": "De gemiddelde gezondheid is slechter dan vorige week (__now__ tegen __before__).",
-    "trend_same": "De gemiddelde gezondheid is ongeveer gelijk aan vorige week (__now__ tegen __before__)."
+    "trend_same": "De gemiddelde gezondheid is ongeveer gelijk aan vorige week (__now__ tegen __before__).",
+    "outage": "Mesh Analyzer: waarschijnlijk een stroomstoring of een routerstoring. __count__ nodes vielen ongeveer tegelijk stil: __list__"
   },
   "insights": {
     "health": "Netwerkgezondheid"
@@ -384,5 +419,35 @@
   },
   "device": {
     "name": "Netwerkmonitor"
+  },
+  "summary": {
+    "score": "De gezondheid is __score__.",
+    "noScore": "De gezondheid is onbekend.",
+    "clean": "Geen problemen.",
+    "and": "en",
+    "more": "en __count__ meer",
+    "overloaded_router": {
+      "one": "Eén router is overbelast: __list__.",
+      "many": "__count__ routers zijn overbelast: __list__."
+    },
+    "silent_node": {
+      "one": "Eén node is stil: __list__.",
+      "many": "__count__ nodes zijn stil: __list__."
+    },
+    "route_flapping": {
+      "one": "Eén node wisselt vaak van route: __list__.",
+      "many": "__count__ nodes wisselen vaak van route: __list__."
+    },
+    "tx_failure": {
+      "one": "Eén node heeft mislukte verzendingen: __list__.",
+      "many": "__count__ nodes hebben mislukte verzendingen: __list__."
+    },
+    "low_battery": {
+      "one": "Eén batterij is laag: __list__.",
+      "many": "__count__ batterijen zijn laag: __list__."
+    }
+  },
+  "token": {
+    "summary": "Netwerksamenvatting"
   }
 }

@@ -113,6 +113,14 @@
       "method": "GET",
       "path": "/battery-forecast"
     },
+    "getConfigExport": {
+      "method": "GET",
+      "path": "/config-export"
+    },
+    "importConfig": {
+      "method": "POST",
+      "path": "/config-import"
+    },
     "getPause": {
       "method": "GET",
       "path": "/pause"

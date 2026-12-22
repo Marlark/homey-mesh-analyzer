@@ -12,6 +12,12 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Förklaring av hälsopoängen: under fliken Hälsa visar en ruta varje avdrag, till exempel "Tysta noder: 2 × 5 = −10", och säger till när taket på 15 poäng för misslyckade sändningar har slagit till (nr 10).
 - Batteribyte upptäcks av sig själv: stiger nivån mer än 30 procentenheter sparar appen datumet. Det visas under Batterier och i noddetaljerna, tillsammans med hur länge det förra batteriet höll (nr 17).
 - Pausa larm tillfälligt: två knappar på inställningssidan tystar notiser och flödeskort i 1 timme eller 1 dygn, till exempel när du flyttar enheter eller byter batterier. Ett problem som finns kvar efteråt larmas en gång. Kortet "En nod svarar igen" skickas ändå (nr 6).
+- Namn och zoner att rätta: en lista under fliken Hälsa över enheter utan zon eller med ett namn som inte säger något (nr 14).
+- Routrar som inte svarar: en lista under fliken Hälsa över tysta routrar och noderna som gick via dem. Appen kan inte se varför de är tysta (nr 20).
+- Samlat larm vid strömavbrott: blir många noder tysta ungefär samtidigt blir notisen ett meddelande om ett möjligt strömavbrott. Antalet ställs in under Inställningar, 0 = av. Flödeskorten skickas som förut (nr 7).
+- Batterier att köpa: en lista under fliken Hälsa med antal per batterityp för noder som snart behöver nytt batteri. Typen kommer från Homey och är inte testad på en riktig enhet (nr 18).
+- Flödestoken "Nätsammanfattning": en färdig mening om nätet som alla flöden kan använda (nr 26).
+- Spara och återställ inställningar: under Inställningar. Nyckeln för ruttkontrollen följer aldrig med (nr 28).
 
 ### Ändrat
 
