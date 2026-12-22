@@ -1,7 +1,7 @@
 {
   "type": "number",
-  "title": { "en": "Anomalies", "sv": "Avvikelser" },
-  "units": { "en": "", "sv": "" },
+  "title": { "en": "Anomalies", "sv": "Avvikelser", "nl": "Afwijkingen", "de": "Auffälligkeiten", "no": "Avvik", "da": "Afvigelser" },
+  "units": { "en": "", "sv": "", "nl": "", "de": "", "no": "", "da": "" },
   "decimals": 0,
   "getable": true,
   "setable": false,

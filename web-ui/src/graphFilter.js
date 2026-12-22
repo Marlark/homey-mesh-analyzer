@@ -67,8 +67,8 @@ export function filterSnapshot(snapshot, { radio, zone, problemsOnly }) {
 }
 
 export function searchNodes(nodes, query) {
-  const text = query.trim().toLocaleLowerCase('sv');
+  const text = query.trim().toLocaleLowerCase();
   if (!text) return [];
   return nodes.filter((n) => [n.name, n.zone, String(n.address)]
-    .some((value) => value && value.toLocaleLowerCase('sv').includes(text)));
+    .some((value) => value && value.toLocaleLowerCase().includes(text)));
 }

@@ -1,21 +1,21 @@
 {
-  "title": { "en": "A certain kind of anomaly was detected", "sv": "En viss typ av avvikelse upptäcktes" },
-  "titleFormatted": { "en": "Anomaly detected: [[type]]", "sv": "Avvikelse upptäckt: [[type]]" },
+  "title": { "en": "A certain kind of anomaly was detected", "sv": "En viss typ av avvikelse upptäcktes", "nl": "Een bepaald type afwijking is gedetecteerd", "de": "Eine bestimmte Art von Auffälligkeit wurde erkannt", "no": "En bestemt type avvik ble oppdaget", "da": "En bestemt type afvigelse blev opdaget" },
+  "titleFormatted": { "en": "Anomaly detected: [[type]]", "sv": "Avvikelse upptäckt: [[type]]", "nl": "Afwijking gedetecteerd: [[type]]", "de": "Auffälligkeit erkannt: [[type]]", "no": "Avvik oppdaget: [[type]]", "da": "Afvigelse opdaget: [[type]]" },
   "args": [
     {
       "name": "type",
       "type": "dropdown",
       "values": [
-        { "id": "overloaded_router", "title": { "en": "Overloaded router", "sv": "Överbelastad router" } },
-        { "id": "route_flapping", "title": { "en": "Unstable route", "sv": "Instabil rutt" } },
-        { "id": "silent_node", "title": { "en": "Silent node", "sv": "Tyst nod" } },
-        { "id": "tx_failure", "title": { "en": "Failed sends", "sv": "Misslyckade sändningar" } },
-        { "id": "low_battery", "title": { "en": "Low battery", "sv": "Lågt batteri" } }
+        { "id": "overloaded_router", "title": { "en": "Overloaded router", "sv": "Överbelastad router", "nl": "Overbelaste router", "de": "Überlasteter Router", "no": "Overbelastet ruter", "da": "Overbelastet router" } },
+        { "id": "route_flapping", "title": { "en": "Unstable route", "sv": "Instabil rutt", "nl": "Onstabiele route", "de": "Instabile Route", "no": "Ustabil rute", "da": "Ustabil rute" } },
+        { "id": "silent_node", "title": { "en": "Silent node", "sv": "Tyst nod", "nl": "Stille node", "de": "Stiller Knoten", "no": "Stille node", "da": "Stille node" } },
+        { "id": "tx_failure", "title": { "en": "Failed sends", "sv": "Misslyckade sändningar", "nl": "Mislukte verzendingen", "de": "Fehlgeschlagene Sendungen", "no": "Mislykkede sendinger", "da": "Mislykkede afsendelser" } },
+        { "id": "low_battery", "title": { "en": "Low battery", "sv": "Lågt batteri", "nl": "Batterij bijna leeg", "de": "Batterie schwach", "no": "Lavt batteri", "da": "Lavt batteri" } }
       ]
     }
   ],
   "tokens": [
-    { "name": "node", "type": "string", "title": { "en": "Node", "sv": "Nod" }, "example": { "en": "Kitchen lamp", "sv": "Kökslampan" } },
-    { "name": "zone", "type": "string", "title": { "en": "Zone", "sv": "Zon" }, "example": { "en": "Kitchen", "sv": "Köket" } }
+    { "name": "node", "type": "string", "title": { "en": "Node", "sv": "Nod", "nl": "Node", "de": "Knoten", "no": "Node", "da": "Node" }, "example": { "en": "Kitchen lamp", "sv": "Kökslampan", "nl": "Keukenlamp", "de": "Küchenlampe", "no": "Kjøkkenlampen", "da": "Køkkenlampen" } },
+    { "name": "zone", "type": "string", "title": { "en": "Zone", "sv": "Zon", "nl": "Zone", "de": "Zone", "no": "Sone", "da": "Zone" }, "example": { "en": "Kitchen", "sv": "Köket", "nl": "Keuken", "de": "Küche", "no": "Kjøkken", "da": "Køkken" } }
   ]
 }

@@ -1,7 +1,7 @@
 {
-  "title": { "en": "Mesh health !{{is|is not}} below ...", "sv": "Nätets hälsa !{{är|är inte}} under ..." },
-  "titleFormatted": { "en": "Mesh health !{{is|is not}} below [[threshold]] %", "sv": "Nätets hälsa !{{är|är inte}} under [[threshold]] %" },
+  "title": { "en": "Mesh health !{{is|is not}} below ...", "sv": "Nätets hälsa !{{är|är inte}} under ...", "nl": "Netwerkgezondheid !{{is|is niet}} lager dan ...", "de": "Netzwerkzustand !{{ist|ist nicht}} unter ...", "no": "Nettverkshelsen !{{er|er ikke}} under ...", "da": "Netværkssundheden !{{er|er ikke}} under ..." },
+  "titleFormatted": { "en": "Mesh health !{{is|is not}} below [[threshold]] %", "sv": "Nätets hälsa !{{är|är inte}} under [[threshold]] %", "nl": "Netwerkgezondheid !{{is|is niet}} lager dan [[threshold]] %", "de": "Netzwerkzustand !{{ist|ist nicht}} unter [[threshold]] %", "no": "Nettverkshelsen !{{er|er ikke}} under [[threshold]] %", "da": "Netværkssundheden !{{er|er ikke}} under [[threshold]] %" },
   "args": [
-    { "name": "threshold", "type": "number", "min": 0, "max": 100, "step": 1, "placeholder": { "en": "Percent", "sv": "Procent" } }
+    { "name": "threshold", "type": "number", "min": 0, "max": 100, "step": 1, "placeholder": { "en": "Percent", "sv": "Procent", "nl": "Procent", "de": "Prozent", "no": "Prosent", "da": "Procent" } }
   ]
 }

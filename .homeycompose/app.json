@@ -4,14 +4,22 @@
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": ["local"],
-  "name": { "en": "Mesh Analyzer", "sv": "Meshanalys" },
+  "name": { "en": "Mesh Analyzer", "sv": "Meshanalys", "nl": "Meshanalyse", "de": "Mesh-Analyse", "no": "Meshanalyse", "da": "Meshanalyse" },
   "description": {
     "en": "Find the weak spots in your smart home network",
-    "sv": "Hitta de svaga punkterna i hemmets nät"
+    "sv": "Hitta de svaga punkterna i hemmets nät",
+    "nl": "Vind de zwakke plekken in het netwerk van je slimme huis",
+    "de": "Finde die Schwachstellen im Netzwerk deines Smart Homes",
+    "no": "Finn de svake punktene i smarthjem-nettverket ditt",
+    "da": "Find de svage punkter i dit smart home-netværk"
   },
   "tags": {
     "en": ["zigbee", "z-wave", "matter", "mesh", "network", "battery"],
-    "sv": ["zigbee", "z-wave", "matter", "mesh", "nätverk", "batteri"]
+    "sv": ["zigbee", "z-wave", "matter", "mesh", "nätverk", "batteri"],
+    "nl": ["zigbee", "z-wave", "matter", "mesh", "netwerk", "batterij"],
+    "de": ["zigbee", "z-wave", "matter", "mesh", "netzwerk", "batterie"],
+    "no": ["zigbee", "z-wave", "matter", "mesh", "nettverk", "batteri"],
+    "da": ["zigbee", "z-wave", "matter", "mesh", "netværk", "batteri"]
   },
   "category": ["tools"],
   "brandColor": "#1F6FEB",

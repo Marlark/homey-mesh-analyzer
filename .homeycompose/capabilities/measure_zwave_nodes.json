@@ -1,7 +1,7 @@
 {
   "type": "number",
-  "title": { "en": "Z-Wave nodes", "sv": "Z-Wave-noder" },
-  "units": { "en": "", "sv": "" },
+  "title": { "en": "Z-Wave nodes", "sv": "Z-Wave-noder", "nl": "Z-Wave-nodes", "de": "Z-Wave-Knoten", "no": "Z-Wave-noder", "da": "Z-Wave-noder" },
+  "units": { "en": "", "sv": "", "nl": "", "de": "", "no": "", "da": "" },
   "decimals": 0,
   "getable": true,
   "setable": false,

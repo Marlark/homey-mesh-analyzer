@@ -1,5 +1,5 @@
 {
-  "name": { "en": "Mesh monitor", "sv": "Nätövervakare" },
+  "name": { "en": "Mesh monitor", "sv": "Nätövervakare", "nl": "Netwerkmonitor", "de": "Netzwerk-Monitor", "no": "Nettverksmonitor", "da": "Netværksmonitor" },
   "class": "sensor",
   "capabilities": [
     "measure_health_score",

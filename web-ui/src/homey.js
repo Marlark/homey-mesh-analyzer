@@ -1,10 +1,22 @@
 import en from '../../locales/en.json';
 import sv from '../../locales/sv.json';
+import nl from '../../locales/nl.json';
+import de from '../../locales/de.json';
+import no from '../../locales/no.json';
+import da from '../../locales/da.json';
 import { createMockApi } from './mockData.js';
+
+const dictionaries = { en, sv, nl, de, no, da };
+
+/** Browsers report Norwegian as nb or nn, Homey as no. */
+function pickDictionary(language) {
+  const code = language.slice(0, 2).toLowerCase();
+  return dictionaries[code === 'nb' || code === 'nn' ? 'no' : code] ?? en;
+}
 
 /** Translation used outside Homey. Same keys and __token__ syntax as Homey.__ */
 function localTranslate(key, tokens = {}) {
-  const dictionary = navigator.language.startsWith('sv') ? sv : en;
+  const dictionary = pickDictionary(navigator.language);
   const text = key.split('.').reduce((node, part) => node?.[part], dictionary) ?? key;
   return Object.entries(tokens).reduce((out, [name, value]) => out.replace(`__${name}__`, value), text);
 }

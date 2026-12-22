@@ -1,10 +1,18 @@
 {
   "title": {
     "en": "Scan the mesh now",
-    "sv": "Skanna nätet nu"
+    "sv": "Skanna nätet nu",
+    "nl": "Scan het netwerk nu",
+    "de": "Netzwerk jetzt scannen",
+    "no": "Skann nettverket nå",
+    "da": "Scan netværket nu"
   },
   "hint": {
     "en": "Does nothing if the last scan is less than a minute old.",
-    "sv": "Gör ingenting om den senaste skanningen är yngre än en minut."
+    "sv": "Gör ingenting om den senaste skanningen är yngre än en minut.",
+    "nl": "Doet niets als de laatste scan minder dan een minuut oud is.",
+    "de": "Tut nichts, wenn der letzte Scan weniger als eine Minute alt ist.",
+    "no": "Gjør ingenting hvis den siste skanningen er under ett minutt gammel.",
+    "da": "Gør ingenting, hvis den seneste scanning er under et minut gammel."
   }
 }

@@ -1,11 +1,19 @@
 {
   "title": {
     "en": "A node !{{is|is not}} silent",
-    "sv": "En nod !{{är|är inte}} tyst"
+    "sv": "En nod !{{är|är inte}} tyst",
+    "nl": "Een node !{{is|is niet}} stil",
+    "de": "Ein Knoten !{{ist|ist nicht}} still",
+    "no": "En node !{{er|er ikke}} stille",
+    "da": "En node !{{er|er ikke}} stille"
   },
   "titleFormatted": {
     "en": "[[node]] !{{is|is not}} silent",
-    "sv": "[[node]] !{{är|är inte}} tyst"
+    "sv": "[[node]] !{{är|är inte}} tyst",
+    "nl": "[[node]] !{{is|is niet}} stil",
+    "de": "[[node]] !{{ist|ist nicht}} still",
+    "no": "[[node]] !{{er|er ikke}} stille",
+    "da": "[[node]] !{{er|er ikke}} stille"
   },
   "args": [
     {
@@ -13,7 +21,11 @@
       "type": "autocomplete",
       "placeholder": {
         "en": "Node",
-        "sv": "Nod"
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node"
       }
     }
   ]

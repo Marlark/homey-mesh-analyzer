@@ -1,7 +1,11 @@
 {
   "title": {
     "en": "A new node has joined the mesh",
-    "sv": "En ny nod har kommit in i nätet"
+    "sv": "En ny nod har kommit in i nätet",
+    "nl": "Een nieuwe node heeft zich bij het netwerk aangesloten",
+    "de": "Ein neuer Knoten ist dem Netzwerk beigetreten",
+    "no": "En ny node har kommet inn i nettverket",
+    "da": "En ny node er kommet ind i netværket"
   },
   "tokens": [
     {
@@ -9,11 +13,19 @@
       "type": "string",
       "title": {
         "en": "Node",
-        "sv": "Nod"
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node"
       },
       "example": {
         "en": "Kitchen lamp",
-        "sv": "Kökslampan"
+        "sv": "Kökslampan",
+        "nl": "Keukenlamp",
+        "de": "Küchenlampe",
+        "no": "Kjøkkenlampen",
+        "da": "Køkkenlampen"
       }
     },
     {
@@ -21,11 +33,19 @@
       "type": "string",
       "title": {
         "en": "Zone",
-        "sv": "Zon"
+        "sv": "Zon",
+        "nl": "Zone",
+        "de": "Zone",
+        "no": "Sone",
+        "da": "Zone"
       },
       "example": {
         "en": "Kitchen",
-        "sv": "Köket"
+        "sv": "Köket",
+        "nl": "Keuken",
+        "de": "Küche",
+        "no": "Kjøkken",
+        "da": "Køkken"
       }
     },
     {
@@ -33,11 +53,19 @@
       "type": "string",
       "title": {
         "en": "Radio",
-        "sv": "Radio"
+        "sv": "Radio",
+        "nl": "Radio",
+        "de": "Funk",
+        "no": "Radio",
+        "da": "Radio"
       },
       "example": {
         "en": "Zigbee",
-        "sv": "Zigbee"
+        "sv": "Zigbee",
+        "nl": "Zigbee",
+        "de": "Zigbee",
+        "no": "Zigbee",
+        "da": "Zigbee"
       }
     }
   ]

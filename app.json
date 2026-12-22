@@ -9,11 +9,19 @@
   ],
   "name": {
     "en": "Mesh Analyzer",
-    "sv": "Meshanalys"
+    "sv": "Meshanalys",
+    "nl": "Meshanalyse",
+    "de": "Mesh-Analyse",
+    "no": "Meshanalyse",
+    "da": "Meshanalyse"
   },
   "description": {
     "en": "Find the weak spots in your smart home network",
-    "sv": "Hitta de svaga punkterna i hemmets nät"
+    "sv": "Hitta de svaga punkterna i hemmets nät",
+    "nl": "Vind de zwakke plekken in het netwerk van je slimme huis",
+    "de": "Finde die Schwachstellen im Netzwerk deines Smart Homes",
+    "no": "Finn de svake punktene i smarthjem-nettverket ditt",
+    "da": "Find de svage punkter i dit smart home-netværk"
   },
   "tags": {
     "en": [
@@ -30,6 +38,38 @@
       "matter",
       "mesh",
       "nätverk",
+      "batteri"
+    ],
+    "nl": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "netwerk",
+      "batterij"
+    ],
+    "de": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "netzwerk",
+      "batterie"
+    ],
+    "no": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "nettverk",
+      "batteri"
+    ],
+    "da": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "netværk",
       "batteri"
     ]
   },
@@ -155,7 +195,11 @@
       {
         "title": {
           "en": "A mesh anomaly was detected",
-          "sv": "En avvikelse i nätet upptäcktes"
+          "sv": "En avvikelse i nätet upptäcktes",
+          "nl": "Er is een afwijking in het netwerk gedetecteerd",
+          "de": "Im Netzwerk wurde eine Auffälligkeit erkannt",
+          "no": "Et avvik i nettverket ble oppdaget",
+          "da": "En afvigelse i netværket blev opdaget"
         },
         "tokens": [
           {
@@ -163,11 +207,19 @@
             "type": "string",
             "title": {
               "en": "Type",
-              "sv": "Typ"
+              "sv": "Typ",
+              "nl": "Type",
+              "de": "Typ",
+              "no": "Type",
+              "da": "Type"
             },
             "example": {
               "en": "silent_node",
-              "sv": "silent_node"
+              "sv": "silent_node",
+              "nl": "silent_node",
+              "de": "silent_node",
+              "no": "silent_node",
+              "da": "silent_node"
             }
           },
           {
@@ -175,11 +227,19 @@
             "type": "string",
             "title": {
               "en": "Node",
-              "sv": "Nod"
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node"
             },
             "example": {
               "en": "Kitchen lamp",
-              "sv": "Kökslampan"
+              "sv": "Kökslampan",
+              "nl": "Keukenlamp",
+              "de": "Küchenlampe",
+              "no": "Kjøkkenlampen",
+              "da": "Køkkenlampen"
             }
           }
         ],
@@ -188,11 +248,19 @@
       {
         "title": {
           "en": "A certain kind of anomaly was detected",
-          "sv": "En viss typ av avvikelse upptäcktes"
+          "sv": "En viss typ av avvikelse upptäcktes",
+          "nl": "Een bepaald type afwijking is gedetecteerd",
+          "de": "Eine bestimmte Art von Auffälligkeit wurde erkannt",
+          "no": "En bestemt type avvik ble oppdaget",
+          "da": "En bestemt type afvigelse blev opdaget"
         },
         "titleFormatted": {
           "en": "Anomaly detected: [[type]]",
-          "sv": "Avvikelse upptäckt: [[type]]"
+          "sv": "Avvikelse upptäckt: [[type]]",
+          "nl": "Afwijking gedetecteerd: [[type]]",
+          "de": "Auffälligkeit erkannt: [[type]]",
+          "no": "Avvik oppdaget: [[type]]",
+          "da": "Afvigelse opdaget: [[type]]"
         },
         "args": [
           {
@@ -203,35 +271,55 @@
                 "id": "overloaded_router",
                 "title": {
                   "en": "Overloaded router",
-                  "sv": "Överbelastad router"
+                  "sv": "Överbelastad router",
+                  "nl": "Overbelaste router",
+                  "de": "Überlasteter Router",
+                  "no": "Overbelastet ruter",
+                  "da": "Overbelastet router"
                 }
               },
               {
                 "id": "route_flapping",
                 "title": {
                   "en": "Unstable route",
-                  "sv": "Instabil rutt"
+                  "sv": "Instabil rutt",
+                  "nl": "Onstabiele route",
+                  "de": "Instabile Route",
+                  "no": "Ustabil rute",
+                  "da": "Ustabil rute"
                 }
               },
               {
                 "id": "silent_node",
                 "title": {
                   "en": "Silent node",
-                  "sv": "Tyst nod"
+                  "sv": "Tyst nod",
+                  "nl": "Stille node",
+                  "de": "Stiller Knoten",
+                  "no": "Stille node",
+                  "da": "Stille node"
                 }
               },
               {
                 "id": "tx_failure",
                 "title": {
                   "en": "Failed sends",
-                  "sv": "Misslyckade sändningar"
+                  "sv": "Misslyckade sändningar",
+                  "nl": "Mislukte verzendingen",
+                  "de": "Fehlgeschlagene Sendungen",
+                  "no": "Mislykkede sendinger",
+                  "da": "Mislykkede afsendelser"
                 }
               },
               {
                 "id": "low_battery",
                 "title": {
                   "en": "Low battery",
-                  "sv": "Lågt batteri"
+                  "sv": "Lågt batteri",
+                  "nl": "Batterij bijna leeg",
+                  "de": "Batterie schwach",
+                  "no": "Lavt batteri",
+                  "da": "Lavt batteri"
                 }
               }
             ]
@@ -243,11 +331,19 @@
             "type": "string",
             "title": {
               "en": "Node",
-              "sv": "Nod"
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node"
             },
             "example": {
               "en": "Kitchen lamp",
-              "sv": "Kökslampan"
+              "sv": "Kökslampan",
+              "nl": "Keukenlamp",
+              "de": "Küchenlampe",
+              "no": "Kjøkkenlampen",
+              "da": "Køkkenlampen"
             }
           },
           {
@@ -255,11 +351,19 @@
             "type": "string",
             "title": {
               "en": "Zone",
-              "sv": "Zon"
+              "sv": "Zon",
+              "nl": "Zone",
+              "de": "Zone",
+              "no": "Sone",
+              "da": "Zone"
             },
             "example": {
               "en": "Kitchen",
-              "sv": "Köket"
+              "sv": "Köket",
+              "nl": "Keuken",
+              "de": "Küche",
+              "no": "Kjøkken",
+              "da": "Køkken"
             }
           }
         ],
@@ -268,15 +372,27 @@
       {
         "title": {
           "en": "Mesh health dropped below ...",
-          "sv": "Nätets hälsa sjönk under ..."
+          "sv": "Nätets hälsa sjönk under ...",
+          "nl": "Netwerkgezondheid is gedaald onder ...",
+          "de": "Netzwerkzustand ist unter ... gesunken",
+          "no": "Nettverkshelsen falt under ...",
+          "da": "Netværkssundheden faldt under ..."
         },
         "titleFormatted": {
           "en": "Mesh health dropped below [[threshold]] %",
-          "sv": "Nätets hälsa sjönk under [[threshold]] %"
+          "sv": "Nätets hälsa sjönk under [[threshold]] %",
+          "nl": "Netwerkgezondheid is gedaald onder [[threshold]] %",
+          "de": "Netzwerkzustand ist unter [[threshold]] % gesunken",
+          "no": "Nettverkshelsen falt under [[threshold]] %",
+          "da": "Netværkssundheden faldt under [[threshold]] %"
         },
         "hint": {
           "en": "Starts when the health has been below the value for at least 10 minutes.",
-          "sv": "Startar när hälsan har varit under värdet i minst 10 minuter."
+          "sv": "Startar när hälsan har varit under värdet i minst 10 minuter.",
+          "nl": "Start wanneer de gezondheid minstens 10 minuten onder de waarde is geweest.",
+          "de": "Startet, wenn der Zustand mindestens 10 Minuten unter dem Wert lag.",
+          "no": "Starter når helsen har vært under verdien i minst 10 minutter.",
+          "da": "Starter, når sundheden har været under værdien i mindst 10 minutter."
         },
         "args": [
           {
@@ -287,7 +403,11 @@
             "step": 1,
             "placeholder": {
               "en": "Percent",
-              "sv": "Procent"
+              "sv": "Procent",
+              "nl": "Procent",
+              "de": "Prozent",
+              "no": "Prosent",
+              "da": "Procent"
             }
           }
         ],
@@ -297,7 +417,11 @@
             "type": "number",
             "title": {
               "en": "Health",
-              "sv": "Hälsa"
+              "sv": "Hälsa",
+              "nl": "Gezondheid",
+              "de": "Zustand",
+              "no": "Helse",
+              "da": "Sundhed"
             },
             "example": 70
           }
@@ -307,7 +431,11 @@
       {
         "title": {
           "en": "A new node has joined the mesh",
-          "sv": "En ny nod har kommit in i nätet"
+          "sv": "En ny nod har kommit in i nätet",
+          "nl": "Een nieuwe node heeft zich bij het netwerk aangesloten",
+          "de": "Ein neuer Knoten ist dem Netzwerk beigetreten",
+          "no": "En ny node har kommet inn i nettverket",
+          "da": "En ny node er kommet ind i netværket"
         },
         "tokens": [
           {
@@ -315,11 +443,19 @@
             "type": "string",
             "title": {
               "en": "Node",
-              "sv": "Nod"
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node"
             },
             "example": {
               "en": "Kitchen lamp",
-              "sv": "Kökslampan"
+              "sv": "Kökslampan",
+              "nl": "Keukenlamp",
+              "de": "Küchenlampe",
+              "no": "Kjøkkenlampen",
+              "da": "Køkkenlampen"
             }
           },
           {
@@ -327,11 +463,19 @@
             "type": "string",
             "title": {
               "en": "Zone",
-              "sv": "Zon"
+              "sv": "Zon",
+              "nl": "Zone",
+              "de": "Zone",
+              "no": "Sone",
+              "da": "Zone"
             },
             "example": {
               "en": "Kitchen",
-              "sv": "Köket"
+              "sv": "Köket",
+              "nl": "Keuken",
+              "de": "Küche",
+              "no": "Kjøkken",
+              "da": "Køkken"
             }
           },
           {
@@ -339,11 +483,19 @@
             "type": "string",
             "title": {
               "en": "Radio",
-              "sv": "Radio"
+              "sv": "Radio",
+              "nl": "Radio",
+              "de": "Funk",
+              "no": "Radio",
+              "da": "Radio"
             },
             "example": {
               "en": "Zigbee",
-              "sv": "Zigbee"
+              "sv": "Zigbee",
+              "nl": "Zigbee",
+              "de": "Zigbee",
+              "no": "Zigbee",
+              "da": "Zigbee"
             }
           }
         ],
@@ -352,7 +504,11 @@
       {
         "title": {
           "en": "A node has left the mesh",
-          "sv": "En nod har försvunnit ur nätet"
+          "sv": "En nod har försvunnit ur nätet",
+          "nl": "Een node heeft het netwerk verlaten",
+          "de": "Ein Knoten hat das Netzwerk verlassen",
+          "no": "En node har forsvunnet fra nettverket",
+          "da": "En node er forsvundet fra netværket"
         },
         "tokens": [
           {
@@ -360,11 +516,19 @@
             "type": "string",
             "title": {
               "en": "Node",
-              "sv": "Nod"
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node"
             },
             "example": {
               "en": "Kitchen lamp",
-              "sv": "Kökslampan"
+              "sv": "Kökslampan",
+              "nl": "Keukenlamp",
+              "de": "Küchenlampe",
+              "no": "Kjøkkenlampen",
+              "da": "Køkkenlampen"
             }
           },
           {
@@ -372,11 +536,19 @@
             "type": "string",
             "title": {
               "en": "Zone",
-              "sv": "Zon"
+              "sv": "Zon",
+              "nl": "Zone",
+              "de": "Zone",
+              "no": "Sone",
+              "da": "Zone"
             },
             "example": {
               "en": "Kitchen",
-              "sv": "Köket"
+              "sv": "Köket",
+              "nl": "Keuken",
+              "de": "Küche",
+              "no": "Kjøkken",
+              "da": "Køkken"
             }
           },
           {
@@ -384,11 +556,19 @@
             "type": "string",
             "title": {
               "en": "Radio",
-              "sv": "Radio"
+              "sv": "Radio",
+              "nl": "Radio",
+              "de": "Funk",
+              "no": "Radio",
+              "da": "Radio"
             },
             "example": {
               "en": "Zigbee",
-              "sv": "Zigbee"
+              "sv": "Zigbee",
+              "nl": "Zigbee",
+              "de": "Zigbee",
+              "no": "Zigbee",
+              "da": "Zigbee"
             }
           }
         ],
@@ -397,7 +577,11 @@
       {
         "title": {
           "en": "A silent node answers again",
-          "sv": "En tyst nod svarar igen"
+          "sv": "En tyst nod svarar igen",
+          "nl": "Een stille node antwoordt weer",
+          "de": "Ein stiller Knoten antwortet wieder",
+          "no": "En stille node svarer igjen",
+          "da": "En stille node svarer igen"
         },
         "tokens": [
           {
@@ -405,11 +589,19 @@
             "type": "string",
             "title": {
               "en": "Node",
-              "sv": "Nod"
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node"
             },
             "example": {
               "en": "Kitchen lamp",
-              "sv": "Kökslampan"
+              "sv": "Kökslampan",
+              "nl": "Keukenlamp",
+              "de": "Küchenlampe",
+              "no": "Kjøkkenlampen",
+              "da": "Køkkenlampen"
             }
           },
           {
@@ -417,11 +609,19 @@
             "type": "string",
             "title": {
               "en": "Zone",
-              "sv": "Zon"
+              "sv": "Zon",
+              "nl": "Zone",
+              "de": "Zone",
+              "no": "Sone",
+              "da": "Zone"
             },
             "example": {
               "en": "Kitchen",
-              "sv": "Köket"
+              "sv": "Köket",
+              "nl": "Keuken",
+              "de": "Küche",
+              "no": "Kjøkken",
+              "da": "Køkken"
             }
           }
         ],
@@ -430,11 +630,19 @@
       {
         "title": {
           "en": "A radio can no longer be read",
-          "sv": "En radio kan inte längre läsas"
+          "sv": "En radio kan inte längre läsas",
+          "nl": "Een radio kan niet meer worden gelezen",
+          "de": "Ein Funkstandard kann nicht mehr gelesen werden",
+          "no": "En radio kan ikke lenger leses",
+          "da": "En radio kan ikke længere læses"
         },
         "hint": {
           "en": "Zigbee or Z-Wave was readable and has not been for at least 10 minutes.",
-          "sv": "Zigbee eller Z-Wave kunde läsas och har inte kunnat läsas på minst 10 minuter."
+          "sv": "Zigbee eller Z-Wave kunde läsas och har inte kunnat läsas på minst 10 minuter.",
+          "nl": "Zigbee of Z-Wave kon worden gelezen en is dat al minstens 10 minuten niet meer.",
+          "de": "Zigbee oder Z-Wave war lesbar und ist es seit mindestens 10 Minuten nicht mehr.",
+          "no": "Zigbee eller Z-Wave kunne leses og har ikke kunnet det på minst 10 minutter.",
+          "da": "Zigbee eller Z-Wave kunne læses og har ikke kunnet det i mindst 10 minutter."
         },
         "tokens": [
           {
@@ -442,7 +650,11 @@
             "type": "string",
             "title": {
               "en": "Radio",
-              "sv": "Radio"
+              "sv": "Radio",
+              "nl": "Radio",
+              "de": "Funk",
+              "no": "Radio",
+              "da": "Radio"
             },
             "example": "Zigbee"
           }
@@ -454,11 +666,19 @@
       {
         "title": {
           "en": "Mesh health !{{is|is not}} below ...",
-          "sv": "Nätets hälsa !{{är|är inte}} under ..."
+          "sv": "Nätets hälsa !{{är|är inte}} under ...",
+          "nl": "Netwerkgezondheid !{{is|is niet}} lager dan ...",
+          "de": "Netzwerkzustand !{{ist|ist nicht}} unter ...",
+          "no": "Nettverkshelsen !{{er|er ikke}} under ...",
+          "da": "Netværkssundheden !{{er|er ikke}} under ..."
         },
         "titleFormatted": {
           "en": "Mesh health !{{is|is not}} below [[threshold]] %",
-          "sv": "Nätets hälsa !{{är|är inte}} under [[threshold]] %"
+          "sv": "Nätets hälsa !{{är|är inte}} under [[threshold]] %",
+          "nl": "Netwerkgezondheid !{{is|is niet}} lager dan [[threshold]] %",
+          "de": "Netzwerkzustand !{{ist|ist nicht}} unter [[threshold]] %",
+          "no": "Nettverkshelsen !{{er|er ikke}} under [[threshold]] %",
+          "da": "Netværkssundheden !{{er|er ikke}} under [[threshold]] %"
         },
         "args": [
           {
@@ -469,7 +689,11 @@
             "step": 1,
             "placeholder": {
               "en": "Percent",
-              "sv": "Procent"
+              "sv": "Procent",
+              "nl": "Procent",
+              "de": "Prozent",
+              "no": "Prosent",
+              "da": "Procent"
             }
           }
         ],
@@ -478,11 +702,19 @@
       {
         "title": {
           "en": "A node !{{is|is not}} silent",
-          "sv": "En nod !{{är|är inte}} tyst"
+          "sv": "En nod !{{är|är inte}} tyst",
+          "nl": "Een node !{{is|is niet}} stil",
+          "de": "Ein Knoten !{{ist|ist nicht}} still",
+          "no": "En node !{{er|er ikke}} stille",
+          "da": "En node !{{er|er ikke}} stille"
         },
         "titleFormatted": {
           "en": "[[node]] !{{is|is not}} silent",
-          "sv": "[[node]] !{{är|är inte}} tyst"
+          "sv": "[[node]] !{{är|är inte}} tyst",
+          "nl": "[[node]] !{{is|is niet}} stil",
+          "de": "[[node]] !{{ist|ist nicht}} still",
+          "no": "[[node]] !{{er|er ikke}} stille",
+          "da": "[[node]] !{{er|er ikke}} stille"
         },
         "args": [
           {
@@ -490,7 +722,11 @@
             "type": "autocomplete",
             "placeholder": {
               "en": "Node",
-              "sv": "Nod"
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node"
             }
           }
         ],
@@ -501,11 +737,19 @@
       {
         "title": {
           "en": "Scan the mesh now",
-          "sv": "Skanna nätet nu"
+          "sv": "Skanna nätet nu",
+          "nl": "Scan het netwerk nu",
+          "de": "Netzwerk jetzt scannen",
+          "no": "Skann nettverket nå",
+          "da": "Scan netværket nu"
         },
         "hint": {
           "en": "Does nothing if the last scan is less than a minute old.",
-          "sv": "Gör ingenting om den senaste skanningen är yngre än en minut."
+          "sv": "Gör ingenting om den senaste skanningen är yngre än en minut.",
+          "nl": "Doet niets als de laatste scan minder dan een minuut oud is.",
+          "de": "Tut nichts, wenn der letzte Scan weniger als eine Minute alt ist.",
+          "no": "Gjør ingenting hvis den siste skanningen er under ett minutt gammel.",
+          "da": "Gør ingenting, hvis den seneste scanning er under et minut gammel."
         },
         "id": "scan_now"
       }
@@ -515,7 +759,11 @@
     {
       "name": {
         "en": "Mesh monitor",
-        "sv": "Nätövervakare"
+        "sv": "Nätövervakare",
+        "nl": "Netwerkmonitor",
+        "de": "Netzwerk-Monitor",
+        "no": "Nettverksmonitor",
+        "da": "Netværksmonitor"
       },
       "class": "sensor",
       "capabilities": [
@@ -555,7 +803,11 @@
     "mesh-health": {
       "name": {
         "en": "Mesh health",
-        "sv": "Nätets hälsa"
+        "sv": "Nätets hälsa",
+        "nl": "Netwerkgezondheid",
+        "de": "Netzwerkzustand",
+        "no": "Nettverkshelse",
+        "da": "Netværkssundhed"
       },
       "settings": [
         {
@@ -563,7 +815,11 @@
           "type": "dropdown",
           "title": {
             "en": "Show",
-            "sv": "Visa"
+            "sv": "Visa",
+            "nl": "Tonen",
+            "de": "Anzeigen",
+            "no": "Vis",
+            "da": "Vis"
           },
           "value": "both",
           "values": [
@@ -571,28 +827,44 @@
               "id": "both",
               "title": {
                 "en": "Health and problems",
-                "sv": "Hälsa och problem"
+                "sv": "Hälsa och problem",
+                "nl": "Gezondheid en problemen",
+                "de": "Zustand und Probleme",
+                "no": "Helse og problemer",
+                "da": "Sundhed og problemer"
               }
             },
             {
               "id": "health",
               "title": {
                 "en": "Health only",
-                "sv": "Bara hälsa"
+                "sv": "Bara hälsa",
+                "nl": "Alleen gezondheid",
+                "de": "Nur Zustand",
+                "no": "Bare helse",
+                "da": "Kun sundhed"
               }
             },
             {
               "id": "problems",
               "title": {
                 "en": "Problems only",
-                "sv": "Bara problem"
+                "sv": "Bara problem",
+                "nl": "Alleen problemen",
+                "de": "Nur Probleme",
+                "no": "Bare problemer",
+                "da": "Kun problemer"
               }
             },
             {
               "id": "node",
               "title": {
                 "en": "One node",
-                "sv": "En nod"
+                "sv": "En nod",
+                "nl": "Eén node",
+                "de": "Ein Knoten",
+                "no": "Én node",
+                "da": "Én node"
               }
             }
           ]
@@ -602,11 +874,19 @@
           "type": "autocomplete",
           "title": {
             "en": "Node to watch",
-            "sv": "Nod att bevaka"
+            "sv": "Nod att bevaka",
+            "nl": "Node om te volgen",
+            "de": "Zu überwachender Knoten",
+            "no": "Node å overvåke",
+            "da": "Node der skal overvåges"
           },
           "hint": {
             "en": "Used when you show one node.",
-            "sv": "Används när du visar en nod."
+            "sv": "Används när du visar en nod.",
+            "nl": "Wordt gebruikt wanneer je één node toont.",
+            "de": "Wird verwendet, wenn du einen Knoten anzeigst.",
+            "no": "Brukes når du viser én node.",
+            "da": "Bruges, når du viser én node."
           }
         }
       ],
@@ -624,11 +904,19 @@
       "type": "number",
       "title": {
         "en": "Anomalies",
-        "sv": "Avvikelser"
+        "sv": "Avvikelser",
+        "nl": "Afwijkingen",
+        "de": "Auffälligkeiten",
+        "no": "Avvik",
+        "da": "Afvigelser"
       },
       "units": {
         "en": "",
-        "sv": ""
+        "sv": "",
+        "nl": "",
+        "de": "",
+        "no": "",
+        "da": ""
       },
       "decimals": 0,
       "getable": true,
@@ -641,11 +929,19 @@
       "type": "number",
       "title": {
         "en": "Mesh health",
-        "sv": "Nätets hälsa"
+        "sv": "Nätets hälsa",
+        "nl": "Netwerkgezondheid",
+        "de": "Netzwerkzustand",
+        "no": "Nettverkshelse",
+        "da": "Netværkssundhed"
       },
       "units": {
         "en": "%",
-        "sv": "%"
+        "sv": "%",
+        "nl": "%",
+        "de": "%",
+        "no": "%",
+        "da": "%"
       },
       "decimals": 0,
       "getable": true,
@@ -658,11 +954,19 @@
       "type": "number",
       "title": {
         "en": "Zigbee nodes",
-        "sv": "Zigbee-noder"
+        "sv": "Zigbee-noder",
+        "nl": "Zigbee-nodes",
+        "de": "Zigbee-Knoten",
+        "no": "Zigbee-noder",
+        "da": "Zigbee-noder"
       },
       "units": {
         "en": "",
-        "sv": ""
+        "sv": "",
+        "nl": "",
+        "de": "",
+        "no": "",
+        "da": ""
       },
       "decimals": 0,
       "getable": true,
@@ -675,11 +979,19 @@
       "type": "number",
       "title": {
         "en": "Z-Wave nodes",
-        "sv": "Z-Wave-noder"
+        "sv": "Z-Wave-noder",
+        "nl": "Z-Wave-nodes",
+        "de": "Z-Wave-Knoten",
+        "no": "Z-Wave-noder",
+        "da": "Z-Wave-noder"
       },
       "units": {
         "en": "",
-        "sv": ""
+        "sv": "",
+        "nl": "",
+        "de": "",
+        "no": "",
+        "da": ""
       },
       "decimals": 0,
       "getable": true,

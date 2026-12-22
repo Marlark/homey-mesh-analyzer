@@ -340,5 +340,8 @@
   "report": {
     "node": "Nod",
     "zone": "Zon"
+  },
+  "device": {
+    "name": "Nätövervakare"
   }
 }

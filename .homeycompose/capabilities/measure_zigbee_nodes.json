@@ -1,7 +1,7 @@
 {
   "type": "number",
-  "title": { "en": "Zigbee nodes", "sv": "Zigbee-noder" },
-  "units": { "en": "", "sv": "" },
+  "title": { "en": "Zigbee nodes", "sv": "Zigbee-noder", "nl": "Zigbee-nodes", "de": "Zigbee-Knoten", "no": "Zigbee-noder", "da": "Zigbee-noder" },
+  "units": { "en": "", "sv": "", "nl": "", "de": "", "no": "", "da": "" },
   "decimals": 0,
   "getable": true,
   "setable": false,

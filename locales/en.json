@@ -340,5 +340,8 @@
   "report": {
     "node": "Node",
     "zone": "Zone"
+  },
+  "device": {
+    "name": "Mesh monitor"
   }
 }

@@ -2,6 +2,16 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## Kommande
+
+### Tillagt
+
+- Appen finns nu även på nederländska, tyska, norska och danska: inställningssidan, notiser, flödeskort, widgeten och namnet på enheten (nr 1). Översättningarna är inte genomlästa av någon med språket som modersmål ännu, så säg gärna till om något låter fel.
+
+### Ändrat
+
+- Sorteringen och sökningen på inställningssidan följer nu webbläsarens språk i stället för svenska.
+
 ## 0.2.0
 
 ### Rättat

@@ -1,11 +1,11 @@
 {
-  "title": { "en": "Mesh health dropped below ...", "sv": "Nätets hälsa sjönk under ..." },
-  "titleFormatted": { "en": "Mesh health dropped below [[threshold]] %", "sv": "Nätets hälsa sjönk under [[threshold]] %" },
-  "hint": { "en": "Starts when the health has been below the value for at least 10 minutes.", "sv": "Startar när hälsan har varit under värdet i minst 10 minuter." },
+  "title": { "en": "Mesh health dropped below ...", "sv": "Nätets hälsa sjönk under ...", "nl": "Netwerkgezondheid is gedaald onder ...", "de": "Netzwerkzustand ist unter ... gesunken", "no": "Nettverkshelsen falt under ...", "da": "Netværkssundheden faldt under ..." },
+  "titleFormatted": { "en": "Mesh health dropped below [[threshold]] %", "sv": "Nätets hälsa sjönk under [[threshold]] %", "nl": "Netwerkgezondheid is gedaald onder [[threshold]] %", "de": "Netzwerkzustand ist unter [[threshold]] % gesunken", "no": "Nettverkshelsen falt under [[threshold]] %", "da": "Netværkssundheden faldt under [[threshold]] %" },
+  "hint": { "en": "Starts when the health has been below the value for at least 10 minutes.", "sv": "Startar när hälsan har varit under värdet i minst 10 minuter.", "nl": "Start wanneer de gezondheid minstens 10 minuten onder de waarde is geweest.", "de": "Startet, wenn der Zustand mindestens 10 Minuten unter dem Wert lag.", "no": "Starter når helsen har vært under verdien i minst 10 minutter.", "da": "Starter, når sundheden har været under værdien i mindst 10 minutter." },
   "args": [
-    { "name": "threshold", "type": "number", "min": 1, "max": 100, "step": 1, "placeholder": { "en": "Percent", "sv": "Procent" } }
+    { "name": "threshold", "type": "number", "min": 1, "max": 100, "step": 1, "placeholder": { "en": "Percent", "sv": "Procent", "nl": "Procent", "de": "Prozent", "no": "Prosent", "da": "Procent" } }
   ],
   "tokens": [
-    { "name": "score", "type": "number", "title": { "en": "Health", "sv": "Hälsa" }, "example": 70 }
+    { "name": "score", "type": "number", "title": { "en": "Health", "sv": "Hälsa", "nl": "Gezondheid", "de": "Zustand", "no": "Helse", "da": "Sundhed" }, "example": 70 }
   ]
 }

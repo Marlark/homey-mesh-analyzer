@@ -9,7 +9,7 @@ export default function GraphFilter({
 }) {
   const [query, setQuery] = useState('');
   const zones = [...new Set(snapshot.nodes.map((n) => n.zone).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, 'sv'));
+    .sort((a, b) => a.localeCompare(b));
   const matches = searchNodes(snapshot.nodes, query);
   const change = (key, value) => onChange({ ...filter, [key]: value });
 

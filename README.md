@@ -13,7 +13,7 @@ A Homey Pro app that shows how your Zigbee, Z-Wave and Matter network is doing, 
 - **Homey integration.** A Mesh monitor device, a dashboard widget, Flow cards and timeline notifications.
 - **Sharing a fault report.** Diagnostics where names and zones are replaced by letters.
 
-The app scans every 15 minutes. It is available in English and Swedish.
+The app scans every 15 minutes. It is available in English, Swedish, Dutch, German, Norwegian and Danish.
 
 ## Requirements
 
