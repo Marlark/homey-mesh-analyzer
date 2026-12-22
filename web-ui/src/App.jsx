@@ -1,5 +1,5 @@
 import {
-  useCallback, useEffect, useMemo, useRef, useState,
+  lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState,
 } from 'react';
 import CompareView from './components/CompareView.jsx';
 import Diagnostics from './components/Diagnostics.jsx';
@@ -25,7 +25,8 @@ import PrintReport from './components/PrintReport.jsx';
 import NodeGrades from './components/NodeGrades.jsx';
 import GhostList from './components/GhostList.jsx';
 import HealthList from './components/HealthList.jsx';
-import MeshGraph from './components/MeshGraph.jsx';
+// Cytoscape is large, so the graph loads when the map is shown.
+const MeshGraph = lazy(() => import('./components/MeshGraph.jsx'));
 import NodeDetails from './components/NodeDetails.jsx';
 import RouteKey from './components/RouteKey.jsx';
 import TimeSlider from './components/TimeSlider.jsx';
@@ -232,7 +233,9 @@ export default function App({ client }) {
               ))}
             </div>
             {tab === 'network' && mapView === 'graph' && (
-              <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} patterns={patterns} rings={rings} zones={zoneBoxes} graphRef={graphRef} />
+              <Suspense fallback={<p className="text-xs text-slate-500">…</p>}>
+                <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} patterns={patterns} rings={rings} zones={zoneBoxes} graphRef={graphRef} />
+              </Suspense>
             )}
             {mapView === 'graph' && <p className="text-xs text-slate-500">{t('ui.legend')}</p>}
             {mapView === 'graph' && patterns && <p className="text-xs text-slate-500">{t('ui.graphTools.legend')}</p>}

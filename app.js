@@ -217,20 +217,25 @@ class MeshAnalyzerApp extends Homey.App {
     if (latencyNodes.length === 0 || !this.latest || this.inStartupGuard()) return 0;
     if (this.routes.status().state !== 'ok') return 0;
     let measured = 0;
-    for (const id of latencyNodes) {
-      if (pingTarget(this.latest, id).refused) continue;
-      if (this.pinger.busy) return measured;
-      if (measured > 0) await sleep(PING_GAP_MS);
-      const reply = await this.pinger.ping(id);
-      if (reply.result === 'answered') {
-        await this.storage.recordLatency(id, Date.now(), reply.ms);
-        await this.watchSlowAnswer(id, reply.ms).catch((err) => this.fail('Slow answer check failed:', err));
+    // The answer times are saved once at the end, not after each ping.
+    try {
+      for (const id of latencyNodes) {
+        if (pingTarget(this.latest, id).refused) continue;
+        if (this.pinger.busy) return measured;
+        if (measured > 0) await sleep(PING_GAP_MS);
+        const reply = await this.pinger.ping(id);
+        if (reply.result === 'answered') {
+          await this.storage.recordLatency(id, Date.now(), reply.ms, { defer: true });
+          await this.watchSlowAnswer(id, reply.ms).catch((err) => this.fail('Slow answer check failed:', err));
+        }
+        else if (reply.result === 'no_answer') await this.storage.recordLatency(id, Date.now(), null, { defer: true });
+        else continue;
+        measured += 1;
       }
-      else if (reply.result === 'no_answer') await this.storage.recordLatency(id, Date.now(), null);
-      else continue;
-      measured += 1;
+      return measured;
+    } finally {
+      await this.storage.flushLatency();
     }
-    return measured;
   }
 
   /** The chosen nodes with their series, and why a node is skipped now. */
