@@ -16,6 +16,8 @@ function asText(data, t) {
     radio('Z-Wave', radios.zwave),
     ...(radios.matter?.available ? [radio('Matter', radios.matter)] : []),
     `${t('ui.diag.routeKey')}: ${t(`ui.state.${data.routes.state}`)}`,
+    ...(data.zwaveRouteFields ? [`Z-Wave route fields: ${['entry', 'props', 'base'].map((k) => `${k} [${(data.zwaveRouteFields[k] || []).join(', ')}]`).join('; ')}`] : []),
+    ...(data.zigbeeFields ? [`Zigbee node fields [${data.zigbeeFields.node.join(', ')}]; stats [${data.zigbeeFields.stats.join(', ')}]`] : []),
     `${t('ui.diag.history')}: ${data.history.count}${data.history.count ? ` (${time(data.history.oldest)} – ${time(data.history.newest)})` : ''}`,
     `${t('ui.diag.lastError')}: ${lastError ? `${time(lastError.at)} ${lastError.text}` : t('notification.none')}`,
     '',

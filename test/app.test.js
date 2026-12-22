@@ -86,6 +86,9 @@ test('diagnostics show a failed scan and never the saved key', async (t) => {
 
   app.service.scanFresh = async () => { throw new Error(`broken ${key}`); };
   await assert.rejects(app.scanNow());
+  assert.strictEqual(report.zwaveRouteFields, null);
+  app.routes.fieldNames = { entry: ['props'], props: ['neighbors'], base: [] };
+  assert.deepStrictEqual((await app.diagnostics()).zwaveRouteFields.props, ['neighbors']);
   report = await app.diagnostics();
   assert.strictEqual(report.lastScan.ok, false);
   assert.strictEqual(report.lastError.text, 'Scan failed: broken ***');

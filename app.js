@@ -391,6 +391,8 @@ class MeshAnalyzerApp extends Homey.App {
       nodeVersion: process.version,
       radios: { zigbee: radio('zigbee'), zwave: radio('zwave'), matter: radio('matter') },
       routes: this.routes.status(),
+      zwaveRouteFields: this.routes.fieldNames || null,
+      zigbeeFields: this.service.zigbee.fieldNames || null,
       history: { count: times.length, oldest: times[0] ?? null, newest: times.at(-1) ?? null },
       ...this.diag.report(),
     };
