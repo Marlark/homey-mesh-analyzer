@@ -147,8 +147,12 @@ export function createMockApi() {
     quietTo: 7,
     startupGraceMinutes: 30,
     outageNodes: 5,
+    staleReportDays: 3,
+    reminderDays: 3,
+    wifiChannel: 11,
     notify: true,
     weeklyReport: true,
+    important: [],
     ignored: [],
     silentHoursByNode: { 'zigbee:30': 200 },
   };
@@ -243,6 +247,18 @@ export function createMockApi() {
       if (method === 'PUT') pausedUntil = body.minutes ? Date.now() + body.minutes * 60000 : null;
       return { until: pausedUntil };
     }
+    if (route === '/silence-times') {
+      const day = 24 * 60 * 60 * 1000;
+      const events = [];
+      for (let d = 1; d <= 5; d += 1) {
+        const night = new Date(Date.now() - d * day);
+        night.setHours(3, 20, 0, 0);
+        events.push({ id: 'zigbee:31', name: 'Attic sensor', at: night.getTime() });
+        if (d % 2) events.push({ id: 'zigbee:30', name: 'Garage sensor', at: night.getTime() + 600000 });
+      }
+      return { since: Date.now() - 6 * day, events };
+    }
+    if (route === '/new-devices') return [{ id: 'zigbee:31', addedAt: Date.now() - 20 * 60 * 60 * 1000 }];
     if (route === '/battery-replaced') {
       return { 'zigbee:31': { at: Date.now() - 40 * 86400000, followedDays: 410, whole: true } };
     }

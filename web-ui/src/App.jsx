@@ -28,6 +28,10 @@ import NamingList from './components/NamingList.jsx';
 import OffRouters from './components/OffRouters.jsx';
 import BatteryShopping from './components/BatteryShopping.jsx';
 import SettingsBackup from './components/SettingsBackup.jsx';
+import StaleReports from './components/StaleReports.jsx';
+import NewDevices from './components/NewDevices.jsx';
+import SilencePattern from './components/SilencePattern.jsx';
+import Glossary from './components/Glossary.jsx';
 import PauseAlarms from './components/PauseAlarms.jsx';
 import PriorityList from './components/PriorityList.jsx';
 import ZoneList from './components/ZoneList.jsx';
@@ -59,6 +63,7 @@ export default function App({ client }) {
   const [config, setConfig] = useState(null);
   const [forecast, setForecast] = useState({});
   const [replaced, setReplaced] = useState({});
+  const [added, setAdded] = useState([]);
   const [filter, setFilter] = useState(NO_FILTER);
   const [focus, setFocus] = useState(null);
   const [busy, setBusy] = useState(true);
@@ -99,6 +104,7 @@ export default function App({ client }) {
     // Without a forecast the lists still show the levels, so no error is shown.
     api('GET', '/battery-forecast').then(setForecast, () => setForecast({}));
     api('GET', '/battery-replaced').then(setReplaced, () => setReplaced({}));
+    api('GET', '/new-devices').then(setAdded, () => setAdded([]));
   }, [api, newest]);
   useEffect(() => {
     api('GET', '/config').then(setConfig, (err) => setError(err.message || String(err)));
@@ -110,6 +116,7 @@ export default function App({ client }) {
     await load(() => api('POST', '/scan-now'));
   });
   const ignore = (nodeId, ignored) => change('/ignore', { nodeId, ignored });
+  const markImportant = (nodeId, important) => change('/important', { nodeId, important });
   const silentHours = (nodeId, hours) => change('/silent-hours', { nodeId, hours });
   // The forecast is about now, so it is not shown beside an older scan.
   const shownForecast = snapshot && snapshot.timestamp === newest ? forecast : {};
@@ -204,6 +211,8 @@ export default function App({ client }) {
                 replaced={replaced[selectedId]}
                 ignored={config?.ignored.includes(selectedId)}
                 onIgnore={config ? ignore : null}
+                important={config?.important.includes(selectedId)}
+                onImportant={config ? markImportant : null}
                 config={config}
                 onSilent={config ? silentHours : null}
                 busy={busy}
@@ -220,18 +229,21 @@ export default function App({ client }) {
           <>
             <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} t={t} />
             <ScoreExplain snapshot={snapshot} t={t} />
+            <NewDevices snapshot={snapshot} added={added} onSelect={pick} t={t} />
             <OffRouters snapshot={snapshot} onSelect={pick} t={t} />
-            <PriorityList snapshot={snapshot} onSelect={pick} t={t} />
-            <HealthList snapshot={snapshot} t={t} />
+            <PriorityList snapshot={snapshot} important={config?.important} onSelect={pick} t={t} />
+            <HealthList snapshot={snapshot} config={config} t={t} />
             <ZoneList snapshot={snapshot} onSelect={pick} t={t} />
             <NamingList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
             <BatteryList snapshot={snapshot} forecast={shownForecast} replaced={replaced} onSelect={pick} t={t} />
+            <StaleReports snapshot={snapshot} config={config} onSelect={pick} t={t} />
             <BatteryShopping snapshot={snapshot} forecast={shownForecast} config={config} onSelect={pick} t={t} />
             <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
             <SinglePathList snapshot={snapshot} onSelect={pick} t={t} />
             <Marks api={api} t={t} />
+            <Glossary t={t} />
           </>
         )}
       </div>
@@ -241,6 +253,7 @@ export default function App({ client }) {
           <>
             <WhatIf snapshot={snapshot} onSelect={pick} t={t} />
             <TimeOfDay api={api} scannedAt={timestamps.at(-1)} t={t} />
+            <SilencePattern api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <PlacementList snapshot={snapshot} t={t} />
             <GhostList snapshot={snapshot} onSelect={pick} t={t} />
             <CompareView api={api} snapshot={snapshot} t={t} />

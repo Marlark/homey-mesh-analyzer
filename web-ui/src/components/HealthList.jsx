@@ -1,12 +1,14 @@
 import { adviceKey } from '../../../lib/advice.mjs';
 import batteryText from '../battery.js';
 import describe from '../describe.js';
-import { wifiOverlap, range } from '../zigbeeChannel.js';
+import { wifiOverlap, wifiConflict, range } from '../zigbeeChannel.js';
 
-export default function HealthList({ snapshot, t }) {
+export default function HealthList({ snapshot, config, t }) {
   const { metrics, radios } = snapshot;
   const all = snapshot.anomalies || [];
-  const anomalies = all.filter((a) => !a.ignored);
+  const important = config?.important ?? [];
+  const anomalies = all.filter((a) => !a.ignored)
+    .sort((a, b) => Number(important.includes(b.nodeId)) - Number(important.includes(a.nodeId)));
   const ignored = all.length - anomalies.length;
   const nodes = new Map(snapshot.nodes.map((n) => [n.id, n]));
   const hint = (a) => {
@@ -32,6 +34,10 @@ export default function HealthList({ snapshot, t }) {
       : t('ui.channel.overlap', { channel: snapshot.zigbeeChannel, range: overlap })
   );
 
+  // The Wi-Fi channel that the user gave, if any.
+  const conflict = wifiConflict(snapshot.zigbeeChannel, config?.wifiChannel);
+  const yours = conflict === null ? null : t(conflict ? 'ui.channel.yours.overlap' : 'ui.channel.yours.clear', { wifi: config.wifiChannel, channel: snapshot.zigbeeChannel });
+
   return (
     <section className="space-y-3">
       <dl className={`grid gap-2 ${cards.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
@@ -43,6 +49,7 @@ export default function HealthList({ snapshot, t }) {
         ))}
       </dl>
       {channelText && <p className="text-xs text-slate-500">{channelText}</p>}
+      {yours && <p className={`text-sm ${conflict ? 'text-amber-600' : 'text-slate-500'}`}>{yours}</p>}
       <h2 className="font-semibold">
         {t('ui.anomalies')}
         {` (${anomalies.length})`}
@@ -52,7 +59,7 @@ export default function HealthList({ snapshot, t }) {
         {anomalies.map((a) => (
           <li key={`${a.type}-${a.nodeId}`} className="flex flex-wrap gap-x-2 py-2 text-sm">
             <span className={a.severity === 'critical' ? 'text-red-600' : 'text-amber-500'}>●</span>
-            <span className="font-medium">{a.nodeName}</span>
+            <span className="font-medium">{important.includes(a.nodeId) ? `★ ${a.nodeName}` : a.nodeName}</span>
             <span className="text-slate-600">{describe(a, t)}</span>
             <span className="w-full pl-5 text-xs text-slate-500">{hint(a)}</span>
           </li>

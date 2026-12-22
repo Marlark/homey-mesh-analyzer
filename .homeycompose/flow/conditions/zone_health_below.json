@@ -1,0 +1,41 @@
+{
+  "title": {
+    "en": "The health of a zone !{{is|is not}} below ...",
+    "sv": "Hälsan i en zon !{{är|är inte}} under ...",
+    "nl": "De gezondheid van een zone !{{is|is niet}} lager dan ...",
+    "de": "Der Zustand einer Zone !{{ist|ist nicht}} unter ...",
+    "no": "Helsen i en sone !{{er|er ikke}} under ...",
+    "da": "Sundheden i en zone !{{er|er ikke}} under ..."
+  },
+  "titleFormatted": {
+    "en": "The health of [[zone]] !{{is|is not}} below [[threshold]] %",
+    "sv": "Hälsan i [[zone]] !{{är|är inte}} under [[threshold]] %",
+    "nl": "De gezondheid van [[zone]] !{{is|is niet}} lager dan [[threshold]] %",
+    "de": "Der Zustand von [[zone]] !{{ist|ist nicht}} unter [[threshold]] %",
+    "no": "Helsen i [[zone]] !{{er|er ikke}} under [[threshold]] %",
+    "da": "Sundheden i [[zone]] !{{er|er ikke}} under [[threshold]] %"
+  },
+  "hint": {
+    "en": "The health of a zone is the share of its nodes without a problem in the mesh, from 0 to 100. A low battery does not count, and ignored nodes are left out. A zone with no nodes is never below.",
+    "sv": "Hälsan i en zon är andelen av dess noder utan problem i nätet, från 0 till 100. Lågt batteri räknas inte och ignorerade noder är borta. En zon utan noder är aldrig under.",
+    "nl": "De gezondheid van een zone is het aandeel van haar nodes zonder probleem in het netwerk, van 0 tot 100. Een lage batterij telt niet mee en genegeerde nodes tellen niet. Een zone zonder nodes is nooit lager.",
+    "de": "Der Zustand einer Zone ist der Anteil ihrer Knoten ohne Problem im Netz, von 0 bis 100. Eine schwache Batterie zählt nicht, und ignorierte Knoten fehlen. Eine Zone ohne Knoten ist nie darunter.",
+    "no": "Helsen i en sone er andelen av nodene i den uten problem i nettet, fra 0 til 100. Lavt batteri teller ikke, og ignorerte noder er utelatt. En sone uten noder er aldri under.",
+    "da": "Sundheden i en zone er andelen af dens noder uden problem i nettet, fra 0 til 100. Lavt batteri tæller ikke, og ignorerede noder er udeladt. En zone uden noder er aldrig under."
+  },
+  "args": [
+    {
+      "name": "zone",
+      "type": "autocomplete",
+      "placeholder": { "en": "Zone", "sv": "Zon", "nl": "Zone", "de": "Zone", "no": "Sone", "da": "Zone" }
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "placeholder": { "en": "Percent", "sv": "Procent", "nl": "Procent", "de": "Prozent", "no": "Prosent", "da": "Procent" }
+    }
+  ]
+}

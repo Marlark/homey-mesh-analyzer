@@ -108,7 +108,10 @@
       "quietFrom": "Stille uren vanaf (uur 0–23)",
       "quietTo": "Stille uren tot (uur 0–23)",
       "startupGraceMinutes": "Meldingen vasthouden na een start (minuten, 0 = uit)",
-      "outageNodes": "Melden als stroomstoring vanaf zoveel stille nodes (0 = uit)"
+      "outageNodes": "Melden als stroomstoring vanaf zoveel stille nodes (0 = uit)",
+      "wifiChannel": "Je wifi-kanaal, 2,4 GHz (1–13, 0 = niet opgegeven)",
+      "reminderDays": "Herinner aan een probleem dat blijft (dagen, 0 = uit)",
+      "staleReportDays": "Nodes tonen die geen waarde melden gedurende (dagen, 0 = uit)"
     },
     "routesNotCompared": "Z-Wave-routes zijn niet in beide scans gelezen.",
     "theme": "Thema",
@@ -223,7 +226,11 @@
     "channel": {
       "clear": "Zigbee-kanaal __channel__. Het overlapt de wifi-kanalen 1, 6 en 11 (2,4 GHz) niet. Het kan wifi-kanaal __range__ overlappen.",
       "free": "Zigbee-kanaal __channel__. Het overlapt geen enkel wifi-kanaal van 1 tot 13 (2,4 GHz).",
-      "overlap": "Zigbee-kanaal __channel__. Het kan wifi-kanaal __range__ (2,4 GHz) overlappen. Controleer welk kanaal je router gebruikt."
+      "overlap": "Zigbee-kanaal __channel__. Het kan wifi-kanaal __range__ (2,4 GHz) overlappen. Controleer welk kanaal je router gebruikt.",
+      "yours": {
+        "overlap": "Je wifi-kanaal __wifi__ overlapt Zigbee-kanaal __channel__. Dat kan het netwerk storen. Wijzig het wifi-kanaal van je router, bijvoorbeeld naar 1, 6 of 11, of het Zigbee-kanaal in Homey.",
+        "clear": "Je wifi-kanaal __wifi__ overlapt Zigbee-kanaal __channel__ niet."
+      }
     },
     "tabs": {
       "label": "Onderdelen",
@@ -393,6 +400,88 @@
       "notJson": "De tekst kan niet worden gelezen. Plak de hele tekst die je hebt opgeslagen.",
       "done": "De instellingen zijn ingelezen.",
       "doneSkipped": "De instellingen zijn ingelezen, behalve deze die niet geldig waren: __list__."
+    },
+    "wifiHint": "Kijk in de instellingen van je router. De app meldt dan of dit kanaal het Zigbee-kanaal overlapt. De app kan het kanaal niet zelf lezen.",
+    "reminderHint": "Een probleem dat zo lang bestaat, geeft nog één melding op de tijdlijn. Die wordt één keer per probleem verstuurd, en niet in stille uren of tijdens een pauze. Er wordt geen flowkaart verstuurd.",
+    "important": {
+      "on": "Markeren als belangrijk",
+      "off": "Niet meer belangrijk",
+      "hint": "Voor een slot of een rookmelder. De problemen worden meteen gemeld, hij telt na de helft van de tijd als stil en wordt bovenaan getoond."
+    },
+    "stale": {
+      "title": "Nodes die antwoorden maar niets rapporteren",
+      "help": "Deze nodes hebben contact met het netwerk, maar hebben __days__ dagen of langer geen nieuwe meetwaarde (temperatuur, vermogen enzovoort) verstuurd. De sensor of de Homey-app van het apparaat kan vastzitten. Een waarde die niet verandert kan toch echt zijn, dus controleer eerst het apparaat.",
+      "days": "geen waarde gedurende __count__ dagen"
+    },
+    "check": {
+      "good": "Goed geplaatst.",
+      "weak": "Zwakke plek. Verplaats hem dichter bij een router.",
+      "noAnswer": "Hij antwoordt niet. Controleer de stroom en het bereik.",
+      "unknown": "De route van deze radio is niet bekend, dus de plaats kan niet worden beoordeeld.",
+      "reason": {
+        "longRoute": "De route heeft veel stappen.",
+        "sendFailures": "Veel verzendingen mislukken.",
+        "flapping": "De route wisselt vaak.",
+        "fewNeighbors": "Weinig nodes binnen bereik.",
+        "busyParent": "De router die hij gebruikt is overbelast."
+      },
+      "via": "Gebruikt __name__, __hops__ stappen naar Homey.",
+      "direct": "Praat rechtstreeks met Homey.",
+      "neighbors": "__count__ nodes binnen bereik."
+    },
+    "newDevices": {
+      "title": "Nieuwe apparaten",
+      "help": "Apparaten die de app de afgelopen 3 dagen zag toetreden tot het netwerk, met een korte controle van de plek. Homey kent geen afstanden of muren, dus de controle leest alleen de route en de antwoorden van de radio."
+    },
+    "placementCheck": "Plaats in het netwerk",
+    "silencePattern": {
+      "title": "Stilte op hetzelfde tijdstip van de dag",
+      "help": "Nodes die op meerdere dagen ongeveer op hetzelfde tijdstip stil werden. Dat kan een storing zijn, bijvoorbeeld een magnetron of een wifi-schema. Het getal na elke naam is het aantal dagen. Alleen stilte die in de opgeslagen scans is gevonden, telt mee.",
+      "row": "Tussen __from__ en __to__: stilte op __days__ van __observed__ dagen"
+    },
+    "glossary": {
+      "title": "Woordenlijst",
+      "about": "Wat is __word__?",
+      "router": {
+        "word": "Router",
+        "text": "Een node die altijd stroom heeft, zoals een slimme stekker of een lamp. Hij geeft berichten van andere nodes door en maakt het netwerk sterker."
+      },
+      "endDevice": {
+        "word": "Eindapparaat",
+        "text": "Een node die alleen met zijn router praat. Veel werken op batterijen en slapen het grootste deel van de tijd. Hij geeft niets door."
+      },
+      "coordinator": {
+        "word": "Controller",
+        "text": "De radio van Homey zelf. Elke route in het netwerk eindigt daar."
+      },
+      "parent": {
+        "word": "Ouder",
+        "text": "De node waarlangs een node verstuurt op weg naar Homey. De nodes eronder zijn zijn kinderen."
+      },
+      "hop": {
+        "word": "Hop",
+        "text": "Eén stap tussen twee nodes op een route. Een route met veel hops is langzamer en breekt sneller."
+      },
+      "neighbors": {
+        "word": "Buren",
+        "text": "De nodes die een node rechtstreeks per radio bereikt. Een node met weinig buren heeft weinig wegen om uit te kiezen."
+      },
+      "silent": {
+        "word": "Stiltetijd",
+        "text": "Hoe lang een node ongehoord kan zijn voordat de app hem stil noemt. Batterijnodes krijgen meer tijd, omdat ze minder vaak iets laten horen."
+      },
+      "sendFailure": {
+        "word": "Mislukte verzending",
+        "text": "Een bericht dat de ontvanger niet bevestigde. Een paar is normaal. Veel wijst op een zwakke verbinding of een storing."
+      },
+      "routeChange": {
+        "word": "Routewissel",
+        "text": "Een node verandert van ouder. Af en toe is normaal. Vaak betekent dat de verbinding onstabiel is."
+      },
+      "forecast": {
+        "word": "Batterijprognose",
+        "text": "Een schatting van hoeveel dagen er nog zijn, op basis van hoe snel het niveau is gedaald. Wordt pas na 14 dagen data getoond."
+      }
     }
   },
   "notification": {
@@ -408,7 +497,8 @@
     "trend_better": "De gemiddelde gezondheid is beter dan vorige week (__now__ tegen __before__).",
     "trend_worse": "De gemiddelde gezondheid is slechter dan vorige week (__now__ tegen __before__).",
     "trend_same": "De gemiddelde gezondheid is ongeveer gelijk aan vorige week (__now__ tegen __before__).",
-    "outage": "Mesh Analyzer: waarschijnlijk een stroomstoring of een routerstoring. __count__ nodes vielen ongeveer tegelijk stil: __list__"
+    "outage": "Mesh Analyzer: waarschijnlijk een stroomstoring of een routerstoring. __count__ nodes vielen ongeveer tegelijk stil: __list__",
+    "reminder": "Mesh Analyzer, nog steeds een probleem na __days__ dagen of meer (__count__): __list__"
   },
   "insights": {
     "health": "Netwerkgezondheid"

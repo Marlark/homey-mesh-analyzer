@@ -61,6 +61,11 @@ export default function SettingsForm({
         <p className="text-slate-500">{t('ui.startupGraceHint')}</p>
         {numberField(['outageNodes', 0, 50])}
         <p className="text-slate-500">{t('ui.outageHint')}</p>
+        {numberField(['staleReportDays', 0, 30])}
+        {numberField(['reminderDays', 0, 30])}
+        <p className="text-slate-500">{t('ui.reminderHint')}</p>
+        {numberField(['wifiChannel', 0, 13])}
+        <p className="text-slate-500">{t('ui.wifiHint')}</p>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={value('notify')} onChange={(e) => setEdits({ ...edits, notify: e.target.checked })} />
           {t('ui.config.notify')}

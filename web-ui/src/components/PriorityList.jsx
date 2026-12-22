@@ -3,8 +3,8 @@ import { priorities } from '../../../lib/priorities.mjs';
 import describe from '../describe.js';
 import { dependents } from '../graphFilter.js';
 
-export default function PriorityList({ snapshot, onSelect, t }) {
-  const list = priorities(snapshot, dependents(snapshot)).slice(0, 3);
+export default function PriorityList({ snapshot, important = [], onSelect, t }) {
+  const list = priorities(snapshot, dependents(snapshot), important).slice(0, 3);
   const nodes = new Map(snapshot.nodes.map((n) => [n.id, n]));
   const behind = ({ dependents: count }) => (count === null
     ? t('ui.priority.behindUnknown')
@@ -18,7 +18,7 @@ export default function PriorityList({ snapshot, onSelect, t }) {
         {list.map((item) => (
           <li key={item.nodeId}>
             <button type="button" onClick={() => onSelect(item.nodeId)} className="text-left font-medium text-blue-600">
-              {item.nodeName}
+              {important.includes(item.nodeId) ? `★ ${item.nodeName}` : item.nodeName}
             </button>
             {item.problems.map((a) => <p key={a.type} className="text-red-600">{describe(a, t)}</p>)}
             <p>{t(`ui.advice.${adviceKey(item.problems[0], nodes.get(item.nodeId))}`)}</p>

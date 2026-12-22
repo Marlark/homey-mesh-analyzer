@@ -2,6 +2,10 @@ import { adviceKey } from '../../../lib/advice.mjs';
 import batteryText from '../battery.js';
 import forecastText from '../forecast.js';
 import replacedText from '../replaced.js';
+import placementText from '../placementText.js';
+import Help from './Help.jsx';
+import { ROW_TERM } from '../glossary.js';
+import { checkPlacement } from '../../../lib/newDevice.mjs';
 import describe from '../describe.js';
 import NodeHistory from './NodeHistory.jsx';
 import NodeSilent from './NodeSilent.jsx';
@@ -11,7 +15,7 @@ import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, config, onSilent, busy, onClose, t,
+  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, config, onSilent, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
 
@@ -57,6 +61,7 @@ export default function NodeDetails({
       ['battery', batteryText(node, t) ?? '–'],
       ...(node.battery && forecast !== undefined ? [['batteryLeft', forecastText(forecast, t)]] : []),
       ...(node.battery && replaced ? [['batteryReplaced', replacedText(replaced, t)]] : []),
+      ...(node.role === 'coordinator' ? [] : [['placementCheck', placementText(checkPlacement(snapshot, nodeId), t)]]),
       ['reachable', node.unreachable ? t('ui.noAnswer') : t('ui.ok')],
     ];
   };
@@ -73,7 +78,10 @@ export default function NodeDetails({
           <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
             {rows().map(([key, value]) => (
               <div key={key} className="contents">
-                <dt className="text-slate-500">{t(`ui.${key}`)}</dt>
+                <dt className="text-slate-500">
+                  {t(`ui.${key}`)}
+                  {ROW_TERM[key] && <Help term={ROW_TERM[key]} t={t} />}
+                </dt>
                 <dd>{value}</dd>
               </div>
             ))}
@@ -90,6 +98,14 @@ export default function NodeDetails({
                 {ignored ? t('ui.unignore') : t('ui.ignore')}
               </button>
               {ignored && <span className="ml-2 text-slate-500">{t('ui.isIgnored')}</span>}
+            </div>
+          )}
+          {onImportant && info.node.role !== 'coordinator' && !ignored && (
+            <div className="mt-2">
+              <button type="button" disabled={busy} onClick={() => onImportant(nodeId, !important)} className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-50">
+                {important ? t('ui.important.off') : t('ui.important.on')}
+              </button>
+              <span className="ml-2 text-slate-500">{t('ui.important.hint')}</span>
             </div>
           )}
           {onSilent && info.node.protocol === 'zigbee' && info.node.role !== 'coordinator' && (

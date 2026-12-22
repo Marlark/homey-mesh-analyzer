@@ -108,7 +108,10 @@
       "quietFrom": "Stille timer fra (time 0–23)",
       "quietTo": "Stille timer til (time 0–23)",
       "startupGraceMinutes": "Vent med advarsler efter en start (minutter, 0 = fra)",
-      "outageNodes": "Meld som strømafbrydelse fra så mange stille noder (0 = fra)"
+      "outageNodes": "Meld som strømafbrydelse fra så mange stille noder (0 = fra)",
+      "wifiChannel": "Din Wi-Fi-kanal, 2,4 GHz (1–13, 0 = ikke angivet)",
+      "reminderDays": "Påmind om et problem, der bliver (døgn, 0 = fra)",
+      "staleReportDays": "Vis noder, der ikke rapporterer nogen værdi i (døgn, 0 = fra)"
     },
     "routesNotCompared": "Z-Wave-ruterne blev ikke læst i begge scanninger.",
     "theme": "Tema",
@@ -223,7 +226,11 @@
     "channel": {
       "clear": "Zigbee-kanal __channel__. Den overlapper ikke Wi-Fi-kanal 1, 6 eller 11 (2,4 GHz). Den kan overlappe Wi-Fi-kanal __range__.",
       "free": "Zigbee-kanal __channel__. Den overlapper ingen Wi-Fi-kanal fra 1 til 13 (2,4 GHz).",
-      "overlap": "Zigbee-kanal __channel__. Den kan overlappe Wi-Fi-kanal __range__ (2,4 GHz). Tjek, hvilken kanal din router bruger."
+      "overlap": "Zigbee-kanal __channel__. Den kan overlappe Wi-Fi-kanal __range__ (2,4 GHz). Tjek, hvilken kanal din router bruger.",
+      "yours": {
+        "overlap": "Din Wi-Fi-kanal __wifi__ overlapper Zigbee-kanal __channel__. Det kan forstyrre nettet. Skift Wi-Fi-kanal i din router, for eksempel til 1, 6 eller 11, eller skift Zigbee-kanal i Homey.",
+        "clear": "Din Wi-Fi-kanal __wifi__ overlapper ikke Zigbee-kanal __channel__."
+      }
     },
     "tabs": {
       "label": "Afsnit",
@@ -393,6 +400,88 @@
       "notJson": "Teksten kan ikke læses. Indsæt hele den tekst, du gemte.",
       "done": "Indstillingerne er læst ind.",
       "doneSkipped": "Indstillingerne er læst ind, undtagen disse, som ikke var gyldige: __list__."
+    },
+    "wifiHint": "Se i indstillingerne for din router. Appen siger så til, om kanalen overlapper Zigbee-kanalen. Appen kan ikke læse kanalen selv.",
+    "reminderHint": "Et problem, der har været der så længe, giver én besked mere på tidslinjen. Den sendes én gang for hvert problem og ikke i stille timer eller under en pause. Der sendes intet flowkort.",
+    "important": {
+      "on": "Markér som vigtig",
+      "off": "Ikke vigtig længere",
+      "hint": "Til en lås eller en røgalarm. Dens problemer meldes med det samme, den regnes som stille efter halvdelen af tiden, og den vises først."
+    },
+    "stale": {
+      "title": "Noder, der svarer, men ikke rapporterer",
+      "help": "Disse noder har kontakt med nettet, men har ikke sendt nogen ny måleværdi (temperatur, effekt og så videre) i __days__ døgn eller mere. Sensoren eller enhedens Homey-app kan have hængt. En værdi, der ikke ændrer sig, kan stadig være rigtig, så tjek enheden først.",
+      "days": "ingen værdi i __count__ døgn"
+    },
+    "check": {
+      "good": "God placering.",
+      "weak": "Svag placering. Flyt den tættere på en router.",
+      "noAnswer": "Den svarer ikke. Tjek strømmen og rækkevidden.",
+      "unknown": "Ruten i denne radio er ikke kendt, så placeringen kan ikke vurderes.",
+      "reason": {
+        "longRoute": "Ruten har mange trin.",
+        "sendFailures": "Mange afsendelser mislykkes.",
+        "flapping": "Ruten skifter ofte.",
+        "fewNeighbors": "Få noder inden for rækkevidde.",
+        "busyParent": "Routeren, den bruger, er overbelastet."
+      },
+      "via": "Bruger __name__, __hops__ trin til Homey.",
+      "direct": "Taler direkte med Homey.",
+      "neighbors": "__count__ noder inden for rækkevidde."
+    },
+    "newDevices": {
+      "title": "Nye enheder",
+      "help": "Enheder, som appen så tilslutte sig nettet de seneste 3 døgn, med en kort kontrol af placeringen. Homey kender ikke afstande eller vægge, så kontrollen læser kun radioens rute og svar."
+    },
+    "placementCheck": "Placering i nettet",
+    "silencePattern": {
+      "title": "Stilhed på samme tidspunkt af døgnet",
+      "help": "Noder, der blev stille omtrent på samme tid flere døgn. Det kan være en forstyrrelse, for eksempel en mikrobølgeovn eller en Wi-Fi-plan. Tallet efter hvert navn er antallet af døgn. Kun stilhed, der blev fundet i de gemte scanninger, tæller.",
+      "row": "Mellem __from__ og __to__: stilhed __days__ af __observed__ døgn"
+    },
+    "glossary": {
+      "title": "Ordliste",
+      "about": "Hvad er __word__?",
+      "router": {
+        "word": "Router",
+        "text": "En node, der altid har strøm, for eksempel et smart stik eller en lampe. Den sender beskeder videre for andre noder og gør nettet stærkere."
+      },
+      "endDevice": {
+        "word": "Slutenhed",
+        "text": "En node, der kun taler med sin router. Mange kører på batteri og sover det meste af tiden. Den sender intet videre."
+      },
+      "coordinator": {
+        "word": "Controller",
+        "text": "Selve radioen i Homey. Alle ruter i nettet ender hos den."
+      },
+      "parent": {
+        "word": "Forælder",
+        "text": "Noden, som en node sender via på vej til Homey. Noderne under den er dens børn."
+      },
+      "hop": {
+        "word": "Hop",
+        "text": "Ét trin mellem to noder på en rute. En rute med mange hop er langsommere og går lettere i stykker."
+      },
+      "neighbors": {
+        "word": "Naboer",
+        "text": "De noder, som en node når direkte med radio. En node med få naboer har få veje at vælge imellem."
+      },
+      "silent": {
+        "word": "Stilletid",
+        "text": "Hvor længe en node kan være uhørt, før appen kalder den stille. Batterinoder får længere tid, da de melder sig sjældnere."
+      },
+      "sendFailure": {
+        "word": "Mislykket afsendelse",
+        "text": "En besked, som modtageren ikke kvitterede for. Nogle er normalt. Mange peger på et svagt link eller en forstyrrelse."
+      },
+      "routeChange": {
+        "word": "Ruteskift",
+        "text": "En node skifter forælder. Af og til er normalt. Ofte betyder det, at linket er ustabilt."
+      },
+      "forecast": {
+        "word": "Batteriprognose",
+        "text": "Et gæt på, hvor mange døgn der er tilbage, ud fra hvor hurtigt niveauet er faldet. Vises først efter 14 døgns data."
+      }
     }
   },
   "notification": {
@@ -408,7 +497,8 @@
     "trend_better": "Den gennemsnitlige sundhed er bedre end i sidste uge (__now__ mod __before__).",
     "trend_worse": "Den gennemsnitlige sundhed er dårligere end i sidste uge (__now__ mod __before__).",
     "trend_same": "Den gennemsnitlige sundhed er omtrent som i sidste uge (__now__ mod __before__).",
-    "outage": "Mesh Analyzer: sandsynligvis strømafbrydelse eller routerfejl. __count__ noder blev stille omtrent samtidig: __list__"
+    "outage": "Mesh Analyzer: sandsynligvis strømafbrydelse eller routerfejl. __count__ noder blev stille omtrent samtidig: __list__",
+    "reminder": "Mesh Analyzer, stadig et problem efter __days__ døgn eller mere (__count__): __list__"
   },
   "insights": {
     "health": "Netværkssundhed"

@@ -24,3 +24,15 @@ export function range(list) {
   if (list.length === 0) return null;
   return list.length === 1 ? String(list[0]) : `${list[0]}–${list.at(-1)}`;
 }
+
+/**
+ * Does the Wi-Fi channel of the user overlap the Zigbee channel?
+ * @param {number} zigbee 11 to 26
+ * @param {number} wifi 1 to 13, 0 or missing when the user has not told
+ * @returns {boolean|null} Null when either channel is not known
+ */
+export function wifiConflict(zigbee, wifi) {
+  const overlap = wifiOverlap(zigbee);
+  if (!overlap || !Number.isInteger(wifi) || wifi < 1 || wifi > 13) return null;
+  return overlap.overlaps.includes(wifi);
+}

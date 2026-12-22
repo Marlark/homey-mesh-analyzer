@@ -493,3 +493,69 @@ test('the summary token follows the latest scan', async (t) => {
   assert.match(app.summaryToken.value, /^summary\.score/);
   assert.deepStrictEqual(app.errors, []);
 });
+
+test('a problem that stays for days gives one reminder notification and no flow card', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  const start = Date.now();
+  const DAY = 24 * 60 * 60 * 1000;
+  app.config.set({ weeklyReport: false }); // the report would also be a notification
+  const scanAt = async (days) => {
+    t.mock.method(Date, 'now', () => start + days * DAY);
+    await app.scanNow();
+  };
+  await scanAt(0);
+  await scanAt(0.5);
+  assert.deepStrictEqual(sent, ['anomaly_detected', 'anomaly_of_type', 'notification']);
+  await scanAt(2);
+  assert.strictEqual(sent.length, 3);
+  await scanAt(3.6);
+  assert.deepStrictEqual(sent.slice(3), ['notification']);
+  await scanAt(8);
+  assert.strictEqual(sent.length, 4);
+  assert.deepStrictEqual(app.errors, []);
+});
+
+test('a new device is offered for three days after it was announced', async (t) => {
+  const app = await startApp(t);
+  const now = Date.now();
+  app.latest = { nodes: [{ id: 'zigbee:a' }, { id: 'zigbee:b' }, { id: 'zigbee:c' }] };
+  app.homey.settings.set('nodeState', { radios: {}, nodes: {
+    'zigbee:a': { addedAt: now - 2 * 24 * 60 * 60 * 1000 },
+    'zigbee:b': { addedAt: now - 4 * 24 * 60 * 60 * 1000 },
+    'zigbee:c': {},
+    'zigbee:gone': { addedAt: now - 1000 },
+  } });
+  assert.deepStrictEqual(app.recentlyAdded().map((n) => n.id), ['zigbee:a']);
+});
+
+test('a reminder that is due is not sent in the startup guard, but once after it', async (t) => {
+  const sent = [];
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey(sent);
+  const DAY = 24 * 60 * 60 * 1000;
+  const start = Date.now();
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await app.onInit(); // the guard is 30 minutes
+  app.storage.dir = dir;
+  app.latest = null;
+  app.config.set({ weeklyReport: false });
+  app.uptimeMs = () => Date.now() - start;
+  const scanAt = async (minutes) => {
+    t.mock.method(Date, 'now', () => start + minutes * 60 * 1000);
+    await app.scanNow();
+  };
+  await scanAt(0);
+  // As if the problem was announced 4 days ago, before a restart.
+  const known = app.homey.settings.get('knownAnomalies');
+  for (const key of Object.keys(known)) known[key] = { ...known[key], confirmed: true, since: start - 4 * DAY };
+  app.homey.settings.set('knownAnomalies', known);
+  await scanAt(5);
+  assert.deepStrictEqual(sent, [], 'nothing in the guard');
+  await scanAt(31);
+  assert.deepStrictEqual(sent, ['notification'], 'one reminder after it');
+  await scanAt(46);
+  assert.strictEqual(sent.length, 1);
+});

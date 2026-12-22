@@ -108,7 +108,10 @@
       "quietFrom": "Quiet hours from (hour 0–23)",
       "quietTo": "Quiet hours to (hour 0–23)",
       "startupGraceMinutes": "Hold alerts after a start (minutes, 0 = off)",
-      "outageNodes": "Tell as a power cut from this many silent nodes (0 = off)"
+      "outageNodes": "Tell as a power cut from this many silent nodes (0 = off)",
+      "wifiChannel": "Your Wi-Fi channel, 2.4 GHz (1–13, 0 = not given)",
+      "reminderDays": "Remind about a problem that stays (days, 0 = off)",
+      "staleReportDays": "List nodes that report no value for (days, 0 = off)"
     },
     "routesNotCompared": "Z-Wave routes were not read in both scans.",
     "theme": "Theme",
@@ -223,7 +226,11 @@
     "channel": {
       "clear": "Zigbee channel __channel__. It does not overlap Wi-Fi channels 1, 6 or 11 (2.4 GHz). It can overlap Wi-Fi channel __range__.",
       "free": "Zigbee channel __channel__. It does not overlap any Wi-Fi channel from 1 to 13 (2.4 GHz).",
-      "overlap": "Zigbee channel __channel__. It can overlap Wi-Fi channel __range__ (2.4 GHz). Check which channel your router uses."
+      "overlap": "Zigbee channel __channel__. It can overlap Wi-Fi channel __range__ (2.4 GHz). Check which channel your router uses.",
+      "yours": {
+        "overlap": "Your Wi-Fi channel __wifi__ overlaps Zigbee channel __channel__. This can disturb the mesh. Change the Wi-Fi channel of your router, to 1, 6 or 11 for example, or the Zigbee channel in Homey.",
+        "clear": "Your Wi-Fi channel __wifi__ does not overlap Zigbee channel __channel__."
+      }
     },
     "tabs": {
       "label": "Sections",
@@ -393,6 +400,88 @@
       "notJson": "The text cannot be read. Paste all of the text you saved.",
       "done": "The settings are read in.",
       "doneSkipped": "The settings are read in, except these that were not valid: __list__."
+    },
+    "wifiHint": "Look in the settings of your router. The app then tells you if this channel overlaps the Zigbee channel. The app cannot read the channel itself.",
+    "reminderHint": "A problem that has stayed this long gives one more notification in the timeline. It is sent once for each problem, and not in quiet hours or in a pause. No flow card is sent.",
+    "important": {
+      "on": "Mark as important",
+      "off": "Not important any more",
+      "hint": "For a lock or a smoke alarm. Its problems are announced at once, it counts as silent after half the time, and it is shown first."
+    },
+    "stale": {
+      "title": "Nodes that answer but report nothing",
+      "help": "These nodes are in contact with the mesh, but they have sent no new measured value (temperature, power and so on) for __days__ days or more. The sensor or the Homey app of the device may be stuck. A value that does not change can still be a real value, so check the device first.",
+      "days": "no value for __count__ days"
+    },
+    "check": {
+      "good": "Well placed.",
+      "weak": "Weak place. Move it closer to a router.",
+      "noAnswer": "It does not answer. Check the power and the range.",
+      "unknown": "The route of this radio is not known, so the place cannot be judged.",
+      "reason": {
+        "longRoute": "The route has many steps.",
+        "sendFailures": "Many sends fail.",
+        "flapping": "The route changes often.",
+        "fewNeighbors": "Few nodes in range.",
+        "busyParent": "The router it uses is overloaded."
+      },
+      "via": "Uses __name__, __hops__ steps to Homey.",
+      "direct": "Talks directly to Homey.",
+      "neighbors": "__count__ nodes in range."
+    },
+    "newDevices": {
+      "title": "New devices",
+      "help": "Devices that the app saw join the mesh in the last 3 days, with a short check of the place. Homey does not know distances or walls, so the check only reads the route and the answers of the radio."
+    },
+    "placementCheck": "Place in the mesh",
+    "silencePattern": {
+      "title": "Silence at the same time of day",
+      "help": "Nodes that went silent at about the same time on several days. That can be a disturbance, for example a microwave oven or a Wi-Fi schedule. The number after each name is the number of days. Only silence that was found in the saved scans is counted.",
+      "row": "Between __from__ and __to__: silence on __days__ of __observed__ days"
+    },
+    "glossary": {
+      "title": "Glossary",
+      "about": "What is __word__?",
+      "router": {
+        "word": "Router",
+        "text": "A node that is always powered, such as a smart plug or a lamp. It passes messages on for other nodes and makes the mesh stronger."
+      },
+      "endDevice": {
+        "word": "End device",
+        "text": "A node that only talks to its router. Many run on batteries and sleep most of the time. It passes nothing on."
+      },
+      "coordinator": {
+        "word": "Controller",
+        "text": "The radio of Homey itself. Every route in the mesh ends at it."
+      },
+      "parent": {
+        "word": "Parent",
+        "text": "The node that a node sends through on its way to Homey. The nodes below it are its children."
+      },
+      "hop": {
+        "word": "Hop",
+        "text": "One step between two nodes on a route. A route with many hops is slower and breaks more easily."
+      },
+      "neighbors": {
+        "word": "Neighbours",
+        "text": "The nodes that a node can reach directly by radio. A node with few neighbours has few ways to choose from."
+      },
+      "silent": {
+        "word": "Silent time",
+        "text": "How long a node can be unheard before the app calls it silent. Battery nodes get more time, since they speak less often."
+      },
+      "sendFailure": {
+        "word": "Failed send",
+        "text": "A message that the receiver did not confirm. A few are normal. Many point to a weak link or a disturbance."
+      },
+      "routeChange": {
+        "word": "Route change",
+        "text": "A node changes its parent. Now and then is normal. Often means that the link is unstable."
+      },
+      "forecast": {
+        "word": "Battery forecast",
+        "text": "A guess of how many days are left, from how fast the level has fallen. It is only shown after 14 days of data."
+      }
     }
   },
   "notification": {
@@ -408,7 +497,8 @@
     "trend_better": "The average health is better than last week (__now__ against __before__).",
     "trend_worse": "The average health is worse than last week (__now__ against __before__).",
     "trend_same": "The average health is about the same as last week (__now__ against __before__).",
-    "outage": "Mesh Analyzer: probably a power cut or a router fault. __count__ nodes went silent at about the same time: __list__"
+    "outage": "Mesh Analyzer: probably a power cut or a router fault. __count__ nodes went silent at about the same time: __list__",
+    "reminder": "Mesh Analyzer, still a problem after __days__ days or more (__count__): __list__"
   },
   "insights": {
     "health": "Mesh health"

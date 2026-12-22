@@ -55,9 +55,13 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     quietTo: 0,
     startupGraceMinutes: 30,
     outageNodes: 5,
+    staleReportDays: 3,
+    reminderDays: 3,
+    wifiChannel: 0,
     notify: false,
     weeklyReport: true,
     ignored: [],
+    important: [],
     silentHoursByNode: {},
   });
   assert.strictEqual(config.detectorOptions().maxTxErrorRate, 0.7);

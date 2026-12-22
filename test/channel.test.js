@@ -41,3 +41,16 @@ test('Wi-Fi channels that a Zigbee channel can overlap', async () => {
   assert.strictEqual(range([13]), '13');
   assert.strictEqual(range([]), null);
 });
+
+test('the Wi-Fi channel of the user is compared with the Zigbee channel', async () => {
+  const { wifiConflict } = await import('../web-ui/src/zigbeeChannel.js');
+  assert.strictEqual(wifiConflict(25, 6), false);
+  assert.strictEqual(wifiConflict(17, 6), true); // Zigbee 17 sits in the middle of Wi-Fi 6
+  assert.strictEqual(wifiConflict(22, 11), true);
+  assert.strictEqual(wifiConflict(25, 11), false);
+  for (const wifi of [0, undefined, null, 14, 2.5]) assert.strictEqual(wifiConflict(17, wifi), null, String(wifi));
+  assert.strictEqual(wifiConflict(undefined, 6), null);
+  const Config = require('../lib/Config');
+  const config = (stored) => new Config({ get: () => stored, set() {} }).get().wifiChannel;
+  assert.deepStrictEqual([config({}), config({ wifiChannel: 6 }), config({ wifiChannel: 14 })], [0, 6, 0]);
+});

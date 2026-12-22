@@ -12,7 +12,9 @@ const { updateKnown, knownFrom } = require('./lib/changes');
 const {
   localTime, isReportDue, healthSummary, weekAverage, weekTrend,
 } = require('./lib/report');
-const { matchesType, isSilent } = require('./lib/flow');
+const {
+  matchesType, isSilent, zoneBelow, zoneChoices,
+} = require('./lib/flow');
 const { watchNodes } = require('./lib/nodeWatch');
 const { watchRadios } = require('./lib/radioWatch');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
@@ -29,6 +31,9 @@ const FIRST_SCAN_DELAY_MS = 30 * 1000;
 const CONFIRM_MS = 10 * 60 * 1000;
 // Silent nodes that were last heard within this time may share a cause, such as a power cut.
 const OUTAGE_WINDOW_MS = 30 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+// A device is offered as new for this long after the app saw it join.
+const NEW_DEVICE_MS = 3 * DAY_MS;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 // The flow card "scan now" does not scan again this soon after a scan.
 const FLOW_SCAN_GAP_MS = 60 * 1000;
@@ -84,6 +89,10 @@ class MeshAnalyzerApp extends Homey.App {
         const score = this.latest && this.latest.metrics.score;
         return typeof score === 'number' && score < threshold;
       });
+
+    const zoneCard = this.homey.flow.getConditionCard('zone_health_below');
+    zoneCard.registerRunListener(async ({ zone, threshold }) => zoneBelow(this.latest, zone?.id, threshold));
+    zoneCard.registerArgumentAutocompleteListener('zone', async (query) => zoneChoices(this.latest, query));
 
     this.addedTrigger = this.homey.flow.getTriggerCard('node_added');
     this.goneTrigger = this.homey.flow.getTriggerCard('node_gone');
@@ -192,7 +201,15 @@ class MeshAnalyzerApp extends Homey.App {
       this.published = snapshot;
       const previous = this.homey.settings.get('knownAnomalies')
         || knownFrom(this.latest?.anomalies, this.latest?.nodes);
-      const changes = updateKnown(previous, snapshot, { confirmMs: CONFIRM_MS, notBefore: this.notBefore() });
+      const { reminderDays, notify, important } = this.config.get();
+      const changes = updateKnown(previous, snapshot, {
+        confirmMs: CONFIRM_MS,
+        notBefore: this.notBefore(),
+        immediate: important,
+        remindMs: reminderDays * DAY_MS,
+        // notBefore() is 0 only outside the startup guard and a pause.
+        canRemind: notify && !this.quiet() && this.notBefore() === 0,
+      });
       this.homey.settings.set('knownAnomalies', changes.known);
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
@@ -205,6 +222,7 @@ class MeshAnalyzerApp extends Homey.App {
       await this.announceHealth().catch((err) => this.fail('Health trigger failed:', err));
       await this.announceRadios().catch((err) => this.fail('Radio warning failed:', err));
       await this.notifyHeld(changes).catch((err) => this.fail('Notification failed:', err));
+      await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
       await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
       await this.reportIfDue().catch((err) => this.fail('Weekly report failed:', err));
     }
@@ -382,6 +400,18 @@ class MeshAnalyzerApp extends Homey.App {
     }
   }
 
+  /**
+   * The nodes that were announced as new in the last days, to offer a check of
+   * their place. Only nodes that are still in the latest scan.
+   */
+  recentlyAdded() {
+    const { nodes = {} } = this.homey.settings.get('nodeState') || {};
+    const present = new Set((this.latest?.nodes || []).map((n) => n.id));
+    return Object.entries(nodes)
+      .filter(([id, node]) => typeof node.addedAt === 'number' && Date.now() - node.addedAt < NEW_DEVICE_MS && present.has(id))
+      .map(([id, node]) => ({ id, addedAt: node.addedAt }));
+  }
+
   /** The sentence about the latest scan, in the language of Homey. Empty before the first scan. */
   summaryText() {
     return this.latest ? summarize(this.latest, (key, tokens) => this.homey.__(key, tokens)) : '';
@@ -462,6 +492,17 @@ class MeshAnalyzerApp extends Homey.App {
       });
     }
     this.hold({ problems: [], radios: this.held().radios });
+  }
+
+  /** One notice for the problems that have lasted a long time. No flow card is sent. */
+  async remind(problems) {
+    if (problems.length === 0) return;
+    const shown = problems.slice(0, 5)
+      .map((p) => `${p.nodeName} (${this.homey.__(`notification.${p.type}`)})`);
+    if (problems.length > shown.length) shown.push('…');
+    await this.homey.notifications.createNotification({
+      excerpt: this.homey.__('notification.reminder', { count: problems.length, days: this.config.get().reminderDays, list: shown.join(', ') }),
+    });
   }
 
   /**

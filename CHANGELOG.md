@@ -18,6 +18,14 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Batterier att köpa: en lista under fliken Hälsa med antal per batterityp för noder som snart behöver nytt batteri. Typen kommer från Homey och är inte testad på en riktig enhet (nr 18).
 - Flödestoken "Nätsammanfattning": en färdig mening om nätet som alla flöden kan använda (nr 26).
 - Spara och återställ inställningar: under Inställningar. Nyckeln för ruttkontrollen följer aldrig med (nr 28).
+- Wi-Fi-kanal: ange din Wi-Fi-kanal under Inställningar, så säger Hälsa om den överlappar Zigbee-kanalen (nr 19).
+- Påminnelse: ett problem som blir kvar i 3 dygn (kan ändras, 0 = av) ger en notis till, en gång (nr 8).
+- Viktiga noder: knapp i noddetaljerna. En viktig nod larmas direkt, räknas som tyst efter halva tiden och visas överst (nr 9).
+- Noder som svarar men inte rapporterar: en lista under Hälsa (nr 13).
+- Nya enheter: en lista under Hälsa med en kort bedömning av placeringen, och en rad Placering i nätet i noddetaljerna (nr 21).
+- Tystnad vid samma tid på dygnet: ett avsnitt under Analys (nr 12).
+- Ordlista: frågetecken i noddetaljerna och en ordlista längst ned under Hälsa (nr 16).
+- Nytt flödeskort: "Hälsan i en zon är under ..." (nr 27).
 
 ### Ändrat
 

@@ -108,7 +108,10 @@
       "quietFrom": "Ruhezeit von (Stunde 0–23)",
       "quietTo": "Ruhezeit bis (Stunde 0–23)",
       "startupGraceMinutes": "Meldungen nach einem Start zurückhalten (Minuten, 0 = aus)",
-      "outageNodes": "Als Stromausfall melden ab so vielen stillen Knoten (0 = aus)"
+      "outageNodes": "Als Stromausfall melden ab so vielen stillen Knoten (0 = aus)",
+      "wifiChannel": "Dein WLAN-Kanal, 2,4 GHz (1–13, 0 = nicht angegeben)",
+      "reminderDays": "Erinnern, wenn ein Problem bleibt (Tage, 0 = aus)",
+      "staleReportDays": "Knoten auflisten, die keinen Wert melden seit (Tage, 0 = aus)"
     },
     "routesNotCompared": "Z-Wave-Routen wurden nicht in beiden Scans gelesen.",
     "theme": "Design",
@@ -223,7 +226,11 @@
     "channel": {
       "clear": "Zigbee-Kanal __channel__. Er überschneidet sich nicht mit den WLAN-Kanälen 1, 6 oder 11 (2,4 GHz). Er kann sich mit WLAN-Kanal __range__ überschneiden.",
       "free": "Zigbee-Kanal __channel__. Er überschneidet sich mit keinem WLAN-Kanal von 1 bis 13 (2,4 GHz).",
-      "overlap": "Zigbee-Kanal __channel__. Er kann sich mit WLAN-Kanal __range__ (2,4 GHz) überschneiden. Prüfe, welchen Kanal dein Router verwendet."
+      "overlap": "Zigbee-Kanal __channel__. Er kann sich mit WLAN-Kanal __range__ (2,4 GHz) überschneiden. Prüfe, welchen Kanal dein Router verwendet.",
+      "yours": {
+        "overlap": "Dein WLAN-Kanal __wifi__ überlappt Zigbee-Kanal __channel__. Das kann das Netz stören. Ändere den WLAN-Kanal deines Routers, zum Beispiel auf 1, 6 oder 11, oder den Zigbee-Kanal in Homey.",
+        "clear": "Dein WLAN-Kanal __wifi__ überlappt Zigbee-Kanal __channel__ nicht."
+      }
     },
     "tabs": {
       "label": "Bereiche",
@@ -393,6 +400,88 @@
       "notJson": "Der Text kann nicht gelesen werden. Füge den ganzen gespeicherten Text ein.",
       "done": "Die Einstellungen sind eingelesen.",
       "doneSkipped": "Die Einstellungen sind eingelesen, außer diesen, die nicht gültig waren: __list__."
+    },
+    "wifiHint": "Sieh in den Einstellungen deines Routers nach. Die App sagt dann, ob dieser Kanal den Zigbee-Kanal überlappt. Die App kann den Kanal nicht selbst lesen.",
+    "reminderHint": "Ein Problem, das so lange besteht, gibt eine weitere Mitteilung auf der Zeitleiste. Sie wird einmal pro Problem gesendet, nicht in ruhigen Stunden oder in einer Pause. Es wird keine Flow-Karte gesendet.",
+    "important": {
+      "on": "Als wichtig markieren",
+      "off": "Nicht mehr wichtig",
+      "hint": "Für ein Schloss oder einen Rauchmelder. Seine Probleme werden sofort gemeldet, er gilt nach der halben Zeit als still und wird zuerst gezeigt."
+    },
+    "stale": {
+      "title": "Knoten, die antworten, aber nichts melden",
+      "help": "Diese Knoten haben Kontakt zum Netz, haben aber seit __days__ Tagen oder mehr keinen neuen Messwert (Temperatur, Leistung usw.) gesendet. Der Sensor oder die Homey-App des Geräts hängt vielleicht. Ein Wert, der sich nicht ändert, kann trotzdem echt sein, prüfe also zuerst das Gerät.",
+      "days": "seit __count__ Tagen kein Wert"
+    },
+    "check": {
+      "good": "Gut platziert.",
+      "weak": "Schwacher Platz. Rücke es näher an einen Router.",
+      "noAnswer": "Es antwortet nicht. Prüfe die Stromversorgung und die Reichweite.",
+      "unknown": "Die Route dieses Funks ist nicht bekannt, daher lässt sich der Platz nicht beurteilen.",
+      "reason": {
+        "longRoute": "Die Route hat viele Schritte.",
+        "sendFailures": "Viele Sendungen schlagen fehl.",
+        "flapping": "Die Route wechselt oft.",
+        "fewNeighbors": "Wenige Knoten in Reichweite.",
+        "busyParent": "Der Router, den es nutzt, ist überlastet."
+      },
+      "via": "Nutzt __name__, __hops__ Schritte zu Homey.",
+      "direct": "Spricht direkt mit Homey.",
+      "neighbors": "__count__ Knoten in Reichweite."
+    },
+    "newDevices": {
+      "title": "Neue Geräte",
+      "help": "Geräte, die die App in den letzten 3 Tagen dem Netz beitreten sah, mit einer kurzen Prüfung des Platzes. Homey kennt keine Abstände oder Wände, die Prüfung liest also nur die Route und die Antworten des Funks."
+    },
+    "placementCheck": "Platz im Netz",
+    "silencePattern": {
+      "title": "Stille zur gleichen Tageszeit",
+      "help": "Knoten, die an mehreren Tagen etwa zur gleichen Zeit still wurden. Das kann eine Störung sein, zum Beispiel ein Mikrowellenherd oder ein WLAN-Zeitplan. Die Zahl nach jedem Namen ist die Anzahl der Tage. Nur Stille, die in den gespeicherten Scans gefunden wurde, zählt.",
+      "row": "Zwischen __from__ und __to__: Stille an __days__ von __observed__ Tagen"
+    },
+    "glossary": {
+      "title": "Glossar",
+      "about": "Was ist __word__?",
+      "router": {
+        "word": "Router",
+        "text": "Ein Knoten, der immer Strom hat, zum Beispiel eine smarte Steckdose oder eine Lampe. Er leitet Nachrichten anderer Knoten weiter und macht das Netz stärker."
+      },
+      "endDevice": {
+        "word": "Endgerät",
+        "text": "Ein Knoten, der nur mit seinem Router spricht. Viele laufen mit Batterie und schlafen die meiste Zeit. Es leitet nichts weiter."
+      },
+      "coordinator": {
+        "word": "Controller",
+        "text": "Das Funkmodul von Homey selbst. Jede Route im Netz endet dort."
+      },
+      "parent": {
+        "word": "Eltern",
+        "text": "Der Knoten, über den ein Knoten auf dem Weg zu Homey sendet. Die Knoten darunter sind seine Kinder."
+      },
+      "hop": {
+        "word": "Hop",
+        "text": "Ein Schritt zwischen zwei Knoten auf einer Route. Eine Route mit vielen Hops ist langsamer und bricht leichter."
+      },
+      "neighbors": {
+        "word": "Nachbarn",
+        "text": "Die Knoten, die ein Knoten direkt per Funk erreicht. Ein Knoten mit wenigen Nachbarn hat wenige Wege zur Auswahl."
+      },
+      "silent": {
+        "word": "Stillezeit",
+        "text": "Wie lange ein Knoten unhörbar sein kann, bevor die App ihn still nennt. Batterieknoten bekommen mehr Zeit, da sie sich seltener melden."
+      },
+      "sendFailure": {
+        "word": "Fehlgeschlagene Sendung",
+        "text": "Eine Nachricht, die der Empfänger nicht bestätigt hat. Einige sind normal. Viele deuten auf eine schwache Verbindung oder eine Störung hin."
+      },
+      "routeChange": {
+        "word": "Routenwechsel",
+        "text": "Ein Knoten wechselt seine Eltern. Ab und zu ist normal. Oft bedeutet es, dass die Verbindung instabil ist."
+      },
+      "forecast": {
+        "word": "Batterieprognose",
+        "text": "Eine Schätzung, wie viele Tage noch bleiben, danach wie schnell der Stand gefallen ist. Sie wird erst nach 14 Tagen Daten gezeigt."
+      }
     }
   },
   "notification": {
@@ -408,7 +497,8 @@
     "trend_better": "Der durchschnittliche Zustand ist besser als letzte Woche (__now__ gegenüber __before__).",
     "trend_worse": "Der durchschnittliche Zustand ist schlechter als letzte Woche (__now__ gegenüber __before__).",
     "trend_same": "Der durchschnittliche Zustand ist etwa so wie letzte Woche (__now__ gegenüber __before__).",
-    "outage": "Mesh Analyzer: wahrscheinlich ein Stromausfall oder ein Routerfehler. __count__ Knoten wurden etwa gleichzeitig still: __list__"
+    "outage": "Mesh Analyzer: wahrscheinlich ein Stromausfall oder ein Routerfehler. __count__ Knoten wurden etwa gleichzeitig still: __list__",
+    "reminder": "Mesh Analyzer, nach __days__ Tagen oder mehr immer noch ein Problem (__count__): __list__"
   },
   "insights": {
     "health": "Netzwerkzustand"

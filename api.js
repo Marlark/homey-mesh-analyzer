@@ -93,6 +93,16 @@ module.exports = {
     return homey.app.setPause(Number(body && body.minutes));
   },
 
+  /** GET /silence-times: when nodes became silent, for a pattern in the time of day. */
+  async getSilenceTimes({ homey }) {
+    return homey.app.storage.silenceStarts(homey.app.config.get().ignored);
+  },
+
+  /** GET /new-devices: the nodes that joined in the last 3 days. */
+  async getNewDevices({ homey }) {
+    return homey.app.recentlyAdded();
+  },
+
   /** GET /battery-replaced: the latest battery change per node. */
   async getBatteryReplaced({ homey }) {
     return homey.app.storage.batteryChanges();
@@ -139,6 +149,11 @@ module.exports = {
   /** POST /config-import {data}: reads such a file. Answers with the config and the keys left out. */
   async importConfig({ homey, body }) {
     return homey.app.config.importAll(body && body.data);
+  },
+
+  /** PUT /important {nodeId, important}: marks a node such as a lock. */
+  async setImportant({ homey, body }) {
+    return homey.app.config.setImportant(body && body.nodeId, Boolean(body && body.important));
   },
 
   /** PUT /ignore {nodeId, ignored} */
