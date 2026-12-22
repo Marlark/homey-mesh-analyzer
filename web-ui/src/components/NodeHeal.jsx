@@ -64,16 +64,16 @@ export default function NodeHeal({ api, node, t }) {
         </button>
       )}
       {asking && (
-        <div className="rounded-md border border-amber-300 bg-amber-50 p-2">
-          <p className="text-xs text-slate-700">{t('ui.heal.confirm')}</p>
+        <div className="rounded-md border border-amber-300 bg-amber-100 p-2">
+          <p className="text-xs text-slate-800">{t('ui.heal.confirm')}</p>
           <div className="mt-2 flex gap-2">
-            <button type="button" onClick={start} className="rounded-md border border-slate-300 bg-white px-3 py-1">{t('ui.heal.yes')}</button>
+            <button type="button" onClick={start} className="rounded-md border border-slate-300 px-3 py-1">{t('ui.heal.yes')}</button>
             <button type="button" onClick={() => setAsking(false)} className="rounded-md border border-slate-300 px-3 py-1">{t('ui.heal.cancel')}</button>
           </div>
         </div>
       )}
       {!asking && <p className="mt-1 text-xs text-slate-500">{t('ui.heal.note')}</p>}
-      {here && <p className="mt-1 text-slate-700">{t('ui.heal.running')}</p>}
+      {here && <p className="mt-1 text-slate-800">{t('ui.heal.running')}</p>}
       {elsewhere && <p className="mt-1 text-xs text-slate-500">{t('ui.heal.elsewhere')}</p>}
       {key && <p className={`mt-1 ${tone}`}>{t(textKey(key))}</p>}
     </div>
