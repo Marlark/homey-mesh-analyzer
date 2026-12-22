@@ -5,6 +5,7 @@ import de from '../../locales/de.json';
 import no from '../../locales/no.json';
 import da from '../../locales/da.json';
 import { createMockApi } from './mockData.js';
+import { readDemo } from './demo.js';
 
 const dictionaries = { en, sv, nl, de, no, da };
 
@@ -37,11 +38,15 @@ export async function connect() {
   }
 
   window.Homey = Homey;
+  const homeyApi = (method, path, body = null) => new Promise((resolve, reject) => {
+    Homey.api(method, path, body, (err, result) => (err ? reject(err) : resolve(result)));
+  });
+  // Demo mode never calls Homey, so nothing in the real home can be read or changed.
+  const demo = readDemo();
   return {
     isMock: false,
-    api: (method, path, body = null) => new Promise((resolve, reject) => {
-      Homey.api(method, path, body, (err, result) => (err ? reject(err) : resolve(result)));
-    }),
+    isDemo: demo,
+    api: demo ? createMockApi() : homeyApi,
     t: (key, tokens) => Homey.__(key, tokens),
     ready: () => Homey.ready(),
   };

@@ -7,6 +7,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 ### Tillagt
 
 - Appen finns nu även på nederländska, tyska, norska och danska: inställningssidan, notiser, flödeskort, widgeten och namnet på enheten (nr 1). Översättningarna är inte genomlästa av någon med språket som modersmål ännu, så säg gärna till om något låter fel.
+- Demo-läge under Inställningar: sidan visar påhittad data i stället för ditt hem, så att du kan ta skärmdumpar eller visa appen utan dina namn. Inget läses från eller ändras i din Homey. Widgeten på dashboarden påverkas inte (nr 2).
 
 ### Ändrat
 

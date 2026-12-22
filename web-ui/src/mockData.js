@@ -75,8 +75,17 @@ function snapshot(timestamp) {
   const anomaly = (type, severity, nodeId, details) => ({
     type, severity, nodeId, nodeName: nodes.find((n) => n.id === nodeId).name, timestamp, details,
   });
+  const zones = {
+    'Hallway plug': 'Hallway',
+    'Kitchen plug': 'Kitchen',
+    'Cellar sensor': 'Cellar',
+    'Attic sensor': 'Attic',
+    'Porch dimmer': 'Porch',
+    'Garage door': 'Garage',
+    'Old socket': 'Living room',
+  };
   for (const n of nodes) {
-    if (n.role !== 'coordinator') n.zone = n.protocol === 'zigbee' && n.address < 16 ? 'Hallway' : 'Outside';
+    if (n.role !== 'coordinator') n.zone = zones[n.name] ?? null; // Node 5 has no device, so no zone
   }
 
   Object.assign(nodes.find((n) => n.id === 'zigbee:30'), { manufacturer: 'LUMI', model: 'lumi.sensor_ht.agl02', app: 'Aqara & Xiaomi' });
@@ -150,7 +159,7 @@ export function createMockApi() {
     complete: false,
     problems: { appeared: [], cleared: ['Old socket'] },
   });
-  let marks = [mark('Flyttade routern i hallen', Date.now() - 3 * 60 * 60 * 1000)];
+  let marks = [mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000)];
 
   return async (method, path, body) => {
     const [route, query] = path.split('?');

@@ -318,7 +318,15 @@
       "year": "Lasts more than a year",
       "help": "A forecast is shown when the level has fallen at least 5 points over at least 14 days. It counts until the battery is empty and is an estimate."
     },
-    "batteryLeft": "Battery forecast"
+    "batteryLeft": "Battery forecast",
+    "demo": {
+      "title": "Demo mode",
+      "hint": "Shows invented data instead of your home. Nothing is read from or changed in your Homey. Useful for screenshots and for showing the app without your names. The choice is kept in this browser only. The widget on the dashboard is not affected.",
+      "toggle": "Show demo data",
+      "banner": "Demo mode: this is invented data, not your home.",
+      "off": "Show my home",
+      "blocked": "This browser does not allow the choice to be saved."
+    }
   },
   "notification": {
     "new": "Mesh Analyzer, new problems (__count__): __list__",

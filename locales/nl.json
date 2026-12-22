@@ -318,7 +318,15 @@
       "year": "Gaat nog meer dan een jaar mee",
       "help": "Een voorspelling verschijnt wanneer het niveau over minstens 14 dagen met minstens 5 punten is gedaald. Ze rekent tot de batterij leeg is en is een schatting."
     },
-    "batteryLeft": "Batterijvoorspelling"
+    "batteryLeft": "Batterijvoorspelling",
+    "demo": {
+      "title": "Demomodus",
+      "hint": "Toont verzonnen gegevens in plaats van je huis. Er wordt niets uit je Homey gelezen of in je Homey gewijzigd. Handig voor schermafbeeldingen en om de app te laten zien zonder je namen. De keuze geldt alleen in deze browser. De widget op het dashboard blijft ongewijzigd.",
+      "toggle": "Demogegevens tonen",
+      "banner": "Demomodus: dit zijn verzonnen gegevens, niet je huis.",
+      "off": "Mijn huis tonen",
+      "blocked": "Deze browser staat niet toe dat de keuze wordt bewaard."
+    }
   },
   "notification": {
     "new": "Meshanalyse, nieuwe problemen (__count__): __list__",

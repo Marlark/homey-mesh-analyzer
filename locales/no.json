@@ -318,7 +318,15 @@
       "year": "Varer i mer enn et år til",
       "help": "En prognose vises når nivået har falt minst 5 poeng over minst 14 dager. Den regner til batteriet er tomt og er et anslag."
     },
-    "batteryLeft": "Batteriprognose"
+    "batteryLeft": "Batteriprognose",
+    "demo": {
+      "title": "Demomodus",
+      "hint": "Viser oppdiktede data i stedet for hjemmet ditt. Ingenting leses fra eller endres i Homey-en din. Nyttig for skjermbilder og for å vise appen uten navnene dine. Valget gjelder bare i denne nettleseren. Widgeten på dashbordet påvirkes ikke.",
+      "toggle": "Vis demodata",
+      "banner": "Demomodus: dette er oppdiktede data, ikke hjemmet ditt.",
+      "off": "Vis hjemmet mitt",
+      "blocked": "Denne nettleseren tillater ikke at valget lagres."
+    }
   },
   "notification": {
     "new": "Meshanalyse, nye problemer (__count__): __list__",

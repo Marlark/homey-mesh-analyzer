@@ -318,7 +318,15 @@
       "year": "Räcker mer än ett år till",
       "help": "En prognos visas när nivån har sjunkit minst 5 procentenheter under minst 14 dagar. Den gäller tills batteriet är tomt och är en uppskattning."
     },
-    "batteryLeft": "Batteriprognos"
+    "batteryLeft": "Batteriprognos",
+    "demo": {
+      "title": "Demo-läge",
+      "hint": "Visar påhittad data i stället för ditt hem. Inget läses från eller ändras i din Homey. Bra för skärmdumpar och för att visa appen utan dina namn. Valet gäller bara den här webbläsaren. Widgeten på dashboarden påverkas inte.",
+      "toggle": "Visa demodata",
+      "banner": "Demo-läge: det här är påhittad data, inte ditt hem.",
+      "off": "Visa mitt hem",
+      "blocked": "Den här webbläsaren tillåter inte att valet sparas."
+    }
   },
   "notification": {
     "new": "Meshanalys, nya problem (__count__): __list__",

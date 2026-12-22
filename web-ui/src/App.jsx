@@ -8,6 +8,8 @@ import ExportScan from './components/ExportScan.jsx';
 import HealthChart from './components/HealthChart.jsx';
 import GraphFilter from './components/GraphFilter.jsx';
 import SettingsForm from './components/SettingsForm.jsx';
+import DemoMode from './components/DemoMode.jsx';
+import { writeDemo } from './demo.js';
 import PlacementList from './components/PlacementList.jsx';
 import VulnerableList from './components/VulnerableList.jsx';
 import { filterSnapshot } from './graphFilter.js';
@@ -142,6 +144,18 @@ export default function App({ client }) {
       </header>
 
       {client.isMock && <p className="rounded-md bg-amber-100 p-2 text-sm">{t('ui.mock')}</p>}
+      {client.isDemo && (
+        <p className="flex flex-wrap items-center gap-2 rounded-md bg-amber-100 p-2 text-sm">
+          <span>{t('ui.demo.banner')}</span>
+          <button
+            type="button"
+            onClick={() => writeDemo(false) && window.location.reload()}
+            className="rounded-md border border-amber-400 px-2 py-0.5"
+          >
+            {t('ui.demo.off')}
+          </button>
+        </p>
+      )}
       {error && <p className="rounded-md bg-red-100 p-2 text-sm">{t('ui.error', { message: error })}</p>}
       {!snapshot && !error && (
         <p className="text-sm text-slate-500">{busy ? t('ui.loading') : t('ui.empty')}</p>
@@ -236,6 +250,7 @@ export default function App({ client }) {
         )}
         <RouteKey api={api} t={t} onSaved={scan} />
         <Diagnostics api={api} t={t} />
+        {!client.isMock && <DemoMode t={t} />}
       </div>
     </main>
   );

@@ -318,7 +318,15 @@
       "year": "Hält noch mehr als ein Jahr",
       "help": "Eine Prognose erscheint, wenn der Stand innerhalb von mindestens 14 Tagen um mindestens 5 Punkte gefallen ist. Sie rechnet bis zur leeren Batterie und ist eine Schätzung."
     },
-    "batteryLeft": "Batterieprognose"
+    "batteryLeft": "Batterieprognose",
+    "demo": {
+      "title": "Demo-Modus",
+      "hint": "Zeigt erfundene Daten statt deines Zuhauses. Nichts wird aus deinem Homey gelesen oder dort geändert. Praktisch für Screenshots und um die App ohne deine Namen zu zeigen. Die Wahl gilt nur in diesem Browser. Das Widget im Dashboard bleibt unverändert.",
+      "toggle": "Demodaten anzeigen",
+      "banner": "Demo-Modus: Das sind erfundene Daten, nicht dein Zuhause.",
+      "off": "Mein Zuhause anzeigen",
+      "blocked": "Dieser Browser erlaubt es nicht, die Wahl zu speichern."
+    }
   },
   "notification": {
     "new": "Mesh-Analyse, neue Probleme (__count__): __list__",
