@@ -1,6 +1,14 @@
 {
   "title": { "en": "Mesh health !{{is|is not}} below ...", "sv": "Nätets hälsa !{{är|är inte}} under ...", "nl": "Netwerkgezondheid !{{is|is niet}} lager dan ...", "de": "Netzwerkzustand !{{ist|ist nicht}} unter ...", "no": "Nettverkshelsen !{{er|er ikke}} under ...", "da": "Netværkssundheden !{{er|er ikke}} under ..." },
   "titleFormatted": { "en": "Mesh health !{{is|is not}} below [[threshold]] %", "sv": "Nätets hälsa !{{är|är inte}} under [[threshold]] %", "nl": "Netwerkgezondheid !{{is|is niet}} lager dan [[threshold]] %", "de": "Netzwerkzustand !{{ist|ist nicht}} unter [[threshold]] %", "no": "Nettverkshelsen !{{er|er ikke}} under [[threshold]] %", "da": "Netværkssundheden !{{er|er ikke}} under [[threshold]] %" },
+  "hint": {
+    "en": "The health is the score of the latest scan, from 0 to 100.",
+    "sv": "Hälsan är poängen från den senaste skanningen, från 0 till 100.",
+    "nl": "De gezondheid is de score van de laatste scan, van 0 tot 100.",
+    "de": "Der Zustand ist die Punktzahl des letzten Scans, von 0 bis 100.",
+    "no": "Helsen er poengsummen fra den siste skanningen, fra 0 til 100.",
+    "da": "Sundheden er pointtallet fra den seneste scanning, fra 0 til 100."
+  },
   "args": [
     { "name": "threshold", "type": "number", "min": 0, "max": 100, "step": 1, "placeholder": { "en": "Percent", "sv": "Procent", "nl": "Procent", "de": "Prozent", "no": "Prosent", "da": "Procent" } }
   ]

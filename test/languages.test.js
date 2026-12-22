@@ -83,6 +83,18 @@ test('compose texts keep the same [[placeholders]] in every language', () => {
   }
 });
 
+test('every flow card with arguments has a hint in every language', () => {
+  for (const folder of ['triggers', 'conditions', 'actions']) {
+    for (const name of fs.readdirSync(path.join(ROOT, '.homeycompose', 'flow', folder))) {
+      const card = read('.homeycompose', 'flow', folder, name);
+      if (!(card.args || []).length) continue;
+      for (const language of LANGUAGES) {
+        assert.ok(card.hint && card.hint[language], `${folder}/${name}: hint in "${language}" is missing`);
+      }
+    }
+  }
+});
+
 test('the widget has the same text keys in every language', () => {
   const html = fs.readFileSync(path.join(ROOT, 'widgets', 'mesh-health', 'public', 'index.html'), 'utf8');
   const scripts = [...html.matchAll(/<script type="text\/javascript">([\s\S]*?)<\/script>/g)];

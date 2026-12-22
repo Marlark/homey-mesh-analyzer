@@ -15,6 +15,14 @@
     "no": "[[node]] !{{er|er ikke}} stille",
     "da": "[[node]] !{{er|er ikke}} stille"
   },
+  "hint": {
+    "en": "A node is silent when it has not answered for longer than its silent time. Ignored nodes are never silent.",
+    "sv": "En nod är tyst när den inte har svarat på längre tid än sin tystnadstid. Ignorerade noder är aldrig tysta.",
+    "nl": "Een node is stil wanneer hij langer dan zijn stiltetijd niet heeft geantwoord. Genegeerde nodes zijn nooit stil.",
+    "de": "Ein Knoten ist still, wenn er länger als seine Stillzeit nicht geantwortet hat. Ignorierte Knoten sind nie still.",
+    "no": "En node er stille når den ikke har svart på lengre tid enn stilletiden sin. Ignorerte noder er aldri stille.",
+    "da": "En node er stille, når den ikke har svaret i længere tid end sin stilletid. Ignorerede noder er aldrig stille."
+  },
   "args": [
     {
       "name": "node",

@@ -12,6 +12,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 ### Ändrat
 
 - Sorteringen och sökningen på inställningssidan följer nu webbläsarens språk i stället för svenska.
+- Tre flödeskort har fått en kort förklaring i flödesredigeraren: "En viss typ av avvikelse upptäcktes", "Nätets hälsa är under ..." och "En nod är tyst".
 
 ## 0.2.0
 

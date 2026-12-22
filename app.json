@@ -262,6 +262,14 @@
           "no": "Avvik oppdaget: [[type]]",
           "da": "Afvigelse opdaget: [[type]]"
         },
+        "hint": {
+          "en": "Starts for the kind of anomaly you choose, such as a silent node or a low battery.",
+          "sv": "Startar för den typ av avvikelse du väljer, till exempel en tyst nod eller ett lågt batteri.",
+          "nl": "Start voor het type afwijking dat je kiest, zoals een stille node of een bijna lege batterij.",
+          "de": "Startet für die Art von Auffälligkeit, die du wählst, zum Beispiel einen stillen Knoten oder eine schwache Batterie.",
+          "no": "Starter for den typen avvik du velger, for eksempel en stille node eller lavt batteri.",
+          "da": "Starter for den type afvigelse, du vælger, for eksempel en stille node eller lavt batteri."
+        },
         "args": [
           {
             "name": "type",
@@ -680,6 +688,14 @@
           "no": "Nettverkshelsen !{{er|er ikke}} under [[threshold]] %",
           "da": "Netværkssundheden !{{er|er ikke}} under [[threshold]] %"
         },
+        "hint": {
+          "en": "The health is the score of the latest scan, from 0 to 100.",
+          "sv": "Hälsan är poängen från den senaste skanningen, från 0 till 100.",
+          "nl": "De gezondheid is de score van de laatste scan, van 0 tot 100.",
+          "de": "Der Zustand ist die Punktzahl des letzten Scans, von 0 bis 100.",
+          "no": "Helsen er poengsummen fra den siste skanningen, fra 0 til 100.",
+          "da": "Sundheden er pointtallet fra den seneste scanning, fra 0 til 100."
+        },
         "args": [
           {
             "name": "threshold",
@@ -715,6 +731,14 @@
           "de": "[[node]] !{{ist|ist nicht}} still",
           "no": "[[node]] !{{er|er ikke}} stille",
           "da": "[[node]] !{{er|er ikke}} stille"
+        },
+        "hint": {
+          "en": "A node is silent when it has not answered for longer than its silent time. Ignored nodes are never silent.",
+          "sv": "En nod är tyst när den inte har svarat på längre tid än sin tystnadstid. Ignorerade noder är aldrig tysta.",
+          "nl": "Een node is stil wanneer hij langer dan zijn stiltetijd niet heeft geantwoord. Genegeerde nodes zijn nooit stil.",
+          "de": "Ein Knoten ist still, wenn er länger als seine Stillzeit nicht geantwortet hat. Ignorierte Knoten sind nie still.",
+          "no": "En node er stille når den ikke har svart på lengre tid enn stilletiden sin. Ignorerte noder er aldri stille.",
+          "da": "En node er stille, når den ikke har svaret i længere tid end sin stilletid. Ignorerede noder er aldrig stille."
         },
         "args": [
           {

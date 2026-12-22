@@ -1,6 +1,14 @@
 {
   "title": { "en": "A certain kind of anomaly was detected", "sv": "En viss typ av avvikelse upptäcktes", "nl": "Een bepaald type afwijking is gedetecteerd", "de": "Eine bestimmte Art von Auffälligkeit wurde erkannt", "no": "En bestemt type avvik ble oppdaget", "da": "En bestemt type afvigelse blev opdaget" },
   "titleFormatted": { "en": "Anomaly detected: [[type]]", "sv": "Avvikelse upptäckt: [[type]]", "nl": "Afwijking gedetecteerd: [[type]]", "de": "Auffälligkeit erkannt: [[type]]", "no": "Avvik oppdaget: [[type]]", "da": "Afvigelse opdaget: [[type]]" },
+  "hint": {
+    "en": "Starts for the kind of anomaly you choose, such as a silent node or a low battery.",
+    "sv": "Startar för den typ av avvikelse du väljer, till exempel en tyst nod eller ett lågt batteri.",
+    "nl": "Start voor het type afwijking dat je kiest, zoals een stille node of een bijna lege batterij.",
+    "de": "Startet für die Art von Auffälligkeit, die du wählst, zum Beispiel einen stillen Knoten oder eine schwache Batterie.",
+    "no": "Starter for den typen avvik du velger, for eksempel en stille node eller lavt batteri.",
+    "da": "Starter for den type afvigelse, du vælger, for eksempel en stille node eller lavt batteri."
+  },
   "args": [
     {
       "name": "type",
