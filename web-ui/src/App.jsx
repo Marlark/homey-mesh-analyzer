@@ -1,5 +1,5 @@
 import {
-  useCallback, useEffect, useMemo, useState,
+  useCallback, useEffect, useMemo, useRef, useState,
 } from 'react';
 import CompareView from './components/CompareView.jsx';
 import Diagnostics from './components/Diagnostics.jsx';
@@ -14,6 +14,11 @@ import PlacementList from './components/PlacementList.jsx';
 import VulnerableList from './components/VulnerableList.jsx';
 import { filterSnapshot } from './graphFilter.js';
 import { useTheme } from './theme.js';
+import { usePatterns } from './patterns.js';
+import GraphTools from './components/GraphTools.jsx';
+import GettingStarted from './components/GettingStarted.jsx';
+import BatteryLife from './components/BatteryLife.jsx';
+import BatteryDrain from './components/BatteryDrain.jsx';
 import GhostList from './components/GhostList.jsx';
 import HealthList from './components/HealthList.jsx';
 import MeshGraph from './components/MeshGraph.jsx';
@@ -65,6 +70,8 @@ export default function App({ client }) {
   const [selectedId, setSelectedId] = useState(null);
   const [timestamps, setTimestamps] = useState([]);
   const theme = useTheme();
+  const [patterns, setPatterns] = usePatterns();
+  const graphRef = useRef(null);
   const [config, setConfig] = useState(null);
   const [forecast, setForecast] = useState({});
   const [replaced, setReplaced] = useState({});
@@ -205,9 +212,11 @@ export default function App({ client }) {
           <>
             <GraphFilter snapshot={snapshot} filter={filter} onChange={setFilter} onPick={pick} t={t} />
             {tab === 'network' && (
-              <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} />
+              <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} patterns={patterns} graphRef={graphRef} />
             )}
             <p className="text-xs text-slate-500">{t('ui.legend')}</p>
+            {patterns && <p className="text-xs text-slate-500">{t('ui.graphTools.legend')}</p>}
+            <GraphTools graphRef={graphRef} patterns={patterns} onPatterns={setPatterns} dark={theme.dark} t={t} />
             {selectedId && (
               <NodeDetails
                 api={api}
@@ -238,6 +247,7 @@ export default function App({ client }) {
       <div role="tabpanel" id={panelId('health')} aria-labelledby={tabId('health')} hidden={tab !== 'health'} className="space-y-4">
         {snapshot && (
           <>
+            <GettingStarted api={api} snapshot={snapshot} config={config} onOpenSettings={() => setTab('settings')} t={t} />
             <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} replaced={replaced} t={t} />
             <ScoreExplain snapshot={snapshot} t={t} />
             <TypicalDay api={api} newest={timestamps.at(-1)} t={t} />
@@ -250,6 +260,8 @@ export default function App({ client }) {
             <NamingList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
             <BatteryList snapshot={snapshot} forecast={shownForecast} replaced={replaced} onSelect={pick} t={t} />
+            <BatteryDrain api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
+            <BatteryLife api={api} scannedAt={timestamps.at(-1)} t={t} />
             <StaleReports snapshot={snapshot} config={config} onSelect={pick} t={t} />
             <BatteryShopping snapshot={snapshot} forecast={shownForecast} config={config} onSelect={pick} t={t} />
             <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />

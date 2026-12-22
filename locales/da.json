@@ -593,6 +593,74 @@
       "unknown": "Appen kan ikke sige, om ruten blev ændret.",
       "latency": "Svartid: __before__ ms før, __after__ ms efter.",
       "noLatency": "Ingen svartider at sammenligne. De måles kun for noder, du følger (se nodedetaljerne)."
+    },
+    "graphTools": {
+      "patterns": "Former og kantlinjer (ved farveblindhed)",
+      "legend": "Stjerne: en node med problem. Dobbelt kant: Z-Wave. Stiplet kant: Matter. Ingen kant: Zigbee.",
+      "save": "Gem grafen som billede",
+      "names": "Vis navne i billedet",
+      "failed": "Billedet kunne ikke gemmes."
+    },
+    "section": {
+      "limits": "Grænseværdier",
+      "notices": "Notifikationer og alarmer",
+      "reports": "Rapporter",
+      "network": "Wi-Fi",
+      "nodes": "Ignorerede noder og egne tavshedstider"
+    },
+    "mute": {
+      "title": "Send notifikation for",
+      "hint": "En type uden flueben giver ingen notifikation og ingen påmindelse. En notifikation om mange tavse noder på én gang (mulig strømafbrydelse) sendes alligevel. Flowkortene, sundheden og ugerapporten ændres ikke."
+    },
+    "nodeFlows": {
+      "title": "Flows der bruger enheden (__count__):",
+      "none": "Intet flow bruger enheden.",
+      "unavailable": "Flowene kan ikke læses.",
+      "off": "fra"
+    },
+    "moveGuide": {
+      "start": "Jeg flytter denne node",
+      "note": "Appen noterer ruten nu. Flyt noden, og omkring 30 minutter senere sammenligner appen. Der sendes intet til radioen.",
+      "elsewhere": "En guide for en anden node kører. Starter du denne, erstattes den.",
+      "watching": "Venter. Sammenligningen sker ved første scanning efter __time__.",
+      "stop": "Afbryd",
+      "close": "Luk",
+      "done": "Sammenlignet med før flytningen",
+      "shorter": "Ruten er kortere nu.",
+      "longer": "Ruten er længere nu.",
+      "sameLength": "Ruten er lige lang.",
+      "notSeen": "Noden blev ikke hørt fra inden for 3 timer, så intet kan sammenlignes.",
+      "gone": "Noden findes ikke længere i nettet."
+    },
+    "batteryLife": {
+      "title": "Batteritid pr. model",
+      "help": "Hvor længe batterierne har holdt, ud fra de batteriskift, appen har set. En model vises her, når et af dens batterier er skiftet to gange. Kun tider på 14 døgn eller mere tæller.",
+      "model": "Model",
+      "average": "Gennemsnit",
+      "range": "Kortest–længst (måneder)",
+      "count": "Batterier",
+      "months": "__months__ måneder"
+    },
+    "batteryDrain": {
+      "title": "Batterier der falder hurtigt",
+      "help": "Disse batterier falder mindst 3 gange hurtigere end midten af samme model. Det er ikke en alarm. Årsagen kan være en sensor, der rapporterer ofte, et svagt signal eller et gammelt batteri.",
+      "row": "__times__ gange så hurtigt (__perDay__ mod __normal__ point pr. døgn)"
+    },
+    "start": {
+      "title": "Kom i gang (__done__ af __total__)",
+      "close": "Luk",
+      "help": "Nogle indstillinger, der får appen til at fungere godt. Listen forsvinder, når alt er klaret.",
+      "done": "Klaret",
+      "todo": "Ikke klaret",
+      "open": "Åbn indstillinger",
+      "steps": {
+        "scan": "Den første scanning er færdig",
+        "notify": "Notifikationer er slået til",
+        "quiet": "Stille timer er indstillet (valgfrit)",
+        "wifi": "Din Wi-Fi-kanal er angivet (valgfrit)",
+        "zwaveKey": "Nøglen til Z-Wave-ruter er gemt (valgfrit)",
+        "important": "Markér vigtige noder, for eksempel låse (valgfrit)"
+      }
     }
   },
   "notification": {

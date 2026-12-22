@@ -12,6 +12,8 @@ import NodeSilent from './NodeSilent.jsx';
 import NodePing from './NodePing.jsx';
 import NodeHeal from './NodeHeal.jsx';
 import NodeNote from './NodeNote.jsx';
+import NodeFlows from './NodeFlows.jsx';
+import MoveGuide from './MoveGuide.jsx';
 import { orphans } from '../../../lib/orphans.mjs';
 import { networkName, radioName } from '../radio.js';
 import { dependents } from '../graphFilter.js';
@@ -96,6 +98,8 @@ export default function NodeDetails({
                 : t(o.hoursSilent === null ? 'ui.orphans.silentNoHours' : 'ui.orphans.silent', { parent: o.parentName, hours: o.hoursSilent })}
             </p>
           ))}
+          {info.node.role !== 'coordinator' && <NodeFlows key={`flows-${nodeId}`} api={api} nodeId={nodeId} t={t} />}
+          {info.node.role !== 'coordinator' && <MoveGuide api={api} nodeId={nodeId} t={t} />}
           {onNoteSaved && <NodeNote key={`note-${nodeId}`} api={api} nodeId={nodeId} note={note} onSaved={onNoteSaved} t={t} />}
           {info.anomalies.map((a) => (
             <div key={a.type} className="mt-2">

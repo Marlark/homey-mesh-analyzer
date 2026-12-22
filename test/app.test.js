@@ -692,3 +692,87 @@ test('after a heal the routes are read again and the route before and after is s
   assert.strictEqual(both.length, 2);
   assert.deepStrictEqual([both[0].after, both[0].changed], [null, false]);
 });
+
+test('a muted problem type gives no notice and no reminder, the others still do', async (t) => {
+  const sent = [];
+  const excerpts = [];
+  const app = await startApp(t, sent);
+  app.homey.notifications.createNotification = async ({ excerpt }) => { sent.push('notification'); excerpts.push(excerpt); };
+  app.homey.__ = (key, tokens = {}) => `${key} ${tokens.count ?? ''}`.trim();
+  app.latest = { radios: { zigbee: true }, nodes: [{ id: 'zigbee:a', name: 'A', lastSeen: 1 }, { id: 'zigbee:b', name: 'B', lastSeen: 1 }] };
+  const silent = { type: 'silent_node', nodeId: 'zigbee:a', nodeName: 'A' };
+  const battery = { type: 'low_battery', nodeId: 'zigbee:b', nodeName: 'B' };
+  const known = { [`${silent.type}|${silent.nodeId}`]: silent, [`${battery.type}|${battery.nodeId}`]: battery };
+
+  app.config.set({ mutedTypes: ['low_battery', 'nonsense', 5] });
+  assert.deepStrictEqual(app.config.get().mutedTypes, ['low_battery'], 'only known types are kept');
+  await app.notifyHeld({ appeared: [silent, battery], known });
+  assert.deepStrictEqual(excerpts, ['notification.new 1'], 'the muted type is left out of the notice');
+
+  excerpts.length = 0;
+  await app.remind([battery]);
+  assert.deepStrictEqual(excerpts, [], 'no reminder for a muted type');
+  await app.remind([silent, battery]);
+  assert.deepStrictEqual(excerpts, ['notification.reminder 1']);
+
+  // Everything muted: no notice, and nothing stays held.
+  excerpts.length = 0;
+  app.config.set({ mutedTypes: ['silent_node', 'low_battery'] });
+  app.hold({ problems: [silent, battery] });
+  await app.notifyHeld({ appeared: [], known });
+  assert.deepStrictEqual(excerpts, []);
+  assert.deepStrictEqual(app.held().problems, []);
+
+  // A power cut is still told when single silent nodes are muted.
+  excerpts.length = 0;
+  const many = ['a', 'b', 'c', 'd', 'e'].map((x) => ({ type: 'silent_node', nodeId: `zigbee:${x}`, nodeName: x.toUpperCase() }));
+  app.latest = { radios: { zigbee: true }, nodes: many.map((p) => ({ id: p.nodeId, name: p.nodeName, lastSeen: 1000 })) };
+  app.hold({ problems: [] });
+  await app.notifyHeld({ appeared: many, known: Object.fromEntries(many.map((p) => [`${p.type}|${p.nodeId}`, p])) });
+  assert.deepStrictEqual(excerpts, ['notification.outage 5'], 'the outage notice is sent, and nothing else');
+
+  // The flow cards are not changed by muting.
+  const triggered = [];
+  app.anomalyTrigger.trigger = async (tokens) => triggered.push(tokens.type);
+  app.typedTrigger.trigger = async () => {};
+  await app.announce({ appeared: [silent], recovered: [] });
+  assert.deepStrictEqual(triggered, ['silent_node']);
+});
+
+test('the guide for moving a node and the flows of a node, through the app', async (t) => {
+  const app = await startApp(t, []);
+  const mesh = (lastSeen, parent) => ({
+    timestamp: lastSeen,
+    radios: { zigbee: true },
+    anomalies: [],
+    nodes: [
+      { id: 'zigbee:hub', name: 'Hub', role: 'coordinator' },
+      { id: 'zigbee:p', name: 'P', role: 'router' },
+      { id: 'zigbee:n', name: 'N', role: 'endDevice', lastSeen, deviceId: 'dev-1' },
+    ],
+    edges: [{ source: 'zigbee:p', target: 'zigbee:hub', routeKnown: true }, { source: 'zigbee:n', target: parent, routeKnown: true }],
+  });
+  app.latest = mesh(0, 'zigbee:p');
+  const t0 = Date.now();
+  const view = await app.startMoveGuide('zigbee:n');
+  assert.strictEqual(view.status, 'watching');
+  assert.strictEqual(app.startMoveGuide('zigbee:nope'), null);
+
+  app.latest = mesh(t0 + 40 * 60 * 1000, 'zigbee:hub');
+  app.homey.settings.set('moveGuide', require('../lib/moveGuide').checkGuide(app.homey.settings.get('moveGuide'), app.latest, t0 + 41 * 60 * 1000));
+  const done = await app.moveGuide();
+  assert.deepStrictEqual([done.status, done.changed, done.after.parentName], ['done', true, 'Hub']);
+  assert.strictEqual(app.stopMoveGuide(), null);
+  assert.strictEqual(await app.moveGuide(), null);
+
+  // Flows: read on demand, only name, state and kind come back.
+  app.homeyApi = { flow: {
+    getFlows: async () => ({ f: { name: 'Light', enabled: true, trigger: { args: { device: { id: 'dev-1' } } } } }),
+    getAdvancedFlows: async () => { throw new Error('no scope'); },
+  } };
+  assert.deepStrictEqual(await app.flowsForNode('zigbee:n'), { available: true, flows: [{ name: 'Light', enabled: true, kind: 'flow' }] });
+  app.homeyApi.flow.getFlows = async () => { throw new Error('no scope'); };
+  assert.deepStrictEqual(await app.flowsForNode('zigbee:n'), { available: false, flows: [] });
+  assert.deepStrictEqual(await app.flowsForNode('zigbee:p'), { available: true, flows: [] }, 'a node without a device');
+  assert.deepStrictEqual(await app.flowsForNode('zigbee:nope'), { available: true, flows: [] });
+});

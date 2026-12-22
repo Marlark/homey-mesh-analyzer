@@ -154,6 +154,7 @@ export function createMockApi() {
     weeklyReport: true,
     important: [],
     nodeNotes: { 'zigbee:31': 'Behind the fridge in the kitchen' },
+    mutedTypes: [],
     latencyNodes: ['zwave:3'],
     ignored: [],
     silentHoursByNode: { 'zigbee:30': 200 },
@@ -173,6 +174,7 @@ export function createMockApi() {
     { ...mark('', Date.now() - 30 * 60 * 60 * 1000), note: undefined, kind: 'homey_update', from: '13.5.2', to: '13.6.0' },
   ];
   let healing = null;
+  let guide = null;
   let healed = null;
 
   return async (method, path, body) => {
@@ -207,6 +209,30 @@ export function createMockApi() {
         changed: true,
         latency: { before: 140, after: 60 },
       }] : [];
+    }
+    if (route === '/node-flows') {
+      return { available: true, flows: [{ name: 'Hall light when the door opens', enabled: true, kind: 'flow' }, { name: 'Night alarm', enabled: false, kind: 'advanced' }] };
+    }
+    if (route === '/move-guide') {
+      if (method === 'POST') {
+        guide = {
+          nodeId: body.nodeId, status: 'watching', startedAt: Date.now(), readyAt: Date.now() + 20000, before: { parentId: 'zwave:5', parentName: 'Hall lamp', hops: 3 }, after: null,
+        };
+        setTimeout(() => {
+          guide = {
+            ...guide, status: 'done', finishedAt: Date.now(), after: { parentId: 'zwave:1', parentName: 'Homey', hops: 1 }, changed: true, hopsChange: -2, latency: { before: 140, after: 60 },
+          };
+        }, 20000);
+        return guide;
+      }
+      if (method === 'DELETE') guide = null;
+      return guide;
+    }
+    if (route === '/battery-lifetimes') {
+      return [{ manufacturer: 'Acme', model: 'Door sensor', batteries: 3, nodes: 2, averageDays: 410, shortestDays: 380, longestDays: 450 }];
+    }
+    if (route === '/battery-drain') {
+      return [{ id: 'zigbee:31', name: 'Hallway sensor', model: 'Door sensor', perDay: 1.4, normalPerDay: 0.3, times: 4.7 }];
     }
     if (route === '/test-alarm') return { result: 'sent' };
     if (route === '/node-note') {

@@ -156,6 +156,34 @@ module.exports = {
     return homey.app.pinger.heal(body.nodeId);
   },
 
+  /** GET /move-guide, POST /move-guide {nodeId}, DELETE /move-guide: the guide for moving a node. */
+  async getMoveGuide({ homey }) {
+    return homey.app.moveGuide();
+  },
+
+  async startMoveGuide({ homey, body }) {
+    return homey.app.startMoveGuide(body && body.nodeId);
+  },
+
+  async stopMoveGuide({ homey }) {
+    return homey.app.stopMoveGuide();
+  },
+
+  /** GET /node-flows?nodeId=: the flows that use the device of a node. */
+  async getNodeFlows({ homey, query }) {
+    return homey.app.flowsForNode(query && query.nodeId);
+  },
+
+  /** GET /battery-lifetimes: how long batteries have lasted, per model. */
+  async getBatteryLifetimes({ homey }) {
+    return homey.app.batteryLifetimes();
+  },
+
+  /** GET /battery-drain: batteries that fall much faster than others of the same model. */
+  async getBatteryDrain({ homey }) {
+    return homey.app.batteryDrain();
+  },
+
   /** GET /heals: the finished heals with the route before and after, newest first. */
   async getHeals({ homey }) {
     return homey.app.healReport();

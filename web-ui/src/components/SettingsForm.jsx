@@ -1,5 +1,17 @@
 import { useState } from 'react';
 
+const PROBLEM_TYPES = ['silent_node', 'low_battery', 'overloaded_router', 'route_flapping', 'tx_failure'];
+
+/** A part of the settings that opens and closes. */
+function Section({ title, children }) {
+  return (
+    <details className="rounded-lg border border-slate-200 p-3">
+      <summary className="cursor-pointer font-semibold">{title}</summary>
+      <div className="mt-2 space-y-2">{children}</div>
+    </details>
+  );
+}
+
 const FIELDS = [
   ['maxChildren', 1, 100],
   ['silentHours', 1, 720],
@@ -31,7 +43,7 @@ export default function SettingsForm({
   const submit = async (event) => {
     event.preventDefault();
     const changes = Object.fromEntries(Object.entries(edits)
-      .map(([key, v]) => [key, typeof v === 'boolean' ? v : Number(v)]));
+      .map(([key, v]) => [key, typeof v === 'boolean' || Array.isArray(v) ? v : Number(v)]));
     await onSave(changes);
     setEdits({});
   };
@@ -51,63 +63,93 @@ export default function SettingsForm({
     </label>
   );
 
+  const muted = value('mutedTypes');
+  const toggleType = (type, notice) => setEdits({
+    ...edits,
+    mutedTypes: notice ? muted.filter((m) => m !== type) : [...muted, type],
+  });
+  const checkbox = (key) => (
+    <label className="flex items-center gap-2">
+      <input type="checkbox" checked={value(key)} onChange={(e) => setEdits({ ...edits, [key]: e.target.checked })} />
+      {t(`ui.config.${key}`)}
+    </label>
+  );
+  const hint = (key) => <p className="text-slate-500">{t(key)}</p>;
+
   return (
-    <details className="rounded-lg border border-slate-200 p-3 text-sm">
-      <summary className="cursor-pointer font-semibold">{t('ui.settings')}</summary>
-      <form onSubmit={submit} className="mt-2 space-y-2">
-        {FIELDS.map(numberField)}
-        <p className="text-slate-500">{t('ui.quietHint')}</p>
-        {numberField(['startupGraceMinutes', 0, 120])}
-        <p className="text-slate-500">{t('ui.startupGraceHint')}</p>
-        {numberField(['outageNodes', 0, 50])}
-        <p className="text-slate-500">{t('ui.outageHint')}</p>
-        {numberField(['staleReportDays', 0, 30])}
-        {numberField(['reminderDays', 0, 30])}
-        <p className="text-slate-500">{t('ui.reminderHint')}</p>
-        {numberField(['wifiChannel', 0, 13])}
-        <p className="text-slate-500">{t('ui.wifiHint')}</p>
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={value('notify')} onChange={(e) => setEdits({ ...edits, notify: e.target.checked })} />
-          {t('ui.config.notify')}
-        </label>
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={value('weeklyReport')} onChange={(e) => setEdits({ ...edits, weeklyReport: e.target.checked })} />
-          {t('ui.config.weeklyReport')}
-        </label>
+    <div className="space-y-3 text-sm">
+      <form onSubmit={submit} className="space-y-3">
+        <Section title={t('ui.section.limits')}>
+          {FIELDS.slice(0, 6).map(numberField)}
+          {numberField(['staleReportDays', 0, 30])}
+        </Section>
+        <Section title={t('ui.section.notices')}>
+          {checkbox('notify')}
+          <fieldset className="rounded-md border border-slate-200 p-2">
+            <legend className="px-1 text-slate-500">{t('ui.mute.title')}</legend>
+            {PROBLEM_TYPES.map((type) => (
+              <label key={type} className="flex items-center gap-2">
+                <input type="checkbox" checked={!muted.includes(type)} onChange={(e) => toggleType(type, e.target.checked)} />
+                {t(`ui.testAlarm.types.${type}`)}
+              </label>
+            ))}
+            <p className="mt-1 text-slate-500">{t('ui.mute.hint')}</p>
+          </fieldset>
+          {FIELDS.slice(6).map(numberField)}
+          {hint('ui.quietHint')}
+          {numberField(['startupGraceMinutes', 0, 120])}
+          {hint('ui.startupGraceHint')}
+          {numberField(['outageNodes', 0, 50])}
+          {hint('ui.outageHint')}
+          {numberField(['reminderDays', 0, 30])}
+          {hint('ui.reminderHint')}
+        </Section>
+        <Section title={t('ui.section.reports')}>
+          {checkbox('weeklyReport')}
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={sendReport} className="rounded-md border border-slate-300 px-3 py-1">{t('ui.sendReport')}</button>
+            {report && <span className="text-slate-500">{t(`ui.${report}`)}</span>}
+          </div>
+        </Section>
+        <Section title={t('ui.section.network')}>
+          {numberField(['wifiChannel', 0, 13])}
+          {hint('ui.wifiHint')}
+        </Section>
         <button type="submit" disabled={busy || Object.keys(edits).length === 0} className="rounded-md bg-blue-600 px-3 py-1 text-white disabled:opacity-50">
           {t('ui.save')}
         </button>
       </form>
-      <div className="mt-3 flex items-center gap-3">
-        <button type="button" onClick={sendReport} className="rounded-md border border-slate-300 px-3 py-1">{t('ui.sendReport')}</button>
-        {report && <span className="text-slate-500">{t(`ui.${report}`)}</span>}
-      </div>
-      {config.ignored.length > 0 && (
-        <div className="mt-3">
-          <h3 className="font-medium">{t('ui.ignoredNodes')}</h3>
-          <ul>
-            {config.ignored.map((id) => (
-              <li key={id} className="flex justify-between gap-3 py-1">
-                <span>{names.get(id) ?? id}</span>
-                <button type="button" disabled={busy} onClick={() => onUnignore(id)} className="text-blue-600">{t('ui.unignore')}</button>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {(config.ignored.length > 0 || Object.keys(config.silentHoursByNode).length > 0) && (
+        <Section title={t('ui.section.nodes')}>
+        {config.ignored.length > 0 && (
+          <div className="mt-3">
+            <h3 className="font-medium">{t('ui.ignoredNodes')}</h3>
+            <ul>
+              {config.ignored.map((id) => (
+                <li key={id} className="flex justify-between gap-3 py-1">
+                  <span>{names.get(id) ?? id}</span>
+                  <button type="button" disabled={busy} onClick={() => onUnignore(id)} className="text-blue-600">{t('ui.unignore')}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {Object.keys(config.silentHoursByNode).length > 0 && (
+          <div className="mt-3">
+            <h3 className="font-medium">{t('ui.ownSilent')}</h3>
+            <ul>
+              {Object.entries(config.silentHoursByNode).map(([id, hours]) => (
+                <li key={id} className="flex justify-between gap-3 py-1">
+                  <span>{`${names.get(id) ?? id}: ${hours} h`}</span>
+                  <button type="button" disabled={busy} onClick={() => onResetSilent(id)} className="text-blue-600">{t('ui.nodeSilent.resetShort')}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+  
+        </Section>
       )}
-      {Object.keys(config.silentHoursByNode).length > 0 && (
-        <div className="mt-3">
-          <h3 className="font-medium">{t('ui.ownSilent')}</h3>
-          <ul>
-            {Object.entries(config.silentHoursByNode).map(([id, hours]) => (
-              <li key={id} className="flex justify-between gap-3 py-1">
-                <span>{`${names.get(id) ?? id}: ${hours} h`}</span>
-                <button type="button" disabled={busy} onClick={() => onResetSilent(id)} className="text-blue-600">{t('ui.nodeSilent.resetShort')}</button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </details>
+    </div>
   );
 }

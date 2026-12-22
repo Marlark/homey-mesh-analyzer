@@ -64,6 +64,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     important: [],
     latencyNodes: [],
     nodeNotes: {},
+    mutedTypes: [],
     silentHoursByNode: {},
   });
   assert.strictEqual(config.detectorOptions().maxTxErrorRate, 0.7);
@@ -441,4 +442,21 @@ test('a note per node: saved, trimmed, cut, removed, limited to 100 and kept by 
   assert.deepStrictEqual(bad.skipped, ['nodeNotes']);
   assert.deepStrictEqual(other.get().nodeNotes, { ok: 'fine' });
   assert.deepStrictEqual(other.importAll({ app: config.exportAll().app, format: 1, config: { nodeNotes: 'x' } }).skipped, ['nodeNotes']);
+});
+
+test('muted problem types: kept in the backup, and a wrong list is skipped', () => {
+  const memory2 = () => { const m = new Map(); return { get: (k) => m.get(k), set: (k, v) => m.set(k, v), unset: (k) => m.delete(k) }; };
+  const config = new Config(memory2());
+  config.set({ mutedTypes: ['tx_failure', 'low_battery', 'low_battery'] });
+  assert.deepStrictEqual(config.get().mutedTypes, ['low_battery', 'tx_failure'], 'once each, in the order of the app');
+  const other = new Config(memory2());
+  assert.deepStrictEqual(other.importAll(config.exportAll()).skipped, []);
+  assert.deepStrictEqual(other.get().mutedTypes, ['low_battery', 'tx_failure']);
+  const bad = other.importAll({ app: config.exportAll().app, format: 1, config: { mutedTypes: ['silent_node', 'made_up'] } });
+  assert.deepStrictEqual(bad.skipped, ['mutedTypes']);
+  assert.deepStrictEqual(other.get().mutedTypes, ['low_battery', 'tx_failure'], 'the old choice stays');
+  config.set({ mutedTypes: [] });
+  assert.deepStrictEqual(config.get().mutedTypes, []);
+  config.set({ maxChildren: 10 });
+  assert.deepStrictEqual(config.get().mutedTypes, [], 'other changes keep it');
 });

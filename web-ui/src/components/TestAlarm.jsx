@@ -29,8 +29,8 @@ export default function TestAlarm({ api, t }) {
   };
 
   return (
-    <section className="rounded-lg border border-slate-200 p-3 text-sm">
-      <h3 className="font-medium">{t('ui.testAlarm.title')}</h3>
+    <details className="rounded-lg border border-slate-200 p-3 text-sm">
+      <summary className="cursor-pointer font-semibold">{t('ui.testAlarm.title')}</summary>
       <p className="my-1 text-slate-500">{t('ui.testAlarm.help')}</p>
       <div className="flex flex-wrap items-center gap-2">
         <label htmlFor="test-alarm-type" className="text-slate-500">{t('ui.testAlarm.type')}</label>
@@ -58,6 +58,6 @@ export default function TestAlarm({ api, t }) {
         </div>
       )}
       {answer && <p className={`mt-1 ${answer === 'sent' ? 'text-green-700' : 'text-red-600'}`}>{t(`ui.testAlarm.${answer}`)}</p>}
-    </section>
+    </details>
   );
 }

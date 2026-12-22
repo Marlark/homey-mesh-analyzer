@@ -173,6 +173,30 @@
       "method": "GET",
       "path": "/heals"
     },
+    "getMoveGuide": {
+      "method": "GET",
+      "path": "/move-guide"
+    },
+    "startMoveGuide": {
+      "method": "POST",
+      "path": "/move-guide"
+    },
+    "stopMoveGuide": {
+      "method": "DELETE",
+      "path": "/move-guide"
+    },
+    "getNodeFlows": {
+      "method": "GET",
+      "path": "/node-flows"
+    },
+    "getBatteryLifetimes": {
+      "method": "GET",
+      "path": "/battery-lifetimes"
+    },
+    "getBatteryDrain": {
+      "method": "GET",
+      "path": "/battery-drain"
+    },
     "getMarks": {
       "method": "GET",
       "path": "/marks"

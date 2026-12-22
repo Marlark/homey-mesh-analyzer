@@ -14,19 +14,24 @@ const STYLE = [
   { selector: 'node[role = "coordinator"]', style: { width: 30, height: 30, shape: 'diamond' } },
   { selector: 'node[role = "router"]', style: { shape: 'round-rectangle' } },
   { selector: 'node.anomaly', style: { 'background-color': '#dc2626' } },
+  // For people who cannot tell the colours apart: a problem is a star, and the border shows the radio.
+  { selector: 'node.patterns.anomaly', style: { shape: 'star', width: 26, height: 26 } },
+  { selector: 'node.patterns[protocol = "zigbee"]', style: { 'border-width': 0 } },
+  { selector: 'node.patterns[protocol = "zwave"]', style: { 'border-width': 4, 'border-style': 'double', 'border-color': '#134e4a' } },
+  { selector: 'node.patterns[protocol = "matter"]', style: { 'border-width': 3, 'border-style': 'dashed', 'border-color': '#3b0764' } },
   { selector: 'node:selected', style: { 'border-width': 4, 'border-color': '#f59e0b' } },
   { selector: 'edge', style: { width: 1.5, 'line-color': '#94a3b8', 'curve-style': 'straight' } },
   { selector: 'edge[!routeKnown]', style: { 'line-style': 'dashed', opacity: 0.5 } },
 ];
 
-function toElements({ nodes, edges, anomalies = [] }) {
+function toElements({ nodes, edges, anomalies = [] }, patterns) {
   const flagged = new Set(anomalies.filter((a) => !a.ignored).map((a) => a.nodeId));
   return [
     ...nodes.map((n) => ({
       data: {
         id: n.id, label: n.name, protocol: n.protocol, role: n.role,
       },
-      classes: flagged.has(n.id) ? 'anomaly' : '',
+      classes: [flagged.has(n.id) ? 'anomaly' : '', patterns ? 'patterns' : ''].filter(Boolean).join(' '),
     })),
     ...edges.map((e) => ({
       data: {
@@ -37,7 +42,7 @@ function toElements({ nodes, edges, anomalies = [] }) {
 }
 
 export default function MeshGraph({
-  snapshot, selectedId, focus, onSelect, dark,
+  snapshot, selectedId, focus, onSelect, dark, patterns = false, graphRef = null,
 }) {
   const container = useRef(null);
   const graph = useRef(null);
@@ -46,7 +51,7 @@ export default function MeshGraph({
   const places = useRef(new Map());
 
   useEffect(() => {
-    const elements = toElements(snapshot);
+    const elements = toElements(snapshot, patterns);
     const known = elements.map((e) => (e.data.source ? null : places.current.get(e.data.id)));
     const allKnown = elements.every((e, i) => e.data.source || known[i]);
     const cy = cytoscape({
@@ -65,9 +70,10 @@ export default function MeshGraph({
       if (event.target === cy) onSelect(null);
     });
     graph.current = cy;
+    if (graphRef) graphRef.current = cy;
     return () => cy.destroy();
     // onSelect is a state setter and never changes, so the layout stays put.
-  }, [snapshot, onSelect]);
+  }, [snapshot, onSelect, patterns, graphRef]);
 
   // Highlight without a new layout. Also runs after the graph is redrawn.
   useEffect(() => {

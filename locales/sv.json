@@ -593,6 +593,74 @@
       "unknown": "Appen kan inte säga om vägen ändrades.",
       "latency": "Svarstid: __before__ ms före, __after__ ms efter.",
       "noLatency": "Inga svarstider att jämföra. De mäts bara för noder som du följer (se noddetaljerna)."
+    },
+    "graphTools": {
+      "patterns": "Former och kantlinjer (för färgblindhet)",
+      "legend": "Stjärna: en nod med problem. Dubbel kant: Z-Wave. Streckad kant: Matter. Ingen kant: Zigbee.",
+      "save": "Spara grafen som bild",
+      "names": "Visa namn i bilden",
+      "failed": "Bilden gick inte att spara."
+    },
+    "section": {
+      "limits": "Gränsvärden",
+      "notices": "Notiser och larm",
+      "reports": "Rapporter",
+      "network": "Wi-Fi",
+      "nodes": "Ignorerade noder och egna tystnadstider"
+    },
+    "mute": {
+      "title": "Skicka notis för",
+      "hint": "En typ som inte är ikryssad ger ingen notis och ingen påminnelse. En notis om många tysta noder samtidigt (ett möjligt strömavbrott) skickas ändå. Flödeskorten, hälsan och veckorapporten ändras inte."
+    },
+    "nodeFlows": {
+      "title": "Flöden som använder enheten (__count__):",
+      "none": "Inget flöde använder enheten.",
+      "unavailable": "Flödena går inte att läsa.",
+      "off": "av"
+    },
+    "moveGuide": {
+      "start": "Jag flyttar den här noden",
+      "note": "Appen noterar vägen nu. Flytta noden, så jämför appen ungefär 30 minuter senare. Inget skickas till radion.",
+      "elsewhere": "En guide för en annan nod pågår. Startar du den här ersätts den.",
+      "watching": "Väntar. Jämförelsen görs vid första skanningen efter __time__.",
+      "stop": "Avbryt",
+      "close": "Stäng",
+      "done": "Jämfört med före flytten",
+      "shorter": "Vägen är kortare nu.",
+      "longer": "Vägen är längre nu.",
+      "sameLength": "Vägen är lika lång.",
+      "notSeen": "Noden hördes inte av inom 3 timmar, så inget går att jämföra.",
+      "gone": "Noden finns inte längre i nätet."
+    },
+    "batteryLife": {
+      "title": "Batteritid per modell",
+      "help": "Hur länge batterierna har hållit, från de batteribyten som appen har sett. En modell visas här när ett av dess batterier har bytts två gånger. Bara tider på 14 dygn eller mer räknas.",
+      "model": "Modell",
+      "average": "Snitt",
+      "range": "Kortast–längst (månader)",
+      "count": "Batterier",
+      "months": "__months__ månader"
+    },
+    "batteryDrain": {
+      "title": "Batterier som sjunker snabbt",
+      "help": "Dessa batterier sjunker minst 3 gånger snabbare än mitten av samma modell. Det är inget larm. Orsaken kan vara en sensor som rapporterar ofta, en svag signal eller ett gammalt batteri.",
+      "row": "__times__ gånger så fort (__perDay__ mot __normal__ procentenheter per dygn)"
+    },
+    "start": {
+      "title": "Kom igång (__done__ av __total__)",
+      "close": "Stäng",
+      "help": "Några inställningar som gör att appen fungerar bra. Listan försvinner när allt är klart.",
+      "done": "Klart",
+      "todo": "Inte klart",
+      "open": "Öppna inställningar",
+      "steps": {
+        "scan": "Den första skanningen är klar",
+        "notify": "Notiser är på",
+        "quiet": "Tysta timmar är inställda (valfritt)",
+        "wifi": "Din Wi-Fi-kanal är angiven (valfritt)",
+        "zwaveKey": "Nyckeln för Z-Wave-rutter är sparad (valfritt)",
+        "important": "Markera viktiga noder, till exempel lås (valfritt)"
+      }
     }
   },
   "notification": {

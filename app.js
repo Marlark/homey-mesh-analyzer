@@ -18,7 +18,13 @@ const {
 const { watchNodes } = require('./lib/nodeWatch');
 const { watchRadios } = require('./lib/radioWatch');
 const { watchChannel } = require('./lib/channelWatch');
+const { PROBLEM_TYPES } = require('./lib/problemTypes');
 const { routeOf, healReport } = require('./lib/healReport');
+const {
+  startGuide, checkGuide, guideView,
+} = require('./lib/moveGuide');
+const { flowsUsing } = require('./lib/flowUse');
+const { batteryLifetimes, fastDrains } = require('./lib/batteryLife');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
 const { isQuiet, holdProblems, stillThere } = require('./lib/quietHours');
 const { splitOutage } = require('./lib/outage');
@@ -37,7 +43,7 @@ const OUTAGE_WINDOW_MS = 30 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // The answer time of the chosen Z-Wave nodes is measured this often.
 // The problem types that a test alarm can use, and the least time between two test alarms.
-const TEST_TYPES = ['silent_node', 'low_battery', 'overloaded_router', 'route_flapping', 'tx_failure'];
+const TEST_TYPES = PROBLEM_TYPES;
 const TEST_GAP_MS = 10 * 1000;
 const LATENCY_EVERY_MS = 60 * 60 * 1000;
 // A ping is not sent again within 3 seconds of the one before, see Pinger.js.
@@ -83,6 +89,7 @@ class MeshAnalyzerApp extends Homey.App {
     this.marksStore = new Marks(this.homey.settings);
     this.noteStart();
     this.lastTestAlarm = -Infinity;
+    this.homeyApi = api; // the Web API of the app, for reading flows
     this.service = new MeshService({
       api, storage: this.storage, routes: this.routes, config: this.config, log,
       healScope: () => this.pinger.takeHealScope(),
@@ -296,6 +303,7 @@ class MeshAnalyzerApp extends Homey.App {
       await this.announceHealth().catch((err) => this.fail('Health trigger failed:', err));
       await this.announceRadios().catch((err) => this.fail('Radio warning failed:', err));
       await this.announceChannel().catch((err) => this.fail('Channel warning failed:', err));
+      this.homey.settings.set('moveGuide', checkGuide(this.homey.settings.get('moveGuide'), this.latest, Date.now()) ?? null);
       await this.notifyHeld(changes).catch((err) => this.fail('Notification failed:', err));
       await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
       await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
@@ -518,6 +526,63 @@ class MeshAnalyzerApp extends Homey.App {
     });
   }
 
+  /** The guide for moving a node: its state and the answer time before and after, if followed. */
+  async moveGuide() {
+    const view = guideView(this.homey.settings.get('moveGuide'), Date.now());
+    if (!view || !view.finishedAt) return view;
+    const { latency } = healReport([{
+      nodeId: view.nodeId, startedAt: view.startedAt, at: view.finishedAt, before: null, after: null,
+    }], await this.storage.latency())[0];
+    return { ...view, latency };
+  }
+
+  /** Starts the guide for one node. A guide that runs is replaced. Null: the node is not in the scan. */
+  startMoveGuide(nodeId) {
+    const state = startGuide(this.latest, nodeId, Date.now());
+    if (!state) return null;
+    this.homey.settings.set('moveGuide', state);
+    return this.moveGuide();
+  }
+
+  stopMoveGuide() {
+    this.homey.settings.unset('moveGuide');
+    return null;
+  }
+
+  /**
+   * The flows that use the device of one node, to show what stops working when
+   * the node is silent. The flow list is read when asked, from the Web API of the
+   * app. Only name, state and kind are given on.
+   * @returns {Promise<{available: boolean, flows: object[]}>}
+   */
+  async flowsForNode(nodeId) {
+    const node = (this.latest?.nodes || []).find((n) => n.id === nodeId);
+    if (!node || !node.deviceId) return { available: true, flows: [] };
+    const flowApi = this.homeyApi && this.homeyApi.flow;
+    if (!flowApi) return { available: false, flows: [] };
+    const read = async (name) => {
+      try {
+        return await flowApi[name]();
+      } catch (err) {
+        this.log(`Could not read the flows (${name}):`, err.message);
+        return null;
+      }
+    };
+    const [normal, advanced] = await Promise.all([read('getFlows'), read('getAdvancedFlows')]);
+    if (normal === null && advanced === null) return { available: false, flows: [] };
+    return { available: true, flows: flowsUsing(normal, advanced, node.deviceId) };
+  }
+
+  /** The batteries that have lasted a known time, per model. */
+  async batteryLifetimes() {
+    return batteryLifetimes(await this.storage.batteryReplacements(), this.latest?.nodes || []);
+  }
+
+  /** Nodes whose battery falls much faster than others of the same model. */
+  async batteryDrain() {
+    return fastDrains(this.latest?.nodes || [], await this.storage.batteryFalls(), this.config.get().ignored);
+  }
+
   /** The saved heals with the answer times before and after. */
   async healReport() {
     return healReport(await this.storage.heals(), await this.storage.latency());
@@ -622,9 +687,16 @@ class MeshAnalyzerApp extends Homey.App {
    */
   async notifyHeld({ appeared, known }) {
     const held = this.held();
-    const problems = holdProblems(held.problems, appeared);
+    // A muted type gives no notice. The flow cards and the report are not changed.
+    const muted = new Set(this.config.get().mutedTypes);
+    // Silent nodes stay in until the outage check, so a power cut is told also when single silent nodes are muted.
+    const problems = holdProblems(held.problems, appeared)
+      .filter((p) => !muted.has(p.type) || p.type === 'silent_node');
     const { radios, channels } = held;
-    if (problems.length === 0 && radios.length === 0 && channels.length === 0) return;
+    if (problems.length === 0 && radios.length === 0 && channels.length === 0) {
+      if (held.problems.length > 0) this.hold({ problems: [] });
+      return;
+    }
     if (!this.config.get().notify) {
       this.hold({ problems: [], radios: [], channels: [] });
       return;
@@ -654,9 +726,11 @@ class MeshAnalyzerApp extends Homey.App {
     if (waiting.length === 0) return;
 
     // Many silent nodes that were last heard together are told as one possible power cut.
-    const { outage, rest } = splitOutage(waiting, this.latest.nodes, {
+    const split = splitOutage(waiting, this.latest.nodes, {
       minNodes: this.config.get().outageNodes, windowMs: OUTAGE_WINDOW_MS,
     });
+    const { outage } = split;
+    const rest = split.rest.filter((p) => !muted.has(p.type));
     if (outage.length > 0) {
       const names = outage.slice(0, 5).map((w) => w.nodeName);
       if (outage.length > names.length) names.push('…');
@@ -678,7 +752,9 @@ class MeshAnalyzerApp extends Homey.App {
   }
 
   /** One notice for the problems that have lasted a long time. No flow card is sent. */
-  async remind(problems) {
+  async remind(all) {
+    const muted = new Set(this.config.get().mutedTypes);
+    const problems = all.filter((p) => !muted.has(p.type));
     if (problems.length === 0) return;
     const shown = problems.slice(0, 5)
       .map((p) => `${p.nodeName} (${this.homey.__(`notification.${p.type}`)})`);

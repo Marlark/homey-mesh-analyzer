@@ -593,6 +593,74 @@
       "unknown": "De app kan niet zeggen of de route is veranderd.",
       "latency": "Antwoordtijd: __before__ ms ervoor, __after__ ms erna.",
       "noLatency": "Geen antwoordtijden om te vergelijken. Ze worden alleen gemeten voor nodes die je volgt (zie de nodedetails)."
+    },
+    "graphTools": {
+      "patterns": "Vormen en randen (voor kleurenblindheid)",
+      "legend": "Ster: een node met een probleem. Dubbele rand: Z-Wave. Gestippelde rand: Matter. Geen rand: Zigbee.",
+      "save": "Grafiek opslaan als afbeelding",
+      "names": "Namen tonen in de afbeelding",
+      "failed": "De afbeelding kon niet worden opgeslagen."
+    },
+    "section": {
+      "limits": "Grenswaarden",
+      "notices": "Meldingen en alarmen",
+      "reports": "Rapporten",
+      "network": "Wi-Fi",
+      "nodes": "Genegeerde nodes en eigen stiltetijden"
+    },
+    "mute": {
+      "title": "Melding sturen voor",
+      "hint": "Een soort zonder vinkje geeft geen melding en geen herinnering. Een melding over veel stille nodes tegelijk (mogelijk een stroomstoring) wordt toch gestuurd. De flowkaarten, de gezondheid en het weekrapport veranderen niet."
+    },
+    "nodeFlows": {
+      "title": "Flows die dit apparaat gebruiken (__count__):",
+      "none": "Geen flow gebruikt dit apparaat.",
+      "unavailable": "De flows kunnen niet worden gelezen.",
+      "off": "uit"
+    },
+    "moveGuide": {
+      "start": "Ik verplaats deze node",
+      "note": "De app noteert nu de route. Verplaats de node, en ongeveer 30 minuten later vergelijkt de app. Er wordt niets naar de radio gestuurd.",
+      "elsewhere": "Er loopt een gids voor een andere node. Als je deze start, wordt die vervangen.",
+      "watching": "Wachten. De vergelijking gebeurt bij de eerste scan na __time__.",
+      "stop": "Stoppen",
+      "close": "Sluiten",
+      "done": "Vergeleken met voor de verplaatsing",
+      "shorter": "De route is nu korter.",
+      "longer": "De route is nu langer.",
+      "sameLength": "De route is even lang.",
+      "notSeen": "De node liet binnen 3 uur niets horen, dus er valt niets te vergelijken.",
+      "gone": "De node staat niet meer in het netwerk."
+    },
+    "batteryLife": {
+      "title": "Batterijduur per model",
+      "help": "Hoe lang batterijen hebben meegegaan, volgens de batterijwissels die de app heeft gezien. Een model verschijnt hier nadat een van zijn batterijen twee keer is vervangen. Alleen levensduren van 14 dagen of meer tellen.",
+      "model": "Model",
+      "average": "Gemiddeld",
+      "range": "Kortst–langst (maanden)",
+      "count": "Batterijen",
+      "months": "__months__ maanden"
+    },
+    "batteryDrain": {
+      "title": "Batterijen die snel leeglopen",
+      "help": "Deze batterijen dalen minstens 3 keer zo snel als het midden van hetzelfde model. Het is geen alarm. De oorzaak kan een sensor zijn die vaak meldt, een zwak signaal of een oude batterij.",
+      "row": "__times__ keer zo snel (__perDay__ tegen __normal__ punten per dag)"
+    },
+    "start": {
+      "title": "Aan de slag (__done__ van __total__)",
+      "close": "Sluiten",
+      "help": "Een paar instellingen waarmee de app goed werkt. De lijst verdwijnt als alles klaar is.",
+      "done": "Klaar",
+      "todo": "Niet klaar",
+      "open": "Instellingen openen",
+      "steps": {
+        "scan": "De eerste scan is klaar",
+        "notify": "Meldingen staan aan",
+        "quiet": "Stille uren zijn ingesteld (optioneel)",
+        "wifi": "Je wifi-kanaal is opgegeven (optioneel)",
+        "zwaveKey": "De sleutel voor Z-Wave-routes is opgeslagen (optioneel)",
+        "important": "Markeer belangrijke nodes, zoals sloten (optioneel)"
+      }
     }
   },
   "notification": {

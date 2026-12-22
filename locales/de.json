@@ -593,6 +593,74 @@
       "unknown": "Die App kann nicht sagen, ob sich die Route geändert hat.",
       "latency": "Antwortzeit: __before__ ms vorher, __after__ ms nachher.",
       "noLatency": "Keine Antwortzeiten zum Vergleichen. Sie werden nur für Knoten gemessen, denen du folgst (siehe Knotendetails)."
+    },
+    "graphTools": {
+      "patterns": "Formen und Rahmen (bei Farbenblindheit)",
+      "legend": "Stern: ein Knoten mit Problem. Doppelter Rahmen: Z-Wave. Gestrichelter Rahmen: Matter. Kein Rahmen: Zigbee.",
+      "save": "Grafik als Bild speichern",
+      "names": "Namen im Bild anzeigen",
+      "failed": "Das Bild konnte nicht gespeichert werden."
+    },
+    "section": {
+      "limits": "Grenzwerte",
+      "notices": "Mitteilungen und Alarme",
+      "reports": "Berichte",
+      "network": "WLAN",
+      "nodes": "Ignorierte Knoten und eigene Stillezeiten"
+    },
+    "mute": {
+      "title": "Mitteilung senden für",
+      "hint": "Eine Art ohne Haken gibt keine Mitteilung und keine Erinnerung. Eine Mitteilung über viele stille Knoten gleichzeitig (möglicher Stromausfall) wird trotzdem gesendet. Die Flow-Karten, der Zustand und der Wochenbericht ändern sich nicht."
+    },
+    "nodeFlows": {
+      "title": "Flows, die dieses Gerät verwenden (__count__):",
+      "none": "Kein Flow verwendet dieses Gerät.",
+      "unavailable": "Die Flows können nicht gelesen werden.",
+      "off": "aus"
+    },
+    "moveGuide": {
+      "start": "Ich verschiebe diesen Knoten",
+      "note": "Die App notiert jetzt die Route. Verschiebe den Knoten, und etwa 30 Minuten später vergleicht die App. Es wird nichts an das Funknetz gesendet.",
+      "elsewhere": "Eine Anleitung für einen anderen Knoten läuft. Wenn du diese startest, wird sie ersetzt.",
+      "watching": "Warten. Der Vergleich erfolgt beim ersten Scan nach __time__.",
+      "stop": "Abbrechen",
+      "close": "Schließen",
+      "done": "Verglichen mit vor dem Verschieben",
+      "shorter": "Die Route ist jetzt kürzer.",
+      "longer": "Die Route ist jetzt länger.",
+      "sameLength": "Die Route ist gleich lang.",
+      "notSeen": "Der Knoten meldete sich innerhalb von 3 Stunden nicht, daher lässt sich nichts vergleichen.",
+      "gone": "Der Knoten ist nicht mehr im Netz."
+    },
+    "batteryLife": {
+      "title": "Batterielebensdauer pro Modell",
+      "help": "Wie lange Batterien gehalten haben, nach den Batteriewechseln, die die App gesehen hat. Ein Modell erscheint hier, nachdem eine seiner Batterien zweimal gewechselt wurde. Nur Zeiten von 14 Tagen oder mehr zählen.",
+      "model": "Modell",
+      "average": "Durchschnitt",
+      "range": "Kürzeste–längste (Monate)",
+      "count": "Batterien",
+      "months": "__months__ Monate"
+    },
+    "batteryDrain": {
+      "title": "Batterien, die schnell sinken",
+      "help": "Diese Batterien sinken mindestens 3-mal so schnell wie die Mitte desselben Modells. Es ist kein Alarm. Die Ursache kann ein Sensor sein, der oft meldet, ein schwaches Signal oder eine alte Batterie.",
+      "row": "__times__-mal so schnell (__perDay__ gegen __normal__ Punkte pro Tag)"
+    },
+    "start": {
+      "title": "Erste Schritte (__done__ von __total__)",
+      "close": "Schließen",
+      "help": "Ein paar Einstellungen, damit die App gut funktioniert. Die Liste verschwindet, wenn alles erledigt ist.",
+      "done": "Erledigt",
+      "todo": "Nicht erledigt",
+      "open": "Einstellungen öffnen",
+      "steps": {
+        "scan": "Der erste Scan ist fertig",
+        "notify": "Mitteilungen sind an",
+        "quiet": "Ruhige Stunden sind eingestellt (optional)",
+        "wifi": "Dein WLAN-Kanal ist angegeben (optional)",
+        "zwaveKey": "Der Schlüssel für Z-Wave-Routen ist gespeichert (optional)",
+        "important": "Wichtige Knoten markieren, zum Beispiel Schlösser (optional)"
+      }
     }
   },
   "notification": {

@@ -593,6 +593,74 @@
       "unknown": "The app cannot tell if the route changed.",
       "latency": "Answer time: __before__ ms before, __after__ ms after.",
       "noLatency": "No answer times to compare. They are only measured for nodes that you follow (see the node details)."
+    },
+    "graphTools": {
+      "patterns": "Shapes and borders (for colour blindness)",
+      "legend": "Star: a node with a problem. Double border: Z-Wave. Dashed border: Matter. No border: Zigbee.",
+      "save": "Save graph as picture",
+      "names": "Show names in the picture",
+      "failed": "The picture could not be saved."
+    },
+    "section": {
+      "limits": "Limits",
+      "notices": "Notices and alarms",
+      "reports": "Reports",
+      "network": "Wi-Fi",
+      "nodes": "Ignored nodes and own silent times"
+    },
+    "mute": {
+      "title": "Send a notice for",
+      "hint": "A kind that is not ticked gives no notice and no reminder. A notice about many silent nodes at once (a possible power cut) is still sent. The flow cards, the health and the weekly report do not change."
+    },
+    "nodeFlows": {
+      "title": "Flows that use this device (__count__):",
+      "none": "No flow uses this device.",
+      "unavailable": "The flows cannot be read.",
+      "off": "off"
+    },
+    "moveGuide": {
+      "start": "I am moving this node",
+      "note": "The app notes the route now. Move the node, and about 30 minutes later the app compares. Nothing is sent to the radio.",
+      "elsewhere": "A guide for another node is running. Starting this one replaces it.",
+      "watching": "Waiting. The comparison is made at the first scan after __time__.",
+      "stop": "Stop",
+      "close": "Close",
+      "done": "Compared with before the move",
+      "shorter": "The route is shorter now.",
+      "longer": "The route is longer now.",
+      "sameLength": "The route has the same length.",
+      "notSeen": "The node was not heard from within 3 hours, so nothing can be compared.",
+      "gone": "The node is no longer in the mesh."
+    },
+    "batteryLife": {
+      "title": "Battery life per model",
+      "help": "How long batteries have lasted, from the battery changes that the app has seen. A model shows here after one of its batteries has been changed twice. Only lifetimes of 14 days or more count.",
+      "model": "Model",
+      "average": "Average",
+      "range": "Shortest–longest (months)",
+      "count": "Batteries",
+      "months": "__months__ months"
+    },
+    "batteryDrain": {
+      "title": "Batteries that fall fast",
+      "help": "These batteries fall at least 3 times faster than the middle of the same model. It is not an alarm. The cause can be a sensor that reports often, a weak signal or an old battery.",
+      "row": "__times__ times as fast (__perDay__ against __normal__ points a day)"
+    },
+    "start": {
+      "title": "Getting started (__done__ of __total__)",
+      "close": "Close",
+      "help": "A few settings that make the app work well. The list goes away when all are done.",
+      "done": "Done",
+      "todo": "Not done",
+      "open": "Open settings",
+      "steps": {
+        "scan": "The first scan is done",
+        "notify": "Notices are on",
+        "quiet": "Quiet hours are set (optional)",
+        "wifi": "Your Wi-Fi channel is given (optional)",
+        "zwaveKey": "The key for Z-Wave routes is saved (optional)",
+        "important": "Mark important nodes, such as locks (optional)"
+      }
     }
   },
   "notification": {

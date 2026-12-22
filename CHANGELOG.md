@@ -40,6 +40,15 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Ny vy i widgeten: "Nästa batteri som tar slut" (nr 102).
 - Testlarm under Inställningar: skickar ett påhittat problem till dina flöden och en notis, efter en bekräftelse. Dina flöden körs på riktigt, även under tysta timmar och en paus (nr 107).
 - Anteckning per nod i noddetaljerna. Den följer med i inställningsbackupen men inte i någon rapport (nr 108).
+- Spara grafen som bild, med eller utan namn (nr 114).
+- Färgblindsläge: former och kantlinjer i grafen i stället för bara färg, med teckenförklaring (nr 115).
+- Inställningarna är delade i avsnitt som går att fälla ihop (nr 116).
+- Flöden som använder en nod visas i noddetaljerna. Appen läser flödeslistan från Homeys Web API och visar bara namn och om flödet är av. Inget går in i rapporter (nr 117).
+- Batteritid per modell, mätt hos dig, från batteribyten som appen har sett (nr 103).
+- Välj vilka problemtyper som ger notis och påminnelse. Flödeskort, veckorapport, testlarm och notisen om många tysta noder samtidigt (möjligt strömavbrott) ändras inte (nr 110).
+- Lista över batterier som sjunker minst 3 gånger snabbare än andra av samma modell. Det är bara en lista, utan notis och utan flödeskort (nr 118).
+- Flyttguide i noddetaljerna: appen noterar vägen, och cirka 30 minuter efter flytten jämför den vägen och svarstiden. Inget skickas till radion (nr 106).
+- Kom igång-lista på startsidan som försvinner när allt är klart eller när du stänger den (nr 120).
 
 ### Ändrat
 
