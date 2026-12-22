@@ -318,5 +318,8 @@
       "method": "DELETE",
       "path": "/routes-token"
     }
-  }
+  },
+  "platformLocalRequiredFeatures": [
+    "matter"
+  ]
 }

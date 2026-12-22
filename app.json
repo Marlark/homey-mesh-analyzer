@@ -320,6 +320,9 @@
       "path": "/routes-token"
     }
   },
+  "platformLocalRequiredFeatures": [
+    "matter"
+  ],
   "flow": {
     "triggers": [
       {

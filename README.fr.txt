@@ -1,3 +1,3 @@
 Un appareil est lent ou ne répond pas ? Mesh Analyzer dessine votre réseau Zigbee, Z-Wave et Matter sur Homey Pro, suit son évolution et montre où sont les points faibles, par exemple des appareils silencieux, des routeurs surchargés, des routes qui changent sans cesse et des batteries faibles. Pour chaque problème, vous recevez un conseil sur ce que vous pouvez faire.
 
-Ouvrez les réglages de l'application pour voir la carte et l'historique, ajoutez l'appareil Moniteur du réseau ou le widget pour une vue rapide, et utilisez les Flows pour être alerté. Les routes Z-Wave peuvent aussi être lues avec une clé API que vous créez vous-même.
+Ouvrez les réglages de l'application pour voir la carte et l'historique, ajoutez l'appareil Moniteur du réseau ou le widget pour une vue rapide, et utilisez les Flows pour être alerté. Les routes Z-Wave peuvent aussi être lues avec une clé API que vous créez vous-même. Nécessite Homey Pro (Early 2023) ou plus récent.
