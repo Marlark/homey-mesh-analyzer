@@ -2,7 +2,7 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
-## Kommande
+## 0.3.0
 
 ### Tillagt
 
@@ -68,6 +68,8 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 - Sorteringen och sökningen på inställningssidan följer nu webbläsarens språk i stället för svenska.
 - Tre flödeskort har fått en kort förklaring i flödesredigeraren: "En viss typ av avvikelse upptäcktes", "Nätets hälsa är under ..." och "En nod är tyst".
+- Snabbare lagring: svarstiderna sparas en gång per mätrunda, listan över sparade skanningar och de senaste skanningarna hålls i minnet, och sparade skanningar läses i grupper. Nya skanningar packas med gzip och tar mindre plats. Äldre filer läses som förut.
+- Kartans graf laddas först när den visas, så inställningssidan öppnas snabbare.
 
 ## 0.2.0
 
