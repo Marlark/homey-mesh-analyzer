@@ -169,6 +169,10 @@
       "method": "GET",
       "path": "/heal"
     },
+    "getHeals": {
+      "method": "GET",
+      "path": "/heals"
+    },
     "getMarks": {
       "method": "GET",
       "path": "/marks"
@@ -224,6 +228,14 @@
     "setImportant": {
       "method": "PUT",
       "path": "/important"
+    },
+    "setNodeNote": {
+      "method": "PUT",
+      "path": "/node-note"
+    },
+    "testAlarm": {
+      "method": "POST",
+      "path": "/test-alarm"
     },
     "setIgnore": {
       "method": "PUT",
@@ -720,6 +732,53 @@
           }
         ],
         "id": "radio_unreadable"
+      },
+      {
+        "title": {
+          "en": "The Zigbee channel has changed",
+          "sv": "Zigbee-kanalen har ändrats",
+          "nl": "Het Zigbee-kanaal is gewijzigd",
+          "de": "Der Zigbee-Kanal hat sich geändert",
+          "no": "Zigbee-kanalen er endret",
+          "da": "Zigbee-kanalen er ændret"
+        },
+        "hint": {
+          "en": "The Zigbee channel was read as the same number in two scans, and then as another number in two scans.",
+          "sv": "Zigbee-kanalen lästes som samma nummer i två skanningar och därefter som ett annat nummer i två skanningar.",
+          "nl": "Het Zigbee-kanaal werd in twee scans als hetzelfde nummer gelezen en daarna in twee scans als een ander nummer.",
+          "de": "Der Zigbee-Kanal wurde in zwei Scans als dieselbe Nummer gelesen und danach in zwei Scans als eine andere.",
+          "no": "Zigbee-kanalen ble lest som samme nummer i to skanninger og deretter som et annet nummer i to skanninger.",
+          "da": "Zigbee-kanalen blev læst som det samme nummer i to scanninger og derefter som et andet nummer i to scanninger."
+        },
+        "tokens": [
+          {
+            "name": "from",
+            "type": "number",
+            "title": {
+              "en": "Old channel",
+              "sv": "Gammal kanal",
+              "nl": "Oud kanaal",
+              "de": "Alter Kanal",
+              "no": "Gammel kanal",
+              "da": "Gammel kanal"
+            },
+            "example": 20
+          },
+          {
+            "name": "to",
+            "type": "number",
+            "title": {
+              "en": "New channel",
+              "sv": "Ny kanal",
+              "nl": "Nieuw kanaal",
+              "de": "Neuer Kanal",
+              "no": "Ny kanal",
+              "da": "Ny kanal"
+            },
+            "example": 15
+          }
+        ],
+        "id": "zigbee_channel_changed"
       }
     ],
     "conditions": [
@@ -986,6 +1045,17 @@
                 "de": "Nur Probleme",
                 "no": "Bare problemer",
                 "da": "Kun problemer"
+              }
+            },
+            {
+              "id": "battery",
+              "title": {
+                "en": "Next battery to run out",
+                "sv": "Nästa batteri som tar slut",
+                "nl": "Eerstvolgende lege batterij",
+                "de": "Nächste leere Batterie",
+                "no": "Neste batteri som går tomt",
+                "da": "Næste batteri der løber tør"
               }
             },
             {

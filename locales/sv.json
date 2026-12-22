@@ -207,7 +207,11 @@
       "noBefore": "Ingen skanning finns före markeringen.",
       "cleared": "Löstes",
       "appeared": "Nya",
-      "caution": "En skillnad kan ha andra orsaker, till exempel batteribyten eller ändrade gränsvärden."
+      "caution": "En skillnad kan ha andra orsaker, till exempel batteribyten eller ändrade gränsvärden.",
+      "auto": {
+        "homey_update": "Homey uppdaterades: __from__ → __to__",
+        "app_start": "Appen startade (Homey startade om, eller appen uppdaterades eller stoppades)"
+      }
     },
     "network": "Nät",
     "matterNote": "Matter visas utan rutter. Homey ger inte ut vägen för Thread-enheter som sover, så linjen till Homey är bara en markering.",
@@ -254,7 +258,10 @@
       "appeared": "Nya problem (__count__): __names__",
       "cleared": "Lösta problem (__count__): __names__",
       "routes": "Ändrade rutter: __count__",
-      "quiet": "Inga nya eller lösta problem och inga ändrade rutter."
+      "quiet": "Inget har ändrats: inga nya eller lösta problem, inga ändrade rutter och inga nya eller försvunna noder.",
+      "added": "Nya noder: __count__",
+      "removed": "Noder som försvunnit: __count__",
+      "batteries": "Batterier som bytts: __count__"
     },
     "quietHint": "Under tysta timmar skickas inga notiser till tidslinjen. Efteråt kommer en notis om det som fortfarande är fel. Problem som har löst sig tas inte med. Flödeskorten startar som vanligt. Samma timme i båda fälten: inga tysta timmar.",
     "manufacturer": "Tillverkare",
@@ -393,7 +400,7 @@
     },
     "backup": {
       "title": "Spara och återställ inställningar",
-      "help": "Tryck på Visa för att få dina inställningar som text. Spara texten eller kopiera den. På en annan Homey klistrar du in den här och trycker på Läs in. Den innehåller gränsvärdena, dina val, de ignorerade noderna och de egna tystnadstiderna. Den innehåller inte nyckeln för ruttkontrollen. Z-Wave-nodernas nummer kan ändras på en ny Homey, så ignorerade noder och egna tystnadstider kan då hamna fel.",
+      "help": "Tryck på Visa för att få dina inställningar som text. Spara texten eller kopiera den. På en annan Homey klistrar du in den här och trycker på Läs in. Den innehåller gränsvärdena, dina val, de ignorerade noderna och de egna tystnadstiderna. Den innehåller inte nyckeln för ruttkontrollen. Z-Wave-nodernas nummer kan ändras på en ny Homey, så ignorerade noder och egna tystnadstider kan då hamna fel. Dina anteckningar om noder följer med.",
       "show": "Visa",
       "copy": "Kopiera",
       "load": "Läs in",
@@ -543,6 +550,49 @@
       "timeout": "Homey blev inte klar inom 5 minuter. Kontrollera noden och försök igen senare.",
       "error": "Ombyggnaden misslyckades.",
       "wait": "Ett annat radiokommando pågår. Vänta en stund och försök igen."
+    },
+    "orphans": {
+      "title": "Noder med en förälder som inte fungerar",
+      "help": "Dessa noder går via en förälder som är borta eller har varit tyst länge. Radion kan inte säga varför. Är noden också tyst är föräldern troligen orsaken. Kontrollera föräldern först.",
+      "selfSilent": "Noden är också tyst",
+      "gone": "Föräldern __parent__ finns inte längre i nätet.",
+      "silent": "Föräldern __parent__ har varit tyst i __hours__ timmar.",
+      "silentNoHours": "Föräldern __parent__ svarar inte."
+    },
+    "nodeNote": {
+      "label": "Din anteckning om noden",
+      "placeholder": "Till exempel: bakom kylskåpet",
+      "save": "Spara anteckning",
+      "error": "Anteckningen gick inte att spara."
+    },
+    "testAlarm": {
+      "title": "Testlarm",
+      "help": "Skickar ett påhittat problem till dina flöden och en notis, så att du kan prova dina flöden. Flöden som startar på korten \"En avvikelse i nätet upptäcktes\" eller \"En viss typ av avvikelse upptäcktes\" körs på riktigt. Inget sparas och hälsan ändras inte.",
+      "type": "Typ av problem",
+      "send": "Skicka testlarm",
+      "confirm": "Dina flöden som startar på det här problemet körs på riktigt. En notis skickas nu, även under tysta timmar eller en paus. Vill du fortsätta?",
+      "yes": "Skicka nu",
+      "sent": "Testlarmet skickades.",
+      "busy": "Vänta 10 sekunder och försök igen.",
+      "error": "Testlarmet misslyckades. Se diagnostiken.",
+      "types": {
+        "silent_node": "Tyst nod",
+        "low_battery": "Lågt batteri",
+        "overloaded_router": "Överbelastad router",
+        "route_flapping": "Instabil rutt",
+        "tx_failure": "Misslyckade sändningar"
+      }
+    },
+    "healResult": {
+      "before": "Före: via __parent__ (hopp till Homey: __hops__)",
+      "after": "Efter: via __parent__ (hopp till Homey: __hops__)",
+      "beforeUnknown": "Före: vägen var inte känd",
+      "afterUnknown": "Efter: vägen är inte känd",
+      "changed": "Noden går nu via en annan förälder.",
+      "same": "Vägen ändrades inte.",
+      "unknown": "Appen kan inte säga om vägen ändrades.",
+      "latency": "Svarstid: __before__ ms före, __after__ ms efter.",
+      "noLatency": "Inga svarstider att jämföra. De mäts bara för noder som du följer (se noddetaljerna)."
     }
   },
   "notification": {
@@ -559,7 +609,10 @@
     "trend_worse": "Snitthälsan är sämre än förra veckan (__now__ mot __before__).",
     "trend_same": "Snitthälsan är ungefär som förra veckan (__now__ mot __before__).",
     "outage": "Mesh Analyzer: troligen strömavbrott eller routerfel. __count__ noder blev tysta ungefär samtidigt: __list__",
-    "reminder": "Mesh Analyzer, fortfarande ett problem efter __days__ dygn eller mer (__count__): __list__"
+    "reminder": "Mesh Analyzer, fortfarande ett problem efter __days__ dygn eller mer (__count__): __list__",
+    "channel": "Mesh Analyzer: Zigbee-kanalen ändrades från __from__ till __to__. Enheter kan behöva en stund för att hitta nätet igen.",
+    "test": "Mesh Analyzer: detta är ett testlarm (__type__). Det är inget riktigt problem.",
+    "testNode": "Testnod"
   },
   "insights": {
     "health": "Nätets hälsa"

@@ -60,13 +60,15 @@ export default function Marks({ api, t }) {
           <li key={m.at} className="rounded-md border border-slate-200 p-2">
             <div className="flex justify-between gap-2">
               <span>
-                <span className="font-medium">{m.note}</span>
+                <span className="font-medium">{m.kind ? t(`ui.marks.auto.${m.kind}`, { from: m.from, to: m.to }) : m.note}</span>
                 {' '}
                 <span className="text-slate-500">{time(m.at)}</span>
               </span>
-              <button type="button" disabled={busy} onClick={() => send('DELETE', `/marks?at=${m.at}`)} className="text-red-600">
-                {t('ui.marks.remove')}
-              </button>
+              {!m.kind && (
+                <button type="button" disabled={busy} onClick={() => send('DELETE', `/marks?at=${m.at}`)} className="text-red-600">
+                  {t('ui.marks.remove')}
+                </button>
+              )}
             </div>
             <table className="mt-1 w-full text-left">
               <thead>

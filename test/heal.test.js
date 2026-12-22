@@ -154,7 +154,7 @@ test('the route needs confirm: true, and the hourly round and the scan never hea
 test('a heal in the app reads the routes again when it ends', async () => {
   const fs = require('node:fs');
   const source = fs.readFileSync(require('node:path').join(__dirname, '..', 'app.js'), 'utf8');
-  assert.match(source, /onHealed: \(\) => this\.scanNow\(\)/);
+  assert.match(source, /onHealed: \(\) => this\.afterHeal\(\)/);
 });
 
 test('route changes of a healed node are not flapping, those of other nodes still are', () => {

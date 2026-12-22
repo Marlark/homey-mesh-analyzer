@@ -207,7 +207,11 @@
       "noBefore": "Der findes ingen scanning før markeringen.",
       "cleared": "Løst",
       "appeared": "Ny",
-      "caution": "En forskel kan have andre årsager, for eksempel nye batterier eller ændrede grænser."
+      "caution": "En forskel kan have andre årsager, for eksempel nye batterier eller ændrede grænser.",
+      "auto": {
+        "homey_update": "Homey blev opdateret: __from__ → __to__",
+        "app_start": "Appen startede (Homey genstartede, eller appen blev opdateret eller stoppet)"
+      }
     },
     "network": "Netværk",
     "matterNote": "Matter vises uden ruter. Homey oplyser ikke vejen for Thread-enheder, der sover, så linjen til Homey er kun en markør.",
@@ -254,7 +258,10 @@
       "appeared": "Nye problemer (__count__): __names__",
       "cleared": "Løste problemer (__count__): __names__",
       "routes": "Ændrede ruter: __count__",
-      "quiet": "Ingen nye eller løste problemer og ingen ændrede ruter."
+      "quiet": "Intet er ændret: ingen nye eller løste problemer, ingen ændrede ruter og ingen nye eller manglende noder.",
+      "added": "Nye noder: __count__",
+      "removed": "Noder der er væk: __count__",
+      "batteries": "Skiftede batterier: __count__"
     },
     "quietHint": "Der sendes ingen tidslinjebeskeder i de stille timer. Bagefter nævner én besked, hvad der stadig er galt. Problemer, der er forsvundet, udelades. Flowkort starter som sædvanlig. Samme time i begge felter: ingen stille timer.",
     "manufacturer": "Producent",
@@ -393,7 +400,7 @@
     },
     "backup": {
       "title": "Gem og gendan indstillinger",
-      "help": "Tryk på Vis for at få dine indstillinger som tekst. Gem teksten eller kopier den. På en anden Homey indsætter du den her og trykker på Læs ind. Den indeholder grænseværdierne, dine valg, de ignorerede noder og de egne stilletider. Den indeholder ikke nøglen til rutekontrollen. Z-Wave-nodenumre kan ændre sig på en ny Homey, så ignorerede noder og egne stilletider kan så blive forkerte.",
+      "help": "Tryk på Vis for at få dine indstillinger som tekst. Gem teksten eller kopier den. På en anden Homey indsætter du den her og trykker på Læs ind. Den indeholder grænseværdierne, dine valg, de ignorerede noder og de egne stilletider. Den indeholder ikke nøglen til rutekontrollen. Z-Wave-nodenumre kan ændre sig på en ny Homey, så ignorerede noder og egne stilletider kan så blive forkerte. Dine noter om noder er med.",
       "show": "Vis",
       "copy": "Kopier",
       "load": "Læs ind",
@@ -543,6 +550,49 @@
       "timeout": "Homey blev ikke færdig inden for 5 minutter. Tjek noden, og prøv igen senere.",
       "error": "Genopbygningen mislykkedes.",
       "wait": "En anden radiokommando kører. Vent lidt, og prøv igen."
+    },
+    "orphans": {
+      "title": "Noder med en forælder der ikke fungerer",
+      "help": "Disse noder går via en forælder, der er væk eller har været tavs længe. Radioen kan ikke sige hvorfor. Er noden også tavs, er forælderen sandsynligvis årsagen. Tjek forælderen først.",
+      "selfSilent": "Noden er også tavs",
+      "gone": "Forælderen __parent__ findes ikke længere i nettet.",
+      "silent": "Forælderen __parent__ har været tavs i __hours__ timer.",
+      "silentNoHours": "Forælderen __parent__ svarer ikke."
+    },
+    "nodeNote": {
+      "label": "Din note om noden",
+      "placeholder": "For eksempel: bag køleskabet",
+      "save": "Gem note",
+      "error": "Noten kunne ikke gemmes."
+    },
+    "testAlarm": {
+      "title": "Testalarm",
+      "help": "Sender et opdigtet problem til dine flows og én notifikation, så du kan prøve dine flows. Flows, der starter på kortene \"En afvigelse i netværket blev opdaget\" eller \"En bestemt type afvigelse blev opdaget\", kører rigtigt. Intet gemmes, og sundheden ændres ikke.",
+      "type": "Type problem",
+      "send": "Send testalarm",
+      "confirm": "Dine flows, der starter på dette problem, kører rigtigt. En notifikation sendes nu, også i stille timer eller en pause. Vil du fortsætte?",
+      "yes": "Send nu",
+      "sent": "Testalarmen blev sendt.",
+      "busy": "Vent 10 sekunder, og prøv igen.",
+      "error": "Testalarmen mislykkedes. Se diagnosticeringen.",
+      "types": {
+        "silent_node": "Tavs node",
+        "low_battery": "Lavt batteri",
+        "overloaded_router": "Overbelastet router",
+        "route_flapping": "Ustabil rute",
+        "tx_failure": "Mislykkede afsendelser"
+      }
+    },
+    "healResult": {
+      "before": "Før: via __parent__ (hop til huben: __hops__)",
+      "after": "Efter: via __parent__ (hop til huben: __hops__)",
+      "beforeUnknown": "Før: ruten var ikke kendt",
+      "afterUnknown": "Efter: ruten er ikke kendt",
+      "changed": "Noden går nu via en anden forælder.",
+      "same": "Ruten blev ikke ændret.",
+      "unknown": "Appen kan ikke sige, om ruten blev ændret.",
+      "latency": "Svartid: __before__ ms før, __after__ ms efter.",
+      "noLatency": "Ingen svartider at sammenligne. De måles kun for noder, du følger (se nodedetaljerne)."
     }
   },
   "notification": {
@@ -559,7 +609,10 @@
     "trend_worse": "Den gennemsnitlige sundhed er dårligere end i sidste uge (__now__ mod __before__).",
     "trend_same": "Den gennemsnitlige sundhed er omtrent som i sidste uge (__now__ mod __before__).",
     "outage": "Mesh Analyzer: sandsynligvis strømafbrydelse eller routerfejl. __count__ noder blev stille omtrent samtidig: __list__",
-    "reminder": "Mesh Analyzer, stadig et problem efter __days__ døgn eller mere (__count__): __list__"
+    "reminder": "Mesh Analyzer, stadig et problem efter __days__ døgn eller mere (__count__): __list__",
+    "channel": "Mesh Analyzer: Zigbee-kanalen blev ændret fra __from__ til __to__. Enheder skal måske bruge et øjeblik på at finde nettet igen.",
+    "test": "Mesh Analyzer: dette er en testalarm (__type__). Det er ikke et rigtigt problem.",
+    "testNode": "Testnode"
   },
   "insights": {
     "health": "Netværkssundhed"

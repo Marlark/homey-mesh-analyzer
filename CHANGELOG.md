@@ -32,6 +32,14 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Uppspelning av tidslinjen: en play-knapp och val av hastighet (1×, 4×, 16×) vid tidsreglaget. Noderna ligger still medan grafen byter bild. Uppspelningen stannar vid sista bilden eller när du flyttar reglaget (nr 24).
 - Bygg om rutterna för en nod: knapp i noddetaljerna för Z-Wave-noder som inte sover. Appen ber Homey bygga om rutterna för just den noden, efter att du har bekräftat i en ruta. Det kan ta flera minuter. Under tiden väntar appens andra radiokommandon, och efteråt läser appen rutterna igen. Ruttändringar som beror på ombyggnaden räknas inte som flaxande rutter. Kommandot är det som Homeys eget utvecklarverktyg skickar och står inte i API-dokumentationen. Ej testat på Homey (nr 22).
 - Svarstid över tid: i noddetaljerna kan du välja högst 3 Z-Wave-noder. Appen mäter då svarstiden en gång i timmen och visar den i ett diagram under Analys. Funktionen är av som standard. Varje mätning skickar ett riktigt radiokommando till noden och kräver en fungerande nyckel för ruttkontrollen. Mätningen hoppar över sovande noder, skyddstiden efter start och tiden medan en annan pingning pågår. Serien sparas i 7 dygn. Ej testat på Homey (nr 23).
+- Noder med en förälder som inte fungerar: en lista under Hälsa, och en rad i noddetaljerna. Noden går via en förälder som är borta eller har varit tyst länge. Är noden också tyst är föräldern troligen orsaken (nr 91).
+- Rutan "Jämfört med för en dag sedan" visar också nya noder, noder som försvunnit och batterier som bytts (nr 93).
+- Före och efter en ombyggnad av rutterna: appen visar nodens förälder och antal hopp före och efter, och svarstiden om du följer noden. Ej testat på Homey (nr 96).
+- Zigbee-kanalen ändras: ett nytt flödeskort "Zigbee-kanalen har ändrats" och en notis. Kanalen måste läsas lika i två skanningar. Inget sägs under skyddstiden eller en paus (nr 100).
+- Egna markeringar i tidslinjen när Homey uppdateras och när appen startar (nr 101 och 109). De visas under "Före och efter", kan inte tas bort och försvinner efter 7 dygn.
+- Ny vy i widgeten: "Nästa batteri som tar slut" (nr 102).
+- Testlarm under Inställningar: skickar ett påhittat problem till dina flöden och en notis, efter en bekräftelse. Dina flöden körs på riktigt, även under tysta timmar och en paus (nr 107).
+- Anteckning per nod i noddetaljerna. Den följer med i inställningsbackupen men inte i någon rapport (nr 108).
 
 ### Ändrat
 

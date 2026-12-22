@@ -156,6 +156,11 @@ module.exports = {
     return homey.app.pinger.heal(body.nodeId);
   },
 
+  /** GET /heals: the finished heals with the route before and after, newest first. */
+  async getHeals({ homey }) {
+    return homey.app.healReport();
+  },
+
   /** GET /heal: the heal that runs now, and the result of the latest one. */
   async getHeal({ homey }) {
     return homey.app.pinger.healStatus();
@@ -184,6 +189,21 @@ module.exports = {
   /** PUT /important {nodeId, important}: marks a node such as a lock. */
   async setImportant({ homey, body }) {
     return homey.app.config.setImportant(body && body.nodeId, Boolean(body && body.important));
+  },
+
+  /**
+   * POST /test-alarm {type, confirm: true}: a made-up alarm to the flow cards and
+   * one notice, to try out flows. It is not a problem, and nothing is saved.
+   * Without confirm: true nothing is sent.
+   */
+  async testAlarm({ homey, body }) {
+    if (!body || body.confirm !== true) return { result: 'unconfirmed' };
+    return homey.app.testAlarm(body.type);
+  },
+
+  /** PUT /node-note {nodeId, note}: a note about one node. Empty text removes it. */
+  async setNodeNote({ homey, body }) {
+    return homey.app.config.setNote(body && body.nodeId, body && body.note);
   },
 
   /** PUT /ignore {nodeId, ignored} */

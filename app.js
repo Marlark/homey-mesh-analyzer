@@ -17,6 +17,8 @@ const {
 } = require('./lib/flow');
 const { watchNodes } = require('./lib/nodeWatch');
 const { watchRadios } = require('./lib/radioWatch');
+const { watchChannel } = require('./lib/channelWatch');
+const { routeOf, healReport } = require('./lib/healReport');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
 const { isQuiet, holdProblems, stillThere } = require('./lib/quietHours');
 const { splitOutage } = require('./lib/outage');
@@ -34,6 +36,9 @@ const CONFIRM_MS = 10 * 60 * 1000;
 const OUTAGE_WINDOW_MS = 30 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // The answer time of the chosen Z-Wave nodes is measured this often.
+// The problem types that a test alarm can use, and the least time between two test alarms.
+const TEST_TYPES = ['silent_node', 'low_battery', 'overloaded_router', 'route_flapping', 'tx_failure'];
+const TEST_GAP_MS = 10 * 1000;
 const LATENCY_EVERY_MS = 60 * 60 * 1000;
 // A ping is not sent again within 3 seconds of the one before, see Pinger.js.
 const PING_GAP_MS = 3500;
@@ -72,10 +77,12 @@ class MeshAnalyzerApp extends Homey.App {
       access: this.routes,
       getLatest: () => this.latest,
       // Read the routes again, so the graph shows the result of a heal.
-      onHealed: () => this.scanNow().catch((err) => this.error('Scan after heal failed:', err)),
+      onHealed: () => this.afterHeal().catch((err) => this.error('After the heal failed:', err)),
     });
     this.config = new Config(this.homey.settings);
     this.marksStore = new Marks(this.homey.settings);
+    this.noteStart();
+    this.lastTestAlarm = -Infinity;
     this.service = new MeshService({
       api, storage: this.storage, routes: this.routes, config: this.config, log,
       healScope: () => this.pinger.takeHealScope(),
@@ -93,6 +100,7 @@ class MeshAnalyzerApp extends Homey.App {
     this.typedTrigger = this.homey.flow.getTriggerCard('anomaly_of_type');
     this.typedTrigger.registerRunListener(matchesType);
     this.radioTrigger = this.homey.flow.getTriggerCard('radio_unreadable');
+    this.channelTrigger = this.homey.flow.getTriggerCard('zigbee_channel_changed');
     this.healthTrigger = this.homey.flow.getTriggerCard('health_dropped');
     this.healthTrigger.registerRunListener(async ({ threshold }, state) => droppedBelow(threshold, state));
     this.homey.flow.getConditionCard('health_below')
@@ -287,6 +295,7 @@ class MeshAnalyzerApp extends Homey.App {
       await this.announceNodes().catch((err) => this.fail('Node trigger failed:', err));
       await this.announceHealth().catch((err) => this.fail('Health trigger failed:', err));
       await this.announceRadios().catch((err) => this.fail('Radio warning failed:', err));
+      await this.announceChannel().catch((err) => this.fail('Channel warning failed:', err));
       await this.notifyHeld(changes).catch((err) => this.fail('Notification failed:', err));
       await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
       await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
@@ -354,9 +363,29 @@ class MeshAnalyzerApp extends Homey.App {
     return { ...snapshot, anomalies: (snapshot.anomalies || []).filter((a) => !ignored.has(a.nodeId)) };
   }
 
+  /**
+   * Marks this start in the timeline: a new Homey version, or else a start of
+   * the app (Homey restarted, or the app was updated or crashed). The last
+   * Homey version that was seen is kept in the settings.
+   */
+  noteStart() {
+    try {
+      const version = typeof this.homey.version === 'string' ? this.homey.version : null;
+      const before = this.homey.settings.get('homeyVersionSeen');
+      if (version && version !== before) this.homey.settings.set('homeyVersionSeen', version);
+      if (version && typeof before === 'string' && before !== version) {
+        this.marksStore.addAuto('homey_update', { from: before, to: version });
+      } else {
+        this.marksStore.addAuto('app_start');
+      }
+    } catch (err) {
+      this.error('Start mark failed:', err);
+    }
+  }
+
   /** The marks, each with the health before and after it. */
   async marks() {
-    const list = this.marksStore.list();
+    const list = [...this.marksStore.list(), ...this.marksStore.listAuto()].sort((a, b) => b.at - a.at);
     if (list.length === 0) return [];
     const { compareWindows, WINDOW_MS } = await import('./lib/beforeAfter.mjs');
     const { diffSnapshots } = await import('./lib/compare.mjs');
@@ -365,7 +394,9 @@ class MeshAnalyzerApp extends Homey.App {
     const times = await this.storage.list();
     const names = (items) => [...new Set(items.map((a) => a.nodeName))].slice(0, 10);
     const result = [];
-    for (const { at, note } of list) {
+    for (const {
+      at, note, kind, from, to,
+    } of list) {
       const olderAt = times.filter((t) => t < at).at(-1);
       const newerAt = times.filter((t) => t >= at && t <= at + WINDOW_MS).at(-1);
       const [older, newer] = olderAt !== undefined && newerAt !== undefined
@@ -374,7 +405,7 @@ class MeshAnalyzerApp extends Homey.App {
       const diff = older && newer ? diffSnapshots(this.counted(older), this.counted(newer)) : null;
       result.push({
         at,
-        note,
+        ...(kind ? { kind, ...(from !== undefined ? { from, to } : {}) } : { note }),
         ...compareWindows(points, at, now),
         problems: diff && { appeared: names(diff.appeared), cleared: names(diff.cleared) },
       });
@@ -467,6 +498,77 @@ class MeshAnalyzerApp extends Homey.App {
   }
 
   /**
+   * After a heal: reads the routes again, and saves where the route of the node
+   * went before and after. The save does not depend on the scan.
+   */
+  async afterHeal() {
+    const last = this.pinger.lastHeal;
+    if (!last) return;
+    let scanned = true;
+    await this.scanNow().catch((err) => { scanned = false; this.fail('Scan after heal failed:', err); });
+    await this.storage.recordHeal({
+      nodeId: last.nodeId,
+      name: this.latest?.nodes.find((n) => n.id === last.nodeId)?.name ?? last.nodeId,
+      startedAt: last.startedAt,
+      at: last.at,
+      result: last.result,
+      before: last.before,
+      // Without a new scan the old routes would be told as the routes after the heal.
+      after: scanned ? routeOf(this.latest, last.nodeId) : null,
+    });
+  }
+
+  /** The saved heals with the answer times before and after. */
+  async healReport() {
+    return healReport(await this.storage.heals(), await this.storage.latency());
+  }
+
+  /**
+   * A made-up alarm, so the user can try out flows. It fires the two flow cards
+   * for a problem (the node is called "Test node") and sends one notice at once.
+   * It ignores quiet hours and a pause, because the user asked for it. It saves
+   * nothing: not a problem, not the health, not the history. Two in 10 seconds
+   * are refused.
+   * @param {unknown} type One of the problem types
+   * @returns {Promise<{result: 'sent'|'busy'|'error'|'unknown_type'}>}
+   */
+  async testAlarm(type, now = Date.now()) {
+    if (!TEST_TYPES.includes(type)) return { result: 'unknown_type' };
+    if (now - this.lastTestAlarm < TEST_GAP_MS) return { result: 'busy' };
+    this.lastTestAlarm = now;
+    try {
+      const node = this.homey.__('notification.testNode');
+      await this.anomalyTrigger.trigger({ type, node });
+      await this.typedTrigger.trigger({ node, zone: '' }, { type });
+      await this.homey.notifications.createNotification({
+        excerpt: this.homey.__('notification.test', { type: this.homey.__(`notification.${type}`) }),
+      });
+      this.diag.add('info', [`A test alarm was sent: ${type}`]);
+      return { result: 'sent' };
+    } catch (err) {
+      this.fail('Test alarm failed:', err);
+      return { result: 'error' };
+    }
+  }
+
+  /**
+   * Tells once when the Zigbee channel has changed: a flow card at once, and a
+   * notice that waits for quiet hours and a pause like the other notices. A
+   * change is not told during a pause or the guard after a start (watchChannel).
+   */
+  async announceChannel() {
+    const { state, change } = watchChannel(
+      this.homey.settings.get('channelState'), this.latest.zigbeeChannel, this.latest.timestamp, this.notBefore(),
+    );
+    this.homey.settings.set('channelState', state);
+    if (!change) return;
+    this.diag.add('info', [`The Zigbee channel changed from ${change.from} to ${change.to}`]);
+    await this.channelTrigger.trigger({ from: change.from, to: change.to }).catch((err) => this.fail('Announcement failed:', err));
+    if (!this.config.get().notify) return;
+    this.hold({ channels: [...this.held().channels, change].slice(-3) });
+  }
+
+  /**
    * The nodes that were announced as new in the last days, to offer a check of
    * their place. Only nodes that are still in the latest scan.
    */
@@ -505,12 +607,13 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** The notifications that wait to be sent. Stored, so a restart keeps them. */
   held() {
-    const { problems = [], radios = [] } = this.homey.settings.get('heldNotices') || {};
-    return { problems, radios };
+    const { problems = [], radios = [], channels = [] } = this.homey.settings.get('heldNotices') || {};
+    return { problems, radios, channels };
   }
 
+  /** Changes the parts that are given. The other parts stay as they are. */
   hold(held) {
-    this.homey.settings.set('heldNotices', held);
+    this.homey.settings.set('heldNotices', { ...this.held(), ...held });
   }
 
   /**
@@ -520,10 +623,10 @@ class MeshAnalyzerApp extends Homey.App {
   async notifyHeld({ appeared, known }) {
     const held = this.held();
     const problems = holdProblems(held.problems, appeared);
-    const { radios } = held;
-    if (problems.length === 0 && radios.length === 0) return;
+    const { radios, channels } = held;
+    if (problems.length === 0 && radios.length === 0 && channels.length === 0) return;
     if (!this.config.get().notify) {
-      this.hold({ problems: [], radios: [] });
+      this.hold({ problems: [], radios: [], channels: [] });
       return;
     }
     if (this.quiet() || this.paused()) {
@@ -541,6 +644,12 @@ class MeshAnalyzerApp extends Homey.App {
       await this.homey.notifications
         .createNotification({ excerpt: this.homey.__('notification.radio', { radio: name }) });
       this.hold({ problems: waiting, radios: this.held().radios.filter((r) => r !== radio) });
+    }
+    // A change of the Zigbee channel is told once, also if the problems are all gone.
+    for (const change of channels) {
+      await this.homey.notifications
+        .createNotification({ excerpt: this.homey.__('notification.channel', { from: change.from, to: change.to }) });
+      this.hold({ channels: this.held().channels.filter((c) => c.from !== change.from || c.to !== change.to) });
     }
     if (waiting.length === 0) return;
 

@@ -26,8 +26,10 @@ import Summary from './components/Summary.jsx';
 import ScoreExplain from './components/ScoreExplain.jsx';
 import NamingList from './components/NamingList.jsx';
 import OffRouters from './components/OffRouters.jsx';
+import Orphans from './components/Orphans.jsx';
 import BatteryShopping from './components/BatteryShopping.jsx';
 import SettingsBackup from './components/SettingsBackup.jsx';
+import TestAlarm from './components/TestAlarm.jsx';
 import StaleReports from './components/StaleReports.jsx';
 import NewDevices from './components/NewDevices.jsx';
 import SilencePattern from './components/SilencePattern.jsx';
@@ -221,6 +223,8 @@ export default function App({ client }) {
                 latencyFull={(config?.latencyNodes.length ?? 0) >= 3}
                 onLatency={config ? followLatency : null}
                 config={config}
+                note={config?.nodeNotes?.[selectedId] ?? ''}
+                onNoteSaved={config ? setConfig : null}
                 onSilent={config ? silentHours : null}
                 busy={busy}
                 onClose={() => setSelectedId(null)}
@@ -234,11 +238,12 @@ export default function App({ client }) {
       <div role="tabpanel" id={panelId('health')} aria-labelledby={tabId('health')} hidden={tab !== 'health'} className="space-y-4">
         {snapshot && (
           <>
-            <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} t={t} />
+            <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} replaced={replaced} t={t} />
             <ScoreExplain snapshot={snapshot} t={t} />
             <TypicalDay api={api} newest={timestamps.at(-1)} t={t} />
             <NewDevices snapshot={snapshot} added={added} onSelect={pick} t={t} />
             <OffRouters snapshot={snapshot} onSelect={pick} t={t} />
+            <Orphans snapshot={snapshot} onSelect={pick} t={t} />
             <PriorityList snapshot={snapshot} important={config?.important} onSelect={pick} t={t} />
             <HealthList snapshot={snapshot} config={config} t={t} />
             <ZoneList snapshot={snapshot} onSelect={pick} t={t} />
@@ -285,6 +290,7 @@ export default function App({ client }) {
             t={t}
           />
         )}
+        <TestAlarm api={api} t={t} />
         <SettingsBackup api={api} t={t} onImported={() => api('GET', '/config').then(setConfig)} />
         <RouteKey api={api} t={t} onSaved={scan} />
         <Diagnostics api={api} t={t} />

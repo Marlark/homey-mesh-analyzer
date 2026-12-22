@@ -207,7 +207,11 @@
       "noBefore": "Vor der Markierung gibt es keinen Scan.",
       "cleared": "Gelöst",
       "appeared": "Neu",
-      "caution": "Ein Unterschied kann andere Ursachen haben, etwa neue Batterien oder geänderte Schwellenwerte."
+      "caution": "Ein Unterschied kann andere Ursachen haben, etwa neue Batterien oder geänderte Schwellenwerte.",
+      "auto": {
+        "homey_update": "Homey wurde aktualisiert: __from__ → __to__",
+        "app_start": "Die App wurde gestartet (Homey wurde neu gestartet, oder die App wurde aktualisiert oder gestoppt)"
+      }
     },
     "network": "Netzwerk",
     "matterNote": "Matter wird ohne Routen angezeigt. Homey gibt den Weg schlafender Thread-Geräte nicht heraus, deshalb ist die Linie zu Homey nur eine Markierung.",
@@ -254,7 +258,10 @@
       "appeared": "Neue Probleme (__count__): __names__",
       "cleared": "Gelöste Probleme (__count__): __names__",
       "routes": "Geänderte Routen: __count__",
-      "quiet": "Keine neuen oder gelösten Probleme und keine geänderten Routen."
+      "quiet": "Nichts hat sich geändert: keine neuen oder gelösten Probleme, keine geänderten Routen und keine neuen oder fehlenden Knoten.",
+      "added": "Neue Knoten: __count__",
+      "removed": "Verschwundene Knoten: __count__",
+      "batteries": "Ersetzte Batterien: __count__"
     },
     "quietHint": "In den Ruhezeiten werden keine Mitteilungen in der Zeitleiste gesendet. Danach nennt eine Mitteilung, was noch nicht in Ordnung ist. Probleme, die verschwunden sind, entfallen. Flow-Karten starten wie gewohnt. Dieselbe Stunde in beiden Feldern: keine Ruhezeit.",
     "manufacturer": "Hersteller",
@@ -393,7 +400,7 @@
     },
     "backup": {
       "title": "Einstellungen sichern und wiederherstellen",
-      "help": "Drücke auf Anzeigen, um deine Einstellungen als Text zu erhalten. Speichere den Text oder kopiere ihn. Auf einem anderen Homey fügst du ihn hier ein und drückst auf Einlesen. Er enthält die Grenzwerte, deine Auswahl, die ignorierten Knoten und die eigenen Stillezeiten. Er enthält nicht den Schlüssel für die Routenprüfung. Z-Wave-Knotennummern können sich auf einem neuen Homey ändern, daher passen ignorierte Knoten und eigene Stillezeiten dann eventuell nicht.",
+      "help": "Drücke auf Anzeigen, um deine Einstellungen als Text zu erhalten. Speichere den Text oder kopiere ihn. Auf einem anderen Homey fügst du ihn hier ein und drückst auf Einlesen. Er enthält die Grenzwerte, deine Auswahl, die ignorierten Knoten und die eigenen Stillezeiten. Er enthält nicht den Schlüssel für die Routenprüfung. Z-Wave-Knotennummern können sich auf einem neuen Homey ändern, daher passen ignorierte Knoten und eigene Stillezeiten dann eventuell nicht. Deine Notizen zu Knoten sind enthalten.",
       "show": "Anzeigen",
       "copy": "Kopieren",
       "load": "Einlesen",
@@ -543,6 +550,49 @@
       "timeout": "Homey wurde innerhalb von 5 Minuten nicht fertig. Prüfe den Knoten und versuche es später erneut.",
       "error": "Der Neuaufbau ist fehlgeschlagen.",
       "wait": "Ein anderer Funkbefehl läuft. Warte einen Moment und versuche es erneut."
+    },
+    "orphans": {
+      "title": "Knoten mit einem Elternknoten, der nicht funktioniert",
+      "help": "Diese Knoten laufen über einen Elternknoten, der fehlt oder lange still ist. Das Funknetz kann nicht sagen, warum. Ist auch der Knoten still, ist wahrscheinlich der Elternknoten die Ursache. Prüfe zuerst den Elternknoten.",
+      "selfSilent": "Der Knoten ist auch still",
+      "gone": "Der Elternknoten __parent__ ist nicht mehr im Netz.",
+      "silent": "Der Elternknoten __parent__ ist seit __hours__ Stunden still.",
+      "silentNoHours": "Der Elternknoten __parent__ antwortet nicht."
+    },
+    "nodeNote": {
+      "label": "Deine Notiz zu diesem Knoten",
+      "placeholder": "Zum Beispiel: hinter dem Kühlschrank",
+      "save": "Notiz speichern",
+      "error": "Die Notiz konnte nicht gespeichert werden."
+    },
+    "testAlarm": {
+      "title": "Testalarm",
+      "help": "Sendet ein erfundenes Problem an deine Flows und eine Mitteilung, damit du deine Flows ausprobieren kannst. Flows, die mit den Karten \"Im Netzwerk wurde eine Auffälligkeit erkannt\" oder \"Eine bestimmte Art von Auffälligkeit wurde erkannt\" starten, laufen wirklich. Nichts wird gespeichert, und der Zustand ändert sich nicht.",
+      "type": "Art des Problems",
+      "send": "Testalarm senden",
+      "confirm": "Deine Flows, die bei diesem Problem starten, laufen wirklich. Eine Mitteilung wird jetzt gesendet, auch in ruhigen Stunden oder in einer Pause. Fortfahren?",
+      "yes": "Jetzt senden",
+      "sent": "Der Testalarm wurde gesendet.",
+      "busy": "Warte 10 Sekunden und versuche es erneut.",
+      "error": "Der Testalarm ist fehlgeschlagen. Siehe die Diagnose.",
+      "types": {
+        "silent_node": "Stiller Knoten",
+        "low_battery": "Schwache Batterie",
+        "overloaded_router": "Überlasteter Router",
+        "route_flapping": "Instabile Route",
+        "tx_failure": "Fehlgeschlagene Sendungen"
+      }
+    },
+    "healResult": {
+      "before": "Vorher: über __parent__ (Sprünge zur Zentrale: __hops__)",
+      "after": "Nachher: über __parent__ (Sprünge zur Zentrale: __hops__)",
+      "beforeUnknown": "Vorher: die Route war nicht bekannt",
+      "afterUnknown": "Nachher: die Route ist nicht bekannt",
+      "changed": "Der Knoten läuft jetzt über einen anderen Elternknoten.",
+      "same": "Die Route hat sich nicht geändert.",
+      "unknown": "Die App kann nicht sagen, ob sich die Route geändert hat.",
+      "latency": "Antwortzeit: __before__ ms vorher, __after__ ms nachher.",
+      "noLatency": "Keine Antwortzeiten zum Vergleichen. Sie werden nur für Knoten gemessen, denen du folgst (siehe Knotendetails)."
     }
   },
   "notification": {
@@ -559,7 +609,10 @@
     "trend_worse": "Der durchschnittliche Zustand ist schlechter als letzte Woche (__now__ gegenüber __before__).",
     "trend_same": "Der durchschnittliche Zustand ist etwa so wie letzte Woche (__now__ gegenüber __before__).",
     "outage": "Mesh Analyzer: wahrscheinlich ein Stromausfall oder ein Routerfehler. __count__ Knoten wurden etwa gleichzeitig still: __list__",
-    "reminder": "Mesh Analyzer, nach __days__ Tagen oder mehr immer noch ein Problem (__count__): __list__"
+    "reminder": "Mesh Analyzer, nach __days__ Tagen oder mehr immer noch ein Problem (__count__): __list__",
+    "channel": "Mesh Analyzer: Der Zigbee-Kanal hat sich von __from__ auf __to__ geändert. Geräte brauchen vielleicht einen Moment, um das Netz wiederzufinden.",
+    "test": "Mesh Analyzer: Dies ist ein Testalarm (__type__). Es ist kein echtes Problem.",
+    "testNode": "Testknoten"
   },
   "insights": {
     "health": "Netzwerkzustand"

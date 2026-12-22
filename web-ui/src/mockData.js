@@ -153,6 +153,7 @@ export function createMockApi() {
     notify: true,
     weeklyReport: true,
     important: [],
+    nodeNotes: { 'zigbee:31': 'Behind the fridge in the kitchen' },
     latencyNodes: ['zwave:3'],
     ignored: [],
     silentHoursByNode: { 'zigbee:30': 200 },
@@ -167,7 +168,10 @@ export function createMockApi() {
     problems: { appeared: [], cleared: ['Old socket'] },
   });
   let pausedUntil = null;
-  let marks = [mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000)];
+  let marks = [
+    mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000),
+    { ...mark('', Date.now() - 30 * 60 * 60 * 1000), note: undefined, kind: 'homey_update', from: '13.5.2', to: '13.6.0' },
+  ];
   let healing = null;
   let healed = null;
 
@@ -189,6 +193,28 @@ export function createMockApi() {
     if (route === '/config-import') {
       config = { ...config, ...body.data.config };
       return { config, skipped: [] };
+    }
+    if (route === '/heals') {
+      // The result is saved a little after the heal ends, as in the app.
+      return healed && Date.now() - healed.at > 3000 ? [{
+        nodeId: healed.nodeId,
+        name: 'Node',
+        startedAt: healed.at - 8000,
+        at: healed.at,
+        result: 'done',
+        before: { parentId: 'zwave:5', parentName: 'Hall lamp', hops: 3 },
+        after: { parentId: 'zwave:1', parentName: 'Homey', hops: 1 },
+        changed: true,
+        latency: { before: 140, after: 60 },
+      }] : [];
+    }
+    if (route === '/test-alarm') return { result: 'sent' };
+    if (route === '/node-note') {
+      const notes = { ...config.nodeNotes };
+      if (String(body.note || '').trim()) notes[body.nodeId] = String(body.note).trim().slice(0, 300);
+      else delete notes[body.nodeId];
+      config = { ...config, nodeNotes: notes };
+      return config;
     }
     if (route === '/ignore') {
       const others = config.ignored.filter((id) => id !== body.nodeId);

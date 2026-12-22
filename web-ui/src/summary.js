@@ -16,5 +16,7 @@ export function summarize(older, newer, ignored = []) {
     appeared: diff.appeared,
     cleared: diff.cleared,
     routes: diff.routes.length,
+    added: diff.added.length,
+    removed: diff.removed.length,
   };
 }

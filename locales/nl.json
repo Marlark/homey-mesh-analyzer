@@ -207,7 +207,11 @@
       "noBefore": "Er is geen scan van vóór de markering.",
       "cleared": "Opgelost",
       "appeared": "Nieuw",
-      "caution": "Een verschil kan andere oorzaken hebben, zoals nieuwe batterijen of gewijzigde drempels."
+      "caution": "Een verschil kan andere oorzaken hebben, zoals nieuwe batterijen of gewijzigde drempels.",
+      "auto": {
+        "homey_update": "Homey is bijgewerkt: __from__ → __to__",
+        "app_start": "De app is gestart (Homey is herstart, of de app is bijgewerkt of gestopt)"
+      }
     },
     "network": "Netwerk",
     "matterNote": "Matter wordt zonder routes getoond. Homey geeft het pad van Thread-apparaten die slapen niet vrij, dus de lijn naar Homey is slechts een markering.",
@@ -254,7 +258,10 @@
       "appeared": "Nieuwe problemen (__count__): __names__",
       "cleared": "Opgeloste problemen (__count__): __names__",
       "routes": "Gewijzigde routes: __count__",
-      "quiet": "Geen nieuwe of opgeloste problemen en geen gewijzigde routes."
+      "quiet": "Er is niets veranderd: geen nieuwe of opgeloste problemen, geen gewijzigde routes en geen nieuwe of verdwenen nodes.",
+      "added": "Nieuwe nodes: __count__",
+      "removed": "Verdwenen nodes: __count__",
+      "batteries": "Vervangen batterijen: __count__"
     },
     "quietHint": "Tijdens de stille uren worden geen tijdlijnmeldingen verstuurd. Daarna noemt één melding wat nog niet in orde is. Problemen die zijn verdwenen, blijven weg. Flowkaarten starten zoals gewoonlijk. Hetzelfde uur in beide velden: geen stille uren.",
     "manufacturer": "Fabrikant",
@@ -393,7 +400,7 @@
     },
     "backup": {
       "title": "Instellingen opslaan en herstellen",
-      "help": "Druk op Tonen om je instellingen als tekst te krijgen. Bewaar de tekst of kopieer hem. Plak hem op een andere Homey hier en druk op Inlezen. De tekst bevat de grenzen, je keuzes, de genegeerde nodes en de eigen stiltetijden. Hij bevat niet de sleutel voor de routecontrole. Z-Wave-nodenummers kunnen op een nieuwe Homey veranderen, dus genegeerde nodes en eigen stiltetijden kunnen dan niet kloppen.",
+      "help": "Druk op Tonen om je instellingen als tekst te krijgen. Bewaar de tekst of kopieer hem. Plak hem op een andere Homey hier en druk op Inlezen. De tekst bevat de grenzen, je keuzes, de genegeerde nodes en de eigen stiltetijden. Hij bevat niet de sleutel voor de routecontrole. Z-Wave-nodenummers kunnen op een nieuwe Homey veranderen, dus genegeerde nodes en eigen stiltetijden kunnen dan niet kloppen. Je notities over nodes horen erbij.",
       "show": "Tonen",
       "copy": "Kopiëren",
       "load": "Inlezen",
@@ -543,6 +550,49 @@
       "timeout": "Homey was niet klaar binnen 5 minuten. Controleer de node en probeer het later opnieuw.",
       "error": "Het opnieuw opbouwen is mislukt.",
       "wait": "Er loopt een ander radiocommando. Wacht even en probeer het opnieuw."
+    },
+    "orphans": {
+      "title": "Nodes met een ouder die niet werkt",
+      "help": "Deze nodes lopen via een ouder die verdwenen is of al lang stil is. De radio kan niet zeggen waarom. Is de node ook stil, dan is de ouder waarschijnlijk de oorzaak. Controleer eerst de ouder.",
+      "selfSilent": "De node is ook stil",
+      "gone": "De ouder __parent__ staat niet meer in het netwerk.",
+      "silent": "De ouder __parent__ is al __hours__ uur stil.",
+      "silentNoHours": "De ouder __parent__ antwoordt niet."
+    },
+    "nodeNote": {
+      "label": "Jouw notitie over deze node",
+      "placeholder": "Bijvoorbeeld: achter de koelkast",
+      "save": "Notitie opslaan",
+      "error": "De notitie kon niet worden opgeslagen."
+    },
+    "testAlarm": {
+      "title": "Testalarm",
+      "help": "Stuurt een verzonnen probleem naar je flows en één melding, zodat je je flows kunt uitproberen. Flows die starten op de kaarten \"Er is een afwijking in het netwerk gedetecteerd\" of \"Een bepaald type afwijking is gedetecteerd\" worden echt uitgevoerd. Er wordt niets opgeslagen en de gezondheid verandert niet.",
+      "type": "Soort probleem",
+      "send": "Testalarm sturen",
+      "confirm": "Je flows die op dit probleem starten, worden echt uitgevoerd. Er wordt nu een melding gestuurd, ook tijdens stille uren of een pauze. Doorgaan?",
+      "yes": "Nu sturen",
+      "sent": "Het testalarm is verstuurd.",
+      "busy": "Wacht 10 seconden en probeer het opnieuw.",
+      "error": "Het testalarm is mislukt. Zie de diagnose.",
+      "types": {
+        "silent_node": "Stille node",
+        "low_battery": "Lage batterij",
+        "overloaded_router": "Overbelaste router",
+        "route_flapping": "Instabiele route",
+        "tx_failure": "Mislukte verzendingen"
+      }
+    },
+    "healResult": {
+      "before": "Ervoor: via __parent__ (sprongen naar de hub: __hops__)",
+      "after": "Erna: via __parent__ (sprongen naar de hub: __hops__)",
+      "beforeUnknown": "Ervoor: de route was niet bekend",
+      "afterUnknown": "Erna: de route is niet bekend",
+      "changed": "De node loopt nu via een andere ouder.",
+      "same": "De route is niet veranderd.",
+      "unknown": "De app kan niet zeggen of de route is veranderd.",
+      "latency": "Antwoordtijd: __before__ ms ervoor, __after__ ms erna.",
+      "noLatency": "Geen antwoordtijden om te vergelijken. Ze worden alleen gemeten voor nodes die je volgt (zie de nodedetails)."
     }
   },
   "notification": {
@@ -559,7 +609,10 @@
     "trend_worse": "De gemiddelde gezondheid is slechter dan vorige week (__now__ tegen __before__).",
     "trend_same": "De gemiddelde gezondheid is ongeveer gelijk aan vorige week (__now__ tegen __before__).",
     "outage": "Mesh Analyzer: waarschijnlijk een stroomstoring of een routerstoring. __count__ nodes vielen ongeveer tegelijk stil: __list__",
-    "reminder": "Mesh Analyzer, nog steeds een probleem na __days__ dagen of meer (__count__): __list__"
+    "reminder": "Mesh Analyzer, nog steeds een probleem na __days__ dagen of meer (__count__): __list__",
+    "channel": "Mesh Analyzer: het Zigbee-kanaal is gewijzigd van __from__ naar __to__. Apparaten hebben misschien even nodig om het netwerk weer te vinden.",
+    "test": "Mesh Analyzer: dit is een testalarm (__type__). Het is geen echt probleem.",
+    "testNode": "Testnode"
   },
   "insights": {
     "health": "Netwerkgezondheid"

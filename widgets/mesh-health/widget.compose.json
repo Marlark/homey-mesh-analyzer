@@ -10,6 +10,7 @@
         { "id": "both", "title": { "en": "Health and problems", "sv": "Hälsa och problem", "nl": "Gezondheid en problemen", "de": "Zustand und Probleme", "no": "Helse og problemer", "da": "Sundhed og problemer" } },
         { "id": "health", "title": { "en": "Health only", "sv": "Bara hälsa", "nl": "Alleen gezondheid", "de": "Nur Zustand", "no": "Bare helse", "da": "Kun sundhed" } },
         { "id": "problems", "title": { "en": "Problems only", "sv": "Bara problem", "nl": "Alleen problemen", "de": "Nur Probleme", "no": "Bare problemer", "da": "Kun problemer" } },
+        { "id": "battery", "title": { "en": "Next battery to run out", "sv": "Nästa batteri som tar slut", "nl": "Eerstvolgende lege batterij", "de": "Nächste leere Batterie", "no": "Neste batteri som går tomt", "da": "Næste batteri der løber tør" } },
         { "id": "node", "title": { "en": "One node", "sv": "En nod", "nl": "Eén node", "de": "Ein Knoten", "no": "Én node", "da": "Én node" } }
       ]
     },

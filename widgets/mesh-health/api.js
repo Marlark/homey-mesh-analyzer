@@ -14,6 +14,9 @@ module.exports = {
       latest,
       points: await storage.series(Date.now() - DAY_MS - 60 * 60 * 1000),
       nodeId: (query && query.node) || null,
+      // Only the battery view needs the forecast, which is read from a file.
+      forecasts: query && query.battery ? await storage.batteryForecasts() : null,
+      ignored: homey.app.config.get().ignored,
       text: (type) => homey.__(`notification.${type}`),
     });
   },

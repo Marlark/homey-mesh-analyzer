@@ -562,3 +562,133 @@ test('a reminder that is due is not sent in the startup guard, but once after it
   await scanAt(46);
   assert.strictEqual(sent.length, 1);
 });
+
+test('a changed Zigbee channel is told once: a flow card at once, a notice that waits for a pause', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  const excerpts = [];
+  const triggered = [];
+  app.homey.notifications.createNotification = async ({ excerpt }) => { sent.push('notification'); excerpts.push(excerpt); };
+  app.homey.__ = (key, tokens = {}) => (tokens.from !== undefined ? `${key} ${tokens.from}>${tokens.to}` : key);
+  app.channelTrigger.trigger = async (tokens) => triggered.push(tokens);
+  const scan = async (channel, minute) => {
+    app.latest = { timestamp: minute * 60 * 1000, zigbeeChannel: channel, radios: { zigbee: true }, nodes: [], anomalies: [] };
+    await app.announceChannel();
+    await app.notifyHeld({ appeared: [], known: {} });
+  };
+  await scan(20, 0);
+  await scan(15, 15);
+  assert.deepStrictEqual(triggered, []);
+  app.setPause(60);
+  await scan(15, 30);
+  assert.deepStrictEqual(triggered, [], 'nothing in a pause');
+  app.setPause(0);
+  await scan(15, 45);
+  assert.deepStrictEqual(triggered, [{ from: 20, to: 15 }]);
+  assert.deepStrictEqual(excerpts, ['notification.channel 20>15']);
+  await scan(15, 60);
+  assert.strictEqual(triggered.length, 1);
+  assert.strictEqual(excerpts.length, 1, 'told once');
+});
+
+test('a channel notice waits for quiet hours, and notices are off when the user turned them off', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  app.channelTrigger.trigger = async () => {};
+  app.latest = { timestamp: 1000, zigbeeChannel: 20, radios: { zigbee: true }, nodes: [], anomalies: [] };
+  await app.announceChannel();
+  app.latest = { ...app.latest, timestamp: 2000, zigbeeChannel: 15 };
+  await app.announceChannel();
+  app.latest = { ...app.latest, timestamp: 3000 };
+  app.quiet = () => true;
+  await app.announceChannel();
+  await app.notifyHeld({ appeared: [], known: {} });
+  assert.deepStrictEqual(sent, [], 'quiet hours');
+  assert.deepStrictEqual(app.held().channels, [{ from: 20, to: 15 }], 'it waits');
+  app.quiet = () => false;
+  await app.notifyHeld({ appeared: [], known: {} });
+  assert.deepStrictEqual(sent, ['notification']);
+  assert.deepStrictEqual(app.held().channels, []);
+
+  app.config.set({ notify: false });
+  app.hold({ channels: [{ from: 1, to: 2 }] });
+  await app.notifyHeld({ appeared: [], known: {} });
+  assert.deepStrictEqual(sent, ['notification']);
+  assert.deepStrictEqual(app.held().channels, [], 'dropped when notices are off');
+});
+
+test('a test alarm fires the two problem cards and one notice, saves nothing and is refused twice in 10 seconds', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  const calls = [];
+  app.anomalyTrigger.trigger = async (tokens) => calls.push(['detected', tokens]);
+  app.typedTrigger.trigger = async (tokens, state) => calls.push(['typed', tokens, state]);
+  app.homey.__ = (key, tokens = {}) => `${key}${tokens.type ? ` ${tokens.type}` : ''}`;
+  const excerpts = [];
+  app.homey.notifications.createNotification = async ({ excerpt }) => excerpts.push(excerpt);
+  app.setPause(60); // the user asked for it, so a pause does not stop it
+  const before = JSON.stringify([app.homey.settings.get('knownAnomalies'), app.held(), app.latest]);
+
+  assert.deepStrictEqual(await app.testAlarm('silent_node', 1000), { result: 'sent' });
+  assert.deepStrictEqual(calls, [
+    ['detected', { type: 'silent_node', node: 'notification.testNode' }],
+    ['typed', { node: 'notification.testNode', zone: '' }, { type: 'silent_node' }],
+  ]);
+  assert.deepStrictEqual(excerpts, ['notification.test notification.silent_node']);
+  assert.strictEqual(JSON.stringify([app.homey.settings.get('knownAnomalies'), app.held(), app.latest]), before, 'nothing is saved');
+
+  assert.deepStrictEqual(await app.testAlarm('silent_node', 5000), { result: 'busy' });
+  assert.strictEqual(calls.length, 2);
+  assert.deepStrictEqual(await app.testAlarm('low_battery', 12000), { result: 'sent' });
+  assert.strictEqual(calls.length, 4);
+});
+
+test('a test alarm of an unknown type sends nothing, and a failing flow card is reported as an error', async (t) => {
+  const app = await startApp(t, []);
+  const calls = [];
+  app.anomalyTrigger.trigger = async () => calls.push('detected');
+  for (const type of ['nonsense', undefined, null, 5, {}, '__proto__']) {
+    assert.deepStrictEqual(await app.testAlarm(type, 1000), { result: 'unknown_type' });
+  }
+  assert.deepStrictEqual(calls, []);
+  app.anomalyTrigger.trigger = async () => { throw new Error('boom'); };
+  assert.deepStrictEqual(await app.testAlarm('silent_node', 100000), { result: 'error' });
+});
+
+test('the test alarm route needs confirm: true', async () => {
+  const api = require('../api');
+  const calls = [];
+  const homey = { app: { testAlarm: async (type) => { calls.push(type); return { result: 'sent' }; } } };
+  assert.deepStrictEqual(await api.testAlarm({ homey, body: { type: 'silent_node' } }), { result: 'unconfirmed' });
+  assert.deepStrictEqual(await api.testAlarm({ homey, body: { type: 'silent_node', confirm: 'yes' } }), { result: 'unconfirmed' });
+  assert.deepStrictEqual(await api.testAlarm({ homey, body: null }), { result: 'unconfirmed' });
+  assert.deepStrictEqual(calls, []);
+  assert.deepStrictEqual(await api.testAlarm({ homey, body: { type: 'silent_node', confirm: true } }), { result: 'sent' });
+  assert.deepStrictEqual(calls, ['silent_node']);
+});
+
+test('after a heal the routes are read again and the route before and after is saved', async (t) => {
+  const app = await startApp(t, []);
+  const mesh = (parent) => ({
+    timestamp: 1, radios: { zwave: true }, zwaveRoutes: true, anomalies: [],
+    nodes: [{ id: 'zwave:1', name: 'Hub', role: 'coordinator' }, { id: 'zwave:2', name: 'Lamp', role: 'router' }, { id: 'zwave:3', name: 'Door', role: 'router' }],
+    edges: [{ source: 'zwave:2', target: parent, routeKnown: true }, { source: 'zwave:3', target: 'zwave:1', routeKnown: true }],
+  });
+  app.latest = mesh('zwave:3');
+  let scans = 0;
+  app.scanNow = async () => { scans += 1; app.latest = mesh('zwave:1'); };
+  app.pinger.lastHeal = {
+    nodeId: 'zwave:2', result: 'done', at: 5000, startedAt: 1000, before: { parentId: 'zwave:3', parentName: 'Door', hops: 2 },
+  };
+  await app.afterHeal();
+  assert.strictEqual(scans, 1);
+  const [report] = await app.healReport();
+  assert.deepStrictEqual([report.name, report.before.parentName, report.after.parentName, report.after.hops, report.changed], ['Lamp', 'Door', 'Hub', 1, true]);
+
+  // A failing scan does not lose the record, and the old routes are not told as the new ones.
+  app.scanNow = async () => { throw new Error('scan failed'); };
+  await app.afterHeal();
+  const both = await app.healReport();
+  assert.strictEqual(both.length, 2);
+  assert.deepStrictEqual([both[0].after, both[0].changed], [null, false]);
+});

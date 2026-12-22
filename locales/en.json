@@ -207,7 +207,11 @@
       "noBefore": "No scan exists before the mark.",
       "cleared": "Solved",
       "appeared": "New",
-      "caution": "A difference can have other causes, such as new batteries or changed thresholds."
+      "caution": "A difference can have other causes, such as new batteries or changed thresholds.",
+      "auto": {
+        "homey_update": "Homey was updated: __from__ → __to__",
+        "app_start": "The app started (Homey restarted, or the app was updated or stopped)"
+      }
     },
     "network": "Network",
     "matterNote": "Matter is shown without routes. Homey does not give out the path of Thread devices that sleep, so the line to Homey is only a marker.",
@@ -254,7 +258,10 @@
       "appeared": "New problems (__count__): __names__",
       "cleared": "Solved problems (__count__): __names__",
       "routes": "Changed routes: __count__",
-      "quiet": "No new or solved problems and no changed routes."
+      "quiet": "Nothing changed: no new or solved problems, no changed routes and no new or missing nodes.",
+      "added": "New nodes: __count__",
+      "removed": "Nodes gone: __count__",
+      "batteries": "Batteries replaced: __count__"
     },
     "quietHint": "No timeline notifications are sent during quiet hours. Afterwards one notification lists what is still wrong. Problems that have cleared are left out. Flow cards start as usual. The same hour in both fields: no quiet hours.",
     "manufacturer": "Manufacturer",
@@ -393,7 +400,7 @@
     },
     "backup": {
       "title": "Save and restore settings",
-      "help": "Press Show to get your settings as text. Keep the text, or copy it. On another Homey, paste it here and press Read in. It holds the limits, your choices, the ignored nodes and the own silent times. It does not hold the key for the route check. Z-Wave node numbers can change on a new Homey, so ignored nodes and own silent times may then not match.",
+      "help": "Press Show to get your settings as text. Keep the text, or copy it. On another Homey, paste it here and press Read in. It holds the limits, your choices, the ignored nodes and the own silent times. It does not hold the key for the route check. Z-Wave node numbers can change on a new Homey, so ignored nodes and own silent times may then not match. Your notes about nodes are part of it.",
       "show": "Show",
       "copy": "Copy",
       "load": "Read in",
@@ -543,6 +550,49 @@
       "timeout": "Homey did not finish within 5 minutes. Check the node and try again later.",
       "error": "The rebuild failed.",
       "wait": "Another radio command is running. Wait a moment and try again."
+    },
+    "orphans": {
+      "title": "Nodes with a parent that does not work",
+      "help": "These nodes route through a parent that is gone or has been silent for a long time. The radio cannot say why. If the node is silent too, the parent is the likely cause. Check the parent first.",
+      "selfSilent": "The node is silent too",
+      "gone": "The parent __parent__ is not in the mesh any more.",
+      "silent": "The parent __parent__ has been silent for __hours__ hours.",
+      "silentNoHours": "The parent __parent__ does not answer."
+    },
+    "nodeNote": {
+      "label": "Your note about this node",
+      "placeholder": "For example: behind the fridge",
+      "save": "Save note",
+      "error": "The note could not be saved."
+    },
+    "testAlarm": {
+      "title": "Test alarm",
+      "help": "Sends a made-up problem to your flows and one notice, so that you can try your flows. Flows that start on the cards \"A mesh anomaly was detected\" or \"A certain kind of anomaly was detected\" really run. Nothing is saved and the health does not change.",
+      "type": "Kind of problem",
+      "send": "Send a test alarm",
+      "confirm": "Your flows that start on this problem will really run. A notice is sent now, also in quiet hours or a pause. Continue?",
+      "yes": "Send now",
+      "sent": "The test alarm was sent.",
+      "busy": "Wait 10 seconds and try again.",
+      "error": "The test alarm failed. See the diagnostics.",
+      "types": {
+        "silent_node": "Silent node",
+        "low_battery": "Low battery",
+        "overloaded_router": "Overloaded router",
+        "route_flapping": "Unstable route",
+        "tx_failure": "Failed sends"
+      }
+    },
+    "healResult": {
+      "before": "Before: via __parent__ (hops to the hub: __hops__)",
+      "after": "After: via __parent__ (hops to the hub: __hops__)",
+      "beforeUnknown": "Before: the route was not known",
+      "afterUnknown": "After: the route is not known",
+      "changed": "The node now goes via another parent.",
+      "same": "The route did not change.",
+      "unknown": "The app cannot tell if the route changed.",
+      "latency": "Answer time: __before__ ms before, __after__ ms after.",
+      "noLatency": "No answer times to compare. They are only measured for nodes that you follow (see the node details)."
     }
   },
   "notification": {
@@ -559,7 +609,10 @@
     "trend_worse": "The average health is worse than last week (__now__ against __before__).",
     "trend_same": "The average health is about the same as last week (__now__ against __before__).",
     "outage": "Mesh Analyzer: probably a power cut or a router fault. __count__ nodes went silent at about the same time: __list__",
-    "reminder": "Mesh Analyzer, still a problem after __days__ days or more (__count__): __list__"
+    "reminder": "Mesh Analyzer, still a problem after __days__ days or more (__count__): __list__",
+    "channel": "Mesh Analyzer: the Zigbee channel changed from __from__ to __to__. Devices may need a moment to find the network again.",
+    "test": "Mesh Analyzer: this is a test alarm (__type__). It is not a real problem.",
+    "testNode": "Test node"
   },
   "insights": {
     "health": "Mesh health"

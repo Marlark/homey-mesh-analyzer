@@ -63,6 +63,11 @@
       <div class="dim label" data-text="worst"></div>
       <ul id="problemList"></ul>
     </section>
+    <section id="battery" hidden>
+      <div class="dim label" data-text="nextBattery"></div>
+      <div class="big" id="batteryName" style="font-size:24px;line-height:1.2"></div>
+      <ul id="batteryFacts"></ul>
+    </section>
     <section id="node" hidden>
       <div class="big" id="nodeName" style="font-size:24px;line-height:1.2"></div>
       <ul id="nodeFacts"></ul>
@@ -73,6 +78,7 @@
       var DAY = 24 * 60 * 60 * 1000;
       var texts = {
         en: {
+          nextBattery: 'Next battery to run out', daysLeft: 'days left', noForecast: 'No forecast yet. It needs a few days of battery levels.', batteryLevel: 'Battery: ',
           health: 'Mesh health', anomalies: 'Problems', waiting: 'No scan yet', scanned: 'Scanned ',
           stale: 'No new scan since ', trend: 'since yesterday', worst: 'Worst problems', none: 'No problems',
           ok: '✓ Good', warn: '! Check', bad: '✕ Poor', none_level: '',
@@ -81,6 +87,7 @@
           battery: 'Battery: ', low: 'low', fine: 'not low', measured: ', measured ', chart: 'Health, last 24 hours', ago: '24 h ago', nowLabel: 'now',
         },
         sv: {
+          nextBattery: 'Nästa batteri som tar slut', daysLeft: 'dagar kvar', noForecast: 'Ingen prognos ännu. Den behöver några dagars batterinivåer.', batteryLevel: 'Batteri: ',
           health: 'Nätets hälsa', anomalies: 'Problem', waiting: 'Ingen skanning ännu', scanned: 'Skannat ',
           stale: 'Ingen ny skanning sedan ', trend: 'sedan igår', worst: 'Värsta problemen', none: 'Inga problem',
           ok: '✓ Bra', warn: '! Se över', bad: '✕ Dålig', none_level: '',
@@ -89,6 +96,7 @@
           battery: 'Batteri: ', low: 'lågt', fine: 'inte lågt', measured: ', uppmätt ', chart: 'Hälsa, senaste 24 timmarna', ago: '24 h sedan', nowLabel: 'nu',
         },
         nl: {
+          nextBattery: 'Eerstvolgende lege batterij', daysLeft: 'dagen over', noForecast: 'Nog geen voorspelling. Daarvoor zijn enkele dagen batterijniveaus nodig.', batteryLevel: 'Batterij: ',
           health: 'Netwerkgezondheid',
           anomalies: 'Problemen',
           waiting: 'Nog geen scan',
@@ -116,6 +124,7 @@
           nowLabel: 'nu',
         },
         de: {
+          nextBattery: 'Nächste leere Batterie', daysLeft: 'Tage übrig', noForecast: 'Noch keine Prognose. Dafür braucht es einige Tage Batteriestände.', batteryLevel: 'Batterie: ',
           health: 'Netzwerkzustand',
           anomalies: 'Probleme',
           waiting: 'Noch kein Scan',
@@ -143,6 +152,7 @@
           nowLabel: 'jetzt',
         },
         no: {
+          nextBattery: 'Neste batteri som går tomt', daysLeft: 'dager igjen', noForecast: 'Ingen prognose ennå. Den trenger noen dagers batterinivåer.', batteryLevel: 'Batteri: ',
           health: 'Nettverkshelse',
           anomalies: 'Problemer',
           waiting: 'Ingen skanning ennå',
@@ -170,6 +180,7 @@
           nowLabel: 'nå',
         },
         da: {
+          nextBattery: 'Næste batteri der løber tør', daysLeft: 'dage tilbage', noForecast: 'Ingen prognose endnu. Den skal bruge nogle dages batteriniveauer.', batteryLevel: 'Batteri: ',
           health: 'Netværkssundhed',
           anomalies: 'Problemer',
           waiting: 'Ingen scanning endnu',
@@ -321,16 +332,28 @@
         if (battery) line(list, battery);
       }
 
+      function drawBattery(status) {
+        var list = el('batteryFacts');
+        clear(list);
+        var next = status.nextBattery;
+        if (!next) { put('batteryName', ''); line(list, text.noForecast); return; }
+        put('batteryName', next.name);
+        line(list, next.days + ' ' + text.daysLeft).className = 'fact ' + (next.days <= 14 ? 'bad' : 'ok');
+        if (next.level !== null) line(list, text.batteryLevel + next.level + ' %');
+      }
+
       function render() {
         document.querySelectorAll('[data-text]').forEach(function (e) { e.textContent = text[e.dataset.text]; });
         el('health').hidden = !(view === 'both' || view === 'health');
         el('problems').hidden = !(view === 'both' || view === 'problems');
         el('node').hidden = view !== 'node';
+        el('battery').hidden = view !== 'battery';
         el('rule').hidden = view !== 'both';
         if (!current) { put('time', text.waiting); fit(); return; }
         drawHealth(current);
         drawProblems(current);
         if (view === 'node') drawNode(current);
+        if (view === 'battery') drawBattery(current);
         // Scans stop if the app hangs. Say so, in words and not only in colour.
         var old = Date.now() - current.timestamp > 60 * 60 * 1000;
         var when = new Date(current.timestamp).toLocaleString();
@@ -371,7 +394,7 @@
         render();
 
         function refresh() {
-          var path = view === 'node' && nodeId ? '/?node=' + encodeURIComponent(nodeId) : '/';
+          var path = view === 'node' && nodeId ? '/?node=' + encodeURIComponent(nodeId) : (view === 'battery' ? '/?battery=1' : '/');
           Homey.api('GET', path, {}).then(function (status) { current = status; render(); start(); }).catch(function (error) { console.error(error); start(); });
         }
 

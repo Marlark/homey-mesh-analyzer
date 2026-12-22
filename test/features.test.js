@@ -63,6 +63,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     ignored: [],
     important: [],
     latencyNodes: [],
+    nodeNotes: {},
     silentHoursByNode: {},
   });
   assert.strictEqual(config.detectorOptions().maxTxErrorRate, 0.7);
@@ -394,4 +395,50 @@ test('a scan without Matter, or an older scan, changes nothing for Matter', asyn
   // Node history ignores a scan without Matter.
   const state = compact({ timestamp: 1, radios: { zigbee: true }, nodes: [node('matter:a')] });
   assert.strictEqual(nodeHistory([state], 'matter:a').scans, 0);
+});
+
+test('automatic marks: a new Homey version is noted, a start is noted once in 30 minutes, and old ones expire', () => {
+  const memory2 = () => { const m = new Map(); return { get: (k) => m.get(k), set: (k, v) => m.set(k, v), unset: (k) => m.delete(k) }; };
+  const marks = new Marks(memory2());
+  const t0 = 1_000_000_000_000;
+  marks.addAuto('app_start', {}, t0);
+  marks.addAuto('app_start', {}, t0 + 10 * 60 * 1000);
+  assert.deepStrictEqual(marks.listAuto(t0 + 11 * 60 * 1000).map((m) => m.kind), ['app_start'], 'a restart loop does not fill the list');
+  marks.addAuto('homey_update', { from: '13.5.2', to: '13.6.0' }, t0 + 12 * 60 * 1000);
+  const list = marks.listAuto(t0 + 13 * 60 * 1000);
+  assert.deepStrictEqual(list.map((m) => [m.kind, m.from, m.to]), [['homey_update', '13.5.2', '13.6.0'], ['app_start', undefined, undefined]]);
+  assert.deepStrictEqual(marks.addAuto('nonsense', {}, t0).length, 2, 'an unknown kind is ignored');
+  assert.deepStrictEqual(marks.listAuto(t0 + 8 * 24 * 60 * 60 * 1000), [], 'older than 7 days is dropped');
+  assert.deepStrictEqual(marks.list(t0), [], 'the marks of the user are not touched');
+});
+
+test('a note per node: saved, trimmed, cut, removed, limited to 100 and kept by the backup', () => {
+  const memory2 = () => { const m = new Map(); return { get: (k) => m.get(k), set: (k, v) => m.set(k, v), unset: (k) => m.delete(k) }; };
+  const config = new Config(memory2());
+  assert.deepStrictEqual(config.get().nodeNotes, {});
+  config.setNote('zigbee:a', '  behind the fridge  ');
+  assert.deepStrictEqual(config.get().nodeNotes, { 'zigbee:a': 'behind the fridge' });
+  config.setNote('zigbee:b', 'x'.repeat(500));
+  assert.strictEqual(config.get().nodeNotes['zigbee:b'].length, 300);
+  config.setNote('zigbee:a', '   ');
+  assert.deepStrictEqual(Object.keys(config.get().nodeNotes), ['zigbee:b'], 'empty text removes the note');
+  config.setNote(42, 'no');
+  config.setNote('', 'no');
+  config.setNote('zigbee:c', { not: 'text' });
+  assert.deepStrictEqual(Object.keys(config.get().nodeNotes), ['zigbee:b']);
+  for (let i = 0; i < 120; i += 1) config.setNote(`zigbee:n${i}`, 'note');
+  assert.strictEqual(Object.keys(config.get().nodeNotes).length, 100);
+  config.setNote('zigbee:b', 'changed');
+  assert.strictEqual(config.get().nodeNotes['zigbee:b'], 'changed', 'an existing note can still change at the limit');
+  // The other settings are untouched by a note.
+  assert.strictEqual(config.get().maxChildren, 12);
+
+  const other = new Config(memory2());
+  const { skipped } = other.importAll(config.exportAll());
+  assert.deepStrictEqual(skipped, []);
+  assert.strictEqual(other.get().nodeNotes['zigbee:b'], 'changed');
+  const bad = other.importAll({ app: config.exportAll().app, format: 1, config: { nodeNotes: { 'zigbee:a': 5, ok: 'fine' } } });
+  assert.deepStrictEqual(bad.skipped, ['nodeNotes']);
+  assert.deepStrictEqual(other.get().nodeNotes, { ok: 'fine' });
+  assert.deepStrictEqual(other.importAll({ app: config.exportAll().app, format: 1, config: { nodeNotes: 'x' } }).skipped, ['nodeNotes']);
 });

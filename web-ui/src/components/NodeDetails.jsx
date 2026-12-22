@@ -11,12 +11,14 @@ import NodeHistory from './NodeHistory.jsx';
 import NodeSilent from './NodeSilent.jsx';
 import NodePing from './NodePing.jsx';
 import NodeHeal from './NodeHeal.jsx';
+import NodeNote from './NodeNote.jsx';
+import { orphans } from '../../../lib/orphans.mjs';
 import { networkName, radioName } from '../radio.js';
 import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, config, onSilent, busy, onClose, t,
+  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, config, note, onNoteSaved, onSilent, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
 
@@ -87,6 +89,14 @@ export default function NodeDetails({
               </div>
             ))}
           </dl>
+          {orphans(snapshot).filter((o) => o.id === nodeId).map((o) => (
+            <p key="orphan" className="mt-2 text-red-600">
+              {o.reason === 'gone'
+                ? t('ui.orphans.gone', { parent: o.parentName })
+                : t(o.hoursSilent === null ? 'ui.orphans.silentNoHours' : 'ui.orphans.silent', { parent: o.parentName, hours: o.hoursSilent })}
+            </p>
+          ))}
+          {onNoteSaved && <NodeNote key={`note-${nodeId}`} api={api} nodeId={nodeId} note={note} onSaved={onNoteSaved} t={t} />}
           {info.anomalies.map((a) => (
             <div key={a.type} className="mt-2">
               <p className="text-red-600">{describe(a, t)}</p>
