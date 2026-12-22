@@ -661,6 +661,35 @@
         "zwaveKey": "De sleutel voor Z-Wave-routes is opgeslagen (optioneel)",
         "important": "Markeer belangrijke nodes, zoals sloten (optioneel)"
       }
+    },
+    "floor": {
+      "view": "Weergave",
+      "view_graph": "Grafiek",
+      "view_plan": "Plattegrond",
+      "name": "Naam van verdieping",
+      "add": "Verdieping toevoegen",
+      "empty": "Voeg een verdieping toe om te beginnen, bijvoorbeeld “Verdieping 1”. Laad daarna een afbeelding van de plattegrond en sleep de nodes naar hun plek. Je kunt tot 6 verdiepingen hebben.",
+      "loadImage": "Afbeelding laden",
+      "replaceImage": "Afbeelding vervangen",
+      "removeImage": "Afbeelding verwijderen",
+      "suggest": "Plekken voorstellen uit kamers",
+      "suggested": "__count__ nodes kregen een plek bij de andere nodes in dezelfde kamer. Controleer ze en verplaats ze indien nodig.",
+      "suggestedNone": "Geen voorstel. Plaats eerst minstens één node van een kamer op deze verdieping.",
+      "names": "Namen tonen",
+      "delete": "Verdieping verwijderen",
+      "deleteSure": "Zeker? Druk opnieuw",
+      "placing": "Klik op de afbeelding waar __name__ staat.",
+      "help": "Sleep een node naar zijn plek. Met het toetsenbord gebruik je de pijltoetsen (Shift voor grotere stappen). Gestippelde lijnen zijn verbindingen met een onbekende route.",
+      "otherFloors": "__count__ verbindingen gaan naar nodes op andere verdiepingen en worden hier niet getekend.",
+      "moveTo": "Verdieping:",
+      "unplace": "Van plattegrond halen",
+      "place": "Op deze verdieping plaatsen",
+      "unplaced": "Nodes zonder plek (__count__)",
+      "allPlaced": "Alle nodes hebben een plek.",
+      "unplacedHelp": "Klik op een node en daarna op de afbeelding van de geopende verdieping.",
+      "privacy": "De afbeeldingen en plekken blijven in deze app op je Homey. Ze zijn geen onderdeel van de back-up, een rapport of de diagnose.",
+      "imageBad": "De afbeelding kon niet worden gebruikt. Probeer een PNG- of JPEG-bestand.",
+      "saveFailed": "De plattegrond kon niet worden opgeslagen."
     }
   },
   "notification": {

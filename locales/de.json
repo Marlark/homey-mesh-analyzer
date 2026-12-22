@@ -661,6 +661,35 @@
         "zwaveKey": "Der Schlüssel für Z-Wave-Routen ist gespeichert (optional)",
         "important": "Wichtige Knoten markieren, zum Beispiel Schlösser (optional)"
       }
+    },
+    "floor": {
+      "view": "Ansicht",
+      "view_graph": "Grafik",
+      "view_plan": "Grundriss",
+      "name": "Name der Etage",
+      "add": "Etage hinzufügen",
+      "empty": "Füge zum Start eine Etage hinzu, zum Beispiel „Etage 1“. Lade dann ein Bild des Grundrisses und ziehe die Knoten an ihre Plätze. Du kannst bis zu 6 Etagen haben.",
+      "loadImage": "Bild laden",
+      "replaceImage": "Bild ersetzen",
+      "removeImage": "Bild entfernen",
+      "suggest": "Plätze aus Räumen vorschlagen",
+      "suggested": "__count__ Knoten bekamen einen Platz bei den anderen Knoten desselben Raums. Prüfe sie und verschiebe sie bei Bedarf.",
+      "suggestedNone": "Kein Vorschlag. Platziere zuerst mindestens einen Knoten eines Raums auf dieser Etage.",
+      "names": "Namen anzeigen",
+      "delete": "Etage löschen",
+      "deleteSure": "Sicher? Nochmal drücken",
+      "placing": "Klicke im Bild dorthin, wo __name__ steht.",
+      "help": "Ziehe einen Knoten an seinen Platz. Mit der Tastatur nutzt du die Pfeiltasten (Umschalt für größere Schritte). Gestrichelte Linien sind Verbindungen mit unbekannter Route.",
+      "otherFloors": "__count__ Verbindungen gehen zu Knoten auf anderen Etagen und werden hier nicht gezeichnet.",
+      "moveTo": "Etage:",
+      "unplace": "Aus Grundriss entfernen",
+      "place": "Auf dieser Etage platzieren",
+      "unplaced": "Knoten ohne Platz (__count__)",
+      "allPlaced": "Alle Knoten haben einen Platz.",
+      "unplacedHelp": "Klicke auf einen Knoten und dann auf das Bild der geöffneten Etage.",
+      "privacy": "Die Bilder und Plätze bleiben in dieser App auf deiner Homey. Sie sind nicht Teil des Backups, eines Berichts oder der Diagnose.",
+      "imageBad": "Das Bild konnte nicht verwendet werden. Versuche eine PNG- oder JPEG-Datei.",
+      "saveFailed": "Der Grundriss konnte nicht gespeichert werden."
     }
   },
   "notification": {

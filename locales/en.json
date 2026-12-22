@@ -661,6 +661,35 @@
         "zwaveKey": "The key for Z-Wave routes is saved (optional)",
         "important": "Mark important nodes, such as locks (optional)"
       }
+    },
+    "floor": {
+      "view": "View",
+      "view_graph": "Graph",
+      "view_plan": "Floor plan",
+      "name": "Name of floor",
+      "add": "Add floor",
+      "empty": "Add a floor to begin, for example “Floor 1”. Then load a picture of the plan and drag the nodes to their places. You can have up to 6 floors.",
+      "loadImage": "Load picture",
+      "replaceImage": "Replace picture",
+      "removeImage": "Remove picture",
+      "suggest": "Suggest places from rooms",
+      "suggested": "__count__ nodes got a place near the other nodes of the same room. Check them and move them if needed.",
+      "suggestedNone": "No suggestion. First place at least one node of a room on this floor.",
+      "names": "Show names",
+      "delete": "Delete floor",
+      "deleteSure": "Sure? Press again",
+      "placing": "Click on the picture where __name__ stands.",
+      "help": "Drag a node to its place. With the keyboard, use the arrow keys (Shift for bigger steps). Dashed lines are links with an unknown route.",
+      "otherFloors": "__count__ links go to nodes on other floors and are not drawn here.",
+      "moveTo": "Floor:",
+      "unplace": "Remove from plan",
+      "place": "Place on this floor",
+      "unplaced": "Nodes without a place (__count__)",
+      "allPlaced": "All nodes have a place.",
+      "unplacedHelp": "Click a node, then click on the picture of the floor that is open.",
+      "privacy": "The pictures and places stay in this app on your Homey. They are not part of the backup, a report or the diagnosis.",
+      "imageBad": "The picture could not be used. Try a PNG or JPEG file.",
+      "saveFailed": "The floor plan could not be saved."
     }
   },
   "notification": {

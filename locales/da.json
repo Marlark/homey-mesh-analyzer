@@ -661,6 +661,35 @@
         "zwaveKey": "Nøglen til Z-Wave-ruter er gemt (valgfrit)",
         "important": "Markér vigtige noder, for eksempel låse (valgfrit)"
       }
+    },
+    "floor": {
+      "view": "Visning",
+      "view_graph": "Graf",
+      "view_plan": "Plantegning",
+      "name": "Etagens navn",
+      "add": "Tilføj etage",
+      "empty": "Tilføj en etage for at starte, for eksempel “Etage 1”. Indlæs derefter et billede af planløsningen og træk noderne til deres pladser. Du kan have op til 6 etager.",
+      "loadImage": "Indlæs billede",
+      "replaceImage": "Skift billede",
+      "removeImage": "Fjern billede",
+      "suggest": "Foreslå pladser fra rum",
+      "suggested": "__count__ noder fik en plads nær de andre noder i samme rum. Kontrollér dem og flyt dem om nødvendigt.",
+      "suggestedNone": "Intet forslag. Placér først mindst én node i et rum på denne etage.",
+      "names": "Vis navne",
+      "delete": "Slet etage",
+      "deleteSure": "Sikker? Tryk igen",
+      "placing": "Klik på billedet, hvor __name__ står.",
+      "help": "Træk en node til dens plads. Med tastaturet bruges piletasterne (Skift for større skridt). Stiplede linjer er forbindelser med ukendt rute.",
+      "otherFloors": "__count__ forbindelser går til noder på andre etager og tegnes ikke her.",
+      "moveTo": "Etage:",
+      "unplace": "Fjern fra tegningen",
+      "place": "Placér på denne etage",
+      "unplaced": "Noder uden plads (__count__)",
+      "allPlaced": "Alle noder har en plads.",
+      "unplacedHelp": "Klik på en node og derefter på billedet af den etage, der er åben.",
+      "privacy": "Billederne og pladserne bliver i denne app på din Homey. De er ikke en del af backuppen, en rapport eller diagnosen.",
+      "imageBad": "Billedet kunne ikke bruges. Prøv en PNG- eller JPEG-fil.",
+      "saveFailed": "Plantegningen kunne ikke gemmes."
     }
   },
   "notification": {

@@ -16,6 +16,7 @@ import { filterSnapshot } from './graphFilter.js';
 import { useTheme } from './theme.js';
 import { usePatterns } from './patterns.js';
 import GraphTools from './components/GraphTools.jsx';
+import FloorPlan from './components/FloorPlan.jsx';
 import GettingStarted from './components/GettingStarted.jsx';
 import BatteryLife from './components/BatteryLife.jsx';
 import BatteryDrain from './components/BatteryDrain.jsx';
@@ -71,6 +72,7 @@ export default function App({ client }) {
   const [timestamps, setTimestamps] = useState([]);
   const theme = useTheme();
   const [patterns, setPatterns] = usePatterns();
+  const [mapView, setMapView] = useState('graph'); // 'graph' or 'plan'
   const graphRef = useRef(null);
   const [config, setConfig] = useState(null);
   const [forecast, setForecast] = useState({});
@@ -211,12 +213,28 @@ export default function App({ client }) {
         {snapshot && (
           <>
             <GraphFilter snapshot={snapshot} filter={filter} onChange={setFilter} onPick={pick} t={t} />
-            {tab === 'network' && (
+            <div role="group" aria-label={t('ui.floor.view')} className="flex gap-2 text-sm">
+              {['graph', 'plan'].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={mapView === v}
+                  onClick={() => setMapView(v)}
+                  className={`rounded border border-slate-300 px-3 py-1 ${mapView === v ? 'bg-slate-200 font-medium' : ''}`}
+                >
+                  {t(`ui.floor.view_${v}`)}
+                </button>
+              ))}
+            </div>
+            {tab === 'network' && mapView === 'graph' && (
               <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} patterns={patterns} graphRef={graphRef} />
             )}
-            <p className="text-xs text-slate-500">{t('ui.legend')}</p>
-            {patterns && <p className="text-xs text-slate-500">{t('ui.graphTools.legend')}</p>}
-            <GraphTools graphRef={graphRef} patterns={patterns} onPatterns={setPatterns} dark={theme.dark} t={t} />
+            {mapView === 'graph' && <p className="text-xs text-slate-500">{t('ui.legend')}</p>}
+            {mapView === 'graph' && patterns && <p className="text-xs text-slate-500">{t('ui.graphTools.legend')}</p>}
+            {mapView === 'graph' && <GraphTools graphRef={graphRef} patterns={patterns} onPatterns={setPatterns} dark={theme.dark} t={t} />}
+            {tab === 'network' && mapView === 'plan' && (
+              <FloorPlan api={api} snapshot={snapshot} selectedId={selectedId} onSelect={setSelectedId} t={t} />
+            )}
             {selectedId && (
               <NodeDetails
                 api={api}

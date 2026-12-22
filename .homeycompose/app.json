@@ -55,6 +55,8 @@
     "healNode": { "method": "POST", "path": "/heal" },
     "getHeal": { "method": "GET", "path": "/heal" },
     "getHeals": { "method": "GET", "path": "/heals" },
+    "getFloorPlan": { "method": "GET", "path": "/floor-plan" },
+    "setFloorPlan": { "method": "PUT", "path": "/floor-plan" },
     "getMoveGuide": { "method": "GET", "path": "/move-guide" },
     "startMoveGuide": { "method": "POST", "path": "/move-guide" },
     "stopMoveGuide": { "method": "DELETE", "path": "/move-guide" },

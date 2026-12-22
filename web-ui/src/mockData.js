@@ -175,6 +175,7 @@ export function createMockApi() {
   ];
   let healing = null;
   let guide = null;
+  let plan = { floors: [{ id: 'f1', name: 'Plan 1', image: null }, { id: 'f2', name: 'Plan 2', image: null }], positions: {} };
   let healed = null;
 
   return async (method, path, body) => {
@@ -195,6 +196,29 @@ export function createMockApi() {
     if (route === '/config-import') {
       config = { ...config, ...body.data.config };
       return { config, skipped: [] };
+    }
+    if (route === '/floor-plan') {
+      if (method === 'GET' && !plan.touched && Object.keys(plan.positions).length === 0) {
+        // The demo starts with the nodes spread over the two floors.
+        const list = latest().nodes;
+        const positions = {};
+        list.forEach((n, i) => {
+          const half = Math.ceil(list.length / 2);
+          const k = i < half ? i : i - half;
+          const cols = 5;
+          positions[n.id] = { floor: i < half ? 'f1' : 'f2', x: 0.12 + (k % cols) * 0.19, y: 0.12 + Math.floor(k / cols) * 0.18 };
+        });
+        plan = { ...plan, positions };
+      }
+      if (method === 'PUT') {
+        plan.touched = true;
+        const kept = new Map(plan.floors.map((f) => [f.id, f.image]));
+        plan = {
+          floors: body.floors.map((f) => ({ id: f.id, name: f.name, image: 'image' in f ? f.image : kept.get(f.id) ?? null })),
+          positions: body.positions || {},
+        };
+      }
+      return plan;
     }
     if (route === '/heals') {
       // The result is saved a little after the heal ends, as in the app.

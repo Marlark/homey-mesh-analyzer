@@ -661,6 +661,35 @@
         "zwaveKey": "Nyckeln för Z-Wave-rutter är sparad (valfritt)",
         "important": "Markera viktiga noder, till exempel lås (valfritt)"
       }
+    },
+    "floor": {
+      "view": "Vy",
+      "view_graph": "Graf",
+      "view_plan": "Planritning",
+      "name": "Våningens namn",
+      "add": "Lägg till våning",
+      "empty": "Lägg till en våning för att börja, till exempel ”Plan 1”. Ladda sedan en bild av planlösningen och dra noderna till sina platser. Du kan ha upp till 6 våningar.",
+      "loadImage": "Ladda bild",
+      "replaceImage": "Byt bild",
+      "removeImage": "Ta bort bild",
+      "suggest": "Föreslå platser från rum",
+      "suggested": "__count__ noder fick en plats nära de andra noderna i samma rum. Kontrollera dem och flytta vid behov.",
+      "suggestedNone": "Inget förslag. Placera först minst en nod i ett rum på den här våningen.",
+      "names": "Visa namn",
+      "delete": "Ta bort våning",
+      "deleteSure": "Säker? Tryck igen",
+      "placing": "Klicka på bilden där __name__ står.",
+      "help": "Dra en nod till sin plats. Med tangentbordet används piltangenterna (Skift för större steg). Streckade linjer är länkar med okänd väg.",
+      "otherFloors": "__count__ länkar går till noder på andra våningar och ritas inte här.",
+      "moveTo": "Våning:",
+      "unplace": "Ta bort från ritningen",
+      "place": "Placera på den här våningen",
+      "unplaced": "Noder utan plats (__count__)",
+      "allPlaced": "Alla noder har en plats.",
+      "unplacedHelp": "Klicka på en nod och sedan på bilden av den våning som är öppen.",
+      "privacy": "Bilderna och platserna stannar i den här appen på din Homey. De ingår inte i backupen, i någon rapport eller i diagnosen.",
+      "imageBad": "Bilden gick inte att använda. Prova en PNG- eller JPEG-fil.",
+      "saveFailed": "Planritningen gick inte att spara."
     }
   },
   "notification": {

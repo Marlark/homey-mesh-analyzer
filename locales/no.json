@@ -661,6 +661,35 @@
         "zwaveKey": "Nøkkelen for Z-Wave-ruter er lagret (valgfritt)",
         "important": "Merk viktige noder, for eksempel låser (valgfritt)"
       }
+    },
+    "floor": {
+      "view": "Visning",
+      "view_graph": "Graf",
+      "view_plan": "Plantegning",
+      "name": "Etasjens navn",
+      "add": "Legg til etasje",
+      "empty": "Legg til en etasje for å begynne, for eksempel «Etasje 1». Last så opp et bilde av planløsningen og dra nodene til plassene sine. Du kan ha opptil 6 etasjer.",
+      "loadImage": "Last inn bilde",
+      "replaceImage": "Bytt bilde",
+      "removeImage": "Fjern bilde",
+      "suggest": "Foreslå plasser fra rom",
+      "suggested": "__count__ noder fikk en plass nær de andre nodene i samme rom. Kontroller dem og flytt dem ved behov.",
+      "suggestedNone": "Ingen forslag. Plasser først minst én node i et rom på denne etasjen.",
+      "names": "Vis navn",
+      "delete": "Slett etasje",
+      "deleteSure": "Sikker? Trykk igjen",
+      "placing": "Klikk på bildet der __name__ står.",
+      "help": "Dra en node til plassen sin. Med tastaturet brukes piltastene (Skift for større steg). Stiplede linjer er lenker med ukjent rute.",
+      "otherFloors": "__count__ lenker går til noder på andre etasjer og tegnes ikke her.",
+      "moveTo": "Etasje:",
+      "unplace": "Fjern fra tegningen",
+      "place": "Plasser på denne etasjen",
+      "unplaced": "Noder uten plass (__count__)",
+      "allPlaced": "Alle noder har en plass.",
+      "unplacedHelp": "Klikk på en node og deretter på bildet av etasjen som er åpen.",
+      "privacy": "Bildene og plassene blir værende i denne appen på din Homey. De er ikke med i sikkerhetskopien, en rapport eller diagnosen.",
+      "imageBad": "Bildet kunne ikke brukes. Prøv en PNG- eller JPEG-fil.",
+      "saveFailed": "Plantegningen kunne ikke lagres."
     }
   },
   "notification": {

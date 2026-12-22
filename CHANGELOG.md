@@ -49,6 +49,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Lista över batterier som sjunker minst 3 gånger snabbare än andra av samma modell. Det är bara en lista, utan notis och utan flödeskort (nr 118).
 - Flyttguide i noddetaljerna: appen noterar vägen, och cirka 30 minuter efter flytten jämför den vägen och svarstiden. Inget skickas till radion (nr 106).
 - Kom igång-lista på startsidan som försvinner när allt är klart eller när du stänger den (nr 120).
+- Planritning med flera våningar (nr 25): en vy bredvid grafen. Varje våning har en egen bild (görs om till en liten JPEG), du drar noderna till sina platser, och appen kan föreslå platser från rummen. Länkar mellan våningar ritas inte. Bilderna och platserna stannar i appen på din Homey och ingår inte i backupen, rapporter eller diagnosen.
 
 ### Ändrat
 

@@ -184,6 +184,16 @@ module.exports = {
     return homey.app.batteryDrain();
   },
 
+  /** GET /floor-plan: {floors: [{id, name, image}], positions: {nodeId: {floor, x, y}}} */
+  async getFloorPlan({ homey }) {
+    return homey.app.floorPlan();
+  },
+
+  /** PUT /floor-plan: the same shape. A floor without "image" keeps its picture. */
+  async setFloorPlan({ homey, body }) {
+    return homey.app.saveFloorPlan(body);
+  },
+
   /** GET /heals: the finished heals with the route before and after, newest first. */
   async getHeals({ homey }) {
     return homey.app.healReport();

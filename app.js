@@ -573,6 +573,15 @@ class MeshAnalyzerApp extends Homey.App {
     return { available: true, flows: flowsUsing(normal, advanced, node.deviceId) };
   }
 
+  /** The floor plan: floors with pictures and the place of each node. */
+  async floorPlan() {
+    return this.storage.floorPlan();
+  }
+
+  async saveFloorPlan(input) {
+    return this.storage.saveFloorPlan(input);
+  }
+
   /** The batteries that have lasted a known time, per model. */
   async batteryLifetimes() {
     return batteryLifetimes(await this.storage.batteryReplacements(), this.latest?.nodes || []);

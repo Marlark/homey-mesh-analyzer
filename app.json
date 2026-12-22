@@ -173,6 +173,14 @@
       "method": "GET",
       "path": "/heals"
     },
+    "getFloorPlan": {
+      "method": "GET",
+      "path": "/floor-plan"
+    },
+    "setFloorPlan": {
+      "method": "PUT",
+      "path": "/floor-plan"
+    },
     "getMoveGuide": {
       "method": "GET",
       "path": "/move-guide"
