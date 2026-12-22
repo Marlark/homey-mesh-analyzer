@@ -14,12 +14,15 @@ import PlacementList from './components/PlacementList.jsx';
 import VulnerableList from './components/VulnerableList.jsx';
 import { filterSnapshot } from './graphFilter.js';
 import { useTheme } from './theme.js';
-import { usePatterns } from './patterns.js';
+import { usePatterns, useRings, useZoneBoxes } from './patterns.js';
 import GraphTools from './components/GraphTools.jsx';
 import FloorPlan from './components/FloorPlan.jsx';
 import GettingStarted from './components/GettingStarted.jsx';
 import BatteryLife from './components/BatteryLife.jsx';
 import BatteryDrain from './components/BatteryDrain.jsx';
+import RepairOrder from './components/RepairOrder.jsx';
+import PrintReport from './components/PrintReport.jsx';
+import NodeGrades from './components/NodeGrades.jsx';
 import GhostList from './components/GhostList.jsx';
 import HealthList from './components/HealthList.jsx';
 import MeshGraph from './components/MeshGraph.jsx';
@@ -72,6 +75,8 @@ export default function App({ client }) {
   const [timestamps, setTimestamps] = useState([]);
   const theme = useTheme();
   const [patterns, setPatterns] = usePatterns();
+  const [rings, setRings] = useRings();
+  const [zoneBoxes, setZoneBoxes] = useZoneBoxes();
   const [mapView, setMapView] = useState('graph'); // 'graph' or 'plan'
   const graphRef = useRef(null);
   const [config, setConfig] = useState(null);
@@ -227,11 +232,12 @@ export default function App({ client }) {
               ))}
             </div>
             {tab === 'network' && mapView === 'graph' && (
-              <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} patterns={patterns} graphRef={graphRef} />
+              <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} patterns={patterns} rings={rings} zones={zoneBoxes} graphRef={graphRef} />
             )}
             {mapView === 'graph' && <p className="text-xs text-slate-500">{t('ui.legend')}</p>}
             {mapView === 'graph' && patterns && <p className="text-xs text-slate-500">{t('ui.graphTools.legend')}</p>}
-            {mapView === 'graph' && <GraphTools graphRef={graphRef} patterns={patterns} onPatterns={setPatterns} dark={theme.dark} t={t} />}
+            {mapView === 'graph' && rings && <p className="text-xs text-slate-500">{t('ui.graphTools.ringsLegend')}</p>}
+            {mapView === 'graph' && <GraphTools graphRef={graphRef} patterns={patterns} onPatterns={setPatterns} rings={rings} onRings={setRings} zones={zoneBoxes} onZones={setZoneBoxes} dark={theme.dark} t={t} />}
             {tab === 'network' && mapView === 'plan' && (
               <FloorPlan api={api} snapshot={snapshot} selectedId={selectedId} onSelect={setSelectedId} t={t} />
             )}
@@ -278,6 +284,8 @@ export default function App({ client }) {
             <NamingList snapshot={snapshot} onSelect={pick} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
             <BatteryList snapshot={snapshot} forecast={shownForecast} replaced={replaced} onSelect={pick} t={t} />
+            <NodeGrades snapshot={snapshot} onSelect={pick} t={t} />
+            <RepairOrder api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <BatteryDrain api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <BatteryLife api={api} scannedAt={timestamps.at(-1)} t={t} />
             <StaleReports snapshot={snapshot} config={config} onSelect={pick} t={t} />
@@ -302,6 +310,7 @@ export default function App({ client }) {
             <PlacementList snapshot={snapshot} t={t} />
             <GhostList snapshot={snapshot} onSelect={pick} t={t} />
             <CompareView api={api} snapshot={snapshot} t={t} />
+            <PrintReport snapshot={snapshot} forecast={shownForecast} t={t} />
             <ExportScan snapshot={snapshot} t={t} />
           </>
         )}

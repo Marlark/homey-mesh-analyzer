@@ -111,7 +111,9 @@
       "outageNodes": "Als Stromausfall melden ab so vielen stillen Knoten (0 = aus)",
       "wifiChannel": "Dein WLAN-Kanal, 2,4 GHz (1–13, 0 = nicht angegeben)",
       "reminderDays": "Erinnern, wenn ein Problem bleibt (Tage, 0 = aus)",
-      "staleReportDays": "Knoten auflisten, die keinen Wert melden seit (Tage, 0 = aus)"
+      "staleReportDays": "Knoten auflisten, die keinen Wert melden seit (Tage, 0 = aus)",
+      "slowAnswerMs": "Flow-Karte, wenn ein verfolgter Knoten langsamer antwortet als (ms, 0 = aus)",
+      "dailySummary": "Kleinere Probleme in einer Mitteilung pro Tag melden"
     },
     "routesNotCompared": "Z-Wave-Routen wurden nicht in beiden Scans gelesen.",
     "theme": "Design",
@@ -599,7 +601,10 @@
       "legend": "Stern: ein Knoten mit Problem. Doppelter Rahmen: Z-Wave. Gestrichelter Rahmen: Matter. Kein Rahmen: Zigbee.",
       "save": "Grafik als Bild speichern",
       "names": "Namen im Bild anzeigen",
-      "failed": "Das Bild konnte nicht gespeichert werden."
+      "failed": "Das Bild konnte nicht gespeichert werden.",
+      "rings": "Ring für die Zeit seit der letzten Meldung",
+      "ringsLegend": "Ring um einen Knoten: dünn gelb = 1–6 Stunden still, orange = 6–24 Stunden, dick dunkelrot = mehr als 24 Stunden. Kein Ring: innerhalb der Stunde gehört oder Zeit unbekannt.",
+      "zones": "Kasten um jede Zone"
     },
     "section": {
       "limits": "Grenzwerte",
@@ -690,7 +695,66 @@
       "privacy": "Die Bilder und Plätze bleiben in dieser App auf deiner Homey. Sie sind nicht Teil des Backups, eines Berichts oder der Diagnose.",
       "imageBad": "Das Bild konnte nicht verwendet werden. Versuche eine PNG- oder JPEG-Datei.",
       "saveFailed": "Der Grundriss konnte nicht gespeichert werden."
-    }
+    },
+    "nodeText": {
+      "model": "Modell",
+      "radio": "Funk und Rolle",
+      "parent": "Übergeordnet",
+      "noParent": "unbekannt",
+      "children": "Knoten darunter",
+      "failed": "Fehlgeschlagene Sendungen",
+      "lastReport": "Letzte Meldung",
+      "hoursAgo": "vor __hours__ Stunden",
+      "battery": "Batterie",
+      "latency": "Antwortzeit",
+      "latencyValue": "letzte __last__ ms, Mitte __median__ ms",
+      "problems": "Probleme"
+    },
+    "nodeCopy": {
+      "button": "Text über diesen Knoten kopieren",
+      "copied": "Kopiert. Der Text enthält keine Namen.",
+      "manual": "Die Zwischenablage ist gesperrt. Kopiere den Text von Hand."
+    },
+    "repair": {
+      "title": "Schau zuerst auf diese",
+      "help": "Z-Wave-Knoten mit Anzeichen schlechter Routen, die schlechtesten zuerst. Es ist nur ein Rat. Ein Neuaufbau der Routen wird in den Details des Knotens gestartet und fragt immer zuerst.",
+      "open": "Knoten öffnen",
+      "reason": {
+        "route_flapping": "die Route wechselt oft (__changes__ Wechsel)",
+        "tx_failure": "viele fehlgeschlagene Sendungen",
+        "slow": "langsame Antworten (__recent__ ms, sonst __base__ ms)",
+        "silent": "keine Antwort"
+      }
+    },
+    "slowHint": "Die Karte „Ein Knoten antwortet langsam“ startet nach drei langsamen Antworten hintereinander. Sie nutzt die Antwortzeiten der Z-Wave-Knoten, die du verfolgst.",
+    "print": {
+      "open": "Druckbarer Bericht",
+      "hint": "Für Druck oder PDF, zum Beispiel für einen Installateur. Er enthält die Namen deiner Knoten.",
+      "print": "Drucken oder als PDF speichern",
+      "close": "Schließen",
+      "failed": "Drucken ist hier gesperrt. Öffne die Seite in einem Browser, um zu drucken.",
+      "title": "Netzbericht",
+      "overview": "Übersicht",
+      "problems": "Probleme",
+      "batteries": "Batterieplan"
+    },
+    "gradeRow": "Note",
+    "grades": {
+      "title": "Noten pro Knoten, unter A",
+      "help": "Jeder Knoten beginnt mit 100 Punkten und verliert Punkte für jedes Anzeichen von Problemen: still 40, Routenwechsel 10 plus 2 pro Wechsel (höchstens 25), fehlgeschlagene Sendungen 20 (10 bei über 20 % ohne Problem), überlasteter Router 10, niedrige Batterie 15 (5 unter 40 %). A ist 90 oder mehr, B 75, C 60, D 40, E weniger. Die schlechtesten stehen zuerst.",
+      "all": "Alle Knoten anzeigen (__count__)",
+      "allA": "Alle Knoten haben die Note A.",
+      "reason": {
+        "silent": "Still",
+        "route_flapping": "Routenwechsel (__changes__)",
+        "tx_failure": "Fehlgeschlagene Sendungen",
+        "tx_rate": "Fehlgeschlagene Sendungen über 20 %",
+        "overloaded_router": "Überlasteter Router",
+        "low_battery": "Niedrige Batterie",
+        "battery_half": "Batterie unter 40 %"
+      }
+    },
+    "dailyHint": "Niedrige Batterie, Routenwechsel und fehlgeschlagene Sendungen warten auf eine Mitteilung pro Tag, nicht vor 08:00. Ein stiller Knoten, ein überlasteter Router und ein möglicher Stromausfall werden weiterhin sofort gemeldet. Flow-Karten ändern sich nicht."
   },
   "notification": {
     "new": "Mesh-Analyse, neue Probleme (__count__): __list__",
@@ -709,7 +773,8 @@
     "reminder": "Mesh Analyzer, nach __days__ Tagen oder mehr immer noch ein Problem (__count__): __list__",
     "channel": "Mesh Analyzer: Der Zigbee-Kanal hat sich von __from__ auf __to__ geändert. Geräte brauchen vielleicht einen Moment, um das Netz wiederzufinden.",
     "test": "Mesh Analyzer: Dies ist ein Testalarm (__type__). Es ist kein echtes Problem.",
-    "testNode": "Testknoten"
+    "testNode": "Testknoten",
+    "daily": "Mesh Analyzer, tägliche Zusammenfassung kleinerer Probleme (__count__): __list__"
   },
   "insights": {
     "health": "Netzwerkzustand"

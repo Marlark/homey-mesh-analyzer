@@ -8,7 +8,7 @@ function asText(data, t) {
   const { lastScan, lastError, radios } = data;
   const radio = (name, r) => `${name}: ${r.available === null ? '–' : t(r.available ? 'ui.diag.read' : 'ui.diag.notRead')}, ${t('ui.diag.nodes', { count: r.nodes })}`;
   return [
-    `${t('ui.diag.versions')}: ${data.appVersion ?? '–'} / Homey ${data.homeyVersion ?? '–'}`,
+    `${t('ui.diag.versions')}: ${data.appVersion ?? '–'} / Homey ${data.homeyVersion ?? '–'} / Node ${data.nodeVersion ?? '–'}`,
     lastScan
       ? `${t('ui.diag.lastScan')}: ${time(lastScan.at)}, ${lastScan.ms} ms, ${lastScan.ok ? 'OK' : lastScan.error}`
       : `${t('ui.diag.lastScan')}: ${t('ui.diag.noScan')}`,

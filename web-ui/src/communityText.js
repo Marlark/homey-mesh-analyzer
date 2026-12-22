@@ -12,7 +12,7 @@ const TYPES = ['overloaded_router', 'silent_node', 'route_flapping', 'tx_failure
  */
 export default function communityText(report, t) {
   const scan = report?.scan;
-  const lines = [`Mesh Analyzer ${report?.appVersion ?? '–'} · Homey ${report?.homeyVersion ?? '–'}`];
+  const lines = [`Mesh Analyzer ${report?.appVersion ?? '–'} · Homey ${report?.homeyVersion ?? '–'} · Node ${report?.nodeVersion ?? '–'}`];
   if (!scan) return [...lines, t('ui.community.noScan')].join('\n');
 
   const nodes = (scan.nodes ?? []).filter((n) => n.role !== 'coordinator');

@@ -179,6 +179,11 @@ module.exports = {
     return homey.app.batteryLifetimes();
   },
 
+  /** GET /repair-order: Z-Wave nodes to look at first. The app does nothing by itself. */
+  async getRepairOrder({ homey }) {
+    return homey.app.repairOrder();
+  },
+
   /** GET /battery-drain: batteries that fall much faster than others of the same model. */
   async getBatteryDrain({ homey }) {
     return homey.app.batteryDrain();

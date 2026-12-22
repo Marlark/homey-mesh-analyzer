@@ -111,7 +111,9 @@
       "outageNodes": "Tell as a power cut from this many silent nodes (0 = off)",
       "wifiChannel": "Your Wi-Fi channel, 2.4 GHz (1–13, 0 = not given)",
       "reminderDays": "Remind about a problem that stays (days, 0 = off)",
-      "staleReportDays": "List nodes that report no value for (days, 0 = off)"
+      "staleReportDays": "List nodes that report no value for (days, 0 = off)",
+      "slowAnswerMs": "Flow card when a followed node answers slower than (ms, 0 = off)",
+      "dailySummary": "Tell smaller problems in one notice per day"
     },
     "routesNotCompared": "Z-Wave routes were not read in both scans.",
     "theme": "Theme",
@@ -599,7 +601,10 @@
       "legend": "Star: a node with a problem. Double border: Z-Wave. Dashed border: Matter. No border: Zigbee.",
       "save": "Save graph as picture",
       "names": "Show names in the picture",
-      "failed": "The picture could not be saved."
+      "failed": "The picture could not be saved.",
+      "rings": "Ring of time since the last report",
+      "ringsLegend": "Ring around a node: thin yellow = silent for 1–6 hours, orange = 6–24 hours, thick dark red = more than 24 hours. No ring: heard within the hour, or the time is not known.",
+      "zones": "Box around each zone"
     },
     "section": {
       "limits": "Limits",
@@ -690,7 +695,66 @@
       "privacy": "The pictures and places stay in this app on your Homey. They are not part of the backup, a report or the diagnosis.",
       "imageBad": "The picture could not be used. Try a PNG or JPEG file.",
       "saveFailed": "The floor plan could not be saved."
-    }
+    },
+    "nodeText": {
+      "model": "Model",
+      "radio": "Radio and role",
+      "parent": "Parent",
+      "noParent": "not known",
+      "children": "Nodes below it",
+      "failed": "Failed sends",
+      "lastReport": "Last report",
+      "hoursAgo": "__hours__ hours ago",
+      "battery": "Battery",
+      "latency": "Answer time",
+      "latencyValue": "last __last__ ms, middle __median__ ms",
+      "problems": "Problems"
+    },
+    "nodeCopy": {
+      "button": "Copy a text about this node",
+      "copied": "Copied. The text has no names.",
+      "manual": "The clipboard is blocked. Copy the text by hand."
+    },
+    "repair": {
+      "title": "Look at these first",
+      "help": "Z-Wave nodes with signs of bad routes, the worst first. It is advice only. A rebuild of the routes is started in the details of the node, and it always asks first.",
+      "open": "Open the node",
+      "reason": {
+        "route_flapping": "the route changes a lot (__changes__ changes)",
+        "tx_failure": "many failed sends",
+        "slow": "slow answers (__recent__ ms, usually __base__ ms)",
+        "silent": "no answer"
+      }
+    },
+    "slowHint": "The card “A node answers slowly” starts after three slow answers in a row. It uses the answer times of the Z-Wave nodes that you follow.",
+    "print": {
+      "open": "Printable report",
+      "hint": "For print or PDF, for example for an installer. It holds the names of your nodes.",
+      "print": "Print or save as PDF",
+      "close": "Close",
+      "failed": "Printing is blocked here. Open the page in a browser to print it.",
+      "title": "Mesh report",
+      "overview": "Overview",
+      "problems": "Problems",
+      "batteries": "Battery plan"
+    },
+    "gradeRow": "Grade",
+    "grades": {
+      "title": "Grades per node, below A",
+      "help": "Every node starts at 100 points, and loses points for each sign of trouble: silent 40, route changes 10 plus 2 per change (at most 25), failed sends 20 (10 if over 20 % without a problem), busy router 10, low battery 15 (5 under 40 %). A is 90 or more, B 75, C 60, D 40, E less. The worst come first.",
+      "all": "Show all nodes (__count__)",
+      "allA": "All nodes have grade A.",
+      "reason": {
+        "silent": "Silent",
+        "route_flapping": "Route changes (__changes__)",
+        "tx_failure": "Failed sends",
+        "tx_rate": "Failed sends over 20 %",
+        "overloaded_router": "Busy router",
+        "low_battery": "Low battery",
+        "battery_half": "Battery under 40 %"
+      }
+    },
+    "dailyHint": "Low battery, route changes and failed sends wait for one notice per day, not before 08:00. A silent node, a busy router and a possible power cut are still told at once. Flow cards do not change."
   },
   "notification": {
     "new": "Mesh Analyzer, new problems (__count__): __list__",
@@ -709,7 +773,8 @@
     "reminder": "Mesh Analyzer, still a problem after __days__ days or more (__count__): __list__",
     "channel": "Mesh Analyzer: the Zigbee channel changed from __from__ to __to__. Devices may need a moment to find the network again.",
     "test": "Mesh Analyzer: this is a test alarm (__type__). It is not a real problem.",
-    "testNode": "Test node"
+    "testNode": "Test node",
+    "daily": "Mesh Analyzer, daily summary of smaller problems (__count__): __list__"
   },
   "insights": {
     "health": "Mesh health"

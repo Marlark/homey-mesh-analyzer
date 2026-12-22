@@ -13,6 +13,9 @@ import NodePing from './NodePing.jsx';
 import NodeHeal from './NodeHeal.jsx';
 import NodeNote from './NodeNote.jsx';
 import NodeFlows from './NodeFlows.jsx';
+import NodeCopy from './NodeCopy.jsx';
+import { gradeReasons } from './NodeGrades.jsx';
+import { nodeGrades } from '../../../lib/nodeGrade.mjs';
 import MoveGuide from './MoveGuide.jsx';
 import { orphans } from '../../../lib/orphans.mjs';
 import { networkName, radioName } from '../radio.js';
@@ -23,6 +26,7 @@ export default function NodeDetails({
   api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, config, note, onNoteSaved, onSilent, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
+  const grade = info ? nodeGrades(snapshot).get(nodeId) : null;
 
   const share = ({ txError, tx }, rate) => `${txError} / ${tx} (${Math.round(rate * 100)} %)`;
   const recentText = ({ node, recentRate }) => {
@@ -68,6 +72,7 @@ export default function NodeDetails({
       ...(node.battery && replaced ? [['batteryReplaced', replacedText(replaced, t)]] : []),
       ...(node.role === 'coordinator' ? [] : [['placementCheck', placementText(checkPlacement(snapshot, nodeId), t)]]),
       ['reachable', node.unreachable ? t('ui.noAnswer') : t('ui.ok')],
+      ...(grade ? [['gradeRow', grade.reasons.length ? `${grade.grade} (${grade.score}): ${gradeReasons(grade.reasons, t)}` : `${grade.grade} (${grade.score})`]] : []),
     ];
   };
 
@@ -100,6 +105,7 @@ export default function NodeDetails({
           ))}
           {info.node.role !== 'coordinator' && <NodeFlows key={`flows-${nodeId}`} api={api} nodeId={nodeId} t={t} />}
           {info.node.role !== 'coordinator' && <MoveGuide api={api} nodeId={nodeId} t={t} />}
+          {info.node.role !== 'coordinator' && <NodeCopy key={`copy-${nodeId}`} api={api} info={info} now={snapshot.timestamp} t={t} />}
           {onNoteSaved && <NodeNote key={`note-${nodeId}`} api={api} nodeId={nodeId} note={note} onSaved={onNoteSaved} t={t} />}
           {info.anomalies.map((a) => (
             <div key={a.type} className="mt-2">

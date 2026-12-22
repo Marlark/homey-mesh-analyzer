@@ -111,7 +111,9 @@
       "outageNodes": "Berätta som strömavbrott från så här många tysta noder (0 = av)",
       "wifiChannel": "Din Wi-Fi-kanal, 2,4 GHz (1–13, 0 = ej angiven)",
       "reminderDays": "Påminn om ett problem som blir kvar (dygn, 0 = av)",
-      "staleReportDays": "Lista noder som inte rapporterar något värde på (dygn, 0 = av)"
+      "staleReportDays": "Lista noder som inte rapporterar något värde på (dygn, 0 = av)",
+      "slowAnswerMs": "Flödeskort när en följd nod svarar långsammare än (ms, 0 = av)",
+      "dailySummary": "Berätta mindre problem i en notis per dag"
     },
     "routesNotCompared": "Z-Wave-rutterna lästes inte i båda skanningarna.",
     "theme": "Tema",
@@ -599,7 +601,10 @@
       "legend": "Stjärna: en nod med problem. Dubbel kant: Z-Wave. Streckad kant: Matter. Ingen kant: Zigbee.",
       "save": "Spara grafen som bild",
       "names": "Visa namn i bilden",
-      "failed": "Bilden gick inte att spara."
+      "failed": "Bilden gick inte att spara.",
+      "rings": "Ring för tid sedan senaste rapport",
+      "ringsLegend": "Ring runt en nod: tunn gul = tyst i 1–6 timmar, orange = 6–24 timmar, tjock mörkröd = mer än 24 timmar. Ingen ring: hörd av inom timmen, eller tiden är okänd.",
+      "zones": "Ruta runt varje zon"
     },
     "section": {
       "limits": "Gränsvärden",
@@ -690,7 +695,66 @@
       "privacy": "Bilderna och platserna stannar i den här appen på din Homey. De ingår inte i backupen, i någon rapport eller i diagnosen.",
       "imageBad": "Bilden gick inte att använda. Prova en PNG- eller JPEG-fil.",
       "saveFailed": "Planritningen gick inte att spara."
-    }
+    },
+    "nodeText": {
+      "model": "Modell",
+      "radio": "Radio och roll",
+      "parent": "Förälder",
+      "noParent": "okänd",
+      "children": "Noder under den",
+      "failed": "Misslyckade sändningar",
+      "lastReport": "Senaste rapport",
+      "hoursAgo": "för __hours__ timmar sedan",
+      "battery": "Batteri",
+      "latency": "Svarstid",
+      "latencyValue": "senaste __last__ ms, mitt __median__ ms",
+      "problems": "Problem"
+    },
+    "nodeCopy": {
+      "button": "Kopiera en text om noden",
+      "copied": "Kopierat. Texten har inga namn.",
+      "manual": "Urklippet är blockerat. Kopiera texten för hand."
+    },
+    "repair": {
+      "title": "Titta på dessa först",
+      "help": "Z-Wave-noder med tecken på dåliga rutter, de sämsta först. Det är bara ett råd. En ombyggnad av rutterna startas i nodens detaljer och frågar alltid först.",
+      "open": "Öppna noden",
+      "reason": {
+        "route_flapping": "vägen byts ofta (__changes__ byten)",
+        "tx_failure": "många misslyckade sändningar",
+        "slow": "långsamma svar (__recent__ ms, brukar vara __base__ ms)",
+        "silent": "inget svar"
+      }
+    },
+    "slowHint": "Kortet ”En nod svarar långsamt” startar efter tre långsamma svar i rad. Det använder svarstiderna för de Z-Wave-noder som du följer.",
+    "print": {
+      "open": "Utskrivbar rapport",
+      "hint": "För utskrift eller PDF, till exempel till en installatör. Den innehåller namnen på dina noder.",
+      "print": "Skriv ut eller spara som PDF",
+      "close": "Stäng",
+      "failed": "Utskrift är blockerad här. Öppna sidan i en webbläsare för att skriva ut.",
+      "title": "Nätrapport",
+      "overview": "Översikt",
+      "problems": "Problem",
+      "batteries": "Batteriplan"
+    },
+    "gradeRow": "Betyg",
+    "grades": {
+      "title": "Betyg per nod, under A",
+      "help": "Varje nod börjar på 100 poäng och tappar poäng för varje tecken på problem: tyst 40, ruttbyten 10 plus 2 per byte (högst 25), misslyckade sändningar 20 (10 om över 20 % utan problem), överbelastad router 10, lågt batteri 15 (5 under 40 %). A är 90 eller mer, B 75, C 60, D 40, E mindre. De sämsta kommer först.",
+      "all": "Visa alla noder (__count__)",
+      "allA": "Alla noder har betyget A.",
+      "reason": {
+        "silent": "Tyst",
+        "route_flapping": "Ruttbyten (__changes__)",
+        "tx_failure": "Misslyckade sändningar",
+        "tx_rate": "Misslyckade sändningar över 20 %",
+        "overloaded_router": "Överbelastad router",
+        "low_battery": "Lågt batteri",
+        "battery_half": "Batteri under 40 %"
+      }
+    },
+    "dailyHint": "Lågt batteri, ruttbyten och misslyckade sändningar väntar på en notis per dag, inte före 08:00. En tyst nod, en överbelastad router och ett möjligt strömavbrott berättas ändå direkt. Flödeskorten ändras inte."
   },
   "notification": {
     "new": "Meshanalys, nya problem (__count__): __list__",
@@ -709,7 +773,8 @@
     "reminder": "Mesh Analyzer, fortfarande ett problem efter __days__ dygn eller mer (__count__): __list__",
     "channel": "Mesh Analyzer: Zigbee-kanalen ändrades från __from__ till __to__. Enheter kan behöva en stund för att hitta nätet igen.",
     "test": "Mesh Analyzer: detta är ett testlarm (__type__). Det är inget riktigt problem.",
-    "testNode": "Testnod"
+    "testNode": "Testnod",
+    "daily": "Meshanalys, daglig sammanfattning av mindre problem (__count__): __list__"
   },
   "insights": {
     "health": "Nätets hälsa"

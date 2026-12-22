@@ -111,7 +111,9 @@
       "outageNodes": "Melden als stroomstoring vanaf zoveel stille nodes (0 = uit)",
       "wifiChannel": "Je wifi-kanaal, 2,4 GHz (1–13, 0 = niet opgegeven)",
       "reminderDays": "Herinner aan een probleem dat blijft (dagen, 0 = uit)",
-      "staleReportDays": "Nodes tonen die geen waarde melden gedurende (dagen, 0 = uit)"
+      "staleReportDays": "Nodes tonen die geen waarde melden gedurende (dagen, 0 = uit)",
+      "slowAnswerMs": "Flowkaart wanneer een gevolgde node langzamer antwoordt dan (ms, 0 = uit)",
+      "dailySummary": "Kleinere problemen in één melding per dag vermelden"
     },
     "routesNotCompared": "Z-Wave-routes zijn niet in beide scans gelezen.",
     "theme": "Thema",
@@ -599,7 +601,10 @@
       "legend": "Ster: een node met een probleem. Dubbele rand: Z-Wave. Gestippelde rand: Matter. Geen rand: Zigbee.",
       "save": "Grafiek opslaan als afbeelding",
       "names": "Namen tonen in de afbeelding",
-      "failed": "De afbeelding kon niet worden opgeslagen."
+      "failed": "De afbeelding kon niet worden opgeslagen.",
+      "rings": "Ring voor tijd sinds de laatste melding",
+      "ringsLegend": "Ring om een node: dun geel = 1–6 uur stil, oranje = 6–24 uur, dik donkerrood = meer dan 24 uur. Geen ring: binnen het uur gehoord, of de tijd is onbekend.",
+      "zones": "Kader om elke zone"
     },
     "section": {
       "limits": "Grenswaarden",
@@ -690,7 +695,66 @@
       "privacy": "De afbeeldingen en plekken blijven in deze app op je Homey. Ze zijn geen onderdeel van de back-up, een rapport of de diagnose.",
       "imageBad": "De afbeelding kon niet worden gebruikt. Probeer een PNG- of JPEG-bestand.",
       "saveFailed": "De plattegrond kon niet worden opgeslagen."
-    }
+    },
+    "nodeText": {
+      "model": "Model",
+      "radio": "Radio en rol",
+      "parent": "Ouder",
+      "noParent": "onbekend",
+      "children": "Nodes eronder",
+      "failed": "Mislukte verzendingen",
+      "lastReport": "Laatste melding",
+      "hoursAgo": "__hours__ uur geleden",
+      "battery": "Batterij",
+      "latency": "Antwoordtijd",
+      "latencyValue": "laatste __last__ ms, midden __median__ ms",
+      "problems": "Problemen"
+    },
+    "nodeCopy": {
+      "button": "Tekst over deze node kopiëren",
+      "copied": "Gekopieerd. De tekst bevat geen namen.",
+      "manual": "Het klembord is geblokkeerd. Kopieer de tekst handmatig."
+    },
+    "repair": {
+      "title": "Kijk eerst naar deze",
+      "help": "Z-Wave-nodes met tekenen van slechte routes, de slechtste eerst. Het is alleen advies. Een herbouw van de routes start je in de details van de node en vraagt altijd eerst.",
+      "open": "Node openen",
+      "reason": {
+        "route_flapping": "de route verandert vaak (__changes__ keer)",
+        "tx_failure": "veel mislukte verzendingen",
+        "slow": "trage antwoorden (__recent__ ms, meestal __base__ ms)",
+        "silent": "geen antwoord"
+      }
+    },
+    "slowHint": "De kaart “Een node antwoordt langzaam” start na drie trage antwoorden achter elkaar. Hij gebruikt de antwoordtijden van de Z-Wave-nodes die je volgt.",
+    "print": {
+      "open": "Afdrukbaar rapport",
+      "hint": "Voor afdrukken of PDF, bijvoorbeeld voor een installateur. Het bevat de namen van je nodes.",
+      "print": "Afdrukken of opslaan als PDF",
+      "close": "Sluiten",
+      "failed": "Afdrukken is hier geblokkeerd. Open de pagina in een browser om af te drukken.",
+      "title": "Netwerkrapport",
+      "overview": "Overzicht",
+      "problems": "Problemen",
+      "batteries": "Batterijplan"
+    },
+    "gradeRow": "Cijfer",
+    "grades": {
+      "title": "Cijfers per node, onder A",
+      "help": "Elke node begint met 100 punten en verliest punten voor elk teken van problemen: stil 40, routewissels 10 plus 2 per wissel (hoogstens 25), mislukte verzendingen 20 (10 bij meer dan 20 % zonder probleem), overbelaste router 10, lage batterij 15 (5 onder 40 %). A is 90 of meer, B 75, C 60, D 40, E minder. De slechtste staan bovenaan.",
+      "all": "Alle nodes tonen (__count__)",
+      "allA": "Alle nodes hebben cijfer A.",
+      "reason": {
+        "silent": "Stil",
+        "route_flapping": "Routewissels (__changes__)",
+        "tx_failure": "Mislukte verzendingen",
+        "tx_rate": "Mislukte verzendingen boven 20 %",
+        "overloaded_router": "Overbelaste router",
+        "low_battery": "Lage batterij",
+        "battery_half": "Batterij onder 40 %"
+      }
+    },
+    "dailyHint": "Lage batterij, routewissels en mislukte verzendingen wachten op één melding per dag, niet voor 08:00. Een stille node, een overbelaste router en een mogelijke stroomstoring worden nog steeds direct gemeld. Flowkaarten veranderen niet."
   },
   "notification": {
     "new": "Meshanalyse, nieuwe problemen (__count__): __list__",
@@ -709,7 +773,8 @@
     "reminder": "Mesh Analyzer, nog steeds een probleem na __days__ dagen of meer (__count__): __list__",
     "channel": "Mesh Analyzer: het Zigbee-kanaal is gewijzigd van __from__ naar __to__. Apparaten hebben misschien even nodig om het netwerk weer te vinden.",
     "test": "Mesh Analyzer: dit is een testalarm (__type__). Het is geen echt probleem.",
-    "testNode": "Testnode"
+    "testNode": "Testnode",
+    "daily": "Mesh Analyzer, dagelijkse samenvatting van kleinere problemen (__count__): __list__"
   },
   "insights": {
     "health": "Netwerkgezondheid"

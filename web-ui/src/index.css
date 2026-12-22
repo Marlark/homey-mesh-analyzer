@@ -47,3 +47,10 @@ label {
   color: inherit !important;
   text-transform: none !important;
 }
+
+/* The printable report: only that page is printed, in black on white. */
+@media print {
+  body.printing > *:not(.print-area) { display: none !important; }
+  body.printing .print-area { position: static !important; overflow: visible !important; }
+  .no-print { display: none !important; }
+}

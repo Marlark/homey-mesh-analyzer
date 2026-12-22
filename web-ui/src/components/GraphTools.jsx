@@ -6,7 +6,7 @@ import { useState } from 'react';
  * has no names unless the user asks for them, since it is often shared.
  */
 export default function GraphTools({
-  graphRef, patterns, onPatterns, dark, t,
+  graphRef, patterns, onPatterns, rings, onRings, zones, onZones, dark, t,
 }) {
   const [names, setNames] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -38,6 +38,14 @@ export default function GraphTools({
       <label className="flex items-center gap-2">
         <input type="checkbox" checked={patterns} onChange={(e) => onPatterns(e.target.checked)} />
         {t('ui.graphTools.patterns')}
+      </label>
+      <label className="flex items-center gap-2">
+        <input type="checkbox" checked={rings} onChange={(e) => onRings(e.target.checked)} />
+        {t('ui.graphTools.rings')}
+      </label>
+      <label className="flex items-center gap-2">
+        <input type="checkbox" checked={zones} onChange={(e) => onZones(e.target.checked)} />
+        {t('ui.graphTools.zones')}
       </label>
       <button type="button" onClick={save} className="rounded-md border border-slate-300 px-3 py-1">{t('ui.graphTools.save')}</button>
       <label className="flex items-center gap-2">

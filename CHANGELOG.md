@@ -49,6 +49,15 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Lista över batterier som sjunker minst 3 gånger snabbare än andra av samma modell. Det är bara en lista, utan notis och utan flödeskort (nr 118).
 - Flyttguide i noddetaljerna: appen noterar vägen, och cirka 30 minuter efter flytten jämför den vägen och svarstiden. Inget skickas till radion (nr 106).
 - Kom igång-lista på startsidan som försvinner när allt är klart eller när du stänger den (nr 120).
+- Ring i grafen som visar hur länge en nod har varit tyst, i fyra steg (nr 92). Gäller bara Zigbee, eftersom bara Zigbee håller tiden för senaste rapport aktuell.
+- Knapp i noddetaljerna som kopierar en text om noden för forumet. Texten har inga namn (nr 94).
+- "Titta på dessa först": en lista över Z-Wave-noder med tecken på dåliga rutter, med knapp till noden. Den gör ingenting själv (nr 97).
+- Nytt flödeskort "En nod svarar långsamt". Det startar när en Z-Wave-nod som du följer har svarat långsammare än din gräns tre gånger i rad. Gränsen ställs in under Inställningar och är avstängd från början. Kortet väntar under en paus och skyddstiden (nr 95).
+- Utskrivbar rapport under Analys, med hälsa, problem och batteriplan (nr 98). Den innehåller namn och skickas inte någonstans.
+- Valfri ruta runt varje zon i grafen (nr 119).
+- Betyg A–E per nod. Poängen som drogs syns, och poängvikterna står i hjälptexten (nr 112).
+- Valfri daglig sammanfattning av mindre problem (lågt batteri, ruttbyten, misslyckade sändningar), högst en notis per dag och inte före 08:00. Tysta noder, överbelastade routrar, strömavbrott och noder som du har markerat som viktiga kommer direkt (nr 111).
+- Diagnosen visar Node-versionen. Äldre Homey (Pro 2016–2019) kör Node 12, och appen kan inte starta där (nr 4).
 - Planritning med flera våningar (nr 25): en vy bredvid grafen. Varje våning har en egen bild (görs om till en liten JPEG), du drar noderna till sina platser, och appen kan föreslå platser från rummen. Länkar mellan våningar ritas inte. Bilderna och platserna stannar i appen på din Homey och ingår inte i backupen, rapporter eller diagnosen.
 
 ### Ändrat

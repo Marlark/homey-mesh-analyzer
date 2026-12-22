@@ -85,7 +85,11 @@ function snapshot(timestamp) {
     'Old socket': 'Living room',
   };
   for (const n of nodes) {
-    if (n.role !== 'coordinator') n.zone = zones[n.name] ?? null; // Node 5 has no device, so no zone
+    if (n.role !== 'coordinator') {
+      // The sensors share two rooms, so that the zone boxes of the graph can be shown.
+      const sensor = /^Sensor (\d+)$/.exec(n.name);
+      n.zone = sensor ? (Number(sensor[1]) <= 6 ? 'Hallway' : 'Living room') : zones[n.name] ?? null; // Node 5 has no device, so no zone
+    }
   }
 
   Object.assign(nodes.find((n) => n.id === 'zigbee:30'), { manufacturer: 'LUMI', model: 'lumi.sensor_ht.agl02', app: 'Aqara & Xiaomi' });
@@ -147,11 +151,13 @@ export function createMockApi() {
     quietTo: 7,
     startupGraceMinutes: 30,
     outageNodes: 5,
+    slowAnswerMs: 0,
     staleReportDays: 3,
     reminderDays: 3,
     wifiChannel: 11,
     notify: true,
     weeklyReport: true,
+    dailySummary: false,
     important: [],
     nodeNotes: { 'zigbee:31': 'Behind the fridge in the kitchen' },
     mutedTypes: [],
@@ -255,6 +261,12 @@ export function createMockApi() {
     if (route === '/battery-lifetimes') {
       return [{ manufacturer: 'Acme', model: 'Door sensor', batteries: 3, nodes: 2, averageDays: 410, shortestDays: 380, longestDays: 450 }];
     }
+    if (route === '/repair-order') {
+      return [
+        { nodeId: 'zwave:3', name: 'Garage door', score: 13, reasons: [{ type: 'route_flapping', changes: 8 }, { type: 'slow', recent: 310, base: 52 }] },
+        { nodeId: 'zwave:5', name: 'Node 5', score: 5, reasons: [{ type: 'tx_failure' }] },
+      ];
+    }
     if (route === '/battery-drain') {
       return [{ id: 'zigbee:31', name: 'Hallway sensor', model: 'Door sensor', perDay: 1.4, normalPerDay: 0.3, times: 4.7 }];
     }
@@ -320,6 +332,7 @@ export function createMockApi() {
       return {
         appVersion: '0.1.0',
         homeyVersion: '13.6.0',
+        nodeVersion: 'v22.12.0',
         lastScan: { at, ms: 420, ok: true, error: null },
         radios: { zigbee: { available: true, nodes: 8 }, zwave: { available: true, nodes: 6 }, matter: { available: true, nodes: 2 } },
         routes: { saved, state: saved ? 'ok' : 'no_token' },

@@ -203,3 +203,32 @@ test('the hourly timer itself measures every followed node with the real default
   assert.deepStrictEqual(pinged, ['zwave:2', 'zwave:3']);
   assert.ok(waits.length >= 1 && waits.every((ms) => ms > 3000));
 });
+
+test('a flow card is sent once when a followed node answers slowly three times in a row', async (t) => {
+  const { app } = await startApp(t, { nodes: [zwave(2)], replies: { 'zwave:2': { result: 'answered', ms: 800 } } });
+  app.config.setLatencyNode('zwave:2', true);
+  const sent = [];
+  app.slowTrigger.trigger = async (tokens) => { sent.push(tokens); };
+  const round = () => app.measureLatency(async () => {});
+
+  await round();
+  await round();
+  assert.deepStrictEqual(sent, [], 'the limit is off by default');
+
+  app.config.set({ slowAnswerMs: 500 });
+  await round();
+  await round();
+  assert.strictEqual(sent.length, 0, 'two are not enough');
+  await round();
+  assert.deepStrictEqual(sent, [{ node: 'N2', zone: '', ms: 800 }]);
+  await round();
+  assert.strictEqual(sent.length, 1, 'told once');
+
+  app.pinger.ping = async () => ({ result: 'answered', ms: 100 });
+  await round();
+  app.pinger.ping = async () => ({ result: 'answered', ms: 900 });
+  await round();
+  await round();
+  await round();
+  assert.strictEqual(sent.length, 2, 'told again after a fast answer');
+});

@@ -24,6 +24,9 @@ const {
   startGuide, checkGuide, guideView,
 } = require('./lib/moveGuide');
 const { flowsUsing } = require('./lib/flowUse');
+const { repairOrder } = require('./lib/repairOrder');
+const { watchSlow } = require('./lib/slowWatch');
+const { isMinor, summaryDue } = require('./lib/dailySummary');
 const { batteryLifetimes, fastDrains } = require('./lib/batteryLife');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
 const { isQuiet, holdProblems, stillThere } = require('./lib/quietHours');
@@ -108,6 +111,7 @@ class MeshAnalyzerApp extends Homey.App {
     this.typedTrigger.registerRunListener(matchesType);
     this.radioTrigger = this.homey.flow.getTriggerCard('radio_unreadable');
     this.channelTrigger = this.homey.flow.getTriggerCard('zigbee_channel_changed');
+    this.slowTrigger = this.homey.flow.getTriggerCard('slow_answer');
     this.healthTrigger = this.homey.flow.getTriggerCard('health_dropped');
     this.healthTrigger.registerRunListener(async ({ threshold }, state) => droppedBelow(threshold, state));
     this.homey.flow.getConditionCard('health_below')
@@ -196,7 +200,10 @@ class MeshAnalyzerApp extends Homey.App {
       if (this.pinger.busy) return measured;
       if (measured > 0) await sleep(PING_GAP_MS);
       const reply = await this.pinger.ping(id);
-      if (reply.result === 'answered') await this.storage.recordLatency(id, Date.now(), reply.ms);
+      if (reply.result === 'answered') {
+        await this.storage.recordLatency(id, Date.now(), reply.ms);
+        await this.watchSlowAnswer(id, reply.ms).catch((err) => this.fail('Slow answer check failed:', err));
+      }
       else if (reply.result === 'no_answer') await this.storage.recordLatency(id, Date.now(), null);
       else continue;
       measured += 1;
@@ -205,6 +212,24 @@ class MeshAnalyzerApp extends Homey.App {
   }
 
   /** The chosen nodes with their series, and why a node is skipped now. */
+  /**
+   * A flow card when a followed node answers slowly three times in a row (nr 95).
+   * It waits during a pause and the guard after a start, as the other cards do.
+   * There is no notice in the timeline, and muting problem types does not change it.
+   */
+  async watchSlowAnswer(id, ms) {
+    const { slowAnswerMs, latencyNodes } = this.config.get();
+    const old = this.homey.settings.get('slowState') || {};
+    // Only followed nodes keep a state.
+    const kept = Object.fromEntries(Object.entries(old).filter(([key]) => latencyNodes.includes(key)));
+    const { state, fire } = watchSlow(kept, id, ms, slowAnswerMs, Date.now() < this.notBefore());
+    this.homey.settings.set('slowState', state);
+    if (!fire) return;
+    const node = (this.latest?.nodes || []).find((n) => n.id === id);
+    this.diag.add('info', ['A followed node answers slowly']);
+    await this.slowTrigger.trigger({ node: node?.name || id, zone: node?.zone || '', ms }).catch((err) => this.fail('Announcement failed:', err));
+  }
+
   async latencyReport() {
     const { latencyNodes } = this.config.get();
     const series = await this.storage.latency();
@@ -305,6 +330,7 @@ class MeshAnalyzerApp extends Homey.App {
       await this.announceChannel().catch((err) => this.fail('Channel warning failed:', err));
       this.homey.settings.set('moveGuide', checkGuide(this.homey.settings.get('moveGuide'), this.latest, Date.now()) ?? null);
       await this.notifyHeld(changes).catch((err) => this.fail('Notification failed:', err));
+      await this.dailyNotice(changes.known).catch((err) => this.fail('Daily summary failed:', err));
       await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
       await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
       await this.reportIfDue().catch((err) => this.fail('Weekly report failed:', err));
@@ -327,6 +353,7 @@ class MeshAnalyzerApp extends Homey.App {
     return {
       appVersion: this.homey.manifest?.version ?? null,
       homeyVersion: this.homey.version ?? null,
+      nodeVersion: process.version,
       radios: { zigbee: radio('zigbee'), zwave: radio('zwave'), matter: radio('matter') },
       routes: this.routes.status(),
       history: { count: times.length, oldest: times[0] ?? null, newest: times.at(-1) ?? null },
@@ -573,6 +600,12 @@ class MeshAnalyzerApp extends Homey.App {
     return { available: true, flows: flowsUsing(normal, advanced, node.deviceId) };
   }
 
+  /** Z-Wave nodes to look at first, with the signs that their routes are bad. Advice only. */
+  async repairOrder() {
+    if (!this.latest) return [];
+    return repairOrder(this.latest, await this.storage.latency());
+  }
+
   /** The floor plan: floors with pictures and the place of each node. */
   async floorPlan() {
     return this.storage.floorPlan();
@@ -681,8 +714,12 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** The notifications that wait to be sent. Stored, so a restart keeps them. */
   held() {
-    const { problems = [], radios = [], channels = [] } = this.homey.settings.get('heldNotices') || {};
-    return { problems, radios, channels };
+    const {
+      problems = [], radios = [], channels = [], minor = [],
+    } = this.homey.settings.get('heldNotices') || {};
+    return {
+      problems, radios, channels, minor,
+    };
   }
 
   /** Changes the parts that are given. The other parts stay as they are. */
@@ -697,10 +734,20 @@ class MeshAnalyzerApp extends Homey.App {
   async notifyHeld({ appeared, known }) {
     const held = this.held();
     // A muted type gives no notice. The flow cards and the report are not changed.
-    const muted = new Set(this.config.get().mutedTypes);
+    const { mutedTypes, dailySummary, important } = this.config.get();
+    const muted = new Set(mutedTypes);
+    // An important node, such as a lock, is not part of the daily delay.
+    const delayed = (p) => dailySummary && isMinor(p.type) && !important.includes(p.nodeId);
+    if (dailySummary) {
+      // The smaller problems wait for the daily summary. They are not told one by one.
+      // Those that already wait for the end of quiet hours move over.
+      const minorNew = holdProblems(held.problems, appeared).filter((p) => delayed(p) && !muted.has(p.type));
+      if (minorNew.length > 0) this.hold({ minor: holdProblems(held.minor, minorNew) });
+    }
     // Silent nodes stay in until the outage check, so a power cut is told also when single silent nodes are muted.
     const problems = holdProblems(held.problems, appeared)
-      .filter((p) => !muted.has(p.type) || p.type === 'silent_node');
+      .filter((p) => !muted.has(p.type) || p.type === 'silent_node')
+      .filter((p) => !delayed(p));
     const { radios, channels } = held;
     if (problems.length === 0 && radios.length === 0 && channels.length === 0) {
       if (held.problems.length > 0) this.hold({ problems: [] });
@@ -758,6 +805,43 @@ class MeshAnalyzerApp extends Homey.App {
       });
     }
     this.hold({ problems: [], radios: this.held().radios });
+  }
+
+  /**
+   * One notice per day for the smaller problems that came since the last one
+   * (nr 111). It waits for quiet hours, a pause and the guard after a start, and
+   * it is not sent before 08:00. Only problems that are still there are told.
+   * A silent node, a busy router and a power cut are not part of it.
+   */
+  async dailyNotice(known) {
+    const held = this.held();
+    const { dailySummary, notify } = this.config.get();
+    if (held.minor.length === 0) return;
+    if (!notify) {
+      this.hold({ minor: [] });
+      return;
+    }
+    if (!dailySummary) {
+      // The summary was turned off: what waited is told one by one at the next scan.
+      this.hold({ problems: holdProblems(held.problems, held.minor), minor: [] });
+      return;
+    }
+    if (this.quiet() || this.paused() || Date.now() < this.notBefore()) return;
+    const timeZone = this.homey.clock.getTimezone();
+    const { hour } = localTime(Date.now(), timeZone);
+    const { due, day } = summaryDue(Date.now(), timeZone, hour, this.homey.settings.get('dailySent'));
+    if (!due) return;
+    const muted = new Set(this.config.get().mutedTypes);
+    const list = stillThere(held.minor, known).filter((p) => !muted.has(p.type));
+    this.homey.settings.set('dailySent', day);
+    this.hold({ minor: [] });
+    if (list.length === 0) return;
+    const shown = list.slice(0, 5)
+      .map((w) => `${w.nodeName} (${this.homey.__(`notification.${w.type}`)})`);
+    if (list.length > shown.length) shown.push('…');
+    await this.homey.notifications.createNotification({
+      excerpt: this.homey.__('notification.daily', { count: list.length, list: shown.join(', ') }),
+    });
   }
 
   /** One notice for the problems that have lasted a long time. No flow card is sent. */

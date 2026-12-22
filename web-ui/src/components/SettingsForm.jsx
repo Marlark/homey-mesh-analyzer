@@ -82,9 +82,13 @@ export default function SettingsForm({
         <Section title={t('ui.section.limits')}>
           {FIELDS.slice(0, 6).map(numberField)}
           {numberField(['staleReportDays', 0, 30])}
+          {numberField(['slowAnswerMs', 0, 5000])}
+          {hint('ui.slowHint')}
         </Section>
         <Section title={t('ui.section.notices')}>
           {checkbox('notify')}
+          {checkbox('dailySummary')}
+          {hint('ui.dailyHint')}
           <fieldset className="rounded-md border border-slate-200 p-2">
             <legend className="px-1 text-slate-500">{t('ui.mute.title')}</legend>
             {PROBLEM_TYPES.map((type) => (

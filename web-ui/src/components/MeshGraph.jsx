@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import cytoscape from 'cytoscape';
+import { silenceOf } from '../../../lib/silence.mjs';
 
 const STYLE = [
   {
@@ -19,19 +20,43 @@ const STYLE = [
   { selector: 'node.patterns[protocol = "zigbee"]', style: { 'border-width': 0 } },
   { selector: 'node.patterns[protocol = "zwave"]', style: { 'border-width': 4, 'border-style': 'double', 'border-color': '#134e4a' } },
   { selector: 'node.patterns[protocol = "matter"]', style: { 'border-width': 3, 'border-style': 'dashed', 'border-color': '#3b0764' } },
+  // The ring of the time since the last report: thicker and warmer with time.
+  { selector: 'node.rings[silence = 1]', style: { 'border-width': 3, 'border-color': '#fbbf24' } },
+  { selector: 'node.rings[silence = 2]', style: { 'border-width': 4, 'border-color': '#f97316' } },
+  { selector: 'node.rings[silence = 3]', style: { 'border-width': 5, 'border-color': '#b91c1c' } },
+  // A box around the nodes of one zone.
+  {
+    selector: 'node:parent',
+    style: {
+      shape: 'round-rectangle', 'background-color': '#94a3b8', 'background-opacity': 0.12, 'border-width': 1, 'border-color': '#94a3b8',
+      'border-opacity': 0.6, padding: '14px', 'text-valign': 'top', 'text-halign': 'center', 'font-size': 11, 'text-margin-y': -2,
+    },
+  },
   { selector: 'node:selected', style: { 'border-width': 4, 'border-color': '#f59e0b' } },
   { selector: 'edge', style: { width: 1.5, 'line-color': '#94a3b8', 'curve-style': 'straight' } },
   { selector: 'edge[!routeKnown]', style: { 'line-style': 'dashed', opacity: 0.5 } },
 ];
 
-function toElements({ nodes, edges, anomalies = [] }, patterns) {
+function toElements({
+  nodes, edges, anomalies = [], timestamp,
+}, patterns, rings, zones) {
   const flagged = new Set(anomalies.filter((a) => !a.ignored).map((a) => a.nodeId));
+  // Only a zone with two nodes or more gets a box.
+  const count = new Map();
+  for (const n of nodes) if (n.zone) count.set(n.zone, (count.get(n.zone) || 0) + 1);
+  const boxes = zones ? [...count].filter(([, c]) => c >= 2).map(([zone]) => zone) : [];
   return [
+    ...boxes.map((zone) => ({ data: { id: `zone:${zone}`, label: zone } })),
     ...nodes.map((n) => ({
       data: {
-        id: n.id, label: n.name, protocol: n.protocol, role: n.role,
+        id: n.id,
+        label: n.name,
+        protocol: n.protocol,
+        role: n.role,
+        silence: silenceOf(n, timestamp),
+        ...(boxes.includes(n.zone) ? { parent: `zone:${n.zone}` } : {}),
       },
-      classes: [flagged.has(n.id) ? 'anomaly' : '', patterns ? 'patterns' : ''].filter(Boolean).join(' '),
+      classes: [flagged.has(n.id) ? 'anomaly' : '', patterns ? 'patterns' : '', rings ? 'rings' : ''].filter(Boolean).join(' '),
     })),
     ...edges.map((e) => ({
       data: {
@@ -42,7 +67,7 @@ function toElements({ nodes, edges, anomalies = [] }, patterns) {
 }
 
 export default function MeshGraph({
-  snapshot, selectedId, focus, onSelect, dark, patterns = false, graphRef = null,
+  snapshot, selectedId, focus, onSelect, dark, patterns = false, rings = false, zones = false, graphRef = null,
 }) {
   const container = useRef(null);
   const graph = useRef(null);
@@ -51,7 +76,7 @@ export default function MeshGraph({
   const places = useRef(new Map());
 
   useEffect(() => {
-    const elements = toElements(snapshot, patterns);
+    const elements = toElements(snapshot, patterns, rings, zones);
     const known = elements.map((e) => (e.data.source ? null : places.current.get(e.data.id)));
     const allKnown = elements.every((e, i) => e.data.source || known[i]);
     const cy = cytoscape({
@@ -65,7 +90,9 @@ export default function MeshGraph({
         },
     });
     cy.nodes().forEach((node) => places.current.set(node.id(), { ...node.position() }));
-    cy.on('tap', 'node', (event) => onSelect(event.target.id()));
+    cy.on('tap', 'node', (event) => {
+      if (!event.target.isParent()) onSelect(event.target.id());
+    });
     cy.on('tap', (event) => {
       if (event.target === cy) onSelect(null);
     });
@@ -73,7 +100,7 @@ export default function MeshGraph({
     if (graphRef) graphRef.current = cy;
     return () => cy.destroy();
     // onSelect is a state setter and never changes, so the layout stays put.
-  }, [snapshot, onSelect, patterns, graphRef]);
+  }, [snapshot, onSelect, patterns, rings, zones, graphRef]);
 
   // Highlight without a new layout. Also runs after the graph is redrawn.
   useEffect(() => {

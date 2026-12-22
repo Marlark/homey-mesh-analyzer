@@ -111,7 +111,9 @@
       "outageNodes": "Varsle som strømbrudd fra så mange stille noder (0 = av)",
       "wifiChannel": "Din Wi-Fi-kanal, 2,4 GHz (1–13, 0 = ikke oppgitt)",
       "reminderDays": "Påminn om et problem som blir (døgn, 0 = av)",
-      "staleReportDays": "List noder som ikke rapporterer noen verdi på (døgn, 0 = av)"
+      "staleReportDays": "List noder som ikke rapporterer noen verdi på (døgn, 0 = av)",
+      "slowAnswerMs": "Flytkort når en fulgt node svarer saktere enn (ms, 0 = av)",
+      "dailySummary": "Fortell mindre problemer i ett varsel per dag"
     },
     "routesNotCompared": "Z-Wave-rutene ble ikke lest i begge skanningene.",
     "theme": "Tema",
@@ -599,7 +601,10 @@
       "legend": "Stjerne: en node med problem. Dobbel kant: Z-Wave. Stiplet kant: Matter. Ingen kant: Zigbee.",
       "save": "Lagre grafen som bilde",
       "names": "Vis navn i bildet",
-      "failed": "Bildet kunne ikke lagres."
+      "failed": "Bildet kunne ikke lagres.",
+      "rings": "Ring for tid siden siste rapport",
+      "ringsLegend": "Ring rundt en node: tynn gul = stille i 1–6 timer, oransje = 6–24 timer, tykk mørkerød = mer enn 24 timer. Ingen ring: hørt fra innen timen, eller tiden er ukjent.",
+      "zones": "Boks rundt hver sone"
     },
     "section": {
       "limits": "Grenseverdier",
@@ -690,7 +695,66 @@
       "privacy": "Bildene og plassene blir værende i denne appen på din Homey. De er ikke med i sikkerhetskopien, en rapport eller diagnosen.",
       "imageBad": "Bildet kunne ikke brukes. Prøv en PNG- eller JPEG-fil.",
       "saveFailed": "Plantegningen kunne ikke lagres."
-    }
+    },
+    "nodeText": {
+      "model": "Modell",
+      "radio": "Radio og rolle",
+      "parent": "Forelder",
+      "noParent": "ukjent",
+      "children": "Noder under den",
+      "failed": "Mislykkede sendinger",
+      "lastReport": "Siste rapport",
+      "hoursAgo": "for __hours__ timer siden",
+      "battery": "Batteri",
+      "latency": "Svartid",
+      "latencyValue": "siste __last__ ms, midt __median__ ms",
+      "problems": "Problemer"
+    },
+    "nodeCopy": {
+      "button": "Kopier en tekst om noden",
+      "copied": "Kopiert. Teksten har ingen navn.",
+      "manual": "Utklippstavlen er blokkert. Kopier teksten for hånd."
+    },
+    "repair": {
+      "title": "Se på disse først",
+      "help": "Z-Wave-noder med tegn på dårlige ruter, de dårligste først. Det er bare et råd. En ombygging av rutene startes i nodens detaljer og spør alltid først.",
+      "open": "Åpne noden",
+      "reason": {
+        "route_flapping": "ruten byttes ofte (__changes__ bytter)",
+        "tx_failure": "mange mislykkede sendinger",
+        "slow": "trege svar (__recent__ ms, vanligvis __base__ ms)",
+        "silent": "ingen svar"
+      }
+    },
+    "slowHint": "Kortet «En node svarer sakte» starter etter tre trege svar på rad. Det bruker svartidene til Z-Wave-nodene du følger.",
+    "print": {
+      "open": "Utskriftsvennlig rapport",
+      "hint": "For utskrift eller PDF, for eksempel til en installatør. Den inneholder navnene på nodene dine.",
+      "print": "Skriv ut eller lagre som PDF",
+      "close": "Lukk",
+      "failed": "Utskrift er blokkert her. Åpne siden i en nettleser for å skrive ut.",
+      "title": "Nettrapport",
+      "overview": "Oversikt",
+      "problems": "Problemer",
+      "batteries": "Batteriplan"
+    },
+    "gradeRow": "Karakter",
+    "grades": {
+      "title": "Karakterer per node, under A",
+      "help": "Hver node starter på 100 poeng og mister poeng for hvert tegn på problemer: stille 40, rutebytter 10 pluss 2 per bytte (høyst 25), mislykkede sendinger 20 (10 ved over 20 % uten problem), overbelastet ruter 10, lavt batteri 15 (5 under 40 %). A er 90 eller mer, B 75, C 60, D 40, E mindre. De dårligste kommer først.",
+      "all": "Vis alle noder (__count__)",
+      "allA": "Alle noder har karakteren A.",
+      "reason": {
+        "silent": "Stille",
+        "route_flapping": "Rutebytter (__changes__)",
+        "tx_failure": "Mislykkede sendinger",
+        "tx_rate": "Mislykkede sendinger over 20 %",
+        "overloaded_router": "Overbelastet ruter",
+        "low_battery": "Lavt batteri",
+        "battery_half": "Batteri under 40 %"
+      }
+    },
+    "dailyHint": "Lavt batteri, rutebytter og mislykkede sendinger venter på ett varsel per dag, ikke før 08:00. En stille node, en overbelastet ruter og et mulig strømbrudd fortelles likevel med en gang. Flytkort endres ikke."
   },
   "notification": {
     "new": "Meshanalyse, nye problemer (__count__): __list__",
@@ -709,7 +773,8 @@
     "reminder": "Mesh Analyzer, fortsatt et problem etter __days__ døgn eller mer (__count__): __list__",
     "channel": "Mesh Analyzer: Zigbee-kanalen ble endret fra __from__ til __to__. Enheter kan trenge litt tid for å finne nettet igjen.",
     "test": "Mesh Analyzer: dette er en testalarm (__type__). Det er ikke et ekte problem.",
-    "testNode": "Testnode"
+    "testNode": "Testnode",
+    "daily": "Mesh Analyzer, daglig oppsummering av mindre problemer (__count__): __list__"
   },
   "insights": {
     "health": "Nettverkshelse"

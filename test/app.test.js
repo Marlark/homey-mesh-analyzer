@@ -776,3 +776,92 @@ test('the guide for moving a node and the flows of a node, through the app', asy
   assert.deepStrictEqual(await app.flowsForNode('zigbee:p'), { available: true, flows: [] }, 'a node without a device');
   assert.deepStrictEqual(await app.flowsForNode('zigbee:nope'), { available: true, flows: [] });
 });
+
+test('with the daily summary on, smaller problems wait and are told once a day, the rest at once', async (t) => {
+  const sent = [];
+  const excerpts = [];
+  const app = await startApp(t, sent);
+  app.homey.notifications.createNotification = async ({ excerpt }) => { excerpts.push(excerpt); };
+  app.homey.__ = (key, tokens = {}) => `${key} ${tokens.count ?? ''}`.trim();
+  app.homey.clock = { getTimezone: () => 'UTC' };
+  app.latest = { radios: { zigbee: true }, nodes: [{ id: 'zigbee:a', name: 'A', lastSeen: 1 }, { id: 'zigbee:b', name: 'B', lastSeen: 1 }] };
+  const silent = { type: 'silent_node', nodeId: 'zigbee:a', nodeName: 'A' };
+  const battery = { type: 'low_battery', nodeId: 'zigbee:b', nodeName: 'B' };
+  const known = { [`${silent.type}|${silent.nodeId}`]: silent, [`${battery.type}|${battery.nodeId}`]: battery };
+  const realNow = Date.now;
+  t.after(() => { Date.now = realNow; });
+  const at = (hour) => { Date.now = () => Date.UTC(2026, 11, 22, hour, 0); };
+  app.config.set({ dailySummary: true, quietFrom: 0, quietTo: 0, startupGraceMinutes: 0 });
+
+  at(6);
+  await app.notifyHeld({ appeared: [silent, battery], known });
+  assert.deepStrictEqual(excerpts, ['notification.new 1'], 'the silent node is told at once, the battery is not');
+  await app.dailyNotice(known);
+  assert.deepStrictEqual(excerpts, ['notification.new 1'], 'not before 08:00');
+  assert.strictEqual(app.held().minor.length, 1);
+
+  at(9);
+  await app.dailyNotice(known);
+  assert.deepStrictEqual(excerpts, ['notification.new 1', 'notification.daily 1']);
+  assert.deepStrictEqual(app.held().minor, []);
+
+  // Only once a day, also with new problems.
+  await app.notifyHeld({ appeared: [battery], known });
+  await app.dailyNotice(known);
+  assert.strictEqual(excerpts.length, 2);
+  assert.strictEqual(app.held().minor.length, 1, 'it waits for tomorrow');
+
+  // A problem that has gone is not told.
+  Date.now = () => Date.UTC(2026, 11, 23, 9, 0);
+  await app.dailyNotice({});
+  assert.strictEqual(excerpts.length, 2);
+  assert.deepStrictEqual(app.held().minor, []);
+
+  // Off: nothing is kept, and the problems are told one by one as before.
+  app.config.set({ dailySummary: false });
+  excerpts.length = 0;
+  app.hold({ problems: [], minor: [] });
+  await app.notifyHeld({ appeared: [battery], known });
+  assert.deepStrictEqual(excerpts, ['notification.new 1']);
+});
+
+test('the daily summary loses no notice when it is turned on or off, and an important node is not delayed', async (t) => {
+  const excerpts = [];
+  const app = await startApp(t, []);
+  app.homey.notifications.createNotification = async ({ excerpt }) => { excerpts.push(excerpt); };
+  app.homey.__ = (key, tokens = {}) => `${key} ${tokens.count ?? ''}`.trim();
+  app.homey.clock = { getTimezone: () => 'UTC' };
+  app.latest = { radios: { zigbee: true }, nodes: [{ id: 'zigbee:a', name: 'A', lastSeen: 1 }, { id: 'zigbee:b', name: 'B', lastSeen: 1 }] };
+  const battery = { type: 'low_battery', nodeId: 'zigbee:a', nodeName: 'A' };
+  const lock = { type: 'low_battery', nodeId: 'zigbee:b', nodeName: 'B' };
+  const known = { [`${battery.type}|${battery.nodeId}`]: battery, [`${lock.type}|${lock.nodeId}`]: lock };
+  const realNow = Date.now;
+  t.after(() => { Date.now = realNow; });
+  app.config.set({ startupGraceMinutes: 0, dailySummary: true });
+  app.config.setImportant('zigbee:b', true);
+
+  // A problem that waited for the end of quiet hours moves to the summary when it is turned on.
+  Date.now = () => Date.UTC(2026, 11, 22, 3, 0);
+  app.config.set({ dailySummary: false, quietFrom: 22, quietTo: 7 });
+  await app.notifyHeld({ appeared: [battery], known });
+  assert.strictEqual(app.held().problems.length, 1, 'held for quiet hours');
+  app.config.set({ dailySummary: true });
+  await app.notifyHeld({ appeared: [], known });
+  assert.strictEqual(app.held().minor.length, 1, 'moved to the summary');
+  assert.deepStrictEqual(excerpts, []);
+
+  // Turned off again: it is told one by one, not lost.
+  app.config.set({ dailySummary: false, quietFrom: 0, quietTo: 0 });
+  await app.dailyNotice(known);
+  assert.deepStrictEqual(app.held().minor, []);
+  assert.strictEqual(app.held().problems.length, 1);
+  await app.notifyHeld({ appeared: [], known });
+  assert.deepStrictEqual(excerpts, ['notification.new 1']);
+
+  // An important node is told at once, also with the summary on.
+  excerpts.length = 0;
+  app.config.set({ dailySummary: true });
+  await app.notifyHeld({ appeared: [lock], known });
+  assert.deepStrictEqual(excerpts, ['notification.new 1']);
+  assert.deepStrictEqual(app.held().minor, []);
+});
