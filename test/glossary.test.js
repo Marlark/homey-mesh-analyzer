@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
-const LANGUAGES = ['en', 'sv', 'nl', 'de', 'no', 'da'];
+const LANGUAGES = ['en', 'sv', 'nl', 'de', 'no', 'da', 'fr', 'es', 'it'];
 
 test('every word of the glossary has a name and a text in every language', async () => {
   const { TERMS, ROW_TERM } = await import('../web-ui/src/glossary.js');

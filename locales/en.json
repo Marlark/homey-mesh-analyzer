@@ -815,5 +815,8 @@
   },
   "token": {
     "summary": "Mesh summary"
+  },
+  "routeMoves": {
+    "allImportant": "All important nodes"
   }
 }

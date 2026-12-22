@@ -1,5 +1,15 @@
 {
-  "name": { "en": "Mesh monitor", "sv": "Nätövervakare", "nl": "Netwerkmonitor", "de": "Netzwerk-Monitor", "no": "Nettverksmonitor", "da": "Netværksmonitor" },
+  "name": {
+    "en": "Mesh monitor",
+    "sv": "Nätövervakare",
+    "nl": "Netwerkmonitor",
+    "de": "Netzwerk-Monitor",
+    "no": "Nettverksmonitor",
+    "da": "Netværksmonitor",
+    "fr": "Moniteur du réseau",
+    "es": "Monitor de la red",
+    "it": "Monitor della rete"
+  },
   "class": "sensor",
   "capabilities": [
     "measure_health_score",
@@ -7,15 +17,28 @@
     "measure_zwave_nodes",
     "measure_anomalies"
   ],
-  "platforms": ["local"],
-  "connectivity": ["lan"],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
   "images": {
     "small": "{{driverAssetsPath}}/images/small.png",
     "large": "{{driverAssetsPath}}/images/large.png",
     "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
   },
   "pair": [
-    { "id": "list_devices", "template": "list_devices", "navigation": { "next": "add_devices" } },
-    { "id": "add_devices", "template": "add_devices" }
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
   ]
 }

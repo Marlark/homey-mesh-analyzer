@@ -5,7 +5,10 @@
     "nl": "Een node heeft het netwerk verlaten",
     "de": "Ein Knoten hat das Netzwerk verlassen",
     "no": "En node har forsvunnet fra nettverket",
-    "da": "En node er forsvundet fra netværket"
+    "da": "En node er forsvundet fra netværket",
+    "fr": "Un nœud a quitté le réseau",
+    "es": "Un nodo ha salido de la red",
+    "it": "Un nodo ha lasciato la rete"
   },
   "tokens": [
     {
@@ -17,7 +20,10 @@
         "nl": "Node",
         "de": "Knoten",
         "no": "Node",
-        "da": "Node"
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
       },
       "example": {
         "en": "Kitchen lamp",
@@ -25,7 +31,10 @@
         "nl": "Keukenlamp",
         "de": "Küchenlampe",
         "no": "Kjøkkenlampen",
-        "da": "Køkkenlampen"
+        "da": "Køkkenlampen",
+        "fr": "Lampe de cuisine",
+        "es": "Lámpara de la cocina",
+        "it": "Lampada della cucina"
       }
     },
     {
@@ -37,7 +46,10 @@
         "nl": "Zone",
         "de": "Zone",
         "no": "Sone",
-        "da": "Zone"
+        "da": "Zone",
+        "fr": "Zone",
+        "es": "Zona",
+        "it": "Zona"
       },
       "example": {
         "en": "Kitchen",
@@ -45,7 +57,10 @@
         "nl": "Keuken",
         "de": "Küche",
         "no": "Kjøkken",
-        "da": "Køkken"
+        "da": "Køkken",
+        "fr": "Cuisine",
+        "es": "Cocina",
+        "it": "Cucina"
       }
     },
     {
@@ -57,7 +72,10 @@
         "nl": "Radio",
         "de": "Funk",
         "no": "Radio",
-        "da": "Radio"
+        "da": "Radio",
+        "fr": "Radio",
+        "es": "Radio",
+        "it": "Radio"
       },
       "example": {
         "en": "Zigbee",
@@ -65,7 +83,10 @@
         "nl": "Zigbee",
         "de": "Zigbee",
         "no": "Zigbee",
-        "da": "Zigbee"
+        "da": "Zigbee",
+        "fr": "Zigbee",
+        "es": "Zigbee",
+        "it": "Zigbee"
       }
     }
   ]

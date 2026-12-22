@@ -5,7 +5,10 @@
     "nl": "Scan het netwerk nu",
     "de": "Netzwerk jetzt scannen",
     "no": "Skann nettverket nå",
-    "da": "Scan netværket nu"
+    "da": "Scan netværket nu",
+    "fr": "Analyser le réseau maintenant",
+    "es": "Escanear la red ahora",
+    "it": "Scansiona la rete ora"
   },
   "hint": {
     "en": "Does nothing if the last scan is less than a minute old.",
@@ -13,6 +16,9 @@
     "nl": "Doet niets als de laatste scan minder dan een minuut oud is.",
     "de": "Tut nichts, wenn der letzte Scan weniger als eine Minute alt ist.",
     "no": "Gjør ingenting hvis den siste skanningen er under ett minutt gammel.",
-    "da": "Gør ingenting, hvis den seneste scanning er under et minut gammel."
+    "da": "Gør ingenting, hvis den seneste scanning er under et minut gammel.",
+    "fr": "Ne fait rien si la dernière analyse date de moins d'une minute.",
+    "es": "No hace nada si el último escaneo tiene menos de un minuto.",
+    "it": "Non fa nulla se l'ultima scansione ha meno di un minuto."
   }
 }

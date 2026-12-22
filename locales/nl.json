@@ -815,5 +815,8 @@
   },
   "token": {
     "summary": "Netwerksamenvatting"
+  },
+  "routeMoves": {
+    "allImportant": "Alle belangrijke nodes"
   }
 }

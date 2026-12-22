@@ -7,6 +7,8 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 ### Tillagt
 
 - Appen finns nu även på nederländska, tyska, norska och danska: inställningssidan, notiser, flödeskort, widgeten och namnet på enheten (nr 1). Översättningarna är inte genomlästa av någon med språket som modersmål ännu, så säg gärna till om något låter fel.
+- Appen finns nu även på franska, spanska och italienska (nr 113). Finska ingår inte, eftersom Homey inte stöder finska som appspråk. Översättningarna är inte genomlästa av någon med språket som modersmål.
+- Nytt flödeskort "En nod bytte väg": startar när en nod har fått en annan förälder än vid förra skanningen. Du väljer en nod eller "Alla viktiga noder". Högst ett kort i timmen per nod, inget under paus eller skyddstid, och noder som just har fått routerna ombyggda (heal) eller som du ignorerar ger inget kort. Ingen notis skickas (nr 105).
 - Demo-läge under Inställningar: sidan visar påhittad data i stället för ditt hem, så att du kan ta skärmdumpar eller visa appen utan dina namn. Inget läses från eller ändras i din Homey. Widgeten på dashboarden påverkas inte (nr 2).
 - Skyddstid efter en start: efter att Homey eller appen har startat skickar appen inga egna notiser eller flödeskort på 30 minuter. Tiden går att ändra eller stänga av under Inställningar. Skanningarna går som vanligt, sidan visar problemen direkt och värdena på enheten Nätövervakare uppdateras som vanligt. Ett problem som finns kvar efteråt larmas en gång, och ett som har försvunnit larmas aldrig (nr 5).
 - Förklaring av hälsopoängen: under fliken Hälsa visar en ruta varje avdrag, till exempel "Tysta noder: 2 × 5 = −10", och säger till när taket på 15 poäng för misslyckade sändningar har slagit till (nr 10).

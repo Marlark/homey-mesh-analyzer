@@ -37,7 +37,7 @@ test('playing the whole time line shows every scan once, in order', async () => 
 });
 
 test('every language has the words of the play button', () => {
-  for (const language of ['en', 'sv', 'nl', 'de', 'no', 'da']) {
+  for (const language of ['en', 'sv', 'nl', 'de', 'no', 'da', 'fr', 'es', 'it']) {
     const { ui } = require(`../locales/${language}.json`);
     assert.ok(ui.play.play && ui.play.pause && ui.play.speed, language);
   }

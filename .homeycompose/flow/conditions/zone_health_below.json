@@ -5,7 +5,10 @@
     "nl": "De gezondheid van een zone !{{is|is niet}} lager dan ...",
     "de": "Der Zustand einer Zone !{{ist|ist nicht}} unter ...",
     "no": "Helsen i en sone !{{er|er ikke}} under ...",
-    "da": "Sundheden i en zone !{{er|er ikke}} under ..."
+    "da": "Sundheden i en zone !{{er|er ikke}} under ...",
+    "fr": "La santé d'une zone !{{est|n'est pas}} inférieure à ...",
+    "es": "La salud de una zona !{{está|no está}} por debajo de ...",
+    "it": "La salute di una zona !{{è|non è}} sotto ..."
   },
   "titleFormatted": {
     "en": "The health of [[zone]] !{{is|is not}} below [[threshold]] %",
@@ -13,7 +16,10 @@
     "nl": "De gezondheid van [[zone]] !{{is|is niet}} lager dan [[threshold]] %",
     "de": "Der Zustand von [[zone]] !{{ist|ist nicht}} unter [[threshold]] %",
     "no": "Helsen i [[zone]] !{{er|er ikke}} under [[threshold]] %",
-    "da": "Sundheden i [[zone]] !{{er|er ikke}} under [[threshold]] %"
+    "da": "Sundheden i [[zone]] !{{er|er ikke}} under [[threshold]] %",
+    "fr": "La santé de [[zone]] !{{est|n'est pas}} inférieure à [[threshold]] %",
+    "es": "La salud de [[zone]] !{{está|no está}} por debajo de [[threshold]] %",
+    "it": "La salute di [[zone]] !{{è|non è}} sotto [[threshold]] %"
   },
   "hint": {
     "en": "The health of a zone is the share of its nodes without a problem in the mesh, from 0 to 100. A low battery does not count, and ignored nodes are left out. A zone with no nodes is never below.",
@@ -21,13 +27,26 @@
     "nl": "De gezondheid van een zone is het aandeel van haar nodes zonder probleem in het netwerk, van 0 tot 100. Een lage batterij telt niet mee en genegeerde nodes tellen niet. Een zone zonder nodes is nooit lager.",
     "de": "Der Zustand einer Zone ist der Anteil ihrer Knoten ohne Problem im Netz, von 0 bis 100. Eine schwache Batterie zählt nicht, und ignorierte Knoten fehlen. Eine Zone ohne Knoten ist nie darunter.",
     "no": "Helsen i en sone er andelen av nodene i den uten problem i nettet, fra 0 til 100. Lavt batteri teller ikke, og ignorerte noder er utelatt. En sone uten noder er aldri under.",
-    "da": "Sundheden i en zone er andelen af dens noder uden problem i nettet, fra 0 til 100. Lavt batteri tæller ikke, og ignorerede noder er udeladt. En zone uden noder er aldrig under."
+    "da": "Sundheden i en zone er andelen af dens noder uden problem i nettet, fra 0 til 100. Lavt batteri tæller ikke, og ignorerede noder er udeladt. En zone uden noder er aldrig under.",
+    "fr": "La santé d'une zone est la part de ses nœuds sans problème dans le réseau, de 0 à 100. Une batterie faible ne compte pas, et les nœuds ignorés sont exclus. Une zone sans nœuds n'est jamais en dessous.",
+    "es": "La salud de una zona es la proporción de sus nodos sin problema en la red, de 0 a 100. Una batería baja no cuenta y los nodos ignorados se excluyen. Una zona sin nodos nunca está por debajo.",
+    "it": "La salute di una zona è la quota dei suoi nodi senza problemi nella rete, da 0 a 100. Una batteria scarica non conta e i nodi ignorati sono esclusi. Una zona senza nodi non è mai sotto."
   },
   "args": [
     {
       "name": "zone",
       "type": "autocomplete",
-      "placeholder": { "en": "Zone", "sv": "Zon", "nl": "Zone", "de": "Zone", "no": "Sone", "da": "Zone" }
+      "placeholder": {
+        "en": "Zone",
+        "sv": "Zon",
+        "nl": "Zone",
+        "de": "Zone",
+        "no": "Sone",
+        "da": "Zone",
+        "fr": "Zone",
+        "es": "Zona",
+        "it": "Zona"
+      }
     },
     {
       "name": "threshold",
@@ -35,7 +54,17 @@
       "min": 0,
       "max": 100,
       "step": 1,
-      "placeholder": { "en": "Percent", "sv": "Procent", "nl": "Procent", "de": "Prozent", "no": "Prosent", "da": "Procent" }
+      "placeholder": {
+        "en": "Percent",
+        "sv": "Procent",
+        "nl": "Procent",
+        "de": "Prozent",
+        "no": "Prosent",
+        "da": "Procent",
+        "fr": "Pourcentage",
+        "es": "Porcentaje",
+        "it": "Percentuale"
+      }
     }
   ]
 }

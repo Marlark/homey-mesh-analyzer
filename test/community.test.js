@@ -50,7 +50,7 @@ test('the forum text has counts, channel and kinds of problems, and no names', a
 test('without a scan the text says so, and every language has the words', async () => {
   const { default: communityText } = await import('../web-ui/src/communityText.js');
   assert.match(communityText({ appVersion: '1' }, tr), /No scan has been made yet/);
-  for (const language of ['sv', 'nl', 'de', 'no', 'da']) {
+  for (const language of ['sv', 'nl', 'de', 'no', 'da', 'fr', 'es', 'it']) {
     const { ui } = require(`../locales/${language}.json`);
     for (const key of ['nodes', 'roles', 'channel', 'routesRead', 'routesNotRead', 'problems', 'batteries', 'unreachable', 'noScan']) {
       assert.ok(ui.community[key], `${language}: ${key}`);

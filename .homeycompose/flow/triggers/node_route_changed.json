@@ -1,0 +1,158 @@
+{
+  "title": {
+    "en": "A node has changed route",
+    "sv": "En nod har bytt väg",
+    "nl": "Een node heeft van route gewisseld",
+    "de": "Ein Knoten hat die Route gewechselt",
+    "no": "En node har byttet rute",
+    "da": "En node har skiftet rute",
+    "fr": "Un nœud a changé de route",
+    "es": "Un nodo ha cambiado de ruta",
+    "it": "Un nodo ha cambiato percorso"
+  },
+  "titleFormatted": {
+    "en": "[[node]] has changed route",
+    "sv": "[[node]] har bytt väg",
+    "nl": "[[node]] is van route gewisseld",
+    "de": "[[node]] hat die Route gewechselt",
+    "no": "[[node]] har byttet rute",
+    "da": "[[node]] har skiftet rute",
+    "fr": "[[node]] a changé de route",
+    "es": "[[node]] ha cambiado de ruta",
+    "it": "[[node]] ha cambiato percorso"
+  },
+  "hint": {
+    "en": "Starts when the chosen node talks through another parent than in the scan before. Choose a node, or all important nodes. A node starts the card at most once per hour. A route change that you start yourself with a rebuild of the routes does not count.",
+    "sv": "Startar när den valda noden går via en annan förälder än i skanningen innan. Välj en nod, eller alla viktiga noder. En nod startar kortet högst en gång per timme. Ett ruttbyte som du själv startar med en ombyggnad av rutterna räknas inte.",
+    "nl": "Start wanneer de gekozen node via een andere ouder praat dan in de scan ervoor. Kies een node, of alle belangrijke nodes. Een node start de kaart hoogstens één keer per uur. Een routewissel die je zelf start met een herbouw van de routes telt niet.",
+    "de": "Startet, wenn der gewählte Knoten über einen anderen übergeordneten Knoten läuft als im Scan davor. Wähle einen Knoten oder alle wichtigen Knoten. Ein Knoten startet die Karte höchstens einmal pro Stunde. Ein Routenwechsel, den du selbst mit einem Neuaufbau der Routen auslöst, zählt nicht.",
+    "no": "Starter når den valgte noden går via en annen forelder enn i skanningen før. Velg en node, eller alle viktige noder. En node starter kortet høyst én gang per time. Et rutebytte du selv starter med en ombygging av rutene, telles ikke.",
+    "da": "Starter, når den valgte node går via en anden forælder end i scanningen før. Vælg en node eller alle vigtige noder. En node starter kortet højst én gang i timen. Et rutskift, du selv starter med en ombygning af ruterne, tæller ikke.",
+    "fr": "Se déclenche lorsque le nœud choisi passe par un autre parent que lors de l'analyse précédente. Choisissez un nœud, ou tous les nœuds importants. Un nœud déclenche la carte au plus une fois par heure. Un changement de route que vous lancez vous-même avec une reconstruction des routes ne compte pas.",
+    "es": "Se inicia cuando el nodo elegido se comunica a través de otro padre que en el escaneo anterior. Elige un nodo, o todos los nodos importantes. Un nodo inicia la tarjeta como máximo una vez por hora. Un cambio de ruta que inicias tú mismo con una reconstrucción de las rutas no cuenta.",
+    "it": "Si avvia quando il nodo scelto comunica tramite un altro genitore rispetto alla scansione precedente. Scegli un nodo, o tutti i nodi importanti. Un nodo avvia la card al massimo una volta all'ora. Un cambio di percorso che avvii tu stesso con una ricostruzione dei percorsi non conta."
+  },
+  "args": [
+    {
+      "name": "node",
+      "type": "autocomplete",
+      "placeholder": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "node",
+      "type": "string",
+      "title": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      },
+      "example": {
+        "en": "Garage door",
+        "sv": "Garageporten",
+        "nl": "Garagedeur",
+        "de": "Garagentor",
+        "no": "Garasjeporten",
+        "da": "Garageporten",
+        "fr": "Porte de garage",
+        "es": "Puerta del garaje",
+        "it": "Porta del garage"
+      }
+    },
+    {
+      "name": "zone",
+      "type": "string",
+      "title": {
+        "en": "Zone",
+        "sv": "Zon",
+        "nl": "Zone",
+        "de": "Zone",
+        "no": "Sone",
+        "da": "Zone",
+        "fr": "Zone",
+        "es": "Zona",
+        "it": "Zona"
+      },
+      "example": {
+        "en": "Garage",
+        "sv": "Garaget",
+        "nl": "Garage",
+        "de": "Garage",
+        "no": "Garasje",
+        "da": "Garage",
+        "fr": "Garage",
+        "es": "Garaje",
+        "it": "Garage"
+      }
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "title": {
+        "en": "Old parent",
+        "sv": "Gammal förälder",
+        "nl": "Oude ouder",
+        "de": "Alter übergeordneter Knoten",
+        "no": "Gammel forelder",
+        "da": "Gammel forælder",
+        "fr": "Ancien parent",
+        "es": "Padre anterior",
+        "it": "Genitore precedente"
+      },
+      "example": {
+        "en": "Hall lamp",
+        "sv": "Hallampan",
+        "nl": "Halamp",
+        "de": "Flurlampe",
+        "no": "Gangpæren",
+        "da": "Gangpæren",
+        "fr": "Lampe du couloir",
+        "es": "Lámpara del pasillo",
+        "it": "Lampada del corridoio"
+      }
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "title": {
+        "en": "New parent",
+        "sv": "Ny förälder",
+        "nl": "Nieuwe ouder",
+        "de": "Neuer übergeordneter Knoten",
+        "no": "Ny forelder",
+        "da": "Ny forælder",
+        "fr": "Nouveau parent",
+        "es": "Padre nuevo",
+        "it": "Nuovo genitore"
+      },
+      "example": {
+        "en": "Porch dimmer",
+        "sv": "Farstudimmern",
+        "nl": "Veranda-dimmer",
+        "de": "Veranda-Dimmer",
+        "no": "Inngangsdimmeren",
+        "da": "Indgangsdimmeren",
+        "fr": "Variateur du porche",
+        "es": "Regulador del porche",
+        "it": "Dimmer del portico"
+      }
+    }
+  ]
+}

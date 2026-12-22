@@ -28,6 +28,7 @@ Module._load = function fake(request, ...rest) {
   return load.call(this, request, ...rest);
 };
 const MeshAnalyzerApp = require('../app');
+const { nodeChoices } = require('../lib/widgetStatus');
 
 Module._load = load;
 
@@ -864,4 +865,70 @@ test('the daily summary loses no notice when it is turned on or off, and an impo
   await app.notifyHeld({ appeared: [lock], known });
   assert.deepStrictEqual(excerpts, ['notification.new 1']);
   assert.deepStrictEqual(app.held().minor, []);
+});
+
+test('the route card matches one node or all important nodes, as the picker returns them', async (t) => {
+  const app = await startApp(t, []);
+  const scan = { nodes: [{ id: 'zigbee:n', name: 'N', zone: 'Kök', role: 'endDevice' }] };
+  const [choice] = nodeChoices(scan, 'N');
+  const run = (args, state) => MeshAnalyzerApp.routeCardMatches(args, state);
+  assert.strictEqual(run({ node: choice }, { nodeId: 'zigbee:n', important: false }), true);
+  assert.strictEqual(run({ node: choice }, { nodeId: 'zigbee:other', important: true }), false);
+  assert.strictEqual(run({ node: { id: 'important' } }, { nodeId: 'zigbee:n', important: true }), true);
+  assert.strictEqual(run({ node: { id: 'important' } }, { nodeId: 'zigbee:n', important: false }), false);
+});
+
+test('a flow card is sent when a node has another parent than in the scan before, with the filters', async (t) => {
+  const app = await startApp(t, []);
+  const scan = (parent, extra = {}) => ({
+    timestamp: Date.now(),
+    radios: { zigbee: true },
+    anomalies: [],
+    nodes: [
+      { id: 'zigbee:hub', name: 'Hub', role: 'coordinator' },
+      { id: 'zigbee:r1', name: 'R1', role: 'router' },
+      { id: 'zigbee:r2', name: 'R2', role: 'router' },
+      { id: 'zigbee:n', name: 'N', zone: 'Kök', role: 'endDevice' },
+    ],
+    edges: [
+      { source: 'zigbee:r1', target: 'zigbee:hub', routeKnown: true },
+      { source: 'zigbee:r2', target: 'zigbee:hub', routeKnown: true },
+      { source: 'zigbee:n', target: parent, routeKnown: true },
+    ],
+    ...extra,
+  });
+  const sent = [];
+  app.routeTrigger.trigger = async (tokens, state) => { sent.push([tokens, state]); };
+  const realNow = Date.now;
+  t.after(() => { Date.now = realNow; });
+  app.config.set({ startupGraceMinutes: 0 });
+
+  app.latest = scan('zigbee:r1');
+  await app.announceRouteMoves(null);
+  assert.deepStrictEqual(sent, [], 'no scan before');
+
+  const before = app.latest;
+  app.latest = scan('zigbee:r2');
+  await app.announceRouteMoves(before);
+  assert.deepStrictEqual(sent, [[{ node: 'N', zone: 'Kök', from: 'R1', to: 'R2' }, { nodeId: 'zigbee:n', important: false }]]);
+
+  // The same node waits an hour.
+  const again = scan('zigbee:r1');
+  app.latest = again;
+  await app.announceRouteMoves(scan('zigbee:r2'));
+  assert.strictEqual(sent.length, 1);
+  Date.now = () => realNow() + 61 * 60 * 1000;
+  await app.announceRouteMoves(scan('zigbee:r2'));
+  assert.strictEqual(sent.length, 2);
+
+  // Nothing during a pause, and nothing for a healed node.
+  Date.now = () => realNow() + 3 * 60 * 60 * 1000;
+  app.homey.settings.set('pausedUntil', Date.now() + 60 * 1000);
+  app.latest = scan('zigbee:r2');
+  await app.announceRouteMoves(scan('zigbee:r1'));
+  assert.strictEqual(sent.length, 2, 'paused');
+  app.homey.settings.set('pausedUntil', 0);
+  app.latest = scan('zigbee:r2', { healed: ['zigbee:n'] });
+  await app.announceRouteMoves(scan('zigbee:r1'));
+  assert.strictEqual(sent.length, 2, 'healed');
 });

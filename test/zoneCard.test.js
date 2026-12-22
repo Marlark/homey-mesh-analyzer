@@ -43,7 +43,7 @@ test('the choices are the zones with nodes, filtered by the typed text', () => {
 test('the flow card is declared with a zone, a limit and a hint in every language', () => {
   const card = JSON.parse(fs.readFileSync('.homeycompose/flow/conditions/zone_health_below.json', 'utf8'));
   assert.deepStrictEqual(card.args.map((a) => a.name), ['zone', 'threshold']);
-  for (const language of ['en', 'sv', 'nl', 'de', 'no', 'da']) {
+  for (const language of ['en', 'sv', 'nl', 'de', 'no', 'da', 'fr', 'es', 'it']) {
     for (const part of ['title', 'titleFormatted', 'hint']) assert.ok(card[part][language], `${part} ${language}`);
     assert.ok(card.titleFormatted[language].includes('[[zone]]') && card.titleFormatted[language].includes('[[threshold]]'));
   }

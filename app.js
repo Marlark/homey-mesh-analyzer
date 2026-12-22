@@ -26,6 +26,7 @@ const {
 const { flowsUsing } = require('./lib/flowUse');
 const { repairOrder } = require('./lib/repairOrder');
 const { watchSlow } = require('./lib/slowWatch');
+const { routeMoves, allowMoves } = require('./lib/routeMoves');
 const { isMinor, summaryDue } = require('./lib/dailySummary');
 const { batteryLifetimes, fastDrains } = require('./lib/batteryLife');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
@@ -112,6 +113,13 @@ class MeshAnalyzerApp extends Homey.App {
     this.radioTrigger = this.homey.flow.getTriggerCard('radio_unreadable');
     this.channelTrigger = this.homey.flow.getTriggerCard('zigbee_channel_changed');
     this.slowTrigger = this.homey.flow.getTriggerCard('slow_answer');
+    this.routeTrigger = this.homey.flow.getTriggerCard('node_route_changed');
+    // The user chooses one node, or all important nodes.
+    this.routeTrigger.registerRunListener(async (args, state) => MeshAnalyzerApp.routeCardMatches(args, state));
+    this.routeTrigger.registerArgumentAutocompleteListener('node', async (query) => [
+      { name: this.homey.__('routeMoves.allImportant'), description: '', id: 'important' },
+      ...nodeChoices(this.latest, query),
+    ].filter((c) => !String(query).trim() || c.id !== 'important'));
     this.healthTrigger = this.homey.flow.getTriggerCard('health_dropped');
     this.healthTrigger.registerRunListener(async ({ threshold }, state) => droppedBelow(threshold, state));
     this.homey.flow.getConditionCard('health_below')
@@ -317,6 +325,7 @@ class MeshAnalyzerApp extends Homey.App {
         canRemind: notify && !this.quiet() && this.notBefore() === 0,
       });
       this.homey.settings.set('knownAnomalies', changes.known);
+      const scanBefore = this.latest;
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
       // Before the widgets are told, so a page that reloads gets the new forecast.
@@ -328,6 +337,7 @@ class MeshAnalyzerApp extends Homey.App {
       await this.announceHealth().catch((err) => this.fail('Health trigger failed:', err));
       await this.announceRadios().catch((err) => this.fail('Radio warning failed:', err));
       await this.announceChannel().catch((err) => this.fail('Channel warning failed:', err));
+      await this.announceRouteMoves(scanBefore).catch((err) => this.fail('Route change card failed:', err));
       this.homey.settings.set('moveGuide', checkGuide(this.homey.settings.get('moveGuide'), this.latest, Date.now()) ?? null);
       await this.notifyHeld(changes).catch((err) => this.fail('Notification failed:', err));
       await this.dailyNotice(changes.known).catch((err) => this.fail('Daily summary failed:', err));
@@ -655,6 +665,31 @@ class MeshAnalyzerApp extends Homey.App {
     } catch (err) {
       this.fail('Test alarm failed:', err);
       return { result: 'error' };
+    }
+  }
+
+  /**
+   * A flow card when a node talks through another parent than in the scan before
+   * (nr 105). It is not sent during a pause or the guard after a start, and not
+   * for a node that was healed. A node starts it once per hour at most. There is no notice.
+   */
+  static routeCardMatches({ node }, state) {
+    return node.id === 'important' ? state.important === true : node.id === state.nodeId;
+  }
+
+  async announceRouteMoves(before) {
+    if (Date.now() < this.notBefore()) return;
+    const moves = routeMoves(before, this.latest);
+    if (moves.length === 0) return;
+    const { ignored, important } = this.config.get();
+    const { send, told } = allowMoves(moves, this.homey.settings.get('routeMoveAt') || {}, { now: Date.now(), ignored });
+    this.homey.settings.set('routeMoveAt', told);
+    for (const m of send) {
+      await this.routeTrigger
+        .trigger({
+          node: m.name, zone: m.zone, from: m.from, to: m.to,
+        }, { nodeId: m.nodeId, important: important.includes(m.nodeId) })
+        .catch((err) => this.fail('Announcement failed:', err));
     }
   }
 

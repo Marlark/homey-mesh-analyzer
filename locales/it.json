@@ -1,0 +1,822 @@
+{
+  "ui": {
+    "title": "Mesh Analyzer",
+    "scan": "Scansiona ora",
+    "scanning": "Scansione in corso…",
+    "loading": "Caricamento…",
+    "empty": "Ancora nessuna scansione. Premi «Scansiona ora».",
+    "mock": "Dati di esempio. Apri questa pagina in Homey per vedere la tua rete.",
+    "error": "Qualcosa è andato storto: __message__",
+    "health": "Salute",
+    "nodes": "nodi",
+    "off": "non disponibile",
+    "history": "Cronologia (24 h)",
+    "latest": "ultima",
+    "anomalies": "Anomalie",
+    "none": "Nessuna anomalia",
+    "legend": "Linea tratteggiata: la radio non segnala il percorso. Rosso: nodo con un'anomalia.",
+    "overloaded_router": "Router sovraccarico: __children__ nodi figli",
+    "route_flapping": "Percorso cambiato __changes__ volte",
+    "silent_no_ack": "Non risponde",
+    "silent_not_seen": "Non visto da __hours__ ore",
+    "tx_failure": "__failed__ invii su __sent__ non riusciti",
+    "ghosts": "Nodi senza dispositivo",
+    "ghostsHint": "Possono essere resti di dispositivi rimossi. Alcuni potrebbero ancora inoltrare traffico, quindi controlla prima di rimuoverne uno.",
+    "details": "Dettagli del nodo",
+    "close": "Chiudi",
+    "gone": "Il nodo non è in questa scansione.",
+    "zone": "Zona",
+    "protocol": "Radio",
+    "address": "Indirizzo",
+    "role": "Ruolo",
+    "parent": "Genitore",
+    "children": "Nodi figli",
+    "lastSeen": "Ultimo contatto",
+    "sends": "Invii non riusciti, totale",
+    "device": "Dispositivo Homey",
+    "power": "Alimentazione",
+    "reachable": "Stato",
+    "unknown": "sconosciuto",
+    "noDevice": "nessun dispositivo",
+    "hasDevice": "sì",
+    "sleepy": "batteria, in sospensione",
+    "awake": "sempre in ascolto",
+    "noAnswer": "non risponde",
+    "ok": "nessun problema segnalato",
+    "sendsNote": "Il totale conta dall'avvio della radio. L'avviso usa solo le ultime 24 ore. I dispositivi a batteria perdono spesso dei messaggi.",
+    "roles": {
+      "coordinator": "controller",
+      "router": "router",
+      "endDevice": "dispositivo finale",
+      "unknown": "sconosciuto"
+    },
+    "tx_failure_since": "__failed__ invii su __sent__ non riusciti da __since__",
+    "recent": "Invii non riusciti, recenti",
+    "since": "da __since__",
+    "noRecent": "nessuna scansione precedente con cui confrontare",
+    "noSends": "nulla inviato da __since__",
+    "neighbors": "Nodi nel raggio",
+    "routesTitle": "Percorsi Z-Wave",
+    "routesHelp": "L'app ha bisogno di una chiave API con accesso completo al sistema per leggere i percorsi. Creala nell'app web di Homey (Impostazioni, Chiavi API). Una chiave così può modificare molte cose sul tuo Homey. L'app la usa solo per leggere i percorsi, per inviare un ping a un nodo Z-Wave quando premi il pulsante, per inviare un ping una volta all'ora ai nodi Z-Wave che scegli di seguire, e per chiedere a Homey di ricostruire i percorsi di un nodo quando premi il pulsante e confermi. Per revocarla, eliminala nell'app web.",
+    "keyLabel": "Chiave API",
+    "save": "Salva",
+    "remove": "Rimuovi dall'app",
+    "keySaved": "È salvata una chiave.",
+    "state": {
+      "no_token": "Nessuna chiave. I percorsi Z-Wave non vengono mostrati.",
+      "untested": "Non ancora provata.",
+      "ok": "I percorsi possono essere letti.",
+      "missing_scope": "La chiave non ha accesso completo al sistema.",
+      "invalid": "Homey non accetta la chiave.",
+      "error": "Non è stato possibile leggere i percorsi. L'app riprova alla prossima scansione."
+    },
+    "search": "Cerca nome, zona o indirizzo",
+    "allRadios": "Entrambe le radio",
+    "allZones": "Tutte le zone",
+    "noZone": "Nessuna zona",
+    "problemsOnly": "Solo problemi",
+    "noMatch": "Nessun nodo corrisponde.",
+    "vulnerable": "Punti vulnerabili",
+    "vulnerableHint": "Quanti nodi passano ora attraverso ciascun nodo. La rete può trovare altri percorsi se scompare.",
+    "via": "Nodi che passano da questo: __count__",
+    "dependents": "Passano da questo nodo",
+    "compare": "Confronta due scansioni",
+    "compareHint": "Confronta la scansione mostrata (__time__) con un'altra.",
+    "pickScan": "Scegli una scansione",
+    "notCompared": "__radio__ non è stata letta in entrambe le scansioni.",
+    "noChanges": "Non è cambiato nulla.",
+    "changedRoutes": "Percorsi modificati",
+    "newNodes": "Nodi nuovi",
+    "goneNodes": "Nodi mancanti",
+    "newProblems": "Problemi nuovi",
+    "solvedProblems": "Problemi risolti",
+    "settings": "Impostazioni",
+    "ignoredNodes": "Nodi ignorati",
+    "unignore": "Smetti di ignorare",
+    "ignore": "Ignora questo nodo",
+    "isIgnored": "I suoi problemi non vengono contati.",
+    "ignoredCount": "__count__ problemi su nodi ignorati non vengono mostrati.",
+    "config": {
+      "maxChildren": "Max nodi figli per router",
+      "silentHours": "Silenzioso dopo (ore, Zigbee)",
+      "flapChanges": "Cambi di percorso che contano come instabili",
+      "txErrorPercent": "Invii non riusciti che danno un avviso (%)",
+      "notify": "Notifica nella cronologia per i nuovi problemi",
+      "silentHoursSleepy": "Silenzioso dopo, nodi a batteria (ore, Zigbee)",
+      "weeklyReport": "Rapporto settimanale nella cronologia (il lunedì)",
+      "batteryPercent": "Batteria scarica a questo livello o inferiore (%)",
+      "quietFrom": "Ore di silenzio dalle (ora 0–23)",
+      "quietTo": "Ore di silenzio fino alle (ora 0–23)",
+      "startupGraceMinutes": "Trattieni gli avvisi dopo un avvio (minuti, 0 = disattivato)",
+      "outageNodes": "Segnala un'interruzione di corrente da questo numero di nodi silenziosi (0 = disattivato)",
+      "wifiChannel": "Il tuo canale Wi-Fi, 2,4 GHz (1–13, 0 = non indicato)",
+      "reminderDays": "Ricorda un problema che persiste (giorni, 0 = disattivato)",
+      "staleReportDays": "Elenca i nodi che non riportano alcun valore da (giorni, 0 = disattivato)",
+      "slowAnswerMs": "Card Flow quando un nodo seguito risponde più lentamente di (ms, 0 = disattivato)",
+      "dailySummary": "Segnala i problemi minori in un'unica notifica al giorno"
+    },
+    "routesNotCompared": "I percorsi Z-Wave non sono stati letti in entrambe le scansioni.",
+    "theme": "Tema",
+    "themeAuto": "Auto",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "healthChart": "Salute, ultimi 7 giorni",
+    "asTable": "Mostra come tabella",
+    "time": "Ora",
+    "export": "Esporta questa scansione",
+    "exportHint": "Il file contiene nomi di dispositivi, zone e indirizzi, ma nessuna chiave.",
+    "download": "Scarica",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "sendReport": "Invia ora il rapporto settimanale",
+    "reportSent": "Inviato alla cronologia.",
+    "reportEmpty": "Non c'è ancora nessuna scansione da riportare.",
+    "reportFailed": "Non è stato possibile inviare il rapporto.",
+    "placement": "Dove aggiungere un router",
+    "placementHint": "Zone con segni di copertura debole. Homey non conosce le distanze né i muri, quindi considera questo un punto di partenza. Un dispositivo alimentato dalla rete elettrica che inoltra traffico funziona come router.",
+    "placementNone": "Nessuna zona spicca al momento.",
+    "addRouter": "prova un altro router __radio__",
+    "mainsInZone": "Nodi alimentati dalla rete elettrica nella zona oggi: __count__",
+    "reason": {
+      "tx_failure": "Invii non riusciti",
+      "route_flapping": "Percorso instabile",
+      "silent_node": "Silenzioso",
+      "longRoute": "Percorso lungo verso Homey",
+      "busyParent": "Passa da un router sovraccarico"
+    },
+    "diag": {
+      "title": "Diagnostica",
+      "help": "Come sta andando l'app stessa. Copia questo testo quando segnali un guasto. Le chiavi salvate vengono rimosse. Leggi il testo prima di condividerlo, perché una riga del registro può contenere nomi di casa tua.",
+      "refresh": "Aggiorna",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "versions": "Versione dell'app",
+      "lastScan": "Ultima scansione",
+      "noScan": "nessuna dall'avvio dell'app",
+      "routeKey": "Chiave dei percorsi",
+      "history": "Scansioni salvate",
+      "lastError": "Ultimo errore",
+      "read": "letta",
+      "notRead": "non è stato possibile leggerla",
+      "nodes": "__count__ nodi",
+      "anonymous": "Senza nomi, con l'ultima scansione. I nomi e le zone diventano lettere, quindi il rapporto può essere condiviso. Controllalo comunque prima di condividerlo.",
+      "community": "Come testo breve per un forum (senza nomi)"
+    },
+    "battery": "Batteria",
+    "batteryLow": "scarica",
+    "batteryOk": "non scarica",
+    "batteryMeasured": "__value__, misurato il __date__",
+    "advice": {
+      "addRouter": "Prova: aggiungi un altro router alimentato dalla rete elettrica nelle vicinanze per distribuire il carico.",
+      "flapping": "Prova: il percorso è instabile. Un router più vicino al nodo, o un'altra posizione, spesso aiuta.",
+      "sendsBattery": "Prova: controlla la batteria e avvicina il dispositivo o un router tra loro.",
+      "sendsMains": "Prova: avvicina il dispositivo o un router tra loro.",
+      "battery": "Prova: cambia la batteria. Se non basta, avvicina un router al dispositivo.",
+      "power": "Prova: verifica che il dispositivo sia alimentato. Se ora non lo usi, puoi ignorare il nodo.",
+      "replaceBattery": "Consiglio: cambia o ricarica presto la batteria."
+    },
+    "nodeHistory": {
+      "show": "Mostra cronologia",
+      "covers": "Da __since__ (__count__ scansioni).",
+      "empty": "Nessuna scansione salvata contiene questo nodo.",
+      "quiet": "Nessun periodo di silenzio né cambio di percorso.",
+      "silentAtStart": "Era già silenzioso",
+      "silent": "È diventato silenzioso",
+      "answers": "Ha risposto di nuovo",
+      "route": "Nuovo percorso: tramite __to__ invece di __from__",
+      "changes": "Cambi di percorso: __count__"
+    },
+    "ownSilent": "Tempo di silenzio proprio",
+    "nodeSilent": {
+      "label": "Silenzioso dopo (ore)",
+      "reset": "Usa lo standard (__hours__ h)",
+      "resetShort": "Usa lo standard"
+    },
+    "marks": {
+      "title": "Prima e dopo",
+      "help": "Segna una modifica, per esempio che hai spostato un router. L'app confronta la salute 24 ore prima e 24 ore dopo. Conserva le scansioni per 7 giorni.",
+      "note": "Cosa hai cambiato?",
+      "add": "Segna ora",
+      "none": "Nessun segno.",
+      "remove": "Rimuovi",
+      "health": "Salute",
+      "problems": "Problemi, media",
+      "scans": "Scansioni",
+      "before": "Prima",
+      "after": "Dopo",
+      "complete": "Sono trascorse le 24 ore complete dopo il segno.",
+      "partial": "Dopo: __hours__ ore su 24 finora. Il risultato può cambiare.",
+      "noBefore": "Non esiste alcuna scansione prima del segno.",
+      "cleared": "Risolto",
+      "appeared": "Nuovo",
+      "caution": "Una differenza può avere altre cause, come batterie nuove o soglie modificate.",
+      "auto": {
+        "homey_update": "Homey è stato aggiornato: __from__ → __to__",
+        "app_start": "L'app si è avviata (Homey è stato riavviato, oppure l'app è stata aggiornata o fermata)"
+      }
+    },
+    "network": "Rete",
+    "matterNote": "Matter viene mostrato senza percorsi. Homey non fornisce il percorso dei dispositivi Thread in sospensione, quindi la linea verso Homey è solo un segnaposto.",
+    "ping": {
+      "show": "Misura il tempo di risposta",
+      "busy": "Misurazione in corso…",
+      "note": "Invia un frame vuoto a questo nodo, quando premi il pulsante.",
+      "answered": "Il nodo ha risposto in __ms__ ms. Circa 10 ms sono il tragitto verso Homey.",
+      "no_answer": "Nessuna risposta entro 15 secondi. Questo non dimostra che il nodo sia guasto.",
+      "no_token": "Serve la tua chiave API. Salvala nelle impostazioni dei percorsi Z-Wave.",
+      "missing_scope": "Homey non accetta la chiave API salvata.",
+      "invalid": "Homey non accetta la chiave API salvata.",
+      "wait": "Attendi qualche secondo e riprova.",
+      "error": "La misurazione non è riuscita.",
+      "sleepy": "Questo nodo dorme tra un rapporto e l'altro. Non può essere misurato."
+    },
+    "channel": {
+      "clear": "Canale Zigbee __channel__. Non si sovrappone ai canali Wi-Fi 1, 6 o 11 (2,4 GHz). Può sovrapporsi al canale Wi-Fi __range__.",
+      "free": "Canale Zigbee __channel__. Non si sovrappone a nessun canale Wi-Fi da 1 a 13 (2,4 GHz).",
+      "overlap": "Canale Zigbee __channel__. Può sovrapporsi al canale Wi-Fi __range__ (2,4 GHz). Controlla quale canale usa il tuo router.",
+      "yours": {
+        "overlap": "Il tuo canale Wi-Fi __wifi__ si sovrappone al canale Zigbee __channel__. Questo può disturbare la rete. Cambia il canale Wi-Fi del tuo router, per esempio su 1, 6 o 11, oppure il canale Zigbee in Homey.",
+        "clear": "Il tuo canale Wi-Fi __wifi__ non si sovrappone al canale Zigbee __channel__."
+      }
+    },
+    "tabs": {
+      "label": "Sezioni",
+      "network": "Rete",
+      "health": "Salute",
+      "analysis": "Analisi",
+      "settings": "Impostazioni"
+    },
+    "low_battery": "Batteria scarica: __level__ %",
+    "low_battery_alarm": "L'allarme batteria è attivo",
+    "batteries": {
+      "title": "Batterie",
+      "help": "Nodi a batteria in Zigbee, Z-Wave e Matter, i più bassi per primi. Guarda la data: un valore vecchio può essere sbagliato.",
+      "none": "Nessun nodo segnala una batteria."
+    },
+    "summary": {
+      "title": "Confronto con un giorno fa",
+      "since": "L'ultima scansione confrontata con quella di __time__.",
+      "health": "Salute: __from__ → __to__ %",
+      "appeared": "Problemi nuovi (__count__): __names__",
+      "cleared": "Problemi risolti (__count__): __names__",
+      "routes": "Percorsi modificati: __count__",
+      "quiet": "Non è cambiato nulla: nessun problema nuovo o risolto, nessun percorso modificato e nessun nodo nuovo o mancante.",
+      "added": "Nodi nuovi: __count__",
+      "removed": "Nodi scomparsi: __count__",
+      "batteries": "Batterie sostituite: __count__"
+    },
+    "quietHint": "Durante le ore di silenzio non vengono inviate notifiche alla cronologia. Dopo, una notifica elenca ciò che è ancora sbagliato. I problemi risolti vengono esclusi. Le card Flow si avviano come al solito. Stessa ora in entrambi i campi: nessuna ora di silenzio.",
+    "manufacturer": "Produttore",
+    "model": "Modello",
+    "app": "App Homey",
+    "priority": {
+      "title": "Fai questo per primo",
+      "help": "In alto c'è ciò che abbassa di più la salute. A parità, viene prima il nodo con più nodi dietro di sé.",
+      "none": "Niente da fare al momento.",
+      "points": "Abbassa la salute di __points__ punti",
+      "noPoints": "Non abbassa la salute",
+      "behind": "nodi che passano da questo: __count__",
+      "behindUnknown": "non si sa quanti passano da questo"
+    },
+    "zones": {
+      "title": "Salute per zona",
+      "help": "La quota di nodi della zona senza problemi nella rete. Una batteria scarica non conta e i nodi ignorati non vengono mostrati.",
+      "row": "__ok__ su __nodes__ senza problemi"
+    },
+    "routeStability": {
+      "title": "Stabilità dei percorsi",
+      "help": "Quante volte i nodi hanno cambiato percorso da __since__. I nodi senza un percorso noto non vengono contati.",
+      "row": "Cambi di percorso: __count__",
+      "stable": "Nessun nodo ha cambiato percorso.",
+      "unknown": "Non è ancora noto alcun percorso."
+    },
+    "most": "Più __value__",
+    "singlePath": {
+      "title": "Nodi con una sola via",
+      "help": "Nodi Z-Wave con al massimo un nodo nel raggio. Se quel vicino scompare, non c'è un'altra via.",
+      "none": "Tutti i nodi Z-Wave con vicini noti ne hanno almeno due.",
+      "unknown": "I vicini non sono noti. Vengono letti con la chiave API, vedi Impostazioni.",
+      "only": "Unico vicino: __name__",
+      "nobody": "Nessun nodo nel raggio"
+    },
+    "whatIf": {
+      "title": "E se…?",
+      "help": "Scegli un nodo per vedere quali nodi sono interessati se viene rimosso. Nella rete non cambia nulla. La risposta usa i vicini e i percorsi dell'ultima scansione, quindi è una stima.",
+      "label": "Rimuovi il nodo",
+      "pick": "Scegli un nodo",
+      "nothing": "Nessun nodo passa da questo, quindi nessuno è interessato.",
+      "none": "Nessun'altra via trovata (__count__)",
+      "other": "Ha un'altra via (__count__)",
+      "unknown": "Oggi passa da lui, ma non si può dire se c'è un'altra via (__count__)"
+    },
+    "timeOfDay": {
+      "title": "Problemi per ora del giorno",
+      "help": "Tutte le scansioni da __since__, al massimo 7 giorni. La batteria scarica non viene contata, e nemmeno una pausa tra due scansioni.",
+      "problems": "Problemi nuovi per ora del giorno",
+      "failed": "Quota di invii non riusciti per ora del giorno",
+      "noProblems": "Nessun problema nuovo in questo periodo.",
+      "noSends": "Ci sono troppo pochi invii per contare.",
+      "empty": "Servono almeno due scansioni.",
+      "hour": "Ora",
+      "count": "Problemi nuovi",
+      "share": "Non riusciti"
+    },
+    "sendHistory": {
+      "title": "Invii non riusciti nel tempo",
+      "none": "Nessun invio non riuscito (__sends__ invii).",
+      "noSends": "Nessun invio in questo periodo.",
+      "total": "__failed__ su __sends__ non riusciti, per ora",
+      "time": "Ora",
+      "failed": "Non riusciti",
+      "sent": "Inviati"
+    },
+    "forecast": {
+      "soon": "Dura meno di altre 2 settimane",
+      "weeks": "Dura circa altre __count__ settimane",
+      "months": "Dura circa altri __count__ mesi",
+      "year": "Dura più di un anno",
+      "help": "Una previsione viene mostrata quando il livello è sceso di almeno 5 punti in almeno 14 giorni. Conta fino a quando la batteria si esaurisce ed è una stima."
+    },
+    "batteryLeft": "Previsione della batteria",
+    "demo": {
+      "title": "Modalità demo",
+      "hint": "Mostra dati inventati al posto della tua casa. Nulla viene letto o modificato nel tuo Homey. Utile per gli screenshot e per mostrare l'app senza i tuoi nomi. La scelta viene conservata solo in questo browser. Il widget sulla dashboard non è interessato.",
+      "toggle": "Mostra i dati demo",
+      "banner": "Modalità demo: sono dati inventati, non la tua casa.",
+      "off": "Mostra la mia casa",
+      "blocked": "Questo browser non permette di salvare la scelta."
+    },
+    "startupGraceHint": "Dopo l'avvio di Homey o dell'app, molti nodi possono sembrare silenziosi per un po'. In questo tempo l'app continua a scansionare e mostra ogni problema in questa pagina, ma non invia notifiche né card Flow. I valori del dispositivo Monitor della rete si aggiornano come al solito. Un problema ancora presente dopo viene annunciato una volta. Uno scomparso non viene mai annunciato.",
+    "scoreExplain": {
+      "title": "Perché la salute è __score__",
+      "help": "La salute parte da 100. Ogni problema toglie punti. I nodi ignorati non vengono contati.",
+      "none": "Niente toglie punti.",
+      "row": "__type__: __count__ × __points__ = −__loss__",
+      "capped": "__type__: __count__ × __points__ = __total__, ma vengono tolti al massimo __max__ punti: −__loss__",
+      "noPoints": "__type__: __count__, non toglie punti",
+      "floor": "La salute non scende mai sotto 0.",
+      "noRadio": "La salute non viene calcolata, perché non è stato possibile leggere nessuna radio.",
+      "type": {
+        "overloaded_router": "Router sovraccarichi",
+        "silent_node": "Nodi silenziosi",
+        "route_flapping": "Percorsi instabili",
+        "tx_failure": "Invii non riusciti",
+        "low_battery": "Batteria scarica"
+      }
+    },
+    "batteryReplaced": "Batteria cambiata",
+    "replaced": {
+      "whole": "__date__. La vecchia batteria è durata __days__ giorni.",
+      "partial": "__date__. L'app ha seguito la vecchia batteria per __days__ giorni.",
+      "unknown": "__date__.",
+      "help": "Un cambio batteria viene annotato quando il livello sale di più di 30 punti tra due scansioni. La previsione riparte con un aumento di più di 10. La durata di una batteria si conta dal cambio precedente."
+    },
+    "pause": {
+      "hour": "Metti in pausa gli allarmi per 1 ora",
+      "day": "Metti in pausa gli allarmi per 1 giorno",
+      "active": "Gli allarmi sono in pausa fino alle __time__. Le scansioni continuano e questa pagina mostra ogni problema. Un problema ancora presente dopo viene annunciato una volta.",
+      "resume": "Riprendi",
+      "hint": "Usalo quando sposti dispositivi o cambi batterie. I valori del dispositivo Monitor della rete continuano ad aggiornarsi, quindi le card che Homey ne ricava possono ancora avviare Flow."
+    },
+    "naming": {
+      "title": "Nomi e zone da correggere",
+      "help": "Buoni nomi e buone zone rendono più utili la salute per zona e ogni elenco. Cambiali in Homey, nelle impostazioni del dispositivo.",
+      "none": "Ogni dispositivo ha una zona e un nome proprio.",
+      "noZone": "Nessuna zona",
+      "defaultName": "Un nome che non dice nulla"
+    },
+    "offRouters": {
+      "title": "Router che non rispondono",
+      "help": "Un router può essere una presa smart o una lampada. Se qualcuno l'ha spento o scollegato, la rete perde una via. L'app non può vedere perché è silenzioso, quindi controllalo prima. I nodi qui sotto passavano da lui nell'ultima scansione.",
+      "hours": "silenzioso da __hours__ h",
+      "noAnswer": "non risponde",
+      "unknown": "I percorsi di questa radio non sono noti, quindi non si sa chi la usa.",
+      "nobody": "Nessun nodo passava da lui nell'ultima scansione.",
+      "behind": "Passavano da lui: __count__"
+    },
+    "outageHint": "Quando così tanti nodi diventano silenziosi e sono stati uditi l'ultima volta a meno di 30 minuti l'uno dall'altro, la notifica nella cronologia è un solo messaggio su un possibile blackout, invece di un elenco. Le card Flow di ogni nodo vengono inviate come prima.",
+    "shopping": {
+      "title": "Batterie da comprare",
+      "help": "Le batterie che serviranno per i nodi con batteria scarica, o per cui la previsione dice che si esaurirà entro __days__ giorni. Il tipo viene dal driver di Homey e può mancare o essere sbagliato.",
+      "unknown": "Tipo di batteria sconosciuto (__count__ nodi)"
+    },
+    "backup": {
+      "title": "Salva e ripristina le impostazioni",
+      "help": "Premi Mostra per ottenere le tue impostazioni come testo. Conserva il testo o copialo. Su un altro Homey, incollalo qui e premi Importa. Contiene i limiti, le tue scelte, i nodi ignorati e i tempi di silenzio propri. Non contiene la chiave per il controllo dei percorsi. I numeri dei nodi Z-Wave possono cambiare su un nuovo Homey, quindi i nodi ignorati e i tempi di silenzio propri potrebbero non corrispondere. Le tue note sui nodi ne fanno parte.",
+      "show": "Mostra",
+      "copy": "Copia",
+      "load": "Importa",
+      "copied": "Copiato.",
+      "notJson": "Il testo non può essere letto. Incolla tutto il testo che hai salvato.",
+      "done": "Le impostazioni sono state importate.",
+      "doneSkipped": "Le impostazioni sono state importate, tranne queste che non erano valide: __list__."
+    },
+    "wifiHint": "Guarda nelle impostazioni del tuo router. L'app ti dice poi se questo canale si sovrappone al canale Zigbee. L'app non può leggere il canale da sola.",
+    "reminderHint": "Un problema che dura da così tanto tempo genera un'altra notifica nella cronologia. Viene inviata una volta per problema, e non durante le ore di silenzio né in pausa. Non viene inviata alcuna card Flow.",
+    "important": {
+      "on": "Segna come importante",
+      "off": "Non più importante",
+      "hint": "Per una serratura o un allarme antincendio. I suoi problemi vengono annunciati subito, conta come silenzioso dopo metà tempo e viene mostrato per primo."
+    },
+    "stale": {
+      "title": "Nodi che rispondono ma non segnalano nulla",
+      "help": "Questi nodi sono in contatto con la rete, ma non hanno inviato alcun nuovo valore misurato (temperatura, potenza e così via) da __days__ giorni o più. Il sensore o l'app Homey del dispositivo potrebbe essere bloccata. Un valore che non cambia può comunque essere reale, quindi controlla prima il dispositivo.",
+      "days": "nessun valore da __count__ giorni"
+    },
+    "check": {
+      "good": "Ben posizionato.",
+      "weak": "Posto debole. Avvicinalo a un router.",
+      "noAnswer": "Non risponde. Controlla l'alimentazione e la portata.",
+      "unknown": "Il percorso di questa radio non è noto, quindi il posto non può essere valutato.",
+      "reason": {
+        "longRoute": "Il percorso ha molti passaggi.",
+        "sendFailures": "Molti invii falliscono.",
+        "flapping": "Il percorso cambia spesso.",
+        "fewNeighbors": "Pochi nodi nel raggio.",
+        "busyParent": "Il router che usa è sovraccarico."
+      },
+      "via": "Usa __name__, __hops__ passaggi fino a Homey.",
+      "direct": "Parla direttamente con Homey.",
+      "neighbors": "__count__ nodi nel raggio."
+    },
+    "newDevices": {
+      "title": "Nuovi dispositivi",
+      "help": "Dispositivi che l'app ha visto unirsi alla rete negli ultimi 3 giorni, con un breve controllo del posto. Homey non conosce distanze né muri, quindi il controllo legge solo il percorso e le risposte della radio."
+    },
+    "placementCheck": "Posto nella rete",
+    "silencePattern": {
+      "title": "Silenzio alla stessa ora del giorno",
+      "help": "Nodi diventati silenziosi più o meno alla stessa ora in più giorni. Può essere un disturbo, per esempio un forno a microonde o una programmazione del Wi-Fi. Il numero dopo ogni nome è il numero di giorni. Si conta solo il silenzio trovato nelle scansioni salvate.",
+      "row": "Tra le __from__ e le __to__: silenzio in __days__ giorni su __observed__"
+    },
+    "glossary": {
+      "title": "Glossario",
+      "about": "Cos'è __word__?",
+      "router": {
+        "word": "Router",
+        "text": "Un nodo sempre alimentato, come una presa smart o una lampada. Inoltra i messaggi di altri nodi e rende più forte la rete."
+      },
+      "endDevice": {
+        "word": "Dispositivo terminale",
+        "text": "Un nodo che parla solo con il suo router. Molti funzionano a batteria e dormono per la maggior parte del tempo. Non inoltra nulla."
+      },
+      "coordinator": {
+        "word": "Controller",
+        "text": "La radio di Homey stesso. Ogni percorso della rete finisce lì."
+      },
+      "parent": {
+        "word": "Genitore",
+        "text": "Il nodo attraverso cui un nodo invia i messaggi verso Homey. I nodi sotto di lui sono i suoi figli."
+      },
+      "hop": {
+        "word": "Salto",
+        "text": "Un passaggio tra due nodi su un percorso. Un percorso con molti salti è più lento e si rompe più facilmente."
+      },
+      "neighbors": {
+        "word": "Vicini",
+        "text": "I nodi che un nodo raggiunge direttamente via radio. Un nodo con pochi vicini ha poca scelta."
+      },
+      "silent": {
+        "word": "Tempo di silenzio",
+        "text": "Per quanto tempo un nodo può restare non udito prima che l'app lo dichiari silenzioso. I nodi a batteria hanno più tempo, perché parlano meno spesso."
+      },
+      "sendFailure": {
+        "word": "Invio non riuscito",
+        "text": "Un messaggio che il destinatario non ha confermato. Alcuni sono normali. Molti indicano un collegamento debole o un disturbo."
+      },
+      "routeChange": {
+        "word": "Cambio di percorso",
+        "text": "Un nodo cambia genitore. Ogni tanto è normale. Spesso significa che il collegamento è instabile."
+      },
+      "forecast": {
+        "word": "Previsione della batteria",
+        "text": "Una stima di quanti giorni restano, in base a quanto in fretta è sceso il livello. Viene mostrata solo dopo 14 giorni di dati."
+      }
+    },
+    "community": {
+      "noScan": "Non è ancora stata fatta alcuna scansione.",
+      "nodes": "__count__ nodi",
+      "roles": "__routers__ router, __others__ altri",
+      "channel": "canale __channel__",
+      "routesRead": "percorsi letti",
+      "routesNotRead": "percorsi non letti",
+      "problems": "Problemi",
+      "batteries": "__count__ nodi con batteria",
+      "unreachable": "__count__ nodi non rispondono alla radio"
+    },
+    "models": {
+      "title": "Statistiche per modello",
+      "help": "Come sono andati i modelli della tua casa dal __since__: la quota di scansioni in cui un nodo era silenzioso e la quota di invii non riusciti. La tabella comincia dal modello che è stato silenzioso più spesso. I modelli con pochi nodi o poco tempo dicono poco, e un modello può andare bene in una casa e male in un'altra. Usalo come un indizio tra gli altri quando acquisti.",
+      "model": "Modello",
+      "nodes": "Nodi",
+      "silent": "Silenzioso",
+      "failed": "Invii non riusciti"
+    },
+    "typical": {
+      "title": "Confronto con un giorno normale",
+      "tooLittle": "Non ci sono ancora dati sufficienti. L'app ha bisogno della stessa ora del giorno in altri __needed__ giorni, e ne ha __days__.",
+      "lower": "La salute è __now__ %, più bassa del solito a quest'ora (di solito __typical__ %, da __low__ a __high__ %). Non serve che un singolo problema la spieghi.",
+      "normal": "La salute è __now__ %, come al solito a quest'ora (di solito __typical__ %, da __low__ a __high__ %).",
+      "higher": "La salute è __now__ %, più alta del solito a quest'ora (di solito __typical__ %, da __low__ a __high__ %).",
+      "help": "Calcolato dalla stessa ora del giorno (entro un'ora) in __days__ altri giorni dell'ultima settimana. L'app conserva solo una settimana di scansioni, quindi è un giorno tipico e non un giorno feriale tipico. Conta una differenza di 10 punti o più. Viene mostrato solo qui e non viene inviata alcuna notifica."
+    },
+    "play": {
+      "play": "▶ Riproduci",
+      "pause": "⏸ Pausa",
+      "speed": "Velocità"
+    },
+    "latency": {
+      "measure": "Misura il tempo di risposta ogni ora",
+      "hint": "Disattivato per impostazione predefinita. Invia un comando radio a questo nodo ogni ora, usa la tua chiave API e aggiunge un po' di traffico radio. Al massimo 3 nodi. Il risultato viene mostrato in un grafico sotto Analisi.",
+      "full": "Tre nodi sono già misurati. Ferma prima uno.",
+      "title": "Tempo di risposta nel tempo",
+      "help": "Una misurazione all'ora per i nodi Z-Wave che hai scelto, per al massimo una settimana. Una barra rossa che arriva in basso significa nessuna risposta. Circa 10 ms di ogni tempo sono il tragitto verso Homey. Una misurazione viene fatta solo se la chiave dei percorsi funziona.",
+      "none": "Nessun nodo è seguito. Scegli fino a 3 nodi Z-Wave nei dettagli del nodo.",
+      "waiting": "Ancora nessuna misurazione. La prima arriva entro un'ora.",
+      "summary": "Ultima __last__ ms, mediana __median__ ms, massima __max__ ms, __missed__ senza risposta su __count__",
+      "skipped": {
+        "unknown": "Saltato per ora: il nodo non è nell'ultima scansione.",
+        "sleepy": "Saltato: un nodo che dorme non può essere misurato.",
+        "other": "Saltato: questo nodo non può essere misurato."
+      }
+    },
+    "heal": {
+      "show": "Ricostruisci i percorsi di questo nodo",
+      "note": "Chiede a Homey di trovare nuovi percorsi per questo nodo. Può richiedere diversi minuti. Nel frattempo gli altri comandi radio di questa app attendono.",
+      "confirm": "Homey invierà comandi radio a questo nodo e ai suoi vicini. Il nodo può essere lento o silenzioso per qualche minuto. Non farlo mentre il nodo è in uso. Continuare?",
+      "yes": "Ricostruisci ora",
+      "cancel": "Annulla",
+      "running": "Ricostruzione dei percorsi… Può richiedere diversi minuti. Puoi lasciare questa pagina.",
+      "elsewhere": "Un'altra ricostruzione è in corso per un altro nodo. Attendi che finisca.",
+      "done": "Homey ha ricostruito i percorsi di questo nodo. Il grafico viene aggiornato dalla prossima scansione.",
+      "timeout": "Homey non ha finito entro 5 minuti. Controlla il nodo e riprova più tardi.",
+      "error": "La ricostruzione non è riuscita.",
+      "wait": "È in corso un altro comando radio. Attendi un momento e riprova."
+    },
+    "orphans": {
+      "title": "Nodi con un genitore che non funziona",
+      "help": "Questi nodi passano da un genitore che è scomparso o che è silenzioso da molto tempo. La radio non può dire perché. Se anche il nodo è silenzioso, la causa probabile è il genitore. Controlla prima il genitore.",
+      "selfSilent": "Anche il nodo è silenzioso",
+      "gone": "Il genitore __parent__ non è più nella rete.",
+      "silent": "Il genitore __parent__ è silenzioso da __hours__ ore.",
+      "silentNoHours": "Il genitore __parent__ non risponde."
+    },
+    "nodeNote": {
+      "label": "La tua nota su questo nodo",
+      "placeholder": "Per esempio: dietro il frigorifero",
+      "save": "Salva nota",
+      "error": "Non è stato possibile salvare la nota."
+    },
+    "testAlarm": {
+      "title": "Allarme di prova",
+      "help": "Invia un problema inventato ai tuoi Flow e un avviso, così puoi provare i tuoi Flow. I Flow che partono dalle card «È stata rilevata un'anomalia nella rete» o «È stato rilevato un certo tipo di anomalia» vengono davvero eseguiti. Non viene salvato nulla e la salute non cambia.",
+      "type": "Tipo di problema",
+      "send": "Invia un allarme di prova",
+      "confirm": "I tuoi Flow che partono da questo problema verranno davvero eseguiti. Un avviso viene inviato ora, anche nelle ore di silenzio o in pausa. Continuare?",
+      "yes": "Invia ora",
+      "sent": "L'allarme di prova è stato inviato.",
+      "busy": "Attendi 10 secondi e riprova.",
+      "error": "L'allarme di prova non è riuscito. Vedi la diagnostica.",
+      "types": {
+        "silent_node": "Nodo silenzioso",
+        "low_battery": "Batteria scarica",
+        "overloaded_router": "Router sovraccarico",
+        "route_flapping": "Percorso instabile",
+        "tx_failure": "Invii non riusciti"
+      }
+    },
+    "healResult": {
+      "before": "Prima: tramite __parent__ (salti fino all'hub: __hops__)",
+      "after": "Dopo: tramite __parent__ (salti fino all'hub: __hops__)",
+      "beforeUnknown": "Prima: il percorso non era noto",
+      "afterUnknown": "Dopo: il percorso non è noto",
+      "changed": "Ora il nodo passa da un altro genitore.",
+      "same": "Il percorso non è cambiato.",
+      "unknown": "L'app non può dire se il percorso è cambiato.",
+      "latency": "Tempo di risposta: __before__ ms prima, __after__ ms dopo.",
+      "noLatency": "Nessun tempo di risposta da confrontare. Vengono misurati solo per i nodi che segui (vedi i dettagli del nodo)."
+    },
+    "graphTools": {
+      "patterns": "Forme e bordi (per il daltonismo)",
+      "legend": "Stella: un nodo con un problema. Bordo doppio: Z-Wave. Bordo tratteggiato: Matter. Nessun bordo: Zigbee.",
+      "save": "Salva il grafico come immagine",
+      "names": "Mostra i nomi nell'immagine",
+      "failed": "Non è stato possibile salvare l'immagine.",
+      "rings": "Anello del tempo dall'ultimo rapporto",
+      "ringsLegend": "Anello attorno a un nodo: giallo sottile = silenzioso da 1 a 6 ore, arancione = da 6 a 24 ore, rosso scuro spesso = più di 24 ore. Nessun anello: udito nell'ultima ora, oppure tempo non noto.",
+      "zones": "Riquadro attorno a ogni zona"
+    },
+    "section": {
+      "limits": "Limiti",
+      "notices": "Avvisi e allarmi",
+      "reports": "Rapporti",
+      "network": "Wi-Fi",
+      "nodes": "Nodi ignorati e tempi di silenzio propri"
+    },
+    "mute": {
+      "title": "Invia un avviso per",
+      "hint": "Un tipo non spuntato non dà né avviso né promemoria. Un avviso su molti nodi silenziosi insieme (un possibile blackout) viene comunque inviato. Le card Flow, la salute e il rapporto settimanale non cambiano."
+    },
+    "nodeFlows": {
+      "title": "Flow che usano questo dispositivo (__count__):",
+      "none": "Nessun Flow usa questo dispositivo.",
+      "unavailable": "I Flow non possono essere letti.",
+      "off": "disattivato"
+    },
+    "moveGuide": {
+      "start": "Sto spostando questo nodo",
+      "note": "L'app annota ora il percorso. Sposta il nodo e circa 30 minuti dopo l'app confronta. Non viene inviato nulla alla radio.",
+      "elsewhere": "È in corso una guida per un altro nodo. Avviare questa la sostituisce.",
+      "watching": "In attesa. Il confronto viene fatto alla prima scansione dopo le __time__.",
+      "stop": "Ferma",
+      "close": "Chiudi",
+      "done": "Confrontato con prima dello spostamento",
+      "shorter": "Ora il percorso è più corto.",
+      "longer": "Ora il percorso è più lungo.",
+      "sameLength": "Il percorso ha la stessa lunghezza.",
+      "notSeen": "Del nodo non si è saputo nulla in 3 ore, quindi non si può confrontare nulla.",
+      "gone": "Il nodo non è più nella rete."
+    },
+    "batteryLife": {
+      "title": "Durata della batteria per modello",
+      "help": "Quanto sono durate le batterie, in base ai cambi di batteria che l'app ha visto. Un modello compare qui dopo che una delle sue batterie è stata cambiata due volte. Contano solo le durate di 14 giorni o più.",
+      "model": "Modello",
+      "average": "Media",
+      "range": "Più corta–più lunga (mesi)",
+      "count": "Batterie",
+      "months": "__months__ mesi"
+    },
+    "batteryDrain": {
+      "title": "Batterie che calano in fretta",
+      "help": "Queste batterie calano almeno 3 volte più in fretta della mediana dello stesso modello. Non è un allarme. La causa può essere un sensore che riporta spesso, un segnale debole o una batteria vecchia.",
+      "row": "__times__ volte più in fretta (__perDay__ contro __normal__ punti al giorno)"
+    },
+    "start": {
+      "title": "Per cominciare (__done__ di __total__)",
+      "close": "Chiudi",
+      "help": "Alcune impostazioni che fanno funzionare bene l'app. L'elenco scompare quando è tutto fatto.",
+      "done": "Fatto",
+      "todo": "Da fare",
+      "open": "Apri le impostazioni",
+      "steps": {
+        "scan": "La prima scansione è fatta",
+        "notify": "Gli avvisi sono attivi",
+        "quiet": "Le ore di silenzio sono impostate (facoltativo)",
+        "wifi": "Il tuo canale Wi-Fi è indicato (facoltativo)",
+        "zwaveKey": "La chiave per i percorsi Z-Wave è salvata (facoltativo)",
+        "important": "Segna i nodi importanti, come le serrature (facoltativo)"
+      }
+    },
+    "floor": {
+      "view": "Vista",
+      "view_graph": "Grafico",
+      "view_plan": "Planimetria",
+      "name": "Nome del piano",
+      "add": "Aggiungi piano",
+      "empty": "Aggiungi un piano per iniziare, per esempio «Piano 1». Poi carica un'immagine della pianta e trascina i nodi al loro posto. Puoi avere fino a 6 piani.",
+      "loadImage": "Carica immagine",
+      "replaceImage": "Sostituisci immagine",
+      "removeImage": "Rimuovi immagine",
+      "suggest": "Suggerisci posti dalle stanze",
+      "suggested": "__count__ nodi hanno ricevuto un posto vicino agli altri nodi della stessa stanza. Controllali e spostali se serve.",
+      "suggestedNone": "Nessun suggerimento. Prima colloca su questo piano almeno un nodo di una stanza.",
+      "names": "Mostra i nomi",
+      "delete": "Elimina piano",
+      "deleteSure": "Sicuro? Premi ancora",
+      "placing": "Fai clic sull'immagine dove si trova __name__.",
+      "help": "Trascina un nodo al suo posto. Con la tastiera usa le frecce (Maiusc per passi più grandi). Le linee tratteggiate sono collegamenti con un percorso sconosciuto.",
+      "otherFloors": "__count__ collegamenti vanno a nodi di altri piani e non sono disegnati qui.",
+      "moveTo": "Piano:",
+      "unplace": "Rimuovi dalla pianta",
+      "place": "Colloca su questo piano",
+      "unplaced": "Nodi senza posto (__count__)",
+      "allPlaced": "Tutti i nodi hanno un posto.",
+      "unplacedHelp": "Fai clic su un nodo, poi sull'immagine del piano aperto.",
+      "privacy": "Le immagini e i posti restano in questa app, sul tuo Homey. Non fanno parte del backup, di un rapporto né della diagnosi.",
+      "imageBad": "Non è stato possibile usare l'immagine. Prova con un file PNG o JPEG.",
+      "saveFailed": "Non è stato possibile salvare la planimetria."
+    },
+    "nodeText": {
+      "model": "Modello",
+      "radio": "Radio e ruolo",
+      "parent": "Genitore",
+      "noParent": "non noto",
+      "children": "Nodi sotto di lui",
+      "failed": "Invii non riusciti",
+      "lastReport": "Ultimo rapporto",
+      "hoursAgo": "__hours__ ore fa",
+      "battery": "Batteria",
+      "latency": "Tempo di risposta",
+      "latencyValue": "ultimo __last__ ms, mediana __median__ ms",
+      "problems": "Problemi"
+    },
+    "nodeCopy": {
+      "button": "Copia un testo su questo nodo",
+      "copied": "Copiato. Il testo non contiene nomi.",
+      "manual": "Gli appunti sono bloccati. Copia il testo a mano."
+    },
+    "repair": {
+      "title": "Guarda prima questi",
+      "help": "Nodi Z-Wave con segni di percorsi cattivi, i peggiori per primi. È solo un consiglio. La ricostruzione dei percorsi si avvia nei dettagli del nodo e chiede sempre prima conferma.",
+      "open": "Apri il nodo",
+      "reason": {
+        "route_flapping": "il percorso cambia molto (__changes__ cambi)",
+        "tx_failure": "molti invii non riusciti",
+        "slow": "risposte lente (__recent__ ms, di solito __base__ ms)",
+        "silent": "nessuna risposta"
+      }
+    },
+    "slowHint": "La card «Un nodo risponde lentamente» parte dopo tre risposte lente di fila. Usa i tempi di risposta dei nodi Z-Wave che segui.",
+    "print": {
+      "open": "Rapporto stampabile",
+      "hint": "Per la stampa o il PDF, per esempio per un installatore. Contiene i nomi dei tuoi nodi.",
+      "print": "Stampa o salva come PDF",
+      "close": "Chiudi",
+      "failed": "Qui la stampa è bloccata. Apri la pagina in un browser per stamparla.",
+      "title": "Rapporto della rete",
+      "overview": "Panoramica",
+      "problems": "Problemi",
+      "batteries": "Piano delle batterie"
+    },
+    "gradeRow": "Voto",
+    "grades": {
+      "title": "Voti per nodo, sotto la A",
+      "help": "Ogni nodo parte da 100 punti e perde punti per ogni segno di problema: silenzioso 40, cambi di percorso 10 più 2 per cambio (al massimo 25), invii non riusciti 20 (10 se oltre il 20 % senza problema), router occupato 10, batteria scarica 15 (5 sotto il 40 %). A è 90 o più, B 75, C 60, D 40, E meno. I peggiori vengono per primi.",
+      "all": "Mostra tutti i nodi (__count__)",
+      "allA": "Tutti i nodi hanno voto A.",
+      "reason": {
+        "silent": "Silenzioso",
+        "route_flapping": "Cambi di percorso (__changes__)",
+        "tx_failure": "Invii non riusciti",
+        "tx_rate": "Invii non riusciti oltre il 20 %",
+        "overloaded_router": "Router occupato",
+        "low_battery": "Batteria scarica",
+        "battery_half": "Batteria sotto il 40 %"
+      }
+    },
+    "dailyHint": "Batteria scarica, cambi di percorso e invii non riusciti aspettano un avviso al giorno, non prima delle 08:00. Un nodo silenzioso, un router occupato e un possibile blackout vengono comunque comunicati subito. Le card Flow non cambiano."
+  },
+  "notification": {
+    "new": "Mesh Analyzer, nuovi problemi (__count__): __list__",
+    "overloaded_router": "sovraccarico",
+    "route_flapping": "percorso instabile",
+    "silent_node": "silenzioso",
+    "tx_failure": "invii non riusciti",
+    "report": "Mesh Analyzer dal __date__: salute __start__ → __end__ (minima __lowest__). Nuovi problemi: __appeared__. Risolti: __cleared__.",
+    "none": "nessuno",
+    "low_battery": "batteria scarica",
+    "radio": "Mesh Analyzer non riesce più a leggere __radio__.",
+    "trend_better": "La salute media è migliore della settimana scorsa (__now__ contro __before__).",
+    "trend_worse": "La salute media è peggiore della settimana scorsa (__now__ contro __before__).",
+    "trend_same": "La salute media è più o meno uguale a quella della settimana scorsa (__now__ contro __before__).",
+    "outage": "Mesh Analyzer: probabilmente un blackout o un guasto a un router. __count__ nodi sono diventati silenziosi più o meno insieme: __list__",
+    "reminder": "Mesh Analyzer, ancora un problema dopo __days__ giorni o più (__count__): __list__",
+    "channel": "Mesh Analyzer: il canale Zigbee è passato da __from__ a __to__. I dispositivi possono aver bisogno di un momento per ritrovare la rete.",
+    "test": "Mesh Analyzer: questo è un allarme di prova (__type__). Non è un problema reale.",
+    "testNode": "Nodo di prova",
+    "daily": "Mesh Analyzer, riepilogo giornaliero dei problemi minori (__count__): __list__"
+  },
+  "insights": {
+    "health": "Salute della rete"
+  },
+  "report": {
+    "node": "Nodo",
+    "zone": "Zona"
+  },
+  "device": {
+    "name": "Monitor della rete"
+  },
+  "summary": {
+    "score": "La salute è __score__.",
+    "noScore": "La salute non è nota.",
+    "clean": "Nessun problema.",
+    "and": "e",
+    "more": "e altri __count__",
+    "overloaded_router": {
+      "one": "Un router è sovraccarico: __list__.",
+      "many": "__count__ router sono sovraccarichi: __list__."
+    },
+    "silent_node": {
+      "one": "Un nodo è silenzioso: __list__.",
+      "many": "__count__ nodi sono silenziosi: __list__."
+    },
+    "route_flapping": {
+      "one": "Un nodo cambia spesso percorso: __list__.",
+      "many": "__count__ nodi cambiano spesso percorso: __list__."
+    },
+    "tx_failure": {
+      "one": "Un nodo ha invii non riusciti: __list__.",
+      "many": "__count__ nodi hanno invii non riusciti: __list__."
+    },
+    "low_battery": {
+      "one": "Una batteria è scarica: __list__.",
+      "many": "__count__ batterie sono scariche: __list__."
+    }
+  },
+  "token": {
+    "summary": "Riepilogo della rete"
+  },
+  "routeMoves": {
+    "allImportant": "Tutti i nodi importanti"
+  }
+}

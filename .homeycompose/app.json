@@ -3,86 +3,320 @@
   "version": "0.2.0",
   "sdk": 3,
   "compatibility": ">=12.1.0",
-  "platforms": ["local"],
-  "name": { "en": "Mesh Analyzer", "sv": "Meshanalys", "nl": "Meshanalyse", "de": "Mesh-Analyse", "no": "Meshanalyse", "da": "Meshanalyse" },
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Mesh Analyzer",
+    "sv": "Meshanalys",
+    "nl": "Meshanalyse",
+    "de": "Mesh-Analyse",
+    "no": "Meshanalyse",
+    "da": "Meshanalyse",
+    "fr": "Mesh Analyzer",
+    "es": "Mesh Analyzer",
+    "it": "Mesh Analyzer"
+  },
   "description": {
     "en": "Find the weak spots in your smart home network",
     "sv": "Hitta de svaga punkterna i hemmets nät",
     "nl": "Vind de zwakke plekken in het netwerk van je slimme huis",
     "de": "Finde die Schwachstellen im Netzwerk deines Smart Homes",
     "no": "Finn de svake punktene i smarthjem-nettverket ditt",
-    "da": "Find de svage punkter i dit smart home-netværk"
+    "da": "Find de svage punkter i dit smart home-netværk",
+    "fr": "Trouvez les points faibles de votre réseau domotique",
+    "es": "Encuentra los puntos débiles de la red de tu hogar inteligente",
+    "it": "Trova i punti deboli della rete della tua casa intelligente"
   },
   "tags": {
-    "en": ["zigbee", "z-wave", "matter", "mesh", "network", "battery"],
-    "sv": ["zigbee", "z-wave", "matter", "mesh", "nätverk", "batteri"],
-    "nl": ["zigbee", "z-wave", "matter", "mesh", "netwerk", "batterij"],
-    "de": ["zigbee", "z-wave", "matter", "mesh", "netzwerk", "batterie"],
-    "no": ["zigbee", "z-wave", "matter", "mesh", "nettverk", "batteri"],
-    "da": ["zigbee", "z-wave", "matter", "mesh", "netværk", "batteri"]
+    "en": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "network",
+      "battery"
+    ],
+    "sv": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "nätverk",
+      "batteri"
+    ],
+    "nl": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "netwerk",
+      "batterij"
+    ],
+    "de": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "netzwerk",
+      "batterie"
+    ],
+    "no": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "nettverk",
+      "batteri"
+    ],
+    "da": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "netværk",
+      "batteri"
+    ],
+    "fr": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "réseau",
+      "batterie"
+    ],
+    "es": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "red",
+      "batería"
+    ],
+    "it": [
+      "zigbee",
+      "z-wave",
+      "matter",
+      "mesh",
+      "rete",
+      "batteria"
+    ]
   },
-  "category": ["tools"],
+  "category": [
+    "tools"
+  ],
   "brandColor": "#1F6FEB",
-  "permissions": ["homey:manager:api"],
-  "author": { "name": "Ted Dÿring", "email": "teddyhq@hotmail.com" },
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "author": {
+    "name": "Ted Dÿring",
+    "email": "teddyhq@hotmail.com"
+  },
   "source": "https://github.com/Marlark/homey-mesh-analyzer",
   "homepage": "https://github.com/Marlark/homey-mesh-analyzer",
   "homeyCommunityTopicId": 163932,
   "support": "https://github.com/Marlark/homey-mesh-analyzer/issues",
-  "bugs": { "url": "https://github.com/Marlark/homey-mesh-analyzer/issues" },
+  "bugs": {
+    "url": "https://github.com/Marlark/homey-mesh-analyzer/issues"
+  },
   "images": {
     "small": "/assets/images/small.png",
     "large": "/assets/images/large.png",
     "xlarge": "/assets/images/xlarge.png"
   },
   "api": {
-    "getLatest": { "method": "GET", "path": "/latest" },
-    "getDiagnostics": { "method": "GET", "path": "/diagnostics" },
-    "getAnonymousReport": { "method": "GET", "path": "/report-anonymous" },
-    "getBatteryForecast": { "method": "GET", "path": "/battery-forecast" },
-    "getConfigExport": { "method": "GET", "path": "/config-export" },
-    "importConfig": { "method": "POST", "path": "/config-import" },
-    "getLatency": { "method": "GET", "path": "/latency" },
-    "setLatencyNode": { "method": "PUT", "path": "/latency-nodes" },
-    "getModelStats": { "method": "GET", "path": "/model-stats" },
-    "getSilenceTimes": { "method": "GET", "path": "/silence-times" },
-    "getNewDevices": { "method": "GET", "path": "/new-devices" },
-    "getPause": { "method": "GET", "path": "/pause" },
-    "setPause": { "method": "PUT", "path": "/pause" },
-    "getBatteryReplaced": { "method": "GET", "path": "/battery-replaced" },
-    "setSilentHours": { "method": "PUT", "path": "/silent-hours" },
-    "pingNode": { "method": "POST", "path": "/ping" },
-    "healNode": { "method": "POST", "path": "/heal" },
-    "getHeal": { "method": "GET", "path": "/heal" },
-    "getHeals": { "method": "GET", "path": "/heals" },
-    "getRepairOrder": { "method": "GET", "path": "/repair-order" },
-    "getFloorPlan": { "method": "GET", "path": "/floor-plan" },
-    "setFloorPlan": { "method": "PUT", "path": "/floor-plan" },
-    "getMoveGuide": { "method": "GET", "path": "/move-guide" },
-    "startMoveGuide": { "method": "POST", "path": "/move-guide" },
-    "stopMoveGuide": { "method": "DELETE", "path": "/move-guide" },
-    "getNodeFlows": { "method": "GET", "path": "/node-flows" },
-    "getBatteryLifetimes": { "method": "GET", "path": "/battery-lifetimes" },
-    "getBatteryDrain": { "method": "GET", "path": "/battery-drain" },
-    "getMarks": { "method": "GET", "path": "/marks" },
-    "addMark": { "method": "POST", "path": "/marks" },
-    "deleteMark": { "method": "DELETE", "path": "/marks" },
-    "getNodeHistory": { "method": "GET", "path": "/node-history" },
-    "getRouteStability": { "method": "GET", "path": "/route-stability" },
-    "getTimeline": { "method": "GET", "path": "/timeline" },
-    "getHistory": { "method": "GET", "path": "/history" },
-    "getAnomalies": { "method": "GET", "path": "/anomalies" },
-    "scanNow": { "method": "POST", "path": "/scan-now" },
-    "getMetrics": { "method": "GET", "path": "/metrics" },
-    "sendReport": { "method": "POST", "path": "/report" },
-    "getConfig": { "method": "GET", "path": "/config" },
-    "setConfig": { "method": "PUT", "path": "/config" },
-    "setImportant": { "method": "PUT", "path": "/important" },
-    "setNodeNote": { "method": "PUT", "path": "/node-note" },
-    "testAlarm": { "method": "POST", "path": "/test-alarm" },
-    "setIgnore": { "method": "PUT", "path": "/ignore" },
-    "getRoutesToken": { "method": "GET", "path": "/routes-token" },
-    "setRoutesToken": { "method": "PUT", "path": "/routes-token" },
-    "deleteRoutesToken": { "method": "DELETE", "path": "/routes-token" }
+    "getLatest": {
+      "method": "GET",
+      "path": "/latest"
+    },
+    "getDiagnostics": {
+      "method": "GET",
+      "path": "/diagnostics"
+    },
+    "getAnonymousReport": {
+      "method": "GET",
+      "path": "/report-anonymous"
+    },
+    "getBatteryForecast": {
+      "method": "GET",
+      "path": "/battery-forecast"
+    },
+    "getConfigExport": {
+      "method": "GET",
+      "path": "/config-export"
+    },
+    "importConfig": {
+      "method": "POST",
+      "path": "/config-import"
+    },
+    "getLatency": {
+      "method": "GET",
+      "path": "/latency"
+    },
+    "setLatencyNode": {
+      "method": "PUT",
+      "path": "/latency-nodes"
+    },
+    "getModelStats": {
+      "method": "GET",
+      "path": "/model-stats"
+    },
+    "getSilenceTimes": {
+      "method": "GET",
+      "path": "/silence-times"
+    },
+    "getNewDevices": {
+      "method": "GET",
+      "path": "/new-devices"
+    },
+    "getPause": {
+      "method": "GET",
+      "path": "/pause"
+    },
+    "setPause": {
+      "method": "PUT",
+      "path": "/pause"
+    },
+    "getBatteryReplaced": {
+      "method": "GET",
+      "path": "/battery-replaced"
+    },
+    "setSilentHours": {
+      "method": "PUT",
+      "path": "/silent-hours"
+    },
+    "pingNode": {
+      "method": "POST",
+      "path": "/ping"
+    },
+    "healNode": {
+      "method": "POST",
+      "path": "/heal"
+    },
+    "getHeal": {
+      "method": "GET",
+      "path": "/heal"
+    },
+    "getHeals": {
+      "method": "GET",
+      "path": "/heals"
+    },
+    "getRepairOrder": {
+      "method": "GET",
+      "path": "/repair-order"
+    },
+    "getFloorPlan": {
+      "method": "GET",
+      "path": "/floor-plan"
+    },
+    "setFloorPlan": {
+      "method": "PUT",
+      "path": "/floor-plan"
+    },
+    "getMoveGuide": {
+      "method": "GET",
+      "path": "/move-guide"
+    },
+    "startMoveGuide": {
+      "method": "POST",
+      "path": "/move-guide"
+    },
+    "stopMoveGuide": {
+      "method": "DELETE",
+      "path": "/move-guide"
+    },
+    "getNodeFlows": {
+      "method": "GET",
+      "path": "/node-flows"
+    },
+    "getBatteryLifetimes": {
+      "method": "GET",
+      "path": "/battery-lifetimes"
+    },
+    "getBatteryDrain": {
+      "method": "GET",
+      "path": "/battery-drain"
+    },
+    "getMarks": {
+      "method": "GET",
+      "path": "/marks"
+    },
+    "addMark": {
+      "method": "POST",
+      "path": "/marks"
+    },
+    "deleteMark": {
+      "method": "DELETE",
+      "path": "/marks"
+    },
+    "getNodeHistory": {
+      "method": "GET",
+      "path": "/node-history"
+    },
+    "getRouteStability": {
+      "method": "GET",
+      "path": "/route-stability"
+    },
+    "getTimeline": {
+      "method": "GET",
+      "path": "/timeline"
+    },
+    "getHistory": {
+      "method": "GET",
+      "path": "/history"
+    },
+    "getAnomalies": {
+      "method": "GET",
+      "path": "/anomalies"
+    },
+    "scanNow": {
+      "method": "POST",
+      "path": "/scan-now"
+    },
+    "getMetrics": {
+      "method": "GET",
+      "path": "/metrics"
+    },
+    "sendReport": {
+      "method": "POST",
+      "path": "/report"
+    },
+    "getConfig": {
+      "method": "GET",
+      "path": "/config"
+    },
+    "setConfig": {
+      "method": "PUT",
+      "path": "/config"
+    },
+    "setImportant": {
+      "method": "PUT",
+      "path": "/important"
+    },
+    "setNodeNote": {
+      "method": "PUT",
+      "path": "/node-note"
+    },
+    "testAlarm": {
+      "method": "POST",
+      "path": "/test-alarm"
+    },
+    "setIgnore": {
+      "method": "PUT",
+      "path": "/ignore"
+    },
+    "getRoutesToken": {
+      "method": "GET",
+      "path": "/routes-token"
+    },
+    "setRoutesToken": {
+      "method": "PUT",
+      "path": "/routes-token"
+    },
+    "deleteRoutesToken": {
+      "method": "DELETE",
+      "path": "/routes-token"
+    }
   }
 }

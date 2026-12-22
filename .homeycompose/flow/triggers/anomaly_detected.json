@@ -1,7 +1,67 @@
 {
-  "title": { "en": "A mesh anomaly was detected", "sv": "En avvikelse i nätet upptäcktes", "nl": "Er is een afwijking in het netwerk gedetecteerd", "de": "Im Netzwerk wurde eine Auffälligkeit erkannt", "no": "Et avvik i nettverket ble oppdaget", "da": "En afvigelse i netværket blev opdaget" },
+  "title": {
+    "en": "A mesh anomaly was detected",
+    "sv": "En avvikelse i nätet upptäcktes",
+    "nl": "Er is een afwijking in het netwerk gedetecteerd",
+    "de": "Im Netzwerk wurde eine Auffälligkeit erkannt",
+    "no": "Et avvik i nettverket ble oppdaget",
+    "da": "En afvigelse i netværket blev opdaget",
+    "fr": "Une anomalie du réseau a été détectée",
+    "es": "Se detectó una anomalía en la red",
+    "it": "È stata rilevata un'anomalia nella rete"
+  },
   "tokens": [
-    { "name": "type", "type": "string", "title": { "en": "Type", "sv": "Typ", "nl": "Type", "de": "Typ", "no": "Type", "da": "Type" }, "example": { "en": "silent_node", "sv": "silent_node", "nl": "silent_node", "de": "silent_node", "no": "silent_node", "da": "silent_node" } },
-    { "name": "node", "type": "string", "title": { "en": "Node", "sv": "Nod", "nl": "Node", "de": "Knoten", "no": "Node", "da": "Node" }, "example": { "en": "Kitchen lamp", "sv": "Kökslampan", "nl": "Keukenlamp", "de": "Küchenlampe", "no": "Kjøkkenlampen", "da": "Køkkenlampen" } }
+    {
+      "name": "type",
+      "type": "string",
+      "title": {
+        "en": "Type",
+        "sv": "Typ",
+        "nl": "Type",
+        "de": "Typ",
+        "no": "Type",
+        "da": "Type",
+        "fr": "Type",
+        "es": "Tipo",
+        "it": "Tipo"
+      },
+      "example": {
+        "en": "silent_node",
+        "sv": "silent_node",
+        "nl": "silent_node",
+        "de": "silent_node",
+        "no": "silent_node",
+        "da": "silent_node",
+        "fr": "silent_node",
+        "es": "silent_node",
+        "it": "silent_node"
+      }
+    },
+    {
+      "name": "node",
+      "type": "string",
+      "title": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      },
+      "example": {
+        "en": "Kitchen lamp",
+        "sv": "Kökslampan",
+        "nl": "Keukenlamp",
+        "de": "Küchenlampe",
+        "no": "Kjøkkenlampen",
+        "da": "Køkkenlampen",
+        "fr": "Lampe de cuisine",
+        "es": "Lámpara de la cocina",
+        "it": "Lampada della cucina"
+      }
+    }
   ]
 }

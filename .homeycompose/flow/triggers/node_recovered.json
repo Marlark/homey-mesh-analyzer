@@ -1,7 +1,67 @@
 {
-  "title": { "en": "A silent node answers again", "sv": "En tyst nod svarar igen", "nl": "Een stille node antwoordt weer", "de": "Ein stiller Knoten antwortet wieder", "no": "En stille node svarer igjen", "da": "En stille node svarer igen" },
+  "title": {
+    "en": "A silent node answers again",
+    "sv": "En tyst nod svarar igen",
+    "nl": "Een stille node antwoordt weer",
+    "de": "Ein stiller Knoten antwortet wieder",
+    "no": "En stille node svarer igjen",
+    "da": "En stille node svarer igen",
+    "fr": "Un nœud silencieux répond à nouveau",
+    "es": "Un nodo en silencio vuelve a responder",
+    "it": "Un nodo silenzioso risponde di nuovo"
+  },
   "tokens": [
-    { "name": "node", "type": "string", "title": { "en": "Node", "sv": "Nod", "nl": "Node", "de": "Knoten", "no": "Node", "da": "Node" }, "example": { "en": "Kitchen lamp", "sv": "Kökslampan", "nl": "Keukenlamp", "de": "Küchenlampe", "no": "Kjøkkenlampen", "da": "Køkkenlampen" } },
-    { "name": "zone", "type": "string", "title": { "en": "Zone", "sv": "Zon", "nl": "Zone", "de": "Zone", "no": "Sone", "da": "Zone" }, "example": { "en": "Kitchen", "sv": "Köket", "nl": "Keuken", "de": "Küche", "no": "Kjøkken", "da": "Køkken" } }
+    {
+      "name": "node",
+      "type": "string",
+      "title": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      },
+      "example": {
+        "en": "Kitchen lamp",
+        "sv": "Kökslampan",
+        "nl": "Keukenlamp",
+        "de": "Küchenlampe",
+        "no": "Kjøkkenlampen",
+        "da": "Køkkenlampen",
+        "fr": "Lampe de cuisine",
+        "es": "Lámpara de la cocina",
+        "it": "Lampada della cucina"
+      }
+    },
+    {
+      "name": "zone",
+      "type": "string",
+      "title": {
+        "en": "Zone",
+        "sv": "Zon",
+        "nl": "Zone",
+        "de": "Zone",
+        "no": "Sone",
+        "da": "Zone",
+        "fr": "Zone",
+        "es": "Zona",
+        "it": "Zona"
+      },
+      "example": {
+        "en": "Kitchen",
+        "sv": "Köket",
+        "nl": "Keuken",
+        "de": "Küche",
+        "no": "Kjøkken",
+        "da": "Køkken",
+        "fr": "Cuisine",
+        "es": "Cocina",
+        "it": "Cucina"
+      }
+    }
   ]
 }

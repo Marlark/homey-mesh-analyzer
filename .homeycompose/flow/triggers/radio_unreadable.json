@@ -1,7 +1,42 @@
 {
-  "title": { "en": "A radio can no longer be read", "sv": "En radio kan inte längre läsas", "nl": "Een radio kan niet meer worden gelezen", "de": "Ein Funkstandard kann nicht mehr gelesen werden", "no": "En radio kan ikke lenger leses", "da": "En radio kan ikke længere læses" },
-  "hint": { "en": "Zigbee or Z-Wave was readable and has not been for at least 10 minutes.", "sv": "Zigbee eller Z-Wave kunde läsas och har inte kunnat läsas på minst 10 minuter.", "nl": "Zigbee of Z-Wave kon worden gelezen en is dat al minstens 10 minuten niet meer.", "de": "Zigbee oder Z-Wave war lesbar und ist es seit mindestens 10 Minuten nicht mehr.", "no": "Zigbee eller Z-Wave kunne leses og har ikke kunnet det på minst 10 minutter.", "da": "Zigbee eller Z-Wave kunne læses og har ikke kunnet det i mindst 10 minutter." },
+  "title": {
+    "en": "A radio can no longer be read",
+    "sv": "En radio kan inte längre läsas",
+    "nl": "Een radio kan niet meer worden gelezen",
+    "de": "Ein Funkstandard kann nicht mehr gelesen werden",
+    "no": "En radio kan ikke lenger leses",
+    "da": "En radio kan ikke længere læses",
+    "fr": "Une radio ne peut plus être lue",
+    "es": "Ya no se puede leer una radio",
+    "it": "Una radio non può più essere letta"
+  },
+  "hint": {
+    "en": "Zigbee or Z-Wave was readable and has not been for at least 10 minutes.",
+    "sv": "Zigbee eller Z-Wave kunde läsas och har inte kunnat läsas på minst 10 minuter.",
+    "nl": "Zigbee of Z-Wave kon worden gelezen en is dat al minstens 10 minuten niet meer.",
+    "de": "Zigbee oder Z-Wave war lesbar und ist es seit mindestens 10 Minuten nicht mehr.",
+    "no": "Zigbee eller Z-Wave kunne leses og har ikke kunnet det på minst 10 minutter.",
+    "da": "Zigbee eller Z-Wave kunne læses og har ikke kunnet det i mindst 10 minutter.",
+    "fr": "Zigbee ou Z-Wave était lisible et ne l'est plus depuis au moins 10 minutes.",
+    "es": "Zigbee o Z-Wave se podía leer y ya no se puede desde hace al menos 10 minutos.",
+    "it": "Zigbee o Z-Wave era leggibile e non lo è più da almeno 10 minuti."
+  },
   "tokens": [
-    { "name": "radio", "type": "string", "title": { "en": "Radio", "sv": "Radio", "nl": "Radio", "de": "Funk", "no": "Radio", "da": "Radio" }, "example": "Zigbee" }
+    {
+      "name": "radio",
+      "type": "string",
+      "title": {
+        "en": "Radio",
+        "sv": "Radio",
+        "nl": "Radio",
+        "de": "Funk",
+        "no": "Radio",
+        "da": "Radio",
+        "fr": "Radio",
+        "es": "Radio",
+        "it": "Radio"
+      },
+      "example": "Zigbee"
+    }
   ]
 }

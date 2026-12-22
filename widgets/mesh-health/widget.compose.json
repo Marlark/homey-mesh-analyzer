@@ -1,27 +1,135 @@
 {
-  "name": { "en": "Mesh health", "sv": "Nätets hälsa", "nl": "Netwerkgezondheid", "de": "Netzwerkzustand", "no": "Nettverkshelse", "da": "Netværkssundhed" },
+  "name": {
+    "en": "Mesh health",
+    "sv": "Nätets hälsa",
+    "nl": "Netwerkgezondheid",
+    "de": "Netzwerkzustand",
+    "no": "Nettverkshelse",
+    "da": "Netværkssundhed",
+    "fr": "Santé du réseau",
+    "es": "Salud de la red",
+    "it": "Salute della rete"
+  },
   "settings": [
     {
       "id": "view",
       "type": "dropdown",
-      "title": { "en": "Show", "sv": "Visa", "nl": "Tonen", "de": "Anzeigen", "no": "Vis", "da": "Vis" },
+      "title": {
+        "en": "Show",
+        "sv": "Visa",
+        "nl": "Tonen",
+        "de": "Anzeigen",
+        "no": "Vis",
+        "da": "Vis",
+        "fr": "Afficher",
+        "es": "Mostrar",
+        "it": "Mostra"
+      },
       "value": "both",
       "values": [
-        { "id": "both", "title": { "en": "Health and problems", "sv": "Hälsa och problem", "nl": "Gezondheid en problemen", "de": "Zustand und Probleme", "no": "Helse og problemer", "da": "Sundhed og problemer" } },
-        { "id": "health", "title": { "en": "Health only", "sv": "Bara hälsa", "nl": "Alleen gezondheid", "de": "Nur Zustand", "no": "Bare helse", "da": "Kun sundhed" } },
-        { "id": "problems", "title": { "en": "Problems only", "sv": "Bara problem", "nl": "Alleen problemen", "de": "Nur Probleme", "no": "Bare problemer", "da": "Kun problemer" } },
-        { "id": "battery", "title": { "en": "Next battery to run out", "sv": "Nästa batteri som tar slut", "nl": "Eerstvolgende lege batterij", "de": "Nächste leere Batterie", "no": "Neste batteri som går tomt", "da": "Næste batteri der løber tør" } },
-        { "id": "node", "title": { "en": "One node", "sv": "En nod", "nl": "Eén node", "de": "Ein Knoten", "no": "Én node", "da": "Én node" } }
+        {
+          "id": "both",
+          "title": {
+            "en": "Health and problems",
+            "sv": "Hälsa och problem",
+            "nl": "Gezondheid en problemen",
+            "de": "Zustand und Probleme",
+            "no": "Helse og problemer",
+            "da": "Sundhed og problemer",
+            "fr": "Santé et problèmes",
+            "es": "Salud y problemas",
+            "it": "Salute e problemi"
+          }
+        },
+        {
+          "id": "health",
+          "title": {
+            "en": "Health only",
+            "sv": "Bara hälsa",
+            "nl": "Alleen gezondheid",
+            "de": "Nur Zustand",
+            "no": "Bare helse",
+            "da": "Kun sundhed",
+            "fr": "Santé seulement",
+            "es": "Solo salud",
+            "it": "Solo salute"
+          }
+        },
+        {
+          "id": "problems",
+          "title": {
+            "en": "Problems only",
+            "sv": "Bara problem",
+            "nl": "Alleen problemen",
+            "de": "Nur Probleme",
+            "no": "Bare problemer",
+            "da": "Kun problemer",
+            "fr": "Problèmes seulement",
+            "es": "Solo problemas",
+            "it": "Solo problemi"
+          }
+        },
+        {
+          "id": "battery",
+          "title": {
+            "en": "Next battery to run out",
+            "sv": "Nästa batteri som tar slut",
+            "nl": "Eerstvolgende lege batterij",
+            "de": "Nächste leere Batterie",
+            "no": "Neste batteri som går tomt",
+            "da": "Næste batteri der løber tør",
+            "fr": "Prochaine batterie à s'épuiser",
+            "es": "Próxima batería en agotarse",
+            "it": "Prossima batteria in esaurimento"
+          }
+        },
+        {
+          "id": "node",
+          "title": {
+            "en": "One node",
+            "sv": "En nod",
+            "nl": "Eén node",
+            "de": "Ein Knoten",
+            "no": "Én node",
+            "da": "Én node",
+            "fr": "Un nœud",
+            "es": "Un nodo",
+            "it": "Un nodo"
+          }
+        }
       ]
     },
     {
       "id": "node",
       "type": "autocomplete",
-      "title": { "en": "Node to watch", "sv": "Nod att bevaka", "nl": "Node om te volgen", "de": "Zu überwachender Knoten", "no": "Node å overvåke", "da": "Node der skal overvåges" },
-      "hint": { "en": "Used when you show one node.", "sv": "Används när du visar en nod.", "nl": "Wordt gebruikt wanneer je één node toont.", "de": "Wird verwendet, wenn du einen Knoten anzeigst.", "no": "Brukes når du viser én node.", "da": "Bruges, når du viser én node." }
+      "title": {
+        "en": "Node to watch",
+        "sv": "Nod att bevaka",
+        "nl": "Node om te volgen",
+        "de": "Zu überwachender Knoten",
+        "no": "Node å overvåke",
+        "da": "Node der skal overvåges",
+        "fr": "Nœud à surveiller",
+        "es": "Nodo a vigilar",
+        "it": "Nodo da controllare"
+      },
+      "hint": {
+        "en": "Used when you show one node.",
+        "sv": "Används när du visar en nod.",
+        "nl": "Wordt gebruikt wanneer je één node toont.",
+        "de": "Wird verwendet, wenn du einen Knoten anzeigst.",
+        "no": "Brukes når du viser én node.",
+        "da": "Bruges, når du viser én node.",
+        "fr": "Utilisé lorsque vous affichez un seul nœud.",
+        "es": "Se usa cuando muestras un solo nodo.",
+        "it": "Usato quando mostri un solo nodo."
+      }
     }
   ],
   "api": {
-    "getStatus": { "method": "GET", "path": "/" }
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    }
   }
 }

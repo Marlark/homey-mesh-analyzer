@@ -1,29 +1,167 @@
 {
-  "title": { "en": "A certain kind of anomaly was detected", "sv": "En viss typ av avvikelse upptäcktes", "nl": "Een bepaald type afwijking is gedetecteerd", "de": "Eine bestimmte Art von Auffälligkeit wurde erkannt", "no": "En bestemt type avvik ble oppdaget", "da": "En bestemt type afvigelse blev opdaget" },
-  "titleFormatted": { "en": "Anomaly detected: [[type]]", "sv": "Avvikelse upptäckt: [[type]]", "nl": "Afwijking gedetecteerd: [[type]]", "de": "Auffälligkeit erkannt: [[type]]", "no": "Avvik oppdaget: [[type]]", "da": "Afvigelse opdaget: [[type]]" },
+  "title": {
+    "en": "A certain kind of anomaly was detected",
+    "sv": "En viss typ av avvikelse upptäcktes",
+    "nl": "Een bepaald type afwijking is gedetecteerd",
+    "de": "Eine bestimmte Art von Auffälligkeit wurde erkannt",
+    "no": "En bestemt type avvik ble oppdaget",
+    "da": "En bestemt type afvigelse blev opdaget",
+    "fr": "Un certain type d'anomalie a été détecté",
+    "es": "Se detectó un cierto tipo de anomalía",
+    "it": "È stato rilevato un certo tipo di anomalia"
+  },
+  "titleFormatted": {
+    "en": "Anomaly detected: [[type]]",
+    "sv": "Avvikelse upptäckt: [[type]]",
+    "nl": "Afwijking gedetecteerd: [[type]]",
+    "de": "Auffälligkeit erkannt: [[type]]",
+    "no": "Avvik oppdaget: [[type]]",
+    "da": "Afvigelse opdaget: [[type]]",
+    "fr": "Anomalie détectée : [[type]]",
+    "es": "Anomalía detectada: [[type]]",
+    "it": "Anomalia rilevata: [[type]]"
+  },
   "hint": {
     "en": "Starts for the kind of anomaly you choose, such as a silent node or a low battery.",
     "sv": "Startar för den typ av avvikelse du väljer, till exempel en tyst nod eller ett lågt batteri.",
     "nl": "Start voor het type afwijking dat je kiest, zoals een stille node of een bijna lege batterij.",
     "de": "Startet für die Art von Auffälligkeit, die du wählst, zum Beispiel einen stillen Knoten oder eine schwache Batterie.",
     "no": "Starter for den typen avvik du velger, for eksempel en stille node eller lavt batteri.",
-    "da": "Starter for den type afvigelse, du vælger, for eksempel en stille node eller lavt batteri."
+    "da": "Starter for den type afvigelse, du vælger, for eksempel en stille node eller lavt batteri.",
+    "fr": "Se déclenche pour le type d'anomalie que vous choisissez, comme un nœud silencieux ou une batterie faible.",
+    "es": "Se inicia para el tipo de anomalía que elijas, como un nodo en silencio o una batería baja.",
+    "it": "Si avvia per il tipo di anomalia che scegli, come un nodo silenzioso o una batteria scarica."
   },
   "args": [
     {
       "name": "type",
       "type": "dropdown",
       "values": [
-        { "id": "overloaded_router", "title": { "en": "Overloaded router", "sv": "Överbelastad router", "nl": "Overbelaste router", "de": "Überlasteter Router", "no": "Overbelastet ruter", "da": "Overbelastet router" } },
-        { "id": "route_flapping", "title": { "en": "Unstable route", "sv": "Instabil rutt", "nl": "Onstabiele route", "de": "Instabile Route", "no": "Ustabil rute", "da": "Ustabil rute" } },
-        { "id": "silent_node", "title": { "en": "Silent node", "sv": "Tyst nod", "nl": "Stille node", "de": "Stiller Knoten", "no": "Stille node", "da": "Stille node" } },
-        { "id": "tx_failure", "title": { "en": "Failed sends", "sv": "Misslyckade sändningar", "nl": "Mislukte verzendingen", "de": "Fehlgeschlagene Sendungen", "no": "Mislykkede sendinger", "da": "Mislykkede afsendelser" } },
-        { "id": "low_battery", "title": { "en": "Low battery", "sv": "Lågt batteri", "nl": "Batterij bijna leeg", "de": "Batterie schwach", "no": "Lavt batteri", "da": "Lavt batteri" } }
+        {
+          "id": "overloaded_router",
+          "title": {
+            "en": "Overloaded router",
+            "sv": "Överbelastad router",
+            "nl": "Overbelaste router",
+            "de": "Überlasteter Router",
+            "no": "Overbelastet ruter",
+            "da": "Overbelastet router",
+            "fr": "Routeur surchargé",
+            "es": "Router sobrecargado",
+            "it": "Router sovraccarico"
+          }
+        },
+        {
+          "id": "route_flapping",
+          "title": {
+            "en": "Unstable route",
+            "sv": "Instabil rutt",
+            "nl": "Onstabiele route",
+            "de": "Instabile Route",
+            "no": "Ustabil rute",
+            "da": "Ustabil rute",
+            "fr": "Route instable",
+            "es": "Ruta inestable",
+            "it": "Percorso instabile"
+          }
+        },
+        {
+          "id": "silent_node",
+          "title": {
+            "en": "Silent node",
+            "sv": "Tyst nod",
+            "nl": "Stille node",
+            "de": "Stiller Knoten",
+            "no": "Stille node",
+            "da": "Stille node",
+            "fr": "Nœud silencieux",
+            "es": "Nodo en silencio",
+            "it": "Nodo silenzioso"
+          }
+        },
+        {
+          "id": "tx_failure",
+          "title": {
+            "en": "Failed sends",
+            "sv": "Misslyckade sändningar",
+            "nl": "Mislukte verzendingen",
+            "de": "Fehlgeschlagene Sendungen",
+            "no": "Mislykkede sendinger",
+            "da": "Mislykkede afsendelser",
+            "fr": "Envois échoués",
+            "es": "Envíos fallidos",
+            "it": "Invii non riusciti"
+          }
+        },
+        {
+          "id": "low_battery",
+          "title": {
+            "en": "Low battery",
+            "sv": "Lågt batteri",
+            "nl": "Batterij bijna leeg",
+            "de": "Batterie schwach",
+            "no": "Lavt batteri",
+            "da": "Lavt batteri",
+            "fr": "Batterie faible",
+            "es": "Batería baja",
+            "it": "Batteria scarica"
+          }
+        }
       ]
     }
   ],
   "tokens": [
-    { "name": "node", "type": "string", "title": { "en": "Node", "sv": "Nod", "nl": "Node", "de": "Knoten", "no": "Node", "da": "Node" }, "example": { "en": "Kitchen lamp", "sv": "Kökslampan", "nl": "Keukenlamp", "de": "Küchenlampe", "no": "Kjøkkenlampen", "da": "Køkkenlampen" } },
-    { "name": "zone", "type": "string", "title": { "en": "Zone", "sv": "Zon", "nl": "Zone", "de": "Zone", "no": "Sone", "da": "Zone" }, "example": { "en": "Kitchen", "sv": "Köket", "nl": "Keuken", "de": "Küche", "no": "Kjøkken", "da": "Køkken" } }
+    {
+      "name": "node",
+      "type": "string",
+      "title": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      },
+      "example": {
+        "en": "Kitchen lamp",
+        "sv": "Kökslampan",
+        "nl": "Keukenlamp",
+        "de": "Küchenlampe",
+        "no": "Kjøkkenlampen",
+        "da": "Køkkenlampen",
+        "fr": "Lampe de cuisine",
+        "es": "Lámpara de la cocina",
+        "it": "Lampada della cucina"
+      }
+    },
+    {
+      "name": "zone",
+      "type": "string",
+      "title": {
+        "en": "Zone",
+        "sv": "Zon",
+        "nl": "Zone",
+        "de": "Zone",
+        "no": "Sone",
+        "da": "Zone",
+        "fr": "Zone",
+        "es": "Zona",
+        "it": "Zona"
+      },
+      "example": {
+        "en": "Kitchen",
+        "sv": "Köket",
+        "nl": "Keuken",
+        "de": "Küche",
+        "no": "Kjøkken",
+        "da": "Køkken",
+        "fr": "Cuisine",
+        "es": "Cocina",
+        "it": "Cucina"
+      }
+    }
   ]
 }

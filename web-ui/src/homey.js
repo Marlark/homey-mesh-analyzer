@@ -4,10 +4,13 @@ import nl from '../../locales/nl.json';
 import de from '../../locales/de.json';
 import no from '../../locales/no.json';
 import da from '../../locales/da.json';
+import fr from '../../locales/fr.json';
+import es from '../../locales/es.json';
+import it from '../../locales/it.json';
 import { createMockApi } from './mockData.js';
 import { readDemo } from './demo.js';
 
-const dictionaries = { en, sv, nl, de, no, da };
+const dictionaries = { en, sv, nl, de, no, da, fr, es, it };
 
 /** Browsers report Norwegian as nb or nn, Homey as no. */
 function pickDictionary(language) {

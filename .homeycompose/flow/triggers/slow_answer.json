@@ -1,9 +1,94 @@
 {
-  "title": { "en": "A node answers slowly", "sv": "En nod svarar långsamt", "nl": "Een node antwoordt langzaam", "de": "Ein Knoten antwortet langsam", "no": "En node svarer sakte", "da": "En node svarer langsomt" },
-  "hint": { "en": "A node that you follow with answer times has been slower than your limit three times in a row. Set the limit under Settings.", "sv": "En nod som du följer med svarstider har varit långsammare än din gräns tre gånger i rad. Gränsen ställs in under Inställningar.", "nl": "Een node die je volgt met antwoordtijden was drie keer achter elkaar langzamer dan je grens. Stel de grens in onder Instellingen.", "de": "Ein Knoten, dessen Antwortzeiten du verfolgst, war dreimal hintereinander langsamer als dein Grenzwert. Den Grenzwert stellst du unter Einstellungen ein.", "no": "En node du følger med svartider har vært tregere enn grensen din tre ganger på rad. Grensen settes under Innstillinger.", "da": "En node, du følger med svartider, har været langsommere end din grænse tre gange i træk. Grænsen indstilles under Indstillinger." },
+  "title": {
+    "en": "A node answers slowly",
+    "sv": "En nod svarar långsamt",
+    "nl": "Een node antwoordt langzaam",
+    "de": "Ein Knoten antwortet langsam",
+    "no": "En node svarer sakte",
+    "da": "En node svarer langsomt",
+    "fr": "Un nœud répond lentement",
+    "es": "Un nodo responde despacio",
+    "it": "Un nodo risponde lentamente"
+  },
+  "hint": {
+    "en": "A node that you follow with answer times has been slower than your limit three times in a row. Set the limit under Settings.",
+    "sv": "En nod som du följer med svarstider har varit långsammare än din gräns tre gånger i rad. Gränsen ställs in under Inställningar.",
+    "nl": "Een node die je volgt met antwoordtijden was drie keer achter elkaar langzamer dan je grens. Stel de grens in onder Instellingen.",
+    "de": "Ein Knoten, dessen Antwortzeiten du verfolgst, war dreimal hintereinander langsamer als dein Grenzwert. Den Grenzwert stellst du unter Einstellungen ein.",
+    "no": "En node du følger med svartider har vært tregere enn grensen din tre ganger på rad. Grensen settes under Innstillinger.",
+    "da": "En node, du følger med svartider, har været langsommere end din grænse tre gange i træk. Grænsen indstilles under Indstillinger.",
+    "fr": "Un nœud dont vous suivez les temps de réponse a été plus lent que votre limite trois fois de suite. Réglez la limite dans les Réglages.",
+    "es": "Un nodo cuyos tiempos de respuesta sigues ha sido más lento que tu límite tres veces seguidas. Ajusta el límite en Ajustes.",
+    "it": "Un nodo di cui segui i tempi di risposta è stato più lento del tuo limite tre volte di fila. Imposta il limite in Impostazioni."
+  },
   "tokens": [
-    { "name": "node", "type": "string", "title": { "en": "Node", "sv": "Nod", "nl": "Node", "de": "Knoten", "no": "Node", "da": "Node" }, "example": { "en": "Garage door", "sv": "Garageporten", "nl": "Garagedeur", "de": "Garagentor", "no": "Garasjeporten", "da": "Garageporten" } },
-    { "name": "zone", "type": "string", "title": { "en": "Zone", "sv": "Zon", "nl": "Zone", "de": "Zone", "no": "Sone", "da": "Zone" }, "example": { "en": "Garage", "sv": "Garaget", "nl": "Garage", "de": "Garage", "no": "Garasje", "da": "Garage" } },
-    { "name": "ms", "type": "number", "title": { "en": "Latest answer time (ms)", "sv": "Senaste svarstid (ms)", "nl": "Laatste antwoordtijd (ms)", "de": "Letzte Antwortzeit (ms)", "no": "Siste svartid (ms)", "da": "Seneste svartid (ms)" }, "example": 640 }
+    {
+      "name": "node",
+      "type": "string",
+      "title": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      },
+      "example": {
+        "en": "Garage door",
+        "sv": "Garageporten",
+        "nl": "Garagedeur",
+        "de": "Garagentor",
+        "no": "Garasjeporten",
+        "da": "Garageporten",
+        "fr": "Porte de garage",
+        "es": "Puerta del garaje",
+        "it": "Porta del garage"
+      }
+    },
+    {
+      "name": "zone",
+      "type": "string",
+      "title": {
+        "en": "Zone",
+        "sv": "Zon",
+        "nl": "Zone",
+        "de": "Zone",
+        "no": "Sone",
+        "da": "Zone",
+        "fr": "Zone",
+        "es": "Zona",
+        "it": "Zona"
+      },
+      "example": {
+        "en": "Garage",
+        "sv": "Garaget",
+        "nl": "Garage",
+        "de": "Garage",
+        "no": "Garasje",
+        "da": "Garage",
+        "fr": "Garage",
+        "es": "Garaje",
+        "it": "Garage"
+      }
+    },
+    {
+      "name": "ms",
+      "type": "number",
+      "title": {
+        "en": "Latest answer time (ms)",
+        "sv": "Senaste svarstid (ms)",
+        "nl": "Laatste antwoordtijd (ms)",
+        "de": "Letzte Antwortzeit (ms)",
+        "no": "Siste svartid (ms)",
+        "da": "Seneste svartid (ms)",
+        "fr": "Dernier temps de réponse (ms)",
+        "es": "Último tiempo de respuesta (ms)",
+        "it": "Ultimo tempo di risposta (ms)"
+      },
+      "example": 640
+    }
   ]
 }

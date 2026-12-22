@@ -5,7 +5,10 @@
     "nl": "Een node !{{is|is niet}} stil",
     "de": "Ein Knoten !{{ist|ist nicht}} still",
     "no": "En node !{{er|er ikke}} stille",
-    "da": "En node !{{er|er ikke}} stille"
+    "da": "En node !{{er|er ikke}} stille",
+    "fr": "Un nœud !{{est|n'est pas}} silencieux",
+    "es": "Un nodo !{{está|no está}} en silencio",
+    "it": "Un nodo !{{è|non è}} silenzioso"
   },
   "titleFormatted": {
     "en": "[[node]] !{{is|is not}} silent",
@@ -13,7 +16,10 @@
     "nl": "[[node]] !{{is|is niet}} stil",
     "de": "[[node]] !{{ist|ist nicht}} still",
     "no": "[[node]] !{{er|er ikke}} stille",
-    "da": "[[node]] !{{er|er ikke}} stille"
+    "da": "[[node]] !{{er|er ikke}} stille",
+    "fr": "[[node]] !{{est|n'est pas}} silencieux",
+    "es": "[[node]] !{{está|no está}} en silencio",
+    "it": "[[node]] !{{è|non è}} silenzioso"
   },
   "hint": {
     "en": "A node is silent when it has not answered for longer than its silent time. Ignored nodes are never silent.",
@@ -21,7 +27,10 @@
     "nl": "Een node is stil wanneer hij langer dan zijn stiltetijd niet heeft geantwoord. Genegeerde nodes zijn nooit stil.",
     "de": "Ein Knoten ist still, wenn er länger als seine Stillzeit nicht geantwortet hat. Ignorierte Knoten sind nie still.",
     "no": "En node er stille når den ikke har svart på lengre tid enn stilletiden sin. Ignorerte noder er aldri stille.",
-    "da": "En node er stille, når den ikke har svaret i længere tid end sin stilletid. Ignorerede noder er aldrig stille."
+    "da": "En node er stille, når den ikke har svaret i længere tid end sin stilletid. Ignorerede noder er aldrig stille.",
+    "fr": "Un nœud est silencieux lorsqu'il n'a pas répondu depuis plus longtemps que sa durée de silence. Les nœuds ignorés ne sont jamais silencieux.",
+    "es": "Un nodo está en silencio cuando no ha respondido durante más tiempo que su tiempo de silencio. Los nodos ignorados nunca están en silencio.",
+    "it": "Un nodo è silenzioso quando non risponde da più tempo del suo tempo di silenzio. I nodi ignorati non sono mai silenziosi."
   },
   "args": [
     {
@@ -33,7 +42,10 @@
         "nl": "Node",
         "de": "Knoten",
         "no": "Node",
-        "da": "Node"
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
       }
     }
   ]

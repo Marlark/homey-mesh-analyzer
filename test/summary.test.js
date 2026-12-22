@@ -39,7 +39,7 @@ test('no problems, and a mesh that could not be read', () => {
 });
 
 test('every language has all the words of the sentence', () => {
-  for (const language of ['sv', 'nl', 'de', 'no', 'da']) {
+  for (const language of ['sv', 'nl', 'de', 'no', 'da', 'fr', 'es', 'it']) {
     const dictionary = require(`../locales/${language}.json`);
     const text = (key) => key.split('.').reduce((node, part) => node?.[part], dictionary);
     const snapshot = { metrics: { score: 80 }, anomalies: ['overloaded_router', 'silent_node', 'route_flapping', 'tx_failure', 'low_battery']

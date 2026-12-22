@@ -1,8 +1,58 @@
 {
-  "title": { "en": "The Zigbee channel has changed", "sv": "Zigbee-kanalen har ändrats", "nl": "Het Zigbee-kanaal is gewijzigd", "de": "Der Zigbee-Kanal hat sich geändert", "no": "Zigbee-kanalen er endret", "da": "Zigbee-kanalen er ændret" },
-  "hint": { "en": "The Zigbee channel was read as the same number in two scans, and then as another number in two scans.", "sv": "Zigbee-kanalen lästes som samma nummer i två skanningar och därefter som ett annat nummer i två skanningar.", "nl": "Het Zigbee-kanaal werd in twee scans als hetzelfde nummer gelezen en daarna in twee scans als een ander nummer.", "de": "Der Zigbee-Kanal wurde in zwei Scans als dieselbe Nummer gelesen und danach in zwei Scans als eine andere.", "no": "Zigbee-kanalen ble lest som samme nummer i to skanninger og deretter som et annet nummer i to skanninger.", "da": "Zigbee-kanalen blev læst som det samme nummer i to scanninger og derefter som et andet nummer i to scanninger." },
+  "title": {
+    "en": "The Zigbee channel has changed",
+    "sv": "Zigbee-kanalen har ändrats",
+    "nl": "Het Zigbee-kanaal is gewijzigd",
+    "de": "Der Zigbee-Kanal hat sich geändert",
+    "no": "Zigbee-kanalen er endret",
+    "da": "Zigbee-kanalen er ændret",
+    "fr": "Le canal Zigbee a changé",
+    "es": "El canal Zigbee ha cambiado",
+    "it": "Il canale Zigbee è cambiato"
+  },
+  "hint": {
+    "en": "The Zigbee channel was read as the same number in two scans, and then as another number in two scans.",
+    "sv": "Zigbee-kanalen lästes som samma nummer i två skanningar och därefter som ett annat nummer i två skanningar.",
+    "nl": "Het Zigbee-kanaal werd in twee scans als hetzelfde nummer gelezen en daarna in twee scans als een ander nummer.",
+    "de": "Der Zigbee-Kanal wurde in zwei Scans als dieselbe Nummer gelesen und danach in zwei Scans als eine andere.",
+    "no": "Zigbee-kanalen ble lest som samme nummer i to skanninger og deretter som et annet nummer i to skanninger.",
+    "da": "Zigbee-kanalen blev læst som det samme nummer i to scanninger og derefter som et andet nummer i to scanninger.",
+    "fr": "Le canal Zigbee a été lu avec le même numéro lors de deux analyses, puis avec un autre numéro lors de deux analyses.",
+    "es": "El canal Zigbee se leyó con el mismo número en dos escaneos y después con otro número en dos escaneos.",
+    "it": "Il canale Zigbee è stato letto con lo stesso numero in due scansioni e poi con un altro numero in due scansioni."
+  },
   "tokens": [
-    { "name": "from", "type": "number", "title": { "en": "Old channel", "sv": "Gammal kanal", "nl": "Oud kanaal", "de": "Alter Kanal", "no": "Gammel kanal", "da": "Gammel kanal" }, "example": 20 },
-    { "name": "to", "type": "number", "title": { "en": "New channel", "sv": "Ny kanal", "nl": "Nieuw kanaal", "de": "Neuer Kanal", "no": "Ny kanal", "da": "Ny kanal" }, "example": 15 }
+    {
+      "name": "from",
+      "type": "number",
+      "title": {
+        "en": "Old channel",
+        "sv": "Gammal kanal",
+        "nl": "Oud kanaal",
+        "de": "Alter Kanal",
+        "no": "Gammel kanal",
+        "da": "Gammel kanal",
+        "fr": "Ancien canal",
+        "es": "Canal anterior",
+        "it": "Canale precedente"
+      },
+      "example": 20
+    },
+    {
+      "name": "to",
+      "type": "number",
+      "title": {
+        "en": "New channel",
+        "sv": "Ny kanal",
+        "nl": "Nieuw kanaal",
+        "de": "Neuer Kanal",
+        "no": "Ny kanal",
+        "da": "Ny kanal",
+        "fr": "Nouveau canal",
+        "es": "Canal nuevo",
+        "it": "Nuovo canale"
+      },
+      "example": 15
+    }
   ]
 }

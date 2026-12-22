@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const LANGUAGES = ['en', 'sv', 'nl', 'de', 'no', 'da'];
+const LANGUAGES = ['en', 'sv', 'nl', 'de', 'no', 'da', 'fr', 'es', 'it'];
 
 function flatten(object, prefix = '') {
   return Object.entries(object).flatMap(([key, value]) => (
