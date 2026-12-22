@@ -41,16 +41,25 @@ export default function MeshGraph({
 }) {
   const container = useRef(null);
   const graph = useRef(null);
+  // Where each node was drawn. A scan with the same nodes keeps them in place, so
+  // playing the time line shows the routes change and not the nodes jump around.
+  const places = useRef(new Map());
 
   useEffect(() => {
+    const elements = toElements(snapshot);
+    const known = elements.map((e) => (e.data.source ? null : places.current.get(e.data.id)));
+    const allKnown = elements.every((e, i) => e.data.source || known[i]);
     const cy = cytoscape({
       container: container.current,
-      elements: toElements(snapshot),
+      elements: elements.map((e, i) => (known[i] && allKnown ? { ...e, position: known[i] } : e)),
       style: STYLE,
-      layout: {
-        name: 'cose', animate: false, nodeRepulsion: 8000, idealEdgeLength: 60, padding: 20,
-      },
+      layout: allKnown
+        ? { name: 'preset', padding: 20 }
+        : {
+          name: 'cose', animate: false, nodeRepulsion: 8000, idealEdgeLength: 60, padding: 20,
+        },
     });
+    cy.nodes().forEach((node) => places.current.set(node.id(), { ...node.position() }));
     cy.on('tap', 'node', (event) => onSelect(event.target.id()));
     cy.on('tap', (event) => {
       if (event.target === cy) onSelect(null);

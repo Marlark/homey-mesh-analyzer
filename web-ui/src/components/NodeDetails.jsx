@@ -15,7 +15,7 @@ import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, config, onSilent, busy, onClose, t,
+  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, config, onSilent, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
 
@@ -112,6 +112,20 @@ export default function NodeDetails({
             <NodeSilent key={nodeId} config={config} node={info.node} busy={busy} onSave={onSilent} t={t} />
           )}
           <NodePing key={nodeId} api={api} node={info.node} t={t} />
+          {onLatency && info.node.protocol === 'zwave' && info.node.role !== 'coordinator' && !info.node.sleepy && (
+            <div className="mt-2">
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={Boolean(latency)}
+                  disabled={busy || (!latency && latencyFull)}
+                  onChange={(e) => onLatency(nodeId, e.target.checked)}
+                />
+                {t('ui.latency.measure')}
+              </label>
+              <p className="text-xs text-slate-500">{!latency && latencyFull ? t('ui.latency.full') : t('ui.latency.hint')}</p>
+            </div>
+          )}
           <NodeHistory key={nodeId} api={api} nodeId={nodeId} t={t} />
           {info.node.protocol === 'matter' && info.node.role !== 'coordinator' && <p className="mt-2 text-xs text-slate-500">{t('ui.matterNote')}</p>}
           {info.failureRate !== null && <p className="mt-2 text-xs text-slate-500">{t('ui.sendsNote')}</p>}

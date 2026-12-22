@@ -57,7 +57,7 @@
     "noSends": "seit __since__ nichts gesendet",
     "neighbors": "Knoten in Reichweite",
     "routesTitle": "Z-Wave-Routen",
-    "routesHelp": "Zum Lesen der Routen braucht die App einen API-Schlüssel mit vollem Systemzugriff. Erstelle ihn in der Homey-Web-App (Einstellungen, API-Schlüssel). Ein solcher Schlüssel kann viel auf deinem Homey ändern. Die App nutzt ihn nur, um die Routen zu lesen und um einen Z-Wave-Knoten anzupingen, wenn du die Schaltfläche drückst. Zum Widerrufen löschst du ihn in der Web-App.",
+    "routesHelp": "Zum Lesen der Routen braucht die App einen API-Schlüssel mit vollem Systemzugriff. Erstelle ihn in der Homey-Web-App (Einstellungen, API-Schlüssel). Ein solcher Schlüssel kann viel auf deinem Homey ändern. Die App nutzt ihn nur, um die Routen zu lesen, um einen Z-Wave-Knoten anzupingen, wenn du die Schaltfläche drückst, und um die Z-Wave-Knoten anzupingen, die du verfolgen möchtest, einmal pro Stunde. Zum Widerrufen löschst du ihn in der Web-App.",
     "keyLabel": "API-Schlüssel",
     "save": "Speichern",
     "remove": "Aus der App entfernen",
@@ -214,7 +214,7 @@
     "ping": {
       "show": "Antwortzeit messen",
       "busy": "Messung läuft…",
-      "note": "Sendet einen leeren Frame an diesen Knoten. Nur wenn du die Schaltfläche drückst.",
+      "note": "Sendet einen leeren Frame an diesen Knoten, wenn du die Schaltfläche drückst.",
       "answered": "Der Knoten hat in __ms__ ms geantwortet. Etwa 10 ms davon sind der Weg zu Homey.",
       "no_answer": "Keine Antwort innerhalb von 15 Sekunden. Das beweist nicht, dass der Knoten defekt ist.",
       "no_token": "Dafür wird dein API-Schlüssel benötigt. Speichere ihn in den Einstellungen für die Z-Wave-Routen.",
@@ -510,6 +510,26 @@
       "normal": "Der Zustand ist __now__ %, wie üblich zu dieser Zeit (üblich __typical__ %, von __low__ bis __high__ %).",
       "higher": "Der Zustand ist __now__ %, höher als üblich zu dieser Zeit (üblich __typical__ %, von __low__ bis __high__ %).",
       "help": "Berechnet aus derselben Tageszeit (innerhalb einer Stunde) an __days__ anderen Tagen der letzten Woche. Die App speichert nur eine Woche Scans, daher ist das ein normaler Tag und kein normaler Wochentag. Ein Unterschied von 10 Punkten oder mehr zählt. Das wird nur hier gezeigt, und es wird keine Mitteilung gesendet."
+    },
+    "play": {
+      "play": "▶ Abspielen",
+      "pause": "⏸ Pause",
+      "speed": "Tempo"
+    },
+    "latency": {
+      "measure": "Antwortzeit jede Stunde messen",
+      "hint": "Standardmäßig aus. Es wird jede Stunde ein Funkbefehl an diesen Knoten gesendet, dein API-Schlüssel wird genutzt und es gibt etwas mehr Funkverkehr. Höchstens 3 Knoten. Das Ergebnis steht in einem Diagramm unter Analyse.",
+      "full": "Drei Knoten werden schon gemessen. Beende zuerst eine Messung.",
+      "title": "Antwortzeit im Zeitverlauf",
+      "help": "Eine Messung pro Stunde für die gewählten Z-Wave-Knoten, höchstens eine Woche zurück. Ein roter Balken bis zum Boden bedeutet keine Antwort. Etwa 10 ms jeder Zeit sind der Weg zu Homey. Gemessen wird nur, wenn der Routenschlüssel funktioniert.",
+      "none": "Es wird kein Knoten verfolgt. Wähle bis zu 3 Z-Wave-Knoten in den Details des Knotens.",
+      "waiting": "Noch keine Messung. Die erste kommt innerhalb einer Stunde.",
+      "summary": "Zuletzt __last__ ms, Mitte __median__ ms, höchster __max__ ms, __missed__ ohne Antwort von __count__",
+      "skipped": {
+        "unknown": "Jetzt übersprungen: der Knoten ist nicht im letzten Scan.",
+        "sleepy": "Übersprungen: ein schlafender Knoten kann nicht angepingt werden.",
+        "other": "Übersprungen: dieser Knoten kann nicht angepingt werden."
+      }
     }
   },
   "notification": {

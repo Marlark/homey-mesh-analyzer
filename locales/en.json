@@ -57,7 +57,7 @@
     "noSends": "nothing sent since __since__",
     "neighbors": "Nodes in range",
     "routesTitle": "Z-Wave routes",
-    "routesHelp": "The app needs an API key with full system access to read the routes. Create it in the Homey web app (Settings, API keys). Such a key can change a lot on your Homey. The app only uses it to read the routes, and to ping one Z-Wave node when you press the button. To revoke it, delete it in the web app.",
+    "routesHelp": "The app needs an API key with full system access to read the routes. Create it in the Homey web app (Settings, API keys). Such a key can change a lot on your Homey. The app only uses it to read the routes, to ping one Z-Wave node when you press the button, and to ping the Z-Wave nodes that you choose to follow, once an hour. To revoke it, delete it in the web app.",
     "keyLabel": "API key",
     "save": "Save",
     "remove": "Remove from app",
@@ -214,7 +214,7 @@
     "ping": {
       "show": "Measure response time",
       "busy": "Measuring…",
-      "note": "Sends one empty frame to this node. Only when you press the button.",
+      "note": "Sends one empty frame to this node, when you press the button.",
       "answered": "The node answered in __ms__ ms. About 10 ms of that is the way to Homey.",
       "no_answer": "No answer within 15 seconds. This does not prove that the node is broken.",
       "no_token": "This needs your API key. Save it in the settings for Z-Wave routes.",
@@ -510,6 +510,26 @@
       "normal": "The health is __now__ %, as usual at this time (usually __typical__ %, from __low__ to __high__ %).",
       "higher": "The health is __now__ %, higher than usual at this time (usually __typical__ %, from __low__ to __high__ %).",
       "help": "Counted from the same time of day (within one hour) on __days__ other days in the last week. The app keeps only a week of scans, so this is a typical day and not a typical weekday. A difference of 10 points or more counts. This is only shown here, and no notification is sent."
+    },
+    "play": {
+      "play": "▶ Play",
+      "pause": "⏸ Pause",
+      "speed": "Speed"
+    },
+    "latency": {
+      "measure": "Measure the response time every hour",
+      "hint": "Off by default. It sends one radio command to this node every hour, uses your API key and adds a little radio traffic. At most 3 nodes. The result is shown in a chart under Analysis.",
+      "full": "Three nodes are already measured. Stop one first.",
+      "title": "Response time over time",
+      "help": "One measurement an hour for the Z-Wave nodes that you chose, for at most a week. A bar that reaches the bottom in red means no answer. About 10 ms of each time is the way to Homey. A measurement is made only when the route key works.",
+      "none": "No node is followed. Choose up to 3 Z-Wave nodes in the details of the node.",
+      "waiting": "No measurement yet. The first one comes within an hour.",
+      "summary": "Latest __last__ ms, middle __median__ ms, highest __max__ ms, __missed__ without answer of __count__",
+      "skipped": {
+        "unknown": "Skipped now: the node is not in the latest scan.",
+        "sleepy": "Skipped: a node that sleeps cannot be pinged.",
+        "other": "Skipped: this node cannot be pinged."
+      }
     }
   },
   "notification": {

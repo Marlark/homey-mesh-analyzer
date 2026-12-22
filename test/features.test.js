@@ -62,6 +62,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     weeklyReport: true,
     ignored: [],
     important: [],
+    latencyNodes: [],
     silentHoursByNode: {},
   });
   assert.strictEqual(config.detectorOptions().maxTxErrorRate, 0.7);

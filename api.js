@@ -93,6 +93,16 @@ module.exports = {
     return homey.app.setPause(Number(body && body.minutes));
   },
 
+  /** GET /latency: the answer times of the chosen Z-Wave nodes. */
+  async getLatency({ homey }) {
+    return homey.app.latencyReport();
+  },
+
+  /** PUT /latency-nodes {nodeId, on}: starts or stops the hourly measurement of one node. */
+  async setLatencyNode({ homey, body }) {
+    return homey.app.config.setLatencyNode(body && body.nodeId, Boolean(body && body.on));
+  },
+
   /** GET /model-stats: silence and failed sends per model. */
   async getModelStats({ homey }) {
     return homey.app.modelStats();

@@ -34,6 +34,7 @@ import SilencePattern from './components/SilencePattern.jsx';
 import Glossary from './components/Glossary.jsx';
 import ModelStats from './components/ModelStats.jsx';
 import TypicalDay from './components/TypicalDay.jsx';
+import LatencyChart from './components/LatencyChart.jsx';
 import PauseAlarms from './components/PauseAlarms.jsx';
 import PriorityList from './components/PriorityList.jsx';
 import ZoneList from './components/ZoneList.jsx';
@@ -118,6 +119,7 @@ export default function App({ client }) {
     await load(() => api('POST', '/scan-now'));
   });
   const ignore = (nodeId, ignored) => change('/ignore', { nodeId, ignored });
+  const followLatency = (nodeId, on) => change('/latency-nodes', { nodeId, on });
   const markImportant = (nodeId, important) => change('/important', { nodeId, important });
   const silentHours = (nodeId, hours) => change('/silent-hours', { nodeId, hours });
   // The forecast is about now, so it is not shown beside an older scan.
@@ -215,6 +217,9 @@ export default function App({ client }) {
                 onIgnore={config ? ignore : null}
                 important={config?.important.includes(selectedId)}
                 onImportant={config ? markImportant : null}
+                latency={config?.latencyNodes.includes(selectedId)}
+                latencyFull={(config?.latencyNodes.length ?? 0) >= 3}
+                onLatency={config ? followLatency : null}
                 config={config}
                 onSilent={config ? silentHours : null}
                 busy={busy}
@@ -256,6 +261,7 @@ export default function App({ client }) {
           <>
             <WhatIf snapshot={snapshot} onSelect={pick} t={t} />
             <TimeOfDay api={api} scannedAt={timestamps.at(-1)} t={t} />
+            <LatencyChart api={api} chosen={(config?.latencyNodes ?? []).join(',')} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <ModelStats api={api} scannedAt={timestamps.at(-1)} t={t} />
             <SilencePattern api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <PlacementList snapshot={snapshot} t={t} />

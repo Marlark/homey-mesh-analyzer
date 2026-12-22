@@ -31,6 +31,7 @@ const MeshAnalyzerApp = require('../app');
 
 Module._load = load;
 
+const cleared = [];
 function fakeHomey(sent) {
   const data = new Map();
   const card = (id) => ({
@@ -55,7 +56,9 @@ function fakeHomey(sent) {
     emit: () => {},
     drivers: { getDriver: () => ({ getDevices: () => [{}] }) },
     setTimeout: () => {},
-    setInterval: () => {},
+    setInterval: (fn, ms) => ({ fn, ms }),
+    clearTimeout: (id) => cleared.push(id),
+    clearInterval: (id) => cleared.push(id),
   };
 }
 

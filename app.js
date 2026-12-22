@@ -21,6 +21,7 @@ const { watchHealth, droppedBelow } = require('./lib/healthWatch');
 const { isQuiet, holdProblems, stillThere } = require('./lib/quietHours');
 const { splitOutage } = require('./lib/outage');
 const { summarize } = require('./lib/summary');
+const { pingTarget } = require('./lib/Pinger');
 const StorageManager = require('./lib/engine/StorageManager');
 const Diagnostics = require('./lib/Diagnostics');
 const { anonymousReport } = require('./lib/anonymize');
@@ -32,6 +33,10 @@ const CONFIRM_MS = 10 * 60 * 1000;
 // Silent nodes that were last heard within this time may share a cause, such as a power cut.
 const OUTAGE_WINDOW_MS = 30 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
+// The answer time of the chosen Z-Wave nodes is measured this often.
+const LATENCY_EVERY_MS = 60 * 60 * 1000;
+// A ping is not sent again within 3 seconds of the one before, see Pinger.js.
+const PING_GAP_MS = 3500;
 // A device is offered as new for this long after the app saw it join.
 const NEW_DEVICE_MS = 3 * DAY_MS;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -110,6 +115,10 @@ class MeshAnalyzerApp extends Homey.App {
     const scan = () => this.scanNow().catch((err) => this.error('Scan failed:', err));
     this.firstScan = this.homey.setTimeout(scan, FIRST_SCAN_DELAY_MS);
     this.interval = this.homey.setInterval(scan, SCAN_INTERVAL_MS);
+    this.latencyTimer = this.homey.setInterval(
+      () => this.measureLatency().catch((err) => this.fail('Answer time failed:', err)),
+      LATENCY_EVERY_MS,
+    );
     this.registerWidget();
     this.log('Mesh Analyzer started');
   }
@@ -136,6 +145,57 @@ class MeshAnalyzerApp extends Homey.App {
   async onUninit() {
     this.homey.clearTimeout(this.firstScan);
     this.homey.clearInterval(this.interval);
+    this.homey.clearInterval(this.latencyTimer);
+  }
+
+  /** Is the guard after the start still on? */
+  inStartupGuard() {
+    const guardMs = this.config.get().startupGraceMinutes * 60 * 1000;
+    return Boolean(this.uptimeMs) && this.uptimeMs() < guardMs;
+  }
+
+  /**
+   * One ping to each Z-Wave node that the user chose, and a note of the answer
+   * time. It sends real radio commands, so it does nothing without a chosen node,
+   * without a working route key, in the guard after a start, or while the user
+   * pings by hand. A node that cannot be pinged now (gone, asleep) is skipped.
+   * Errors and a missing key are not noted, only an answer or no answer.
+   *
+   * @param {(ms: number) => Promise<void>} [sleep] waits between two pings
+   * @returns {Promise<number>} How many nodes were measured
+   */
+  async measureLatency(sleep = (ms) => new Promise((resolve) => { this.homey.setTimeout(resolve, ms); })) {
+    const { latencyNodes } = this.config.get();
+    await this.storage.keepLatency(latencyNodes);
+    if (latencyNodes.length === 0 || !this.latest || this.inStartupGuard()) return 0;
+    if (this.routes.status().state !== 'ok') return 0;
+    let measured = 0;
+    for (const id of latencyNodes) {
+      if (pingTarget(this.latest, id).refused) continue;
+      if (this.pinger.busy) return measured;
+      if (measured > 0) await sleep(PING_GAP_MS);
+      const reply = await this.pinger.ping(id);
+      if (reply.result === 'answered') await this.storage.recordLatency(id, Date.now(), reply.ms);
+      else if (reply.result === 'no_answer') await this.storage.recordLatency(id, Date.now(), null);
+      else continue;
+      measured += 1;
+    }
+    return measured;
+  }
+
+  /** The chosen nodes with their series, and why a node is skipped now. */
+  async latencyReport() {
+    const { latencyNodes } = this.config.get();
+    const series = await this.storage.latency();
+    const nodes = new Map((this.latest?.nodes || []).map((n) => [n.id, n]));
+    return {
+      nodes: latencyNodes.map((id) => ({
+        id,
+        name: nodes.get(id)?.name ?? id,
+        skipped: pingTarget(this.latest, id).refused ?? null,
+        points: series[id] || [],
+      })),
+    };
   }
 
   /** Frequent scans would fill the storage and shorten the time the route check covers. */

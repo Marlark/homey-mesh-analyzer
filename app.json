@@ -121,6 +121,14 @@
       "method": "POST",
       "path": "/config-import"
     },
+    "getLatency": {
+      "method": "GET",
+      "path": "/latency"
+    },
+    "setLatencyNode": {
+      "method": "PUT",
+      "path": "/latency-nodes"
+    },
     "getModelStats": {
       "method": "GET",
       "path": "/model-stats"

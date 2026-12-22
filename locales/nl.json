@@ -57,7 +57,7 @@
     "noSends": "niets verzonden sinds __since__",
     "neighbors": "Nodes binnen bereik",
     "routesTitle": "Z-Wave-routes",
-    "routesHelp": "De app heeft een API-sleutel met volledige systeemtoegang nodig om de routes te lezen. Maak die aan in de Homey-webapp (Instellingen, API-sleutels). Zo'n sleutel kan veel op je Homey wijzigen. De app gebruikt hem alleen om de routes te lezen en om één Z-Wave-node te pingen wanneer je op de knop drukt. Om hem in te trekken, verwijder je hem in de webapp.",
+    "routesHelp": "De app heeft een API-sleutel met volledige systeemtoegang nodig om de routes te lezen. Maak die aan in de Homey-webapp (Instellingen, API-sleutels). Zo'n sleutel kan veel op je Homey wijzigen. De app gebruikt hem alleen om de routes te lezen, om één Z-Wave-node te pingen wanneer je op de knop drukt en om de Z-Wave-nodes te pingen die je kiest te volgen, één keer per uur. Om hem in te trekken, verwijder je hem in de webapp.",
     "keyLabel": "API-sleutel",
     "save": "Opslaan",
     "remove": "Uit de app verwijderen",
@@ -214,7 +214,7 @@
     "ping": {
       "show": "Reactietijd meten",
       "busy": "Bezig met meten…",
-      "note": "Stuurt één leeg frame naar deze node. Alleen wanneer je op de knop drukt.",
+      "note": "Stuurt één leeg frame naar deze node wanneer je op de knop drukt.",
       "answered": "De node antwoordde in __ms__ ms. Ongeveer 10 ms daarvan is de weg naar Homey.",
       "no_answer": "Geen antwoord binnen 15 seconden. Dit bewijst niet dat de node kapot is.",
       "no_token": "Hiervoor is je API-sleutel nodig. Sla hem op bij de instellingen voor Z-Wave-routes.",
@@ -510,6 +510,26 @@
       "normal": "De gezondheid is __now__ %, zoals gewoonlijk op dit tijdstip (gewoonlijk __typical__ %, van __low__ tot __high__ %).",
       "higher": "De gezondheid is __now__ %, hoger dan gewoonlijk op dit tijdstip (gewoonlijk __typical__ %, van __low__ tot __high__ %).",
       "help": "Berekend uit hetzelfde tijdstip van de dag (binnen een uur) op __days__ andere dagen in de afgelopen week. De app bewaart maar een week aan scans, dus dit is een normale dag en geen normale weekdag. Een verschil van 10 punten of meer telt. Dit wordt alleen hier getoond en er wordt geen melding gestuurd."
+    },
+    "play": {
+      "play": "▶ Afspelen",
+      "pause": "⏸ Pauzeren",
+      "speed": "Snelheid"
+    },
+    "latency": {
+      "measure": "Meet de reactietijd elk uur",
+      "hint": "Standaard uit. Er wordt elk uur één radiocommando naar deze node gestuurd, je API-sleutel wordt gebruikt en er komt wat meer radioverkeer. Hooguit 3 nodes. Het resultaat staat in een grafiek onder Analyse.",
+      "full": "Er worden al drie nodes gemeten. Stop er eerst één.",
+      "title": "Reactietijd in de tijd",
+      "help": "Eén meting per uur voor de Z-Wave-nodes die je hebt gekozen, hooguit een week terug. Een rode balk die tot de bodem reikt betekent geen antwoord. Ongeveer 10 ms van elke tijd is de weg naar Homey. Een meting gebeurt alleen als de routesleutel werkt.",
+      "none": "Er wordt geen node gevolgd. Kies tot 3 Z-Wave-nodes in de details van de node.",
+      "waiting": "Nog geen meting. De eerste komt binnen een uur.",
+      "summary": "Laatste __last__ ms, midden __median__ ms, hoogste __max__ ms, __missed__ zonder antwoord van __count__",
+      "skipped": {
+        "unknown": "Nu overgeslagen: de node staat niet in de laatste scan.",
+        "sleepy": "Overgeslagen: een node die slaapt kan niet worden gepingd.",
+        "other": "Overgeslagen: deze node kan niet worden gepingd."
+      }
     }
   },
   "notification": {

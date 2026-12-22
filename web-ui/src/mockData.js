@@ -153,6 +153,7 @@ export function createMockApi() {
     notify: true,
     weeklyReport: true,
     important: [],
+    latencyNodes: ['zwave:3'],
     ignored: [],
     silentHoursByNode: { 'zigbee:30': 200 },
   };
@@ -246,6 +247,17 @@ export function createMockApi() {
     if (route === '/pause') {
       if (method === 'PUT') pausedUntil = body.minutes ? Date.now() + body.minutes * 60000 : null;
       return { until: pausedUntil };
+    }
+    if (route === '/latency') {
+      const hour = 60 * 60 * 1000;
+      const points = Array.from({ length: 48 }, (_, i) => [Date.now() - (47 - i) * hour, i === 20 || i === 21 ? null : 40 + ((i * 7) % 25) + (i > 35 ? 30 : 0)]);
+      return { nodes: config.latencyNodes.length ? [{ id: 'zwave:3', name: 'Garage door', skipped: null, points }] : [] };
+    }
+    if (route === '/latency-nodes') {
+      const on = new Set(config.latencyNodes);
+      if (body.on) on.add(body.nodeId); else on.delete(body.nodeId);
+      config = { ...config, latencyNodes: [...on].slice(0, 3) };
+      return config;
     }
     if (route === '/model-stats') {
       return {

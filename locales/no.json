@@ -57,7 +57,7 @@
     "noSends": "ingenting sendt siden __since__",
     "neighbors": "Noder innen rekkevidde",
     "routesTitle": "Z-Wave-ruter",
-    "routesHelp": "Appen trenger en API-nøkkel med full systemtilgang for å lese rutene. Lag den i Homey-nettappen (Innstillinger, API-nøkler). En slik nøkkel kan endre mye på Homey-en din. Appen bruker den bare til å lese rutene og til å pinge én Z-Wave-node når du trykker på knappen. For å trekke den tilbake sletter du den i nettappen.",
+    "routesHelp": "Appen trenger en API-nøkkel med full systemtilgang for å lese rutene. Lag den i Homey-nettappen (Innstillinger, API-nøkler). En slik nøkkel kan endre mye på Homey-en din. Appen bruker den bare til å lese rutene, til å pinge én Z-Wave-node når du trykker på knappen og til å pinge Z-Wave-nodene du velger å følge, én gang i timen. For å trekke den tilbake sletter du den i nettappen.",
     "keyLabel": "API-nøkkel",
     "save": "Lagre",
     "remove": "Fjern fra appen",
@@ -214,7 +214,7 @@
     "ping": {
       "show": "Mål responstid",
       "busy": "Måler…",
-      "note": "Sender én tom ramme til denne noden. Bare når du trykker på knappen.",
+      "note": "Sender én tom ramme til denne noden når du trykker på knappen.",
       "answered": "Noden svarte på __ms__ ms. Omtrent 10 ms av det er veien til Homey.",
       "no_answer": "Ikke noe svar innen 15 sekunder. Det beviser ikke at noden er ødelagt.",
       "no_token": "Dette krever API-nøkkelen din. Lagre den i innstillingene for Z-Wave-ruter.",
@@ -510,6 +510,26 @@
       "normal": "Helsen er __now__ %, som vanlig på denne tiden (vanligvis __typical__ %, fra __low__ til __high__ %).",
       "higher": "Helsen er __now__ %, høyere enn vanlig på denne tiden (vanligvis __typical__ %, fra __low__ til __high__ %).",
       "help": "Regnet fra samme tid på døgnet (innen én time) på __days__ andre døgn den siste uken. Appen lagrer bare en ukes skanninger, så dette er et normalt døgn og ikke en normal ukedag. En forskjell på 10 poeng eller mer teller. Dette vises bare her, og det sendes ikke noe varsel."
+    },
+    "play": {
+      "play": "▶ Spill av",
+      "pause": "⏸ Pause",
+      "speed": "Hastighet"
+    },
+    "latency": {
+      "measure": "Mål svartiden hver time",
+      "hint": "Av som standard. Det sendes én radiokommando til denne noden hver time, API-nøkkelen din brukes, og det blir litt mer radiotrafikk. Høyst 3 noder. Resultatet vises i et diagram under Analyse.",
+      "full": "Tre noder måles allerede. Stopp én først.",
+      "title": "Svartid over tid",
+      "help": "Én måling i timen for Z-Wave-nodene du har valgt, høyst en uke tilbake. En rød strek som når bunnen betyr at ingen svarte. Omtrent 10 ms av hver tid er veien til Homey. Det måles bare når rutenøkkelen fungerer.",
+      "none": "Ingen node følges. Velg opptil 3 Z-Wave-noder i detaljene til noden.",
+      "waiting": "Ingen måling ennå. Den første kommer innen en time.",
+      "summary": "Sist __last__ ms, midten __median__ ms, høyest __max__ ms, __missed__ uten svar av __count__",
+      "skipped": {
+        "unknown": "Hoppes over nå: noden er ikke i den siste skanningen.",
+        "sleepy": "Hoppes over: en node som sover, kan ikke pinges.",
+        "other": "Hoppes over: denne noden kan ikke pinges."
+      }
     }
   },
   "notification": {

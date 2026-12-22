@@ -29,6 +29,8 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Kort text för ett forum: under Diagnostik, med valet "Utan namn", finns nu en kort text utan namn att klistra in när du ber om hjälp (nr 29).
 - Statistik per modell: en tabell under Analys över vilka modeller som var tysta oftast eller förlorade flest sändningar hos dig (nr 15).
 - Jämfört med ett normalt dygn: en ruta under Hälsa som säger om hälsan är lägre än vanligt vid den här tiden. Bara text på sidan, ingen notis (nr 11).
+- Uppspelning av tidslinjen: en play-knapp och val av hastighet (1×, 4×, 16×) vid tidsreglaget. Noderna ligger still medan grafen byter bild. Uppspelningen stannar vid sista bilden eller när du flyttar reglaget (nr 24).
+- Svarstid över tid: i noddetaljerna kan du välja högst 3 Z-Wave-noder. Appen mäter då svarstiden en gång i timmen och visar den i ett diagram under Analys. Funktionen är av som standard. Varje mätning skickar ett riktigt radiokommando till noden och kräver en fungerande nyckel för ruttkontrollen. Mätningen hoppar över sovande noder, skyddstiden efter start och tiden medan en annan pingning pågår. Serien sparas i 7 dygn. Ej testat på Homey (nr 23).
 
 ### Ändrat
 
