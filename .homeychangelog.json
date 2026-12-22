@@ -1,4 +1,8 @@
 {
+  "0.3.0": {
+    "en": "Now also in Dutch, German, Norwegian, Danish, French, Spanish and Italian. New flow cards to pause and resume the alarms, mark a change, and react when a node changes route. New: demo mode, a start-up guard period, a score explanation, battery change detection and lists of names and routers to fix. Faster storage and a faster settings page.",
+    "sv": "Nu även på nederländska, tyska, norska, danska, franska, spanska och italienska. Nya flödeskort för att pausa och återuppta larmen, markera en ändring och reagera när en nod byter väg. Nytt: demo-läge, skyddstid efter start, förklaring av hälsopoängen, upptäckt av batteribyte samt listor över namn och routrar att rätta. Snabbare lagring och snabbare inställningssida."
+  },
   "0.2.0": {
     "en": "First version: see your Zigbee, Z-Wave and Matter network, its routes, batteries and problems.",
     "sv": "Första versionen: se ditt Zigbee-, Z-Wave- och Matter-nät, dess rutter, batterier och problem."
