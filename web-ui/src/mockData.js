@@ -247,6 +247,16 @@ export function createMockApi() {
       if (method === 'PUT') pausedUntil = body.minutes ? Date.now() + body.minutes * 60000 : null;
       return { until: pausedUntil };
     }
+    if (route === '/model-stats') {
+      return {
+        since: Date.now() - 6 * 24 * 60 * 60 * 1000,
+        models: [
+          { manufacturer: 'LUMI', model: 'lumi.sensor_ht.agl02', nodes: 2, scans: 800, silentShare: 6.5, tx: 400, failed: 120, failedShare: 30 },
+          { manufacturer: 'IKEA of Sweden', model: 'TRADFRI bulb E27', nodes: 5, scans: 2000, silentShare: 0.4, tx: 3000, failed: 90, failedShare: 3 },
+          { manufacturer: null, model: 'fibaro-door-window', nodes: 1, scans: 400, silentShare: 0, tx: 5, failed: 0, failedShare: null },
+        ],
+      };
+    }
     if (route === '/silence-times') {
       const day = 24 * 60 * 60 * 1000;
       const events = [];
@@ -264,7 +274,22 @@ export function createMockApi() {
     }
     if (route === '/battery-forecast') return { 'zigbee:31': 24, 'zwave:3': 210 };
     if (route === '/report-anonymous') {
-      return { appVersion: '0.1.0', scan: { nodes: [{ id: 'Node A', zone: 'Zone A', protocol: 'zigbee' }] } };
+      return {
+        appVersion: '0.1.0',
+        homeyVersion: '12.4.0',
+        scan: {
+          radios: { zigbee: true, zwave: true },
+          zigbeeChannel: 25,
+          zwaveRoutes: true,
+          metrics: { score: 75 },
+          nodes: [
+            { id: 'Node A', zone: 'Zone A', protocol: 'zigbee', role: 'router' },
+            { id: 'Node B', zone: 'Zone A', protocol: 'zigbee', role: 'endDevice', battery: { level: 12 } },
+            { id: 'Node C', zone: null, protocol: 'zwave', role: 'router', unreachable: true },
+          ],
+          anomalies: [{ type: 'silent_node', node: 'Node C' }, { type: 'low_battery', node: 'Node B' }],
+        },
+      };
     }
     if (route === '/report') return { sent: true };
     if (route === '/metrics') {

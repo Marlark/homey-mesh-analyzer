@@ -121,6 +121,10 @@
       "method": "POST",
       "path": "/config-import"
     },
+    "getModelStats": {
+      "method": "GET",
+      "path": "/model-stats"
+    },
     "getSilenceTimes": {
       "method": "GET",
       "path": "/silence-times"

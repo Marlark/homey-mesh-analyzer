@@ -157,7 +157,8 @@
       "read": "read",
       "notRead": "could not be read",
       "nodes": "__count__ nodes",
-      "anonymous": "Without names, with the latest scan. Names and zones become letters, so the report can be shared. Still look through it before you share it."
+      "anonymous": "Without names, with the latest scan. Names and zones become letters, so the report can be shared. Still look through it before you share it.",
+      "community": "As short text for a forum (no names)"
     },
     "battery": "Battery",
     "batteryLow": "low",
@@ -482,6 +483,33 @@
         "word": "Battery forecast",
         "text": "A guess of how many days are left, from how fast the level has fallen. It is only shown after 14 days of data."
       }
+    },
+    "community": {
+      "noScan": "No scan has been made yet.",
+      "nodes": "__count__ nodes",
+      "roles": "__routers__ routers, __others__ others",
+      "channel": "channel __channel__",
+      "routesRead": "routes read",
+      "routesNotRead": "routes not read",
+      "problems": "Problems",
+      "batteries": "__count__ nodes with a battery",
+      "unreachable": "__count__ nodes do not answer the radio"
+    },
+    "models": {
+      "title": "Statistics per model",
+      "help": "How the models of your home have done since __since__: the share of scans in which a node was silent, and the share of sends that failed. The table starts with the model that was silent most often. Models with few nodes or little time say little, and a model can be fine in one home and weak in another. Use it as one clue when you buy.",
+      "model": "Model",
+      "nodes": "Nodes",
+      "silent": "Silent",
+      "failed": "Failed sends"
+    },
+    "typical": {
+      "title": "Compared with a normal day",
+      "tooLittle": "Not enough data yet. The app needs the same time of day on __needed__ other days, and has __days__.",
+      "lower": "The health is __now__ %, lower than usual at this time (usually __typical__ %, from __low__ to __high__ %). No single problem has to explain it.",
+      "normal": "The health is __now__ %, as usual at this time (usually __typical__ %, from __low__ to __high__ %).",
+      "higher": "The health is __now__ %, higher than usual at this time (usually __typical__ %, from __low__ to __high__ %).",
+      "help": "Counted from the same time of day (within one hour) on __days__ other days in the last week. The app keeps only a week of scans, so this is a typical day and not a typical weekday. A difference of 10 points or more counts. This is only shown here, and no notification is sent."
     }
   },
   "notification": {

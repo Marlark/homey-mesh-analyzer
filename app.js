@@ -412,6 +412,14 @@ class MeshAnalyzerApp extends Homey.App {
       .map(([id, node]) => ({ id, addedAt: node.addedAt }));
   }
 
+  /** How often each model of the home was silent or failed, over the stored scans. */
+  async modelStats() {
+    const models = new Map((this.latest?.nodes || [])
+      .filter((n) => n.model && n.role !== 'coordinator')
+      .map((n) => [n.id, { manufacturer: n.manufacturer ?? null, model: n.model }]));
+    return this.storage.modelStats(models, this.config.get().ignored);
+  }
+
   /** The sentence about the latest scan, in the language of Homey. Empty before the first scan. */
   summaryText() {
     return this.latest ? summarize(this.latest, (key, tokens) => this.homey.__(key, tokens)) : '';

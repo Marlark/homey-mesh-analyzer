@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import communityText from '../communityText.js';
 
 const time = (at) => new Date(at).toLocaleString();
 
@@ -28,16 +29,21 @@ export default function Diagnostics({ api, t }) {
   const [error, setError] = useState(null);
   const [copied, setCopied] = useState(false);
   const [anonymous, setAnonymous] = useState(false);
+  const [short, setShort] = useState(false);
 
-  const load = async (withoutNames = anonymous) => {
+  const load = async (withoutNames = anonymous, asShort = short) => {
     setAnonymous(withoutNames);
+    setShort(withoutNames && asShort);
     setText('');
     setError(null);
     setCopied(false);
     try {
-      setText(withoutNames
-        ? JSON.stringify(await api('GET', '/report-anonymous'), null, 2)
-        : asText(await api('GET', '/diagnostics'), t));
+      if (!withoutNames) {
+        setText(asText(await api('GET', '/diagnostics'), t));
+      } else {
+        const report = await api('GET', '/report-anonymous');
+        setText(asShort ? communityText(report, t) : JSON.stringify(report, null, 2));
+      }
     } catch (err) {
       setError(err.message || String(err));
     }
@@ -61,6 +67,12 @@ export default function Diagnostics({ api, t }) {
         <input type="checkbox" className="mt-1" checked={anonymous} onChange={(e) => load(e.target.checked)} />
         <span>{t('ui.diag.anonymous')}</span>
       </label>
+      {anonymous && (
+        <label className="mb-2 ml-6 flex items-start gap-2">
+          <input type="checkbox" className="mt-1" checked={short} onChange={(e) => load(true, e.target.checked)} />
+          <span>{t('ui.diag.community')}</span>
+        </label>
+      )}
       {error && <p className="mb-2 text-red-600">{t('ui.error', { message: error })}</p>}
       <textarea
         readOnly

@@ -26,6 +26,9 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Tystnad vid samma tid på dygnet: ett avsnitt under Analys (nr 12).
 - Ordlista: frågetecken i noddetaljerna och en ordlista längst ned under Hälsa (nr 16).
 - Nytt flödeskort: "Hälsan i en zon är under ..." (nr 27).
+- Kort text för ett forum: under Diagnostik, med valet "Utan namn", finns nu en kort text utan namn att klistra in när du ber om hjälp (nr 29).
+- Statistik per modell: en tabell under Analys över vilka modeller som var tysta oftast eller förlorade flest sändningar hos dig (nr 15).
+- Jämfört med ett normalt dygn: en ruta under Hälsa som säger om hälsan är lägre än vanligt vid den här tiden. Bara text på sidan, ingen notis (nr 11).
 
 ### Ändrat
 

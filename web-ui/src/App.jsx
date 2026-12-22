@@ -32,6 +32,8 @@ import StaleReports from './components/StaleReports.jsx';
 import NewDevices from './components/NewDevices.jsx';
 import SilencePattern from './components/SilencePattern.jsx';
 import Glossary from './components/Glossary.jsx';
+import ModelStats from './components/ModelStats.jsx';
+import TypicalDay from './components/TypicalDay.jsx';
 import PauseAlarms from './components/PauseAlarms.jsx';
 import PriorityList from './components/PriorityList.jsx';
 import ZoneList from './components/ZoneList.jsx';
@@ -229,6 +231,7 @@ export default function App({ client }) {
           <>
             <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} t={t} />
             <ScoreExplain snapshot={snapshot} t={t} />
+            <TypicalDay api={api} newest={timestamps.at(-1)} t={t} />
             <NewDevices snapshot={snapshot} added={added} onSelect={pick} t={t} />
             <OffRouters snapshot={snapshot} onSelect={pick} t={t} />
             <PriorityList snapshot={snapshot} important={config?.important} onSelect={pick} t={t} />
@@ -253,6 +256,7 @@ export default function App({ client }) {
           <>
             <WhatIf snapshot={snapshot} onSelect={pick} t={t} />
             <TimeOfDay api={api} scannedAt={timestamps.at(-1)} t={t} />
+            <ModelStats api={api} scannedAt={timestamps.at(-1)} t={t} />
             <SilencePattern api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <PlacementList snapshot={snapshot} t={t} />
             <GhostList snapshot={snapshot} onSelect={pick} t={t} />

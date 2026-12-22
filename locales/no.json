@@ -157,7 +157,8 @@
       "read": "lest",
       "notRead": "kunne ikke leses",
       "nodes": "__count__ noder",
-      "anonymous": "Uten navn, med den nyeste skanningen. Navn og soner blir bokstaver, slik at rapporten kan deles. Se likevel gjennom den før du deler den."
+      "anonymous": "Uten navn, med den nyeste skanningen. Navn og soner blir bokstaver, slik at rapporten kan deles. Se likevel gjennom den før du deler den.",
+      "community": "Som kort tekst for et forum (uten navn)"
     },
     "battery": "Batteri",
     "batteryLow": "lavt",
@@ -482,6 +483,33 @@
         "word": "Batteriprognose",
         "text": "Et anslag på hvor mange døgn som er igjen, ut fra hvor fort nivået har falt. Vises først etter 14 døgn med data."
       }
+    },
+    "community": {
+      "noScan": "Ingen skanning er gjort ennå.",
+      "nodes": "__count__ noder",
+      "roles": "__routers__ rutere, __others__ øvrige",
+      "channel": "kanal __channel__",
+      "routesRead": "ruter lest",
+      "routesNotRead": "ruter ikke lest",
+      "problems": "Problemer",
+      "batteries": "__count__ noder med batteri",
+      "unreachable": "__count__ noder svarer ikke i radioen"
+    },
+    "models": {
+      "title": "Statistikk per modell",
+      "help": "Hvordan modellene i hjemmet ditt har klart seg siden __since__: andelen skanninger der en node var stille, og andelen sendinger som mislyktes. Tabellen starter med modellen som var stille oftest. Modeller med få noder eller kort tid sier lite, og en modell kan fungere i ett hjem og være svak i et annet. Bruk det som én pekepinn når du kjøper.",
+      "model": "Modell",
+      "nodes": "Noder",
+      "silent": "Stille",
+      "failed": "Mislykkede sendinger"
+    },
+    "typical": {
+      "title": "Sammenlignet med et normalt døgn",
+      "tooLittle": "Ikke nok data ennå. Appen trenger samme tid på døgnet fra __needed__ andre døgn og har __days__.",
+      "lower": "Helsen er __now__ %, lavere enn vanlig på denne tiden (vanligvis __typical__ %, fra __low__ til __high__ %). Ingen enkelt problem trenger å forklare det.",
+      "normal": "Helsen er __now__ %, som vanlig på denne tiden (vanligvis __typical__ %, fra __low__ til __high__ %).",
+      "higher": "Helsen er __now__ %, høyere enn vanlig på denne tiden (vanligvis __typical__ %, fra __low__ til __high__ %).",
+      "help": "Regnet fra samme tid på døgnet (innen én time) på __days__ andre døgn den siste uken. Appen lagrer bare en ukes skanninger, så dette er et normalt døgn og ikke en normal ukedag. En forskjell på 10 poeng eller mer teller. Dette vises bare her, og det sendes ikke noe varsel."
     }
   },
   "notification": {

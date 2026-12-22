@@ -157,7 +157,8 @@
       "read": "gelezen",
       "notRead": "kon niet worden gelezen",
       "nodes": "__count__ nodes",
-      "anonymous": "Zonder namen, met de nieuwste scan. Namen en zones worden letters, zodat het rapport gedeeld kan worden. Kijk het toch door voordat je het deelt."
+      "anonymous": "Zonder namen, met de nieuwste scan. Namen en zones worden letters, zodat het rapport gedeeld kan worden. Kijk het toch door voordat je het deelt.",
+      "community": "Als korte tekst voor een forum (zonder namen)"
     },
     "battery": "Batterij",
     "batteryLow": "bijna leeg",
@@ -482,6 +483,33 @@
         "word": "Batterijprognose",
         "text": "Een schatting van hoeveel dagen er nog zijn, op basis van hoe snel het niveau is gedaald. Wordt pas na 14 dagen data getoond."
       }
+    },
+    "community": {
+      "noScan": "Er is nog geen scan gemaakt.",
+      "nodes": "__count__ nodes",
+      "roles": "__routers__ routers, __others__ overige",
+      "channel": "kanaal __channel__",
+      "routesRead": "routes gelezen",
+      "routesNotRead": "routes niet gelezen",
+      "problems": "Problemen",
+      "batteries": "__count__ nodes met een batterij",
+      "unreachable": "__count__ nodes antwoorden niet op de radio"
+    },
+    "models": {
+      "title": "Statistieken per model",
+      "help": "Hoe de modellen in je huis het hebben gedaan sinds __since__: het aandeel scans waarin een node stil was, en het aandeel verzendingen dat mislukte. De tabel begint met het model dat het vaakst stil was. Modellen met weinig nodes of weinig tijd zeggen weinig, en een model kan in het ene huis goed zijn en in het andere zwak. Gebruik het als één aanwijzing bij het kopen.",
+      "model": "Model",
+      "nodes": "Nodes",
+      "silent": "Stil",
+      "failed": "Mislukte verzendingen"
+    },
+    "typical": {
+      "title": "Vergeleken met een normale dag",
+      "tooLittle": "Nog niet genoeg gegevens. De app heeft hetzelfde tijdstip van __needed__ andere dagen nodig en heeft er __days__.",
+      "lower": "De gezondheid is __now__ %, lager dan gewoonlijk op dit tijdstip (gewoonlijk __typical__ %, van __low__ tot __high__ %). Geen enkel afzonderlijk probleem hoeft het te verklaren.",
+      "normal": "De gezondheid is __now__ %, zoals gewoonlijk op dit tijdstip (gewoonlijk __typical__ %, van __low__ tot __high__ %).",
+      "higher": "De gezondheid is __now__ %, hoger dan gewoonlijk op dit tijdstip (gewoonlijk __typical__ %, van __low__ tot __high__ %).",
+      "help": "Berekend uit hetzelfde tijdstip van de dag (binnen een uur) op __days__ andere dagen in de afgelopen week. De app bewaart maar een week aan scans, dus dit is een normale dag en geen normale weekdag. Een verschil van 10 punten of meer telt. Dit wordt alleen hier getoond en er wordt geen melding gestuurd."
     }
   },
   "notification": {

@@ -157,7 +157,8 @@
       "read": "gelesen",
       "notRead": "konnte nicht gelesen werden",
       "nodes": "__count__ Knoten",
-      "anonymous": "Ohne Namen, mit dem neuesten Scan. Namen und Zonen werden zu Buchstaben, sodass der Bericht geteilt werden kann. Sieh ihn trotzdem durch, bevor du ihn teilst."
+      "anonymous": "Ohne Namen, mit dem neuesten Scan. Namen und Zonen werden zu Buchstaben, sodass der Bericht geteilt werden kann. Sieh ihn trotzdem durch, bevor du ihn teilst.",
+      "community": "Als kurzer Text für ein Forum (ohne Namen)"
     },
     "battery": "Batterie",
     "batteryLow": "schwach",
@@ -482,6 +483,33 @@
         "word": "Batterieprognose",
         "text": "Eine Schätzung, wie viele Tage noch bleiben, danach wie schnell der Stand gefallen ist. Sie wird erst nach 14 Tagen Daten gezeigt."
       }
+    },
+    "community": {
+      "noScan": "Es wurde noch kein Scan gemacht.",
+      "nodes": "__count__ Knoten",
+      "roles": "__routers__ Router, __others__ übrige",
+      "channel": "Kanal __channel__",
+      "routesRead": "Routen gelesen",
+      "routesNotRead": "Routen nicht gelesen",
+      "problems": "Probleme",
+      "batteries": "__count__ Knoten mit Batterie",
+      "unreachable": "__count__ Knoten antworten nicht im Funk"
+    },
+    "models": {
+      "title": "Statistik pro Modell",
+      "help": "Wie sich die Modelle in deinem Zuhause seit __since__ geschlagen haben: der Anteil der Scans, in denen ein Knoten still war, und der Anteil der Sendungen, die fehlschlugen. Die Tabelle beginnt mit dem Modell, das am häufigsten still war. Modelle mit wenigen Knoten oder kurzer Zeit sagen wenig, und ein Modell kann in einem Zuhause gut und in einem anderen schwach sein. Nutze es als einen Hinweis beim Kauf.",
+      "model": "Modell",
+      "nodes": "Knoten",
+      "silent": "Still",
+      "failed": "Fehlgeschlagene Sendungen"
+    },
+    "typical": {
+      "title": "Verglichen mit einem normalen Tag",
+      "tooLittle": "Noch nicht genug Daten. Die App braucht dieselbe Tageszeit von __needed__ anderen Tagen und hat __days__.",
+      "lower": "Der Zustand ist __now__ %, niedriger als üblich zu dieser Zeit (üblich __typical__ %, von __low__ bis __high__ %). Kein einzelnes Problem muss es erklären.",
+      "normal": "Der Zustand ist __now__ %, wie üblich zu dieser Zeit (üblich __typical__ %, von __low__ bis __high__ %).",
+      "higher": "Der Zustand ist __now__ %, höher als üblich zu dieser Zeit (üblich __typical__ %, von __low__ bis __high__ %).",
+      "help": "Berechnet aus derselben Tageszeit (innerhalb einer Stunde) an __days__ anderen Tagen der letzten Woche. Die App speichert nur eine Woche Scans, daher ist das ein normaler Tag und kein normaler Wochentag. Ein Unterschied von 10 Punkten oder mehr zählt. Das wird nur hier gezeigt, und es wird keine Mitteilung gesendet."
     }
   },
   "notification": {

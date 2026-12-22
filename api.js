@@ -93,6 +93,11 @@ module.exports = {
     return homey.app.setPause(Number(body && body.minutes));
   },
 
+  /** GET /model-stats: silence and failed sends per model. */
+  async getModelStats({ homey }) {
+    return homey.app.modelStats();
+  },
+
   /** GET /silence-times: when nodes became silent, for a pattern in the time of day. */
   async getSilenceTimes({ homey }) {
     return homey.app.storage.silenceStarts(homey.app.config.get().ignored);

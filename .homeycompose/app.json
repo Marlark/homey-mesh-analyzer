@@ -42,6 +42,7 @@
     "getBatteryForecast": { "method": "GET", "path": "/battery-forecast" },
     "getConfigExport": { "method": "GET", "path": "/config-export" },
     "importConfig": { "method": "POST", "path": "/config-import" },
+    "getModelStats": { "method": "GET", "path": "/model-stats" },
     "getSilenceTimes": { "method": "GET", "path": "/silence-times" },
     "getNewDevices": { "method": "GET", "path": "/new-devices" },
     "getPause": { "method": "GET", "path": "/pause" },
