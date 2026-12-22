@@ -130,9 +130,9 @@ export default function NodeDetails({
             </div>
           )}
           {onSilent && info.node.protocol === 'zigbee' && info.node.role !== 'coordinator' && (
-            <NodeSilent key={nodeId} config={config} node={info.node} busy={busy} onSave={onSilent} t={t} />
+            <NodeSilent key={`silent-${nodeId}`} config={config} node={info.node} busy={busy} onSave={onSilent} t={t} />
           )}
-          <NodePing key={nodeId} api={api} node={info.node} t={t} />
+          <NodePing key={`ping-${nodeId}`} api={api} node={info.node} t={t} />
           <NodeHeal key={`heal-${nodeId}`} api={api} node={info.node} t={t} />
           {onLatency && info.node.protocol === 'zwave' && info.node.role !== 'coordinator' && !info.node.sleepy && (
             <div className="mt-2">
@@ -148,7 +148,7 @@ export default function NodeDetails({
               <p className="text-xs text-slate-500">{!latency && latencyFull ? t('ui.latency.full') : t('ui.latency.hint')}</p>
             </div>
           )}
-          <NodeHistory key={nodeId} api={api} nodeId={nodeId} t={t} />
+          <NodeHistory key={`history-${nodeId}`} api={api} nodeId={nodeId} t={t} />
           {info.node.protocol === 'matter' && info.node.role !== 'coordinator' && <p className="mt-2 text-xs text-slate-500">{t('ui.matterNote')}</p>}
           {info.failureRate !== null && <p className="mt-2 text-xs text-slate-500">{t('ui.sendsNote')}</p>}
         </>
