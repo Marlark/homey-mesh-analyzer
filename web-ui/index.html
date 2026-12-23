@@ -40,7 +40,7 @@
         }
         setTimeout(function () {
           if (mesh.started) return;
-          var script = document.querySelector('script[type=module]');
+          var script = document.querySelector('script[src*="assets/"], script[type=module]');
           var lines = [
             'Mesh Analyzer has not started after 10 seconds.',
             (mesh.homey ? 'Homey: connected' : 'Homey: no answer from homey.js'),

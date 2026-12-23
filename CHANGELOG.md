@@ -6,6 +6,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ### Rättat
 
+- Inställningssidan är nu byggd som ett vanligt skript i en enda fil, i stället för ett modulskript. Homey öppnar sidan i en skyddad ram där modulskript kan blockeras om servern saknar CORS-huvuden, vilket kan ha gett en tom sida med snurra på vissa telefoner. Sidan blir något större, eftersom grafen inte längre laddas separat.
 - Inställningssidan visar nu en text direkt, och efter 10 sekunder utan start också sidans adress samt om Homeys skript och sidans skript går att hämta (med HTTP-status). Det hjälper att hitta varför sidan inte startar i vissa Homey-appar.
 
 ## 0.3.2

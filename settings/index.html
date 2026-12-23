@@ -40,7 +40,7 @@
         }
         setTimeout(function () {
           if (mesh.started) return;
-          var script = document.querySelector('script[type=module]');
+          var script = document.querySelector('script[src*="assets/"], script[type=module]');
           var lines = [
             'Mesh Analyzer has not started after 10 seconds.',
             (mesh.homey ? 'Homey: connected' : 'Homey: no answer from homey.js'),
@@ -61,8 +61,7 @@
       })();
     </script>
     <script type="text/javascript" src="/homey.js" data-origin="settings" onerror="window.onHomeyMissing()" ></script>
-    <script type="module" crossorigin src="./assets/index-CjbptLXY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C5qc842v.css">
+    <script defer src="./assets/index-BrXiM3as.js"></script>
   </head>
   <body>
     <div id="root"><p style="padding:16px;font:14px sans-serif;color:#555">Mesh Analyzer is loading. If this text stays for more than 10 seconds, the page script did not start.</p></div>
