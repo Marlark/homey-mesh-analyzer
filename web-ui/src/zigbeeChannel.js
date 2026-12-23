@@ -36,3 +36,16 @@ export function wifiConflict(zigbee, wifi) {
   if (!overlap || !Number.isInteger(wifi) || wifi < 1 || wifi > 13) return null;
   return overlap.overlaps.includes(wifi);
 }
+
+/**
+ * Which of the Wi-Fi channels of the user overlap the Zigbee channel?
+ * @param {number} zigbee 11 to 26
+ * @param {number[]} channels Wi-Fi channels 1 to 13. Anything else is left out.
+ * @returns {{overlapping: number[], given: number[]}|null} Null when the Zigbee channel is not known or no Wi-Fi channel is given
+ */
+export function wifiConflicts(zigbee, channels) {
+  const given = (Array.isArray(channels) ? channels : []).filter((w) => Number.isInteger(w) && w >= 1 && w <= 13);
+  const overlap = wifiOverlap(zigbee);
+  if (!overlap || given.length === 0) return null;
+  return { overlapping: given.filter((w) => overlap.overlaps.includes(w)), given };
+}

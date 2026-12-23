@@ -1,6 +1,6 @@
 {
   "id": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": [

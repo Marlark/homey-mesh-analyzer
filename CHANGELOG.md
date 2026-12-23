@@ -2,6 +2,16 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.4
+
+### Nytt
+
+- Du kan ange flera Wi-Fi-kanaler, till exempel "1, 4, 7", om du har flera accesspunkter. Kanalkortet kontrollerar varje kanal mot Zigbee-kanalen. Ett gammalt enkelt värde och gamla exportfiler fungerar som förut.
+- Nytt flödeskort "Veckorapporten är klar" med taggarna Rapport (hela texten), början, slut, lägsta hälsa, nya problem och lösta problem.
+- Nytt flödeskort "En avisering skickades" med taggarna Sort och Text. Det gäller nya problem, strömavbrott, daglig sammanfattning, påminnelser, förlorad radio och ändrad Zigbee-kanal.
+- Ny inställning "Visa aviseringar och veckorapporten i tidslinjen" (på som standard). När den är av går de bara till flödeskorten, till exempel för en loggserver eller e-post. "Aviseringar i tidslinjen för nya problem" måste vara på.
+- Korten "En avvikelse i nätet upptäcktes" och "En viss typ av avvikelse upptäcktes" har nya taggar: Allvarlighet (warning eller critical), Radio (Zigbee, Z-Wave eller Matter) och en färdig Text.
+
 ## 0.3.3
 
 ### Rättat

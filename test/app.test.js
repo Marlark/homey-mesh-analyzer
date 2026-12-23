@@ -33,12 +33,21 @@ const { nodeChoices } = require('../lib/widgetStatus');
 Module._load = load;
 
 const cleared = [];
+// What the cards "A notice was sent" and "The weekly report is ready" were given.
+const notices = [];
+const reports = [];
+const anomalies = [];
 function fakeHomey(sent) {
   const data = new Map();
   const card = (id) => ({
     registerRunListener: () => {},
     registerArgumentAutocompleteListener: () => {},
-    trigger: async () => sent.push(id),
+    trigger: async (tokens) => {
+      if (id === 'notice_sent') notices.push(tokens);
+      else if (id === 'report_ready') reports.push(tokens);
+      else if (id === 'anomaly_detected' || id === 'anomaly_of_type') { anomalies.push({ id, tokens }); sent.push(id); }
+      else sent.push(id);
+    },
   });
   return {
     settings: { get: (k) => data.get(k), set: (k, v) => data.set(k, v), unset: (k) => data.delete(k) },
@@ -501,7 +510,7 @@ test('the summary token follows the latest scan', async (t) => {
   assert.deepStrictEqual(app.errors, []);
 });
 
-test('a problem that stays for days gives one reminder notification and no flow card', async (t) => {
+test('a problem that stays for days gives one reminder notification and no anomaly card', async (t) => {
   const sent = [];
   const app = await startApp(t, sent);
   const start = Date.now();
@@ -970,4 +979,73 @@ test('the flow cards pause the alarms, end the pause, mark a change and tell if 
   await listeners.mark_change({ note: '  Moved the router  ' });
   await listeners.mark_change({ note: '   ' });
   assert.deepStrictEqual(app.marksStore.list().map((m) => m.note), ['Moved the router']);
+});
+
+test('a notice goes to the timeline and to the card, or only to the card when the timeline is off', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  notices.length = 0;
+  await app.notice('daily', 'text one');
+  assert.deepStrictEqual([sent, notices], [['notification'], [{ kind: 'daily', text: 'text one' }]]);
+  app.config.set({ timeline: false });
+  sent.length = 0;
+  await app.notice('reminder', 'text two');
+  assert.deepStrictEqual([sent, notices.at(-1)], [[], { kind: 'reminder', text: 'text two' }]);
+  // A timeline that fails sends no card, so the retry does not send it twice.
+  app.config.set({ timeline: true });
+  app.homey.notifications.createNotification = async () => { throw new Error('down'); };
+  const before = notices.length;
+  await assert.rejects(app.notice('new', 'text three'));
+  assert.strictEqual(notices.length, before);
+});
+
+test('the weekly report gives the report card with its tags, and the timeline only when it is on', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  const DAY = 24 * 60 * 60 * 1000;
+  const start = Date.now();
+  app.config.set({ weeklyReport: false });
+  await app.scanNow();
+  t.mock.method(Date, 'now', () => start + 2 * DAY);
+  await app.scanNow();
+  sent.length = 0;
+  reports.length = 0;
+  assert.deepStrictEqual(await app.sendReport(), { sent: true });
+  assert.strictEqual(sent.filter((x) => x === 'notification').length, 1);
+  assert.deepStrictEqual(Object.keys(reports[0]).sort(), ['appeared', 'cleared', 'end', 'lowest', 'report', 'start']);
+  assert.strictEqual(typeof reports[0].report, 'string');
+  app.config.set({ timeline: false });
+  sent.length = 0;
+  await app.sendReport();
+  assert.strictEqual(sent.filter((x) => x === 'notification').length, 0);
+  assert.strictEqual(reports.length, 2);
+});
+
+test('both anomaly cards give the severity, the radio and a ready line', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  anomalies.length = 0;
+  app.latest = { nodes: [{ id: 'zigbee:a', protocol: 'zigbee', zone: 'Kitchen' }] };
+  await app.announce({
+    appeared: [{ type: 'silent_node', nodeId: 'zigbee:a', nodeName: 'Lamp', severity: 'critical' }],
+    recovered: [],
+  });
+  assert.strictEqual(anomalies.length, 2);
+  for (const { tokens } of anomalies) {
+    assert.deepStrictEqual(
+      [tokens.severity, tokens.node, tokens.text],
+      ['critical', 'Lamp', 'Lamp (notification.silent_node)'],
+    );
+  }
+  assert.strictEqual(anomalies[0].tokens.radio, 'Zigbee');
+});
+
+test('a muted problem type still gives the flow cards', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  app.config.set({ mutedTypes: ['low_battery'] });
+  app.latest = { nodes: [{ id: 'zigbee:a', protocol: 'zigbee' }] };
+  anomalies.length = 0;
+  await app.announce({ appeared: [{ type: 'low_battery', nodeId: 'zigbee:a', nodeName: 'Sensor', severity: 'warning' }], recovered: [] });
+  assert.strictEqual(anomalies.length, 2);
 });

@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": [
@@ -389,6 +389,84 @@
               "es": "Lámpara de la cocina",
               "it": "Lampada della cucina"
             }
+          },
+          {
+            "name": "severity",
+            "type": "string",
+            "title": {
+              "en": "Severity",
+              "sv": "Allvarlighet",
+              "nl": "Ernst",
+              "de": "Schweregrad",
+              "no": "Alvorlighet",
+              "da": "Alvorlighed",
+              "fr": "Gravité",
+              "es": "Gravedad",
+              "it": "Gravità"
+            },
+            "example": {
+              "en": "warning",
+              "sv": "warning",
+              "nl": "warning",
+              "de": "warning",
+              "no": "warning",
+              "da": "warning",
+              "fr": "warning",
+              "es": "warning",
+              "it": "warning"
+            }
+          },
+          {
+            "name": "radio",
+            "type": "string",
+            "title": {
+              "en": "Radio",
+              "sv": "Radio",
+              "nl": "Radio",
+              "de": "Funkstandard",
+              "no": "Radio",
+              "da": "Radio",
+              "fr": "Radio",
+              "es": "Radio",
+              "it": "Radio"
+            },
+            "example": {
+              "en": "Zigbee",
+              "sv": "Zigbee",
+              "nl": "Zigbee",
+              "de": "Zigbee",
+              "no": "Zigbee",
+              "da": "Zigbee",
+              "fr": "Zigbee",
+              "es": "Zigbee",
+              "it": "Zigbee"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Text",
+              "sv": "Text",
+              "nl": "Tekst",
+              "de": "Text",
+              "no": "Tekst",
+              "da": "Tekst",
+              "fr": "Texte",
+              "es": "Texto",
+              "it": "Testo"
+            },
+            "example": {
+              "en": "Kitchen lamp (silent node)",
+              "sv": "Kökslampan (tyst nod)",
+              "nl": "Keukenlamp (stille node)",
+              "de": "Küchenlampe (stiller Knoten)",
+              "no": "Kjøkkenlampen (stille node)",
+              "da": "Køkkenlampen (stille node)",
+              "fr": "Lampe de cuisine (nœud silencieux)",
+              "es": "Lámpara de la cocina (nodo en silencio)",
+              "it": "Lampada della cucina (nodo silenzioso)"
+            }
           }
         ],
         "id": "anomaly_detected"
@@ -556,6 +634,84 @@
               "fr": "Cuisine",
               "es": "Cocina",
               "it": "Cucina"
+            }
+          },
+          {
+            "name": "severity",
+            "type": "string",
+            "title": {
+              "en": "Severity",
+              "sv": "Allvarlighet",
+              "nl": "Ernst",
+              "de": "Schweregrad",
+              "no": "Alvorlighet",
+              "da": "Alvorlighed",
+              "fr": "Gravité",
+              "es": "Gravedad",
+              "it": "Gravità"
+            },
+            "example": {
+              "en": "warning",
+              "sv": "warning",
+              "nl": "warning",
+              "de": "warning",
+              "no": "warning",
+              "da": "warning",
+              "fr": "warning",
+              "es": "warning",
+              "it": "warning"
+            }
+          },
+          {
+            "name": "radio",
+            "type": "string",
+            "title": {
+              "en": "Radio",
+              "sv": "Radio",
+              "nl": "Radio",
+              "de": "Funkstandard",
+              "no": "Radio",
+              "da": "Radio",
+              "fr": "Radio",
+              "es": "Radio",
+              "it": "Radio"
+            },
+            "example": {
+              "en": "Zigbee",
+              "sv": "Zigbee",
+              "nl": "Zigbee",
+              "de": "Zigbee",
+              "no": "Zigbee",
+              "da": "Zigbee",
+              "fr": "Zigbee",
+              "es": "Zigbee",
+              "it": "Zigbee"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Text",
+              "sv": "Text",
+              "nl": "Tekst",
+              "de": "Text",
+              "no": "Tekst",
+              "da": "Tekst",
+              "fr": "Texte",
+              "es": "Texto",
+              "it": "Testo"
+            },
+            "example": {
+              "en": "Kitchen lamp (silent node)",
+              "sv": "Kökslampan (tyst nod)",
+              "nl": "Keukenlamp (stille node)",
+              "de": "Küchenlampe (stiller Knoten)",
+              "no": "Kjøkkenlampen (stille node)",
+              "da": "Køkkenlampen (stille node)",
+              "fr": "Lampe de cuisine (nœud silencieux)",
+              "es": "Lámpara de la cocina (nodo en silencio)",
+              "it": "Lampada della cucina (nodo silenzioso)"
             }
           }
         ],
@@ -1052,6 +1208,85 @@
       },
       {
         "title": {
+          "en": "A notice was sent",
+          "sv": "En avisering skickades",
+          "nl": "Er is een melding verstuurd",
+          "de": "Eine Meldung wurde gesendet",
+          "no": "Et varsel ble sendt",
+          "da": "En besked blev sendt",
+          "fr": "Une notification a été envoyée",
+          "es": "Se envió un aviso",
+          "it": "È stato inviato un avviso"
+        },
+        "hint": {
+          "en": "For new problems, a power cut, the daily summary, reminders, a lost radio and a changed Zigbee channel. Sent also when notices are not shown on the timeline.",
+          "sv": "För nya problem, strömavbrott, den dagliga sammanfattningen, påminnelser, en förlorad radio och en ändrad Zigbee-kanal. Skickas även när aviseringar inte visas i tidslinjen.",
+          "nl": "Voor nieuwe problemen, een stroomstoring, de dagelijkse samenvatting, herinneringen, een verloren radio en een gewijzigd Zigbee-kanaal. Ook als meldingen niet op de tijdlijn staan.",
+          "de": "Für neue Probleme, einen Stromausfall, die tägliche Zusammenfassung, Erinnerungen, einen verlorenen Funkstandard und einen geänderten Zigbee-Kanal. Auch wenn Meldungen nicht in der Timeline erscheinen.",
+          "no": "For nye problemer, strømbrudd, den daglige oppsummeringen, påminnelser, en tapt radio og en endret Zigbee-kanal. Sendes også når varsler ikke vises på tidslinjen.",
+          "da": "For nye problemer, strømafbrud, den daglige oversigt, påmindelser, en mistet radio og en ændret Zigbee-kanal. Sendes også, når beskeder ikke vises på tidslinjen.",
+          "fr": "Pour les nouveaux problèmes, une coupure de courant, le résumé quotidien, les rappels, une radio perdue et un canal Zigbee modifié. Envoyé aussi quand les notifications ne sont pas affichées dans la timeline.",
+          "es": "Para problemas nuevos, un corte de luz, el resumen diario, los recordatorios, una radio perdida y un canal Zigbee cambiado. Se envía también cuando los avisos no se muestran en la línea de tiempo.",
+          "it": "Per nuovi problemi, un'interruzione di corrente, il riepilogo giornaliero, i promemoria, una radio persa e un canale Zigbee cambiato. Inviato anche quando gli avvisi non sono mostrati nella timeline."
+        },
+        "tokens": [
+          {
+            "name": "kind",
+            "type": "string",
+            "title": {
+              "en": "Kind",
+              "sv": "Sort",
+              "nl": "Soort",
+              "de": "Art",
+              "no": "Type",
+              "da": "Type",
+              "fr": "Type",
+              "es": "Tipo",
+              "it": "Tipo"
+            },
+            "example": {
+              "en": "new",
+              "sv": "new",
+              "nl": "new",
+              "de": "new",
+              "no": "new",
+              "da": "new",
+              "fr": "new",
+              "es": "new",
+              "it": "new"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Text",
+              "sv": "Text",
+              "nl": "Tekst",
+              "de": "Text",
+              "no": "Tekst",
+              "da": "Tekst",
+              "fr": "Texte",
+              "es": "Texto",
+              "it": "Testo"
+            },
+            "example": {
+              "en": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+              "sv": "2 nya problem: Kökslampan (tyst nod), Hallsensorn (lågt batteri)",
+              "nl": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+              "de": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+              "no": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+              "da": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+              "fr": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+              "es": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+              "it": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)"
+            }
+          }
+        ],
+        "id": "notice_sent"
+      },
+      {
+        "title": {
           "en": "A radio can no longer be read",
           "sv": "En radio kan inte längre läsas",
           "nl": "Een radio kan niet meer worden gelezen",
@@ -1092,6 +1327,189 @@
           }
         ],
         "id": "radio_unreadable"
+      },
+      {
+        "title": {
+          "en": "The weekly report is ready",
+          "sv": "Veckorapporten är klar",
+          "nl": "Het weekrapport is klaar",
+          "de": "Der Wochenbericht ist fertig",
+          "no": "Ukerapporten er klar",
+          "da": "Ugerapporten er klar",
+          "fr": "Le rapport hebdomadaire est prêt",
+          "es": "El informe semanal está listo",
+          "it": "Il rapporto settimanale è pronto"
+        },
+        "hint": {
+          "en": "Sent once a week, also when the report is not shown on the timeline. Use the Report tag in an email or a log line.",
+          "sv": "Skickas en gång i veckan, även när rapporten inte visas i tidslinjen. Använd taggen Rapport i ett e-postmeddelande eller en loggrad.",
+          "nl": "Eén keer per week, ook als het rapport niet op de tijdlijn staat. Gebruik de tag Rapport in een e-mail of logregel.",
+          "de": "Einmal pro Woche, auch wenn der Bericht nicht in der Timeline erscheint. Nutze den Tag Bericht in einer E-Mail oder Logzeile.",
+          "no": "Sendes én gang i uken, også når rapporten ikke vises på tidslinjen. Bruk taggen Rapport i en e-post eller en loggrad.",
+          "da": "Sendes én gang om ugen, også når rapporten ikke vises på tidslinjen. Brug tagget Rapport i en e-mail eller en logliste.",
+          "fr": "Envoyé une fois par semaine, même si le rapport n'est pas affiché dans la timeline. Utilisez le tag Rapport dans un e-mail ou une ligne de journal.",
+          "es": "Se envía una vez por semana, aunque el informe no se muestre en la línea de tiempo. Usa la etiqueta Informe en un correo o una línea de registro.",
+          "it": "Inviato una volta a settimana, anche se il rapporto non è mostrato nella timeline. Usa il tag Rapporto in un'e-mail o in una riga di log."
+        },
+        "tokens": [
+          {
+            "name": "report",
+            "type": "string",
+            "title": {
+              "en": "Report",
+              "sv": "Rapport",
+              "nl": "Rapport",
+              "de": "Bericht",
+              "no": "Rapport",
+              "da": "Rapport",
+              "fr": "Rapport",
+              "es": "Informe",
+              "it": "Rapporto"
+            },
+            "example": {
+              "en": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %.",
+              "sv": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %.",
+              "nl": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %.",
+              "de": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %.",
+              "no": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %.",
+              "da": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %.",
+              "fr": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %.",
+              "es": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %.",
+              "it": "Mesh health since 3 March: 92 % → 95 %. Lowest: 88 %."
+            }
+          },
+          {
+            "name": "start",
+            "type": "string",
+            "title": {
+              "en": "Health at start (%)",
+              "sv": "Hälsa i början (%)",
+              "nl": "Gezondheid aan het begin (%)",
+              "de": "Gesundheit am Anfang (%)",
+              "no": "Helse ved start (%)",
+              "da": "Sundhed ved start (%)",
+              "fr": "Santé au début (%)",
+              "es": "Salud al inicio (%)",
+              "it": "Salute all'inizio (%)"
+            },
+            "example": {
+              "en": "92",
+              "sv": "92",
+              "nl": "92",
+              "de": "92",
+              "no": "92",
+              "da": "92",
+              "fr": "92",
+              "es": "92",
+              "it": "92"
+            }
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "title": {
+              "en": "Health at end (%)",
+              "sv": "Hälsa i slutet (%)",
+              "nl": "Gezondheid aan het eind (%)",
+              "de": "Gesundheit am Ende (%)",
+              "no": "Helse ved slutt (%)",
+              "da": "Sundhed ved slut (%)",
+              "fr": "Santé à la fin (%)",
+              "es": "Salud al final (%)",
+              "it": "Salute alla fine (%)"
+            },
+            "example": {
+              "en": "95",
+              "sv": "95",
+              "nl": "95",
+              "de": "95",
+              "no": "95",
+              "da": "95",
+              "fr": "95",
+              "es": "95",
+              "it": "95"
+            }
+          },
+          {
+            "name": "lowest",
+            "type": "string",
+            "title": {
+              "en": "Lowest health (%)",
+              "sv": "Lägsta hälsa (%)",
+              "nl": "Laagste gezondheid (%)",
+              "de": "Niedrigste Gesundheit (%)",
+              "no": "Laveste helse (%)",
+              "da": "Laveste sundhed (%)",
+              "fr": "Santé la plus basse (%)",
+              "es": "Salud más baja (%)",
+              "it": "Salute minima (%)"
+            },
+            "example": {
+              "en": "88",
+              "sv": "88",
+              "nl": "88",
+              "de": "88",
+              "no": "88",
+              "da": "88",
+              "fr": "88",
+              "es": "88",
+              "it": "88"
+            }
+          },
+          {
+            "name": "appeared",
+            "type": "string",
+            "title": {
+              "en": "New problems",
+              "sv": "Nya problem",
+              "nl": "Nieuwe problemen",
+              "de": "Neue Probleme",
+              "no": "Nye problemer",
+              "da": "Nye problemer",
+              "fr": "Nouveaux problèmes",
+              "es": "Problemas nuevos",
+              "it": "Nuovi problemi"
+            },
+            "example": {
+              "en": "Kitchen lamp",
+              "sv": "Kökslampan",
+              "nl": "Keukenlamp",
+              "de": "Küchenlampe",
+              "no": "Kjøkkenlampen",
+              "da": "Køkkenlampen",
+              "fr": "Lampe de cuisine",
+              "es": "Lámpara de la cocina",
+              "it": "Lampada della cucina"
+            }
+          },
+          {
+            "name": "cleared",
+            "type": "string",
+            "title": {
+              "en": "Solved problems",
+              "sv": "Lösta problem",
+              "nl": "Opgeloste problemen",
+              "de": "Gelöste Probleme",
+              "no": "Løste problemer",
+              "da": "Løste problemer",
+              "fr": "Problèmes résolus",
+              "es": "Problemas resueltos",
+              "it": "Problemi risolti"
+            },
+            "example": {
+              "en": "Hall sensor",
+              "sv": "Hallsensorn",
+              "nl": "Halsensor",
+              "de": "Flursensor",
+              "no": "Gangsensoren",
+              "da": "Gangsensoren",
+              "fr": "Capteur d'entrée",
+              "es": "Sensor del pasillo",
+              "it": "Sensore del corridoio"
+            }
+          }
+        ],
+        "id": "report_ready"
       },
       {
         "title": {

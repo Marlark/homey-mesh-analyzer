@@ -157,6 +157,7 @@ export function createMockApi() {
     wifiChannel: 11,
     notify: true,
     weeklyReport: true,
+    timeline: true,
     dailySummary: false,
     important: [],
     nodeNotes: { 'zigbee:31': 'Behind the fridge in the kitchen' },

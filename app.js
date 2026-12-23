@@ -111,6 +111,8 @@ class MeshAnalyzerApp extends Homey.App {
     this.typedTrigger = this.homey.flow.getTriggerCard('anomaly_of_type');
     this.typedTrigger.registerRunListener(matchesType);
     this.radioTrigger = this.homey.flow.getTriggerCard('radio_unreadable');
+    this.reportTrigger = this.homey.flow.getTriggerCard('report_ready');
+    this.noticeTrigger = this.homey.flow.getTriggerCard('notice_sent');
     this.channelTrigger = this.homey.flow.getTriggerCard('zigbee_channel_changed');
     this.slowTrigger = this.homey.flow.getTriggerCard('slow_answer');
     this.routeTrigger = this.homey.flow.getTriggerCard('node_route_changed');
@@ -523,8 +525,27 @@ class MeshAnalyzerApp extends Homey.App {
       ? ` ${this.homey.__(`notification.trend_${change.trend}`, { now: change.now, before: change.before })}`
       : '';
 
-    await this.homey.notifications.createNotification({ excerpt: excerpt + trend });
+    const report = excerpt + trend;
+    if (this.config.get().timeline) await this.homey.notifications.createNotification({ excerpt: report });
+    await this.reportTrigger.trigger({
+      report,
+      start: String(start ?? '–'),
+      end: String(end ?? '–'),
+      lowest: String(lowest ?? '–'),
+      appeared: names(diff.appeared),
+      cleared: names(diff.cleared),
+    }).catch((err) => this.fail('Announcement failed:', err));
     return { sent: true };
+  }
+
+  /**
+   * A notice for the user. It goes to the timeline, unless the user turned that off,
+   * and always to the flow card "A notice was sent". A failure of the timeline throws,
+   * so the notice is tried again and the card is not sent twice.
+   */
+  async notice(kind, text) {
+    if (this.config.get().timeline) await this.homey.notifications.createNotification({ excerpt: text });
+    await this.noticeTrigger.trigger({ kind, text }).catch((err) => this.fail('Announcement failed:', err));
   }
 
   /** The trigger for a health score that has stayed lower for a while. */
@@ -836,14 +857,12 @@ class MeshAnalyzerApp extends Homey.App {
     this.hold({ problems: waiting, radios: lost });
     for (const radio of lost) {
       const name = radio === 'zigbee' ? 'Zigbee' : 'Z-Wave';
-      await this.homey.notifications
-        .createNotification({ excerpt: this.homey.__('notification.radio', { radio: name }) });
+      await this.notice('radio', this.homey.__('notification.radio', { radio: name }));
       this.hold({ problems: waiting, radios: this.held().radios.filter((r) => r !== radio) });
     }
     // A change of the Zigbee channel is told once, also if the problems are all gone.
     for (const change of channels) {
-      await this.homey.notifications
-        .createNotification({ excerpt: this.homey.__('notification.channel', { from: change.from, to: change.to }) });
+      await this.notice('channel', this.homey.__('notification.channel', { from: change.from, to: change.to }));
       this.hold({ channels: this.held().channels.filter((c) => c.from !== change.from || c.to !== change.to) });
     }
     if (waiting.length === 0) return;
@@ -857,9 +876,7 @@ class MeshAnalyzerApp extends Homey.App {
     if (outage.length > 0) {
       const names = outage.slice(0, 5).map((w) => w.nodeName);
       if (outage.length > names.length) names.push('…');
-      await this.homey.notifications.createNotification({
-        excerpt: this.homey.__('notification.outage', { count: outage.length, list: names.join(', ') }),
-      });
+      await this.notice('outage', this.homey.__('notification.outage', { count: outage.length, list: names.join(', ') }));
       // Sent, so a failure of the next notice does not send this one again.
       this.hold({ problems: rest, radios: this.held().radios });
     }
@@ -867,9 +884,7 @@ class MeshAnalyzerApp extends Homey.App {
       const shown = rest.slice(0, 5)
         .map((w) => `${w.nodeName} (${this.homey.__(`notification.${w.type}`)})`);
       if (rest.length > shown.length) shown.push('…');
-      await this.homey.notifications.createNotification({
-        excerpt: this.homey.__('notification.new', { count: rest.length, list: shown.join(', ') }),
-      });
+      await this.notice('new', this.homey.__('notification.new', { count: rest.length, list: shown.join(', ') }));
     }
     this.hold({ problems: [], radios: this.held().radios });
   }
@@ -906,9 +921,7 @@ class MeshAnalyzerApp extends Homey.App {
     const shown = list.slice(0, 5)
       .map((w) => `${w.nodeName} (${this.homey.__(`notification.${w.type}`)})`);
     if (list.length > shown.length) shown.push('…');
-    await this.homey.notifications.createNotification({
-      excerpt: this.homey.__('notification.daily', { count: list.length, list: shown.join(', ') }),
-    });
+    await this.notice('daily', this.homey.__('notification.daily', { count: list.length, list: shown.join(', ') }));
   }
 
   /** One notice for the problems that have lasted a long time. No flow card is sent. */
@@ -919,9 +932,7 @@ class MeshAnalyzerApp extends Homey.App {
     const shown = problems.slice(0, 5)
       .map((p) => `${p.nodeName} (${this.homey.__(`notification.${p.type}`)})`);
     if (problems.length > shown.length) shown.push('…');
-    await this.homey.notifications.createNotification({
-      excerpt: this.homey.__('notification.reminder', { count: problems.length, days: this.config.get().reminderDays, list: shown.join(', ') }),
-    });
+    await this.notice('reminder', this.homey.__('notification.reminder', { count: problems.length, days: this.config.get().reminderDays, list: shown.join(', ') }));
   }
 
   /**
@@ -943,10 +954,17 @@ class MeshAnalyzerApp extends Homey.App {
   async announce({ appeared, recovered }) {
     const failed = (err) => this.fail('Announcement failed:', err);
     const zones = new Map(this.latest.nodes.map((n) => [n.id, n.zone]));
-    for (const { type, nodeId, nodeName } of appeared) {
-      await this.anomalyTrigger.trigger({ type, node: nodeName }).catch(failed);
+    const radios = new Map(this.latest.nodes.map((n) => [n.id, RADIO_NAMES[n.protocol] || '']));
+    for (const { type, nodeId, nodeName, severity } of appeared) {
+      // The same extra tags on both cards, so one flow can send by severity or by radio.
+      const extra = {
+        severity: severity || 'warning',
+        radio: radios.get(nodeId) || '',
+        text: `${nodeName} (${this.homey.__(`notification.${type}`)})`,
+      };
+      await this.anomalyTrigger.trigger({ type, node: nodeName, ...extra }).catch(failed);
       await this.typedTrigger
-        .trigger({ node: nodeName, zone: zones.get(nodeId) || '' }, { type })
+        .trigger({ node: nodeName, zone: zones.get(nodeId) || '', ...extra }, { type })
         .catch(failed);
     }
     for (const { name, zone } of recovered) {

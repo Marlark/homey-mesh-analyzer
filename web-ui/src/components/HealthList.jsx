@@ -1,7 +1,7 @@
 import { adviceKey } from '../../../lib/advice.mjs';
 import batteryText from '../battery.js';
 import describe from '../describe.js';
-import { wifiOverlap, wifiConflict, range } from '../zigbeeChannel.js';
+import { wifiOverlap, wifiConflicts, range } from '../zigbeeChannel.js';
 
 export default function HealthList({ snapshot, config, t }) {
   const { metrics, radios } = snapshot;
@@ -35,8 +35,11 @@ export default function HealthList({ snapshot, config, t }) {
   );
 
   // The Wi-Fi channel that the user gave, if any.
-  const conflict = wifiConflict(snapshot.zigbeeChannel, config?.wifiChannel);
-  const yours = conflict === null ? null : t(conflict ? 'ui.channel.yours.overlap' : 'ui.channel.yours.clear', { wifi: config.wifiChannel, channel: snapshot.zigbeeChannel });
+  const channels = wifiConflicts(snapshot.zigbeeChannel, config?.wifiChannels ?? (config?.wifiChannel ? [config.wifiChannel] : []));
+  const conflict = channels ? channels.overlapping.length > 0 : null;
+  const yours = channels && (conflict
+    ? t('ui.channel.yours.overlap', { wifi: channels.overlapping.join(', '), channel: snapshot.zigbeeChannel })
+    : t('ui.channel.yours.clear', { wifi: channels.given.join(', '), channel: snapshot.zigbeeChannel }));
 
   return (
     <section className="space-y-3">

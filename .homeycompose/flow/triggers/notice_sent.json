@@ -1,0 +1,78 @@
+{
+  "title": {
+    "en": "A notice was sent",
+    "sv": "En avisering skickades",
+    "nl": "Er is een melding verstuurd",
+    "de": "Eine Meldung wurde gesendet",
+    "no": "Et varsel ble sendt",
+    "da": "En besked blev sendt",
+    "fr": "Une notification a été envoyée",
+    "es": "Se envió un aviso",
+    "it": "È stato inviato un avviso"
+  },
+  "hint": {
+    "en": "For new problems, a power cut, the daily summary, reminders, a lost radio and a changed Zigbee channel. Sent also when notices are not shown on the timeline.",
+    "sv": "För nya problem, strömavbrott, den dagliga sammanfattningen, påminnelser, en förlorad radio och en ändrad Zigbee-kanal. Skickas även när aviseringar inte visas i tidslinjen.",
+    "nl": "Voor nieuwe problemen, een stroomstoring, de dagelijkse samenvatting, herinneringen, een verloren radio en een gewijzigd Zigbee-kanaal. Ook als meldingen niet op de tijdlijn staan.",
+    "de": "Für neue Probleme, einen Stromausfall, die tägliche Zusammenfassung, Erinnerungen, einen verlorenen Funkstandard und einen geänderten Zigbee-Kanal. Auch wenn Meldungen nicht in der Timeline erscheinen.",
+    "no": "For nye problemer, strømbrudd, den daglige oppsummeringen, påminnelser, en tapt radio og en endret Zigbee-kanal. Sendes også når varsler ikke vises på tidslinjen.",
+    "da": "For nye problemer, strømafbrud, den daglige oversigt, påmindelser, en mistet radio og en ændret Zigbee-kanal. Sendes også, når beskeder ikke vises på tidslinjen.",
+    "fr": "Pour les nouveaux problèmes, une coupure de courant, le résumé quotidien, les rappels, une radio perdue et un canal Zigbee modifié. Envoyé aussi quand les notifications ne sont pas affichées dans la timeline.",
+    "es": "Para problemas nuevos, un corte de luz, el resumen diario, los recordatorios, una radio perdida y un canal Zigbee cambiado. Se envía también cuando los avisos no se muestran en la línea de tiempo.",
+    "it": "Per nuovi problemi, un'interruzione di corrente, il riepilogo giornaliero, i promemoria, una radio persa e un canale Zigbee cambiato. Inviato anche quando gli avvisi non sono mostrati nella timeline."
+  },
+  "tokens": [
+    {
+      "name": "kind",
+      "type": "string",
+      "title": {
+        "en": "Kind",
+        "sv": "Sort",
+        "nl": "Soort",
+        "de": "Art",
+        "no": "Type",
+        "da": "Type",
+        "fr": "Type",
+        "es": "Tipo",
+        "it": "Tipo"
+      },
+      "example": {
+        "en": "new",
+        "sv": "new",
+        "nl": "new",
+        "de": "new",
+        "no": "new",
+        "da": "new",
+        "fr": "new",
+        "es": "new",
+        "it": "new"
+      }
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Text",
+        "sv": "Text",
+        "nl": "Tekst",
+        "de": "Text",
+        "no": "Tekst",
+        "da": "Tekst",
+        "fr": "Texte",
+        "es": "Texto",
+        "it": "Testo"
+      },
+      "example": {
+        "en": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+        "sv": "2 nya problem: Kökslampan (tyst nod), Hallsensorn (lågt batteri)",
+        "nl": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+        "de": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+        "no": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+        "da": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+        "fr": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+        "es": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)",
+        "it": "2 new problems: Kitchen lamp (silent node), Hall sensor (low battery)"
+      }
+    }
+  ]
+}

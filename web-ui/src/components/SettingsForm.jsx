@@ -2,6 +2,12 @@ import { useState } from 'react';
 
 const PROBLEM_TYPES = ['silent_node', 'low_battery', 'overloaded_router', 'route_flapping', 'tx_failure'];
 
+/** "1, 4 7" gives [1, 4, 7]. Anything that is not a Wi-Fi channel is left out. */
+export function parseChannels(text) {
+  const list = String(text).split(/[^0-9]+/).filter(Boolean).map(Number).filter((c) => c >= 1 && c <= 13);
+  return [...new Set(list)].sort((a, b) => a - b).slice(0, 6);
+}
+
 /** A part of the settings that opens and closes. */
 function Section({ title, children }) {
   return (
@@ -42,8 +48,10 @@ export default function SettingsForm({
 
   const submit = async (event) => {
     event.preventDefault();
-    const changes = Object.fromEntries(Object.entries(edits)
+    const { wifiText, ...rest } = edits;
+    const changes = Object.fromEntries(Object.entries(rest)
       .map(([key, v]) => [key, typeof v === 'boolean' || Array.isArray(v) ? v : Number(v)]));
+    if (wifiText !== undefined) changes.wifiChannels = parseChannels(wifiText);
     await onSave(changes);
     setEdits({});
   };
@@ -88,6 +96,8 @@ export default function SettingsForm({
         <Section title={t('ui.section.notices')}>
           {checkbox('notify')}
           {checkbox('dailySummary')}
+          {checkbox('timeline')}
+          {hint('ui.timelineHint')}
           {hint('ui.dailyHint')}
           <fieldset className="rounded-md border border-slate-200 p-2">
             <legend className="px-1 text-slate-500">{t('ui.mute.title')}</legend>
@@ -116,7 +126,17 @@ export default function SettingsForm({
           </div>
         </Section>
         <Section title={t('ui.section.network')}>
-          {numberField(['wifiChannel', 0, 13])}
+          <label className="flex items-center justify-between gap-3">
+            <span>{t('ui.config.wifiChannel')}</span>
+            <input
+              type="text"
+              inputMode="numeric"
+              placeholder="1, 6, 11"
+              value={edits.wifiText ?? (config.wifiChannels || []).join(', ')}
+              onChange={(e) => setEdits({ ...edits, wifiText: e.target.value })}
+              className="w-28 rounded-md border border-slate-300 px-2 py-1"
+            />
+          </label>
           {hint('ui.wifiHint')}
         </Section>
         <button type="submit" disabled={busy || Object.keys(edits).length === 0} className="rounded-md bg-blue-600 px-3 py-1 text-white disabled:opacity-50">

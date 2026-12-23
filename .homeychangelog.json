@@ -1,4 +1,8 @@
 {
+  "0.3.4": {
+    "en": "You can give several Wi-Fi channels. New flow cards \"The weekly report is ready\" and \"A notice was sent\", and a setting to keep notices and the report off the timeline, for a log server or email. The anomaly cards also give Severity, Radio and a ready Text.",
+    "sv": "Du kan ange flera Wi-Fi-kanaler. Nya flödeskort \"Veckorapporten är klar\" och \"En avisering skickades\", och en inställning för att hålla aviseringar och rapport borta från tidslinjen, till exempel för en loggserver eller e-post. Avvikelsekorten ger också Allvarlighet, Radio och en färdig Text."
+  },
   "0.3.3": {
     "en": "Fixed a settings page that stayed blank on some phones: it is now built as a plain script that the protected frame cannot block. It also shows a text at once, and after 10 seconds without a start it shows its address and whether its files can be fetched.",
     "sv": "Rättat: en inställningssida som var tom på vissa telefoner. Den är nu byggd som ett vanligt skript som den skyddade ramen inte kan blockera. Den visar också en text direkt, och efter 10 sekunder utan start sin adress och om filerna går att hämta."

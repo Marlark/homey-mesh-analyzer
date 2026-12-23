@@ -162,6 +162,84 @@
         "es": "Cocina",
         "it": "Cucina"
       }
+    },
+    {
+      "name": "severity",
+      "type": "string",
+      "title": {
+        "en": "Severity",
+        "sv": "Allvarlighet",
+        "nl": "Ernst",
+        "de": "Schweregrad",
+        "no": "Alvorlighet",
+        "da": "Alvorlighed",
+        "fr": "Gravité",
+        "es": "Gravedad",
+        "it": "Gravità"
+      },
+      "example": {
+        "en": "warning",
+        "sv": "warning",
+        "nl": "warning",
+        "de": "warning",
+        "no": "warning",
+        "da": "warning",
+        "fr": "warning",
+        "es": "warning",
+        "it": "warning"
+      }
+    },
+    {
+      "name": "radio",
+      "type": "string",
+      "title": {
+        "en": "Radio",
+        "sv": "Radio",
+        "nl": "Radio",
+        "de": "Funkstandard",
+        "no": "Radio",
+        "da": "Radio",
+        "fr": "Radio",
+        "es": "Radio",
+        "it": "Radio"
+      },
+      "example": {
+        "en": "Zigbee",
+        "sv": "Zigbee",
+        "nl": "Zigbee",
+        "de": "Zigbee",
+        "no": "Zigbee",
+        "da": "Zigbee",
+        "fr": "Zigbee",
+        "es": "Zigbee",
+        "it": "Zigbee"
+      }
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Text",
+        "sv": "Text",
+        "nl": "Tekst",
+        "de": "Text",
+        "no": "Tekst",
+        "da": "Tekst",
+        "fr": "Texte",
+        "es": "Texto",
+        "it": "Testo"
+      },
+      "example": {
+        "en": "Kitchen lamp (silent node)",
+        "sv": "Kökslampan (tyst nod)",
+        "nl": "Keukenlamp (stille node)",
+        "de": "Küchenlampe (stiller Knoten)",
+        "no": "Kjøkkenlampen (stille node)",
+        "da": "Køkkenlampen (stille node)",
+        "fr": "Lampe de cuisine (nœud silencieux)",
+        "es": "Lámpara de la cocina (nodo en silencio)",
+        "it": "Lampada della cucina (nodo silenzioso)"
+      }
     }
   ]
 }
