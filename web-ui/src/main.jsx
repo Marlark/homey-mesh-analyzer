@@ -5,6 +5,9 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { connect } from './homey.js';
 import './index.css';
 
+// The watchdog in index.html shows a message if this line never runs.
+if (window.__mesh) window.__mesh.moduleLoaded = true;
+
 const root = document.getElementById('root');
 
 /** A failure before the page is drawn is shown as text, not as a blank page. */
@@ -16,6 +19,7 @@ function showFailure(error) {
 }
 
 connect().then((client) => {
+  if (window.__mesh) window.__mesh.started = true;
   createRoot(root).render(
     <StrictMode>
       <ErrorBoundary>

@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.2
+
+### Rättat
+
+- Om inställningssidan inte startar inom 10 sekunder visas nu en text om vad som hände: om Homey svarade, om sidans skript kördes, vilka fel som kom och vilken webbläsare det är. Tidigare syntes bara en tom sida med snurra.
+
 ## 0.3.1
 
 ### Rättat

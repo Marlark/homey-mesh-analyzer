@@ -19,6 +19,32 @@
         window.onHomeyMissing = function () { resolve(null); };
       });
     </script>
+    <script>
+      // If the page does not start, say why. Homey's spinner would stay on for ever.
+      (function () {
+        var mesh = window.__mesh = { started: false, homey: null, errors: [] };
+        window.addEventListener('error', function (e) {
+          mesh.errors.push((e.message || 'error') + (e.filename ? ' @' + e.filename.split('/').pop() + ':' + e.lineno : ''));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          mesh.errors.push('rejected: ' + (e.reason && (e.reason.message || e.reason)));
+        });
+        window.homeyReady.then(function (homey) { mesh.homey = homey; });
+        setTimeout(function () {
+          if (mesh.started) return;
+          var lines = [
+            'Mesh Analyzer has not started after 10 seconds.',
+            (mesh.homey ? 'Homey: connected' : 'Homey: no answer from homey.js'),
+            'Script: ' + (mesh.moduleLoaded ? 'loaded' : 'did not run')
+          ].concat(mesh.errors.slice(0, 5), ['Browser: ' + navigator.userAgent]);
+          var pre = document.createElement('pre');
+          pre.style.cssText = 'white-space:pre-wrap;padding:16px;font-size:12px';
+          pre.textContent = lines.join('\n');
+          document.getElementById('root').replaceChildren(pre);
+          try { if (mesh.homey) mesh.homey.ready(); } catch (e) { /* nothing more to do */ }
+        }, 10000);
+      })();
+    </script>
     <script type="text/javascript" src="/homey.js" data-origin="settings" onerror="window.onHomeyMissing()" vite-ignore></script>
   </head>
   <body>

@@ -1,4 +1,8 @@
 {
+  "0.3.2": {
+    "en": "If the settings page does not start within 10 seconds, it now shows what happened instead of a blank page with a spinner.",
+    "sv": "Om inställningssidan inte startar inom 10 sekunder visas nu vad som hände i stället för en tom sida med snurra."
+  },
   "0.3.1": {
     "en": "Fixed a blank settings page that never finished loading when the browser storage is blocked. If the page fails, the error is now shown as text. Reading the Zigbee network has a time limit, so a slow radio no longer stops the scan.",
     "sv": "Rättat: en tom inställningssida som aldrig blev klar när webbläsarens lagring är blockerad. Om sidan går sönder visas felet nu som text. Läsningen av Zigbee-nätet har en tidsgräns, så att en långsam radio inte längre stoppar skanningen."
