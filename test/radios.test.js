@@ -148,3 +148,20 @@ for (const combination of COMBINATIONS) {
     assert.deepStrictEqual(second.gone, []);
   });
 }
+
+test('healthMetrics gives the silent nodes and the lowest battery of the nodes that report one', () => {
+  const { healthMetrics } = require('../lib/engine/AnomalyDetector');
+  const node = (id, level) => ({ id, protocol: 'zigbee', role: 'router', battery: level === undefined ? null : { level, alarm: false, updatedAt: 1 } });
+  const snapshot = {
+    radios: { zigbee: true, zwave: false, matter: false },
+    nodes: [node('zigbee:a', 80), node('zigbee:b', 15), node('zigbee:c'), node('zigbee:d', null)],
+  };
+  const anomalies = [
+    { type: 'silent_node', nodeId: 'zigbee:a' },
+    { type: 'silent_node', nodeId: 'zigbee:b', ignored: true },
+    { type: 'low_battery', nodeId: 'zigbee:b' },
+  ];
+  const metrics = healthMetrics(snapshot, anomalies);
+  assert.deepStrictEqual([metrics.silentNodes, metrics.lowestBattery, metrics.anomalies], [1, 15, 2]);
+  assert.strictEqual(healthMetrics({ ...snapshot, nodes: [node('zigbee:c')] }, []).lowestBattery, null);
+});

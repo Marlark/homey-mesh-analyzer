@@ -15,7 +15,10 @@
     "measure_health_score",
     "measure_zigbee_nodes",
     "measure_zwave_nodes",
-    "measure_anomalies"
+    "measure_anomalies",
+    "measure_silent_nodes",
+    "measure_lowest_battery",
+    "alarm_mesh"
   ],
   "platforms": [
     "local"

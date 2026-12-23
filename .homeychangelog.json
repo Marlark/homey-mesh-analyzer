@@ -1,4 +1,8 @@
 {
+  "0.3.6": {
+    "en": "The Mesh monitor device has three new values: silent nodes, lowest battery level and a mesh problem alarm. They work in dashboards, Insights and flows.",
+    "sv": "Enheten Nätövervakare har tre nya värden: tysta noder, lägsta batterinivå och ett larm för problem i nätet. De fungerar i dashboards, Insights och flöden."
+  },
   "0.3.5": {
     "en": "New in Analysis: availability per node, and the chattiest Zigbee nodes (messages per hour). Diagnostics shows how much storage the app uses.",
     "sv": "Nytt under Analys: tillgänglighet per nod och de pratigaste Zigbee-noderna (meddelanden per timme). Diagnostiken visar hur mycket lagring appen använder."

@@ -1,0 +1,33 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Lowest battery",
+    "sv": "Lägsta batterinivå",
+    "nl": "Laagste batterij",
+    "de": "Niedrigster Batteriestand",
+    "no": "Laveste batterinivå",
+    "da": "Laveste batteriniveau",
+    "fr": "Batterie la plus basse",
+    "es": "Batería más baja",
+    "it": "Batteria più bassa"
+  },
+  "units": {
+    "en": "%",
+    "sv": "%",
+    "nl": "%",
+    "de": "%",
+    "no": "%",
+    "da": "%",
+    "fr": "%",
+    "es": "%",
+    "it": "%"
+  },
+  "min": 0,
+  "max": 100,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/icon.svg"
+}

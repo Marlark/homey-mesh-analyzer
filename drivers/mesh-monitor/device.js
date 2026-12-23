@@ -2,6 +2,8 @@
 
 const Homey = require('homey');
 
+const NEW_CAPABILITIES = ['measure_silent_nodes', 'measure_lowest_battery', 'alarm_mesh'];
+
 class MeshMonitorDevice extends Homey.Device {
 
   async onInit() {
@@ -9,6 +11,10 @@ class MeshMonitorDevice extends Homey.Device {
       this.update(snapshot).catch((err) => this.error(err));
     };
     this.homey.on('mesh:snapshot', this.onSnapshot);
+    // A device made before these values existed gets them without being added again.
+    for (const capability of NEW_CAPABILITIES) {
+      if (!this.hasCapability(capability)) await this.addCapability(capability).catch((err) => this.error(err));
+    }
     if (this.homey.app.latest) await this.update(this.homey.app.latest);
   }
 
@@ -30,6 +36,9 @@ class MeshMonitorDevice extends Homey.Device {
       set('measure_zigbee_nodes', radios.zigbee ? metrics.zigbeeNodes : null),
       set('measure_zwave_nodes', radios.zwave ? metrics.zwaveNodes : null),
       set('measure_anomalies', metrics.anomalies),
+      set('measure_silent_nodes', metrics.silentNodes ?? null),
+      set('measure_lowest_battery', metrics.lowestBattery ?? null),
+      set('alarm_mesh', metrics.anomalies > 0),
     ]);
 
     const anyRadio = radios.zigbee || radios.zwave;

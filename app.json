@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": [
@@ -2061,7 +2061,10 @@
         "measure_health_score",
         "measure_zigbee_nodes",
         "measure_zwave_nodes",
-        "measure_anomalies"
+        "measure_anomalies",
+        "measure_silent_nodes",
+        "measure_lowest_battery",
+        "alarm_mesh"
       ],
       "platforms": [
         "local"
@@ -2229,6 +2232,47 @@
     }
   },
   "capabilities": {
+    "alarm_mesh": {
+      "type": "boolean",
+      "title": {
+        "en": "Mesh problem",
+        "sv": "Problem i nätet",
+        "nl": "Probleem in het netwerk",
+        "de": "Netzwerkproblem",
+        "no": "Problem i nettverket",
+        "da": "Problem i netværket",
+        "fr": "Problème du réseau",
+        "es": "Problema de la red",
+        "it": "Problema della rete"
+      },
+      "insightsTitleTrue": {
+        "en": "A mesh problem started",
+        "sv": "Ett problem i nätet startade",
+        "nl": "Een netwerkprobleem is begonnen",
+        "de": "Ein Netzwerkproblem hat begonnen",
+        "no": "Et nettverksproblem startet",
+        "da": "Et netværksproblem startede",
+        "fr": "Un problème du réseau a commencé",
+        "es": "Empezó un problema de la red",
+        "it": "È iniziato un problema della rete"
+      },
+      "insightsTitleFalse": {
+        "en": "The mesh problems ended",
+        "sv": "Problemen i nätet är slut",
+        "nl": "De netwerkproblemen zijn voorbij",
+        "de": "Die Netzwerkprobleme sind vorbei",
+        "no": "Nettverksproblemene er over",
+        "da": "Netværksproblemerne er slut",
+        "fr": "Les problèmes du réseau sont terminés",
+        "es": "Terminaron los problemas de la red",
+        "it": "I problemi della rete sono finiti"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    },
     "measure_anomalies": {
       "type": "number",
       "title": {
@@ -2283,6 +2327,70 @@
         "fr": "%",
         "es": "%",
         "it": "%"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    },
+    "measure_lowest_battery": {
+      "type": "number",
+      "title": {
+        "en": "Lowest battery",
+        "sv": "Lägsta batterinivå",
+        "nl": "Laagste batterij",
+        "de": "Niedrigster Batteriestand",
+        "no": "Laveste batterinivå",
+        "da": "Laveste batteriniveau",
+        "fr": "Batterie la plus basse",
+        "es": "Batería más baja",
+        "it": "Batteria più bassa"
+      },
+      "units": {
+        "en": "%",
+        "sv": "%",
+        "nl": "%",
+        "de": "%",
+        "no": "%",
+        "da": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%"
+      },
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    },
+    "measure_silent_nodes": {
+      "type": "number",
+      "title": {
+        "en": "Silent nodes",
+        "sv": "Tysta noder",
+        "nl": "Stille nodes",
+        "de": "Stille Knoten",
+        "no": "Stille noder",
+        "da": "Stille noder",
+        "fr": "Nœuds silencieux",
+        "es": "Nodos en silencio",
+        "it": "Nodi silenziosi"
+      },
+      "units": {
+        "en": "",
+        "sv": "",
+        "nl": "",
+        "de": "",
+        "no": "",
+        "da": "",
+        "fr": "",
+        "es": "",
+        "it": ""
       },
       "decimals": 0,
       "getable": true,

@@ -98,7 +98,7 @@ test('a full scan finds anomalies and stores no secrets', async (t) => {
 
   assert.deepStrictEqual(snapshot.anomalies.map((a) => a.type).sort(), ['overloaded_router', 'silent_node']);
   assert.deepStrictEqual(snapshot.metrics, {
-    score: 85, zigbeeNodes: 14, zwaveNodes: 2, matterNodes: 0, anomalies: 2,
+    score: 85, zigbeeNodes: 14, zwaveNodes: 2, matterNodes: 0, anomalies: 2, silentNodes: 1, lowestBattery: null,
   });
   const [file] = await fs.readdir(dir);
   assert.doesNotMatch(await fs.readFile(path.join(dir, file), 'utf8'), /SECRET/);

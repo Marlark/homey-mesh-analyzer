@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.6
+
+### Nytt
+
+- Enheten Nätövervakare har tre nya värden (nr 136): "Tysta noder" (antal), "Lägsta batterinivå" (procent) och larmet "Problem i nätet", som är på när minst ett problem räknas. De syns i dashboards, i Insights och som flödeskort. En enhet som redan finns får dem vid nästa start.
+
 ## 0.3.5
 
 ### Nytt

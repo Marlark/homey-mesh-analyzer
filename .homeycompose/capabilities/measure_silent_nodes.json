@@ -1,0 +1,31 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Silent nodes",
+    "sv": "Tysta noder",
+    "nl": "Stille nodes",
+    "de": "Stille Knoten",
+    "no": "Stille noder",
+    "da": "Stille noder",
+    "fr": "Nœuds silencieux",
+    "es": "Nodos en silencio",
+    "it": "Nodi silenziosi"
+  },
+  "units": {
+    "en": "",
+    "sv": "",
+    "nl": "",
+    "de": "",
+    "no": "",
+    "da": "",
+    "fr": "",
+    "es": "",
+    "it": ""
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/icon.svg"
+}
