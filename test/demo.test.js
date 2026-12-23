@@ -59,3 +59,19 @@ test('demo mode writes nothing to a real Homey: changes stay in the demo data', 
   assert.strictEqual(changed.maxChildren, 3);
   assert.notStrictEqual(untouched.maxChildren, 3);
 });
+
+test('a sandboxed page, where reading localStorage throws, has demo mode off', async () => {
+  const { readDemo, writeDemo } = await import('../web-ui/src/demo.js');
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    get() { throw new Error("Failed to read the 'localStorage' property from 'Window'"); },
+  });
+  try {
+    assert.strictEqual(readDemo(), false);
+    assert.strictEqual(writeDemo(true), false);
+  } finally {
+    if (had) Object.defineProperty(globalThis, 'localStorage', had);
+    else delete globalThis.localStorage;
+  }
+});

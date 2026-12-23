@@ -6,6 +6,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ### Rättat
 
+- Inställningssidan kunde stanna på en tom sida med snurra när Homey öppnar den i en skyddad ram där webbläsarens lagring är blockerad. Sidan startar nu i stället, och demo-läget är då avstängt.
 - Om inställningssidan går sönder visas nu felet som text i stället för en tom sida med snurra.
 - Läsningen av Zigbee-nätet har en tidsgräns på 60 sekunder, så att en långsam radio inte stoppar hela skanningen. Loggen visar hur lång tid den tog.
 
