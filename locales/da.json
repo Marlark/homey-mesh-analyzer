@@ -161,7 +161,9 @@
       "notRead": "kunne ikke læses",
       "nodes": "__count__ noder",
       "anonymous": "Uden navne, med den nyeste scanning. Navne og zoner bliver til bogstaver, så rapporten kan deles. Se den alligevel igennem, før du deler den.",
-      "community": "Som kort tekst til et forum (uden navne)"
+      "community": "Som kort tekst til et forum (uden navne)",
+      "storage": "Lagring",
+      "storageValue": "__count__ scanninger (__scans__), andre filer __other__, noter __notes__, i alt __total__"
     },
     "battery": "Batteri",
     "batteryLow": "lavt",
@@ -756,7 +758,18 @@
         "battery_half": "Batteri under 40 %"
       }
     },
-    "dailyHint": "Lavt batteri, rutskift og mislykkede afsendelser venter på én notifikation om dagen, ikke før kl. 08:00. En tavs node, en overbelastet router og en mulig strømafbrydelse fortælles stadig med det samme. Flowkort ændres ikke."
+    "dailyHint": "Lavt batteri, rutskift og mislykkede afsendelser venter på én notifikation om dagen, ikke før kl. 08:00. En tavs node, en overbelastet router og en mulig strømafbrydelse fortælles stadig med det samme. Flowkort ændres ikke.",
+    "avail": {
+      "title": "Tilgængelighed pr. node",
+      "help": "Andelen af scanninger siden __since__, hvor hver node svarede. Kun noder, der har været tavse mindst én gang, vises, de laveste først. En node, der ofte er væk et øjeblik, kan give problemer, selv om den ikke er tavs nu.",
+      "allFine": "Alle __count__ noder svarede i hver scanning.",
+      "rest": "Viser __shown__ af __count__ noder under 100 %. __fine__ noder svarede hver gang."
+    },
+    "chatty": {
+      "title": "Mest snaksomme Zigbee-noder",
+      "help": "Beskeder, som hver node sendte til Homey pr. time, regnet fra tællerne mellem scanninger. En sensor, der rapporterer for ofte, belaster nettet og dræner sit batteri. Se øverst på listen og ændr enhedens rapporteringstid, hvis en skiller sig ud. Kræver nogle timers scanninger.",
+      "rate": "__count__ pr. time"
+    }
   },
   "notification": {
     "new": "Meshanalyse, nye problemer (__count__): __list__",

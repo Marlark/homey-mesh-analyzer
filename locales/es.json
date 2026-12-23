@@ -161,7 +161,9 @@
       "notRead": "no se pudo leer",
       "nodes": "__count__ nodos",
       "anonymous": "Sin nombres, con el último escaneo. Los nombres y las zonas se convierten en letras, así que el informe se puede compartir. Aun así, revísalo antes de compartirlo.",
-      "community": "Como texto corto para un foro (sin nombres)"
+      "community": "Como texto corto para un foro (sin nombres)",
+      "storage": "Almacenamiento",
+      "storageValue": "__count__ escaneos (__scans__), otros archivos __other__, notas __notes__, en total __total__"
     },
     "battery": "Batería",
     "batteryLow": "baja",
@@ -756,7 +758,18 @@
         "battery_half": "Batería por debajo del 40 %"
       }
     },
-    "dailyHint": "La batería baja, los cambios de ruta y los envíos fallidos esperan a un aviso por día, no antes de las 08:00. Un nodo en silencio, un router ocupado y un posible corte de luz se siguen avisando al instante. Las tarjetas de Flow no cambian."
+    "dailyHint": "La batería baja, los cambios de ruta y los envíos fallidos esperan a un aviso por día, no antes de las 08:00. Un nodo en silencio, un router ocupado y un posible corte de luz se siguen avisando al instante. Las tarjetas de Flow no cambian.",
+    "avail": {
+      "title": "Disponibilidad por nodo",
+      "help": "La parte de los escaneos desde __since__ en que cada nodo respondió. Solo se muestran los nodos que estuvieron en silencio al menos una vez, los más bajos primero. Un nodo que a menudo se ausenta un momento puede dar problemas aunque ahora no esté en silencio.",
+      "allFine": "Los __count__ nodos respondieron en cada escaneo.",
+      "rest": "Se muestran __shown__ de __count__ nodos por debajo del 100 %. __fine__ nodos respondieron siempre."
+    },
+    "chatty": {
+      "title": "Nodos Zigbee más habladores",
+      "help": "Mensajes que cada nodo envió a Homey por hora, calculados con los contadores entre escaneos. Un sensor que informa demasiado a menudo carga la red y agota su batería. Mira el principio de la lista y cambia el intervalo de informe del dispositivo si alguno destaca. Necesita unas horas de escaneos.",
+      "rate": "__count__ por hora"
+    }
   },
   "notification": {
     "new": "Mesh Analyzer, problemas nuevos (__count__): __list__",

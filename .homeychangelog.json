@@ -1,4 +1,8 @@
 {
+  "0.3.5": {
+    "en": "New in Analysis: availability per node, and the chattiest Zigbee nodes (messages per hour). Diagnostics shows how much storage the app uses.",
+    "sv": "Nytt under Analys: tillgänglighet per nod och de pratigaste Zigbee-noderna (meddelanden per timme). Diagnostiken visar hur mycket lagring appen använder."
+  },
   "0.3.4": {
     "en": "You can give several Wi-Fi channels. New flow cards \"The weekly report is ready\" and \"A notice was sent\", and a setting to keep notices and the report off the timeline, for a log server or email. The anomaly cards also give Severity, Radio and a ready Text.",
     "sv": "Du kan ange flera Wi-Fi-kanaler. Nya flödeskort \"Veckorapporten är klar\" och \"En avisering skickades\", och en inställning för att hålla aviseringar och rapport borta från tidslinjen, till exempel för en loggserver eller e-post. Avvikelsekorten ger också Allvarlighet, Radio och en färdig Text."

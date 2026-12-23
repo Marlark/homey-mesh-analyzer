@@ -3,6 +3,13 @@ import communityText from '../communityText.js';
 
 const time = (at) => new Date(at).toLocaleString();
 
+/** 1536 gives "1.5 KB". */
+export function size(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 102.4) / 10} KB`;
+  return `${Math.round(bytes / (102.4 * 1024)) / 10} MB`;
+}
+
 /** The report as plain text, so it can be pasted into a message. */
 function asText(data, t) {
   const { lastScan, lastError, radios } = data;
@@ -19,6 +26,13 @@ function asText(data, t) {
     ...(data.zwaveRouteFields ? [`Z-Wave route fields: ${['entry', 'props', 'base'].map((k) => `${k} [${(data.zwaveRouteFields[k] || []).join(', ')}]`).join('; ')}`] : []),
     ...(data.zigbeeFields ? [`Zigbee node fields [${data.zigbeeFields.node.join(', ')}]; stats [${data.zigbeeFields.stats.join(', ')}]`] : []),
     `${t('ui.diag.history')}: ${data.history.count}${data.history.count ? ` (${time(data.history.oldest)} – ${time(data.history.newest)})` : ''}`,
+    ...(data.storage ? [`${t('ui.diag.storage')}: ${t('ui.diag.storageValue', {
+      count: data.storage.snapshots.count,
+      scans: size(data.storage.snapshots.bytes),
+      other: size(data.storage.bytes - data.storage.snapshots.bytes),
+      notes: size(data.storage.notesBytes),
+      total: size(data.storage.bytes),
+    })}`] : []),
     `${t('ui.diag.lastError')}: ${lastError ? `${time(lastError.at)} ${lastError.text}` : t('notification.none')}`,
     '',
     ...data.log.map((e) => `${time(e.at)} ${e.level} ${e.text}`),

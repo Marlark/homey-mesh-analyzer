@@ -2,6 +2,14 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.5
+
+### Nytt
+
+- Under Analys: "Tillgänglighet per nod" (nr 130). Andelen sparade skanningar där varje nod svarade, lägst först. Bara noder som varit tysta minst en gång visas.
+- Under Analys: "Pratigaste Zigbee-noderna" (nr 131). Meddelanden per timme som varje nod skickar till Homey, så att en sensor som rapporterar för ofta syns. Appen sparar nu även räknaren rx, så listan fylls på först efter några timmar.
+- Diagnostiken har en rad "Lagring" (nr 129): antal sparade skanningar, andra filer, anteckningar och totalen.
+
 ## 0.3.4
 
 ### Nytt

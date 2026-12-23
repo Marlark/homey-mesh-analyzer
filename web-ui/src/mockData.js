@@ -357,6 +357,25 @@ export function createMockApi() {
       config = { ...config, latencyNodes: [...on].slice(0, 3) };
       return config;
     }
+    if (route === '/availability') {
+      return {
+        since: Date.now() - 6 * 24 * 60 * 60 * 1000,
+        nodes: [
+          { id: 'zigbee:a', name: 'Bathroom sensor', scans: 500, percent: 91.4 },
+          { id: 'zigbee:b', name: 'Hall lamp', scans: 500, percent: 99.2 },
+          { id: 'zigbee:c', name: 'Kitchen lamp', scans: 500, percent: 100 },
+        ],
+      };
+    }
+    if (route === '/chatty-nodes') {
+      return {
+        since: Date.now() - 24 * 60 * 60 * 1000,
+        nodes: [
+          { id: 'zigbee:a', name: 'Bathroom sensor', perHour: 412.5, hours: 23.5 },
+          { id: 'zigbee:b', name: 'Hall lamp', perHour: 38, hours: 23.5 },
+        ],
+      };
+    }
     if (route === '/model-stats') {
       return {
         since: Date.now() - 6 * 24 * 60 * 60 * 1000,

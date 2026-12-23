@@ -401,6 +401,11 @@ class MeshAnalyzerApp extends Homey.App {
       zwaveRouteFields: this.routes.fieldNames || null,
       zigbeeFields: this.service.zigbee.fieldNames || null,
       history: { count: times.length, oldest: times[0] ?? null, newest: times.at(-1) ?? null },
+      storage: {
+        ...await this.storage.usage(),
+        // The notes of the user are kept in the settings, not in the folder.
+        notesBytes: JSON.stringify(this.config.get().nodeNotes).length,
+      },
       ...this.diag.report(),
     };
   }

@@ -161,7 +161,9 @@
       "notRead": "kon niet worden gelezen",
       "nodes": "__count__ nodes",
       "anonymous": "Zonder namen, met de nieuwste scan. Namen en zones worden letters, zodat het rapport gedeeld kan worden. Kijk het toch door voordat je het deelt.",
-      "community": "Als korte tekst voor een forum (zonder namen)"
+      "community": "Als korte tekst voor een forum (zonder namen)",
+      "storage": "Opslag",
+      "storageValue": "__count__ scans (__scans__), andere bestanden __other__, notities __notes__, in totaal __total__"
     },
     "battery": "Batterij",
     "batteryLow": "bijna leeg",
@@ -756,7 +758,18 @@
         "battery_half": "Batterij onder 40 %"
       }
     },
-    "dailyHint": "Lage batterij, routewissels en mislukte verzendingen wachten op één melding per dag, niet voor 08:00. Een stille node, een overbelaste router en een mogelijke stroomstoring worden nog steeds direct gemeld. Flowkaarten veranderen niet."
+    "dailyHint": "Lage batterij, routewissels en mislukte verzendingen wachten op één melding per dag, niet voor 08:00. Een stille node, een overbelaste router en een mogelijke stroomstoring worden nog steeds direct gemeld. Flowkaarten veranderen niet.",
+    "avail": {
+      "title": "Beschikbaarheid per node",
+      "help": "Het aandeel van de scans sinds __since__ waarin elke node antwoordde. Alleen nodes die minstens één keer stil waren, staan erin, de laagste eerst. Een node die vaak even weg is, kan problemen geven, ook als hij nu niet stil is.",
+      "allFine": "Alle __count__ nodes antwoordden in elke scan.",
+      "rest": "__shown__ van __count__ nodes onder 100 % getoond. __fine__ nodes antwoordden elke keer."
+    },
+    "chatty": {
+      "title": "Spraakzaamste Zigbee-nodes",
+      "help": "Berichten die elke node per uur naar Homey stuurde, berekend uit de tellers tussen scans. Een sensor die te vaak meldt, belast het netwerk en maakt zijn batterij leeg. Kijk bovenaan de lijst en wijzig het meldinterval van het apparaat als er een opvalt. Heeft een paar uur scans nodig.",
+      "rate": "__count__ per uur"
+    }
   },
   "notification": {
     "new": "Meshanalyse, nieuwe problemen (__count__): __list__",

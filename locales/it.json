@@ -161,7 +161,9 @@
       "notRead": "non è stato possibile leggerla",
       "nodes": "__count__ nodi",
       "anonymous": "Senza nomi, con l'ultima scansione. I nomi e le zone diventano lettere, quindi il rapporto può essere condiviso. Controllalo comunque prima di condividerlo.",
-      "community": "Come testo breve per un forum (senza nomi)"
+      "community": "Come testo breve per un forum (senza nomi)",
+      "storage": "Archiviazione",
+      "storageValue": "__count__ scansioni (__scans__), altri file __other__, note __notes__, in totale __total__"
     },
     "battery": "Batteria",
     "batteryLow": "scarica",
@@ -756,7 +758,18 @@
         "battery_half": "Batteria sotto il 40 %"
       }
     },
-    "dailyHint": "Batteria scarica, cambi di percorso e invii non riusciti aspettano un avviso al giorno, non prima delle 08:00. Un nodo silenzioso, un router occupato e un possibile blackout vengono comunque comunicati subito. Le card Flow non cambiano."
+    "dailyHint": "Batteria scarica, cambi di percorso e invii non riusciti aspettano un avviso al giorno, non prima delle 08:00. Un nodo silenzioso, un router occupato e un possibile blackout vengono comunque comunicati subito. Le card Flow non cambiano.",
+    "avail": {
+      "title": "Disponibilità per nodo",
+      "help": "La quota di scansioni dal __since__ in cui ogni nodo ha risposto. Sono elencati solo i nodi rimasti silenziosi almeno una volta, i più bassi per primi. Un nodo spesso assente per poco può dare problemi anche se ora non è silenzioso.",
+      "allFine": "Tutti i __count__ nodi hanno risposto a ogni scansione.",
+      "rest": "Mostrati __shown__ di __count__ nodi sotto il 100 %. __fine__ nodi hanno risposto ogni volta."
+    },
+    "chatty": {
+      "title": "Nodi Zigbee più chiacchieroni",
+      "help": "Messaggi che ogni nodo ha inviato a Homey all'ora, calcolati dai contatori tra le scansioni. Un sensore che riferisce troppo spesso carica la rete e scarica la batteria. Guarda l'inizio dell'elenco e cambia l'intervallo di rapporto del dispositivo se uno spicca. Servono alcune ore di scansioni.",
+      "rate": "__count__ all'ora"
+    }
   },
   "notification": {
     "new": "Mesh Analyzer, nuovi problemi (__count__): __list__",

@@ -161,7 +161,9 @@
       "notRead": "kunde inte läsas",
       "nodes": "__count__ noder",
       "anonymous": "Utan namn, med den senaste skanningen. Namn och zoner byts mot bokstäver, så att rapporten kan delas. Titta ändå igenom den innan du delar den.",
-      "community": "Som kort text för ett forum (utan namn)"
+      "community": "Som kort text för ett forum (utan namn)",
+      "storage": "Lagring",
+      "storageValue": "__count__ skanningar (__scans__), andra filer __other__, anteckningar __notes__, totalt __total__"
     },
     "battery": "Batteri",
     "batteryLow": "lågt",
@@ -756,7 +758,18 @@
         "battery_half": "Batteri under 40 %"
       }
     },
-    "dailyHint": "Lågt batteri, ruttbyten och misslyckade sändningar väntar på en notis per dag, inte före 08:00. En tyst nod, en överbelastad router och ett möjligt strömavbrott berättas ändå direkt. Flödeskorten ändras inte."
+    "dailyHint": "Lågt batteri, ruttbyten och misslyckade sändningar väntar på en notis per dag, inte före 08:00. En tyst nod, en överbelastad router och ett möjligt strömavbrott berättas ändå direkt. Flödeskorten ändras inte.",
+    "avail": {
+      "title": "Tillgänglighet per nod",
+      "help": "Andelen skanningar sedan __since__ där varje nod svarade. Bara noder som varit tysta minst en gång visas, lägst först. En nod som ofta är borta en kort stund kan ställa till problem även om den inte är tyst nu.",
+      "allFine": "Alla __count__ noder svarade i varje skanning.",
+      "rest": "Visar __shown__ av __count__ noder under 100 %. __fine__ noder svarade varje gång."
+    },
+    "chatty": {
+      "title": "Pratigaste Zigbee-noderna",
+      "help": "Meddelanden som varje nod skickade till Homey per timme, räknat från mätarna mellan skanningarna. En sensor som rapporterar för ofta belastar nätet och tömmer sitt batteri. Titta överst i listan och ändra enhetens rapporteringstid om någon sticker ut. Kräver några timmars skanningar.",
+      "rate": "__count__ per timme"
+    }
   },
   "notification": {
     "new": "Meshanalys, nya problem (__count__): __list__",

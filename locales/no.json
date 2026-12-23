@@ -161,7 +161,9 @@
       "notRead": "kunne ikke leses",
       "nodes": "__count__ noder",
       "anonymous": "Uten navn, med den nyeste skanningen. Navn og soner blir bokstaver, slik at rapporten kan deles. Se likevel gjennom den før du deler den.",
-      "community": "Som kort tekst for et forum (uten navn)"
+      "community": "Som kort tekst for et forum (uten navn)",
+      "storage": "Lagring",
+      "storageValue": "__count__ skanninger (__scans__), andre filer __other__, notater __notes__, til sammen __total__"
     },
     "battery": "Batteri",
     "batteryLow": "lavt",
@@ -756,7 +758,18 @@
         "battery_half": "Batteri under 40 %"
       }
     },
-    "dailyHint": "Lavt batteri, rutebytter og mislykkede sendinger venter på ett varsel per dag, ikke før 08:00. En stille node, en overbelastet ruter og et mulig strømbrudd fortelles likevel med en gang. Flytkort endres ikke."
+    "dailyHint": "Lavt batteri, rutebytter og mislykkede sendinger venter på ett varsel per dag, ikke før 08:00. En stille node, en overbelastet ruter og et mulig strømbrudd fortelles likevel med en gang. Flytkort endres ikke.",
+    "avail": {
+      "title": "Tilgjengelighet per node",
+      "help": "Andelen skanninger siden __since__ der hver node svarte. Bare noder som har vært stille minst én gang vises, de laveste først. En node som ofte er borte en kort stund, kan gi problemer selv om den ikke er stille nå.",
+      "allFine": "Alle __count__ noder svarte i hver skanning.",
+      "rest": "Viser __shown__ av __count__ noder under 100 %. __fine__ noder svarte hver gang."
+    },
+    "chatty": {
+      "title": "Mest pratsomme Zigbee-noder",
+      "help": "Meldinger som hver node sendte til Homey per time, regnet fra tellerne mellom skanninger. En sensor som rapporterer for ofte, belaster nettet og tømmer batteriet. Se øverst i listen og endre rapporteringstiden til enheten hvis en skiller seg ut. Trenger noen timer med skanninger.",
+      "rate": "__count__ per time"
+    }
   },
   "notification": {
     "new": "Meshanalyse, nye problemer (__count__): __list__",

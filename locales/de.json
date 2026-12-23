@@ -161,7 +161,9 @@
       "notRead": "konnte nicht gelesen werden",
       "nodes": "__count__ Knoten",
       "anonymous": "Ohne Namen, mit dem neuesten Scan. Namen und Zonen werden zu Buchstaben, sodass der Bericht geteilt werden kann. Sieh ihn trotzdem durch, bevor du ihn teilst.",
-      "community": "Als kurzer Text für ein Forum (ohne Namen)"
+      "community": "Als kurzer Text für ein Forum (ohne Namen)",
+      "storage": "Speicher",
+      "storageValue": "__count__ Scans (__scans__), andere Dateien __other__, Notizen __notes__, insgesamt __total__"
     },
     "battery": "Batterie",
     "batteryLow": "schwach",
@@ -756,7 +758,18 @@
         "battery_half": "Batterie unter 40 %"
       }
     },
-    "dailyHint": "Niedrige Batterie, Routenwechsel und fehlgeschlagene Sendungen warten auf eine Mitteilung pro Tag, nicht vor 08:00. Ein stiller Knoten, ein überlasteter Router und ein möglicher Stromausfall werden weiterhin sofort gemeldet. Flow-Karten ändern sich nicht."
+    "dailyHint": "Niedrige Batterie, Routenwechsel und fehlgeschlagene Sendungen warten auf eine Mitteilung pro Tag, nicht vor 08:00. Ein stiller Knoten, ein überlasteter Router und ein möglicher Stromausfall werden weiterhin sofort gemeldet. Flow-Karten ändern sich nicht.",
+    "avail": {
+      "title": "Verfügbarkeit je Knoten",
+      "help": "Der Anteil der Scans seit __since__, in denen jeder Knoten geantwortet hat. Es werden nur Knoten gezeigt, die mindestens einmal still waren, die niedrigsten zuerst. Ein Knoten, der oft kurz weg ist, kann Probleme machen, auch wenn er jetzt nicht still ist.",
+      "allFine": "Alle __count__ Knoten haben in jedem Scan geantwortet.",
+      "rest": "Zeigt __shown__ von __count__ Knoten unter 100 %. __fine__ Knoten haben jedes Mal geantwortet."
+    },
+    "chatty": {
+      "title": "Gesprächigste Zigbee-Knoten",
+      "help": "Nachrichten, die jeder Knoten pro Stunde an Homey gesendet hat, berechnet aus den Zählern zwischen den Scans. Ein Sensor, der zu oft meldet, belastet das Netz und leert seine Batterie. Sieh dir den Anfang der Liste an und ändere das Meldeintervall des Geräts, wenn eines auffällt. Braucht einige Stunden Scans.",
+      "rate": "__count__ pro Stunde"
+    }
   },
   "notification": {
     "new": "Mesh-Analyse, neue Probleme (__count__): __list__",

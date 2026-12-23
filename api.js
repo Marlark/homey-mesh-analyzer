@@ -108,6 +108,16 @@ module.exports = {
     return homey.app.modelStats();
   },
 
+  /** GET /availability: the share of scans in which each node answered. */
+  async getAvailability({ homey }) {
+    return homey.app.storage.availability(homey.app.config.get().ignored);
+  },
+
+  /** GET /chatty-nodes: the Zigbee nodes that send the most messages per hour. */
+  async getChattyNodes({ homey }) {
+    return homey.app.storage.chattiest(homey.app.config.get().ignored);
+  },
+
   /** GET /silence-times: when nodes became silent, for a pattern in the time of day. */
   async getSilenceTimes({ homey }) {
     return homey.app.storage.silenceStarts(homey.app.config.get().ignored);

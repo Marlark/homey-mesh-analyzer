@@ -45,6 +45,8 @@ import NewDevices from './components/NewDevices.jsx';
 import SilencePattern from './components/SilencePattern.jsx';
 import Glossary from './components/Glossary.jsx';
 import ModelStats from './components/ModelStats.jsx';
+import NodeAvailability from './components/NodeAvailability.jsx';
+import ChattyNodes from './components/ChattyNodes.jsx';
 import TypicalDay from './components/TypicalDay.jsx';
 import LatencyChart from './components/LatencyChart.jsx';
 import PauseAlarms from './components/PauseAlarms.jsx';
@@ -308,6 +310,8 @@ export default function App({ client }) {
             <WhatIf snapshot={snapshot} onSelect={pick} t={t} />
             <TimeOfDay api={api} scannedAt={timestamps.at(-1)} t={t} />
             <LatencyChart api={api} chosen={(config?.latencyNodes ?? []).join(',')} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
+            <NodeAvailability api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
+            <ChattyNodes api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <ModelStats api={api} scannedAt={timestamps.at(-1)} t={t} />
             <SilencePattern api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <PlacementList snapshot={snapshot} t={t} />

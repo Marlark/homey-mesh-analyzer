@@ -161,7 +161,9 @@
       "notRead": "could not be read",
       "nodes": "__count__ nodes",
       "anonymous": "Without names, with the latest scan. Names and zones become letters, so the report can be shared. Still look through it before you share it.",
-      "community": "As short text for a forum (no names)"
+      "community": "As short text for a forum (no names)",
+      "storage": "Storage",
+      "storageValue": "__count__ scans (__scans__), other files __other__, notes __notes__, in total __total__"
     },
     "battery": "Battery",
     "batteryLow": "low",
@@ -756,7 +758,18 @@
         "battery_half": "Battery under 40 %"
       }
     },
-    "dailyHint": "Low battery, route changes and failed sends wait for one notice per day, not before 08:00. A silent node, a busy router and a possible power cut are still told at once. Flow cards do not change."
+    "dailyHint": "Low battery, route changes and failed sends wait for one notice per day, not before 08:00. A silent node, a busy router and a possible power cut are still told at once. Flow cards do not change.",
+    "avail": {
+      "title": "Availability per node",
+      "help": "The share of scans since __since__ in which each node answered. Only nodes that were silent at least once are listed, the lowest first. A node that is often away for a short time can cause trouble even if it is never silent now.",
+      "allFine": "All __count__ nodes answered in every scan.",
+      "rest": "Showing __shown__ of __count__ nodes below 100 %. __fine__ nodes answered every time."
+    },
+    "chatty": {
+      "title": "Chattiest Zigbee nodes",
+      "help": "Messages that each node sent to Homey per hour, from the counters between scans. A sensor that reports too often loads the mesh and empties its battery. Look at the top of the list and change the reporting interval of the device if one stands out. Needs a few hours of scans.",
+      "rate": "__count__ per hour"
+    }
   },
   "notification": {
     "new": "Mesh Analyzer, new problems (__count__): __list__",

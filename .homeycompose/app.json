@@ -1,6 +1,6 @@
 {
   "id": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": [
@@ -161,6 +161,14 @@
     "getModelStats": {
       "method": "GET",
       "path": "/model-stats"
+    },
+    "getAvailability": {
+      "method": "GET",
+      "path": "/availability"
+    },
+    "getChattyNodes": {
+      "method": "GET",
+      "path": "/chatty-nodes"
     },
     "getSilenceTimes": {
       "method": "GET",

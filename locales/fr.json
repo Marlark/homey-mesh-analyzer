@@ -161,7 +161,9 @@
       "notRead": "n'a pas pu être lue",
       "nodes": "__count__ nœuds",
       "anonymous": "Sans noms, avec la dernière analyse. Les noms et les zones deviennent des lettres, le rapport peut donc être partagé. Relisez-le tout de même avant de le partager.",
-      "community": "En texte court pour un forum (sans noms)"
+      "community": "En texte court pour un forum (sans noms)",
+      "storage": "Stockage",
+      "storageValue": "__count__ analyses (__scans__), autres fichiers __other__, notes __notes__, au total __total__"
     },
     "battery": "Batterie",
     "batteryLow": "faible",
@@ -756,7 +758,18 @@
         "battery_half": "Batterie sous 40 %"
       }
     },
-    "dailyHint": "Batterie faible, changements de route et envois échoués attendent une notification par jour, pas avant 08:00. Un nœud silencieux, un routeur occupé et une possible coupure de courant sont toujours signalés tout de suite. Les cartes Flow ne changent pas."
+    "dailyHint": "Batterie faible, changements de route et envois échoués attendent une notification par jour, pas avant 08:00. Un nœud silencieux, un routeur occupé et une possible coupure de courant sont toujours signalés tout de suite. Les cartes Flow ne changent pas.",
+    "avail": {
+      "title": "Disponibilité par nœud",
+      "help": "La part des analyses depuis __since__ où chaque nœud a répondu. Seuls les nœuds silencieux au moins une fois sont listés, les plus bas d'abord. Un nœud souvent absent un court moment peut gêner même s'il n'est pas silencieux maintenant.",
+      "allFine": "Les __count__ nœuds ont répondu à chaque analyse.",
+      "rest": "Affiche __shown__ nœuds sur __count__ sous 100 %. __fine__ nœuds ont répondu à chaque fois."
+    },
+    "chatty": {
+      "title": "Nœuds Zigbee les plus bavards",
+      "help": "Messages que chaque nœud a envoyés à Homey par heure, calculés à partir des compteurs entre les analyses. Un capteur qui rapporte trop souvent charge le réseau et vide sa pile. Regardez le haut de la liste et changez l'intervalle de rapport de l'appareil si l'un ressort. Demande quelques heures d'analyses.",
+      "rate": "__count__ par heure"
+    }
   },
   "notification": {
     "new": "Mesh Analyzer, nouveaux problèmes (__count__) : __list__",
