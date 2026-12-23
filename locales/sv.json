@@ -187,7 +187,8 @@
       "silent": "Blev tyst",
       "answers": "Svarade igen",
       "route": "Ny rutt: via __to__ i stället för __from__",
-      "changes": "Ruttbyten: __count__"
+      "changes": "Ruttbyten: __count__",
+      "firmware": "Firmware: __from__ → __to__"
     },
     "ownSilent": "Egen tystnadstid",
     "nodeSilent": {
@@ -215,7 +216,9 @@
       "caution": "En skillnad kan ha andra orsaker, till exempel batteribyten eller ändrade gränsvärden.",
       "auto": {
         "homey_update": "Homey uppdaterades: __from__ → __to__",
-        "app_start": "Appen startade (Homey startade om, eller appen uppdaterades eller stoppades)"
+        "app_start": "Appen startade (Homey startade om, eller appen uppdaterades eller stoppades)",
+        "firmware": "Firmware ändrades: __node__ (__from__ → __to__)",
+        "firmware_many": "Firmware ändrades på __count__ noder"
       }
     },
     "network": "Nät",
@@ -769,6 +772,44 @@
       "title": "Pratigaste Zigbee-noderna",
       "help": "Meddelanden som varje nod skickade till Homey per timme, räknat från mätarna mellan skanningarna. En sensor som rapporterar för ofta belastar nätet och tömmer sitt batteri. Titta överst i listan och ändra enhetens rapporteringstid om någon sticker ut. Kräver några timmars skanningar.",
       "rate": "__count__ per timme"
+    },
+    "planned": {
+      "label": "Ska vara tyst från (timme)",
+      "to": "till",
+      "remove": "Ta bort"
+    },
+    "suggest": {
+      "title": "Förslag på tystnadstid",
+      "help": "De här Zigbee-noderna rapporterar mer sällan än sin tystnadstid. De var borta minst två gånger längre än så. En längre tid stoppar falsklarm. Kontrollera varje nod: en nod som är trasig på riktigt skulle också få en längre tid.",
+      "now": "Nu __limit__ h, förslag __suggested__ h",
+      "use": "Använd __hours__ h"
+    },
+    "comebacks": {
+      "title": "Noder som kommer tillbaka gång på gång",
+      "help": "De här noderna svarar nu, men sedan __since__ har de varit tysta och kommit tillbaka minst två gånger. Det är ofta ett tidigt tecken på en svag länk, ett dåligt batteri eller störningar.",
+      "times": "__count__ gånger, senast tillbaka __last__"
+    },
+    "durations": {
+      "title": "Hur länge problem varar",
+      "help": "Sedan __since__: hur länge problemen varade innan de försvann. Bara problem som setts börja och sluta räknas. Korta går över av sig själva. Långa kräver åtgärd.",
+      "summary": "__count__ slut, median __median__ h, längst __longest__ h",
+      "short": "Under 1 h",
+      "hours": "1 till 6 h",
+      "day": "6 till 24 h",
+      "long": "Över 24 h"
+    },
+    "radioHealth": "Hälsa __score__ %",
+    "firmware": "Firmware",
+    "firmwareMix": {
+      "title": "Olika firmware på samma modell",
+      "help": "Noder av samma modell som kör olika firmwareversioner. Den vanligaste versionen står först. En gammal version kan förklara varför en nod beter sig annorlunda."
+    },
+    "longHealth": {
+      "title": "Hälsa över 90 dagar",
+      "help": "Från __from__ till __to__, ett värde per dygn. Linjen är medelvärdet. Den streckade linjen är dygnets lägsta timme. Den visar långsamma förändringar som 7-dagarsdiagrammet missar.",
+      "average": "medel",
+      "lowest": "lägsta timmen",
+      "trend": "Första veckan låg i snitt på __before__ %, senaste veckan på __now__ %."
     }
   },
   "notification": {

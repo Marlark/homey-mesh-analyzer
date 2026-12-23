@@ -187,7 +187,8 @@
       "silent": "Ble stille",
       "answers": "Svarte igjen",
       "route": "Ny rute: via __to__ i stedet for __from__",
-      "changes": "Rutebytter: __count__"
+      "changes": "Rutebytter: __count__",
+      "firmware": "Firmware: __from__ → __to__"
     },
     "ownSilent": "Egen stilletid",
     "nodeSilent": {
@@ -215,7 +216,9 @@
       "caution": "En forskjell kan ha andre årsaker, for eksempel nye batterier eller endrede grenser.",
       "auto": {
         "homey_update": "Homey ble oppdatert: __from__ → __to__",
-        "app_start": "Appen startet (Homey startet på nytt, eller appen ble oppdatert eller stoppet)"
+        "app_start": "Appen startet (Homey startet på nytt, eller appen ble oppdatert eller stoppet)",
+        "firmware": "Firmware endret: __node__ (__from__ → __to__)",
+        "firmware_many": "Firmware endret på __count__ noder"
       }
     },
     "network": "Nettverk",
@@ -769,6 +772,44 @@
       "title": "Mest pratsomme Zigbee-noder",
       "help": "Meldinger som hver node sendte til Homey per time, regnet fra tellerne mellom skanninger. En sensor som rapporterer for ofte, belaster nettet og tømmer batteriet. Se øverst i listen og endre rapporteringstiden til enheten hvis en skiller seg ut. Trenger noen timer med skanninger.",
       "rate": "__count__ per time"
+    },
+    "planned": {
+      "label": "Skal være stille fra (time)",
+      "to": "til",
+      "remove": "Fjern"
+    },
+    "suggest": {
+      "title": "Forslag til stilletid",
+      "help": "Disse Zigbee-nodene rapporterer sjeldnere enn stilletiden sin. De var borte minst to ganger lenger enn det. En lengre tid stopper falske alarmer. Sjekk hver node: en node som er ødelagt, ville også fått en lengre tid.",
+      "now": "Nå __limit__ t, forslag __suggested__ t",
+      "use": "Bruk __hours__ t"
+    },
+    "comebacks": {
+      "title": "Noder som stadig kommer tilbake",
+      "help": "Disse nodene svarer nå, men siden __since__ har de vært stille og kommet tilbake minst to ganger. Det er ofte et tidlig tegn på en svak forbindelse, et dårlig batteri eller forstyrrelser.",
+      "times": "__count__ ganger, sist tilbake __last__"
+    },
+    "durations": {
+      "title": "Hvor lenge problemer varer",
+      "help": "Siden __since__: hvor lenge problemene varte før de forsvant. Bare problemer som er sett begynne og slutte, teller. Korte går over av seg selv. Lange krever tiltak.",
+      "summary": "__count__ slutt, median __median__ t, lengst __longest__ t",
+      "short": "Under 1 t",
+      "hours": "1 til 6 t",
+      "day": "6 til 24 t",
+      "long": "Over 24 t"
+    },
+    "radioHealth": "Helse __score__ %",
+    "firmware": "Firmware",
+    "firmwareMix": {
+      "title": "Ulik firmware på samme modell",
+      "help": "Noder av samme modell som kjører ulike firmwareversjoner. Den vanligste versjonen står først. En gammel versjon kan forklare hvorfor en node oppfører seg annerledes."
+    },
+    "longHealth": {
+      "title": "Helse over 90 dager",
+      "help": "Fra __from__ til __to__, én verdi per døgn. Linjen er gjennomsnittet. Den stiplede linjen er døgnets laveste time. Den viser langsomme endringer som 7-dagersdiagrammet overser.",
+      "average": "gjennomsnitt",
+      "lowest": "laveste time",
+      "trend": "Første uke lå i snitt på __before__ %, siste uke på __now__ %."
     }
   },
   "notification": {

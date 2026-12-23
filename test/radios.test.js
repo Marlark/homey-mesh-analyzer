@@ -165,3 +165,45 @@ test('healthMetrics gives the silent nodes and the lowest battery of the nodes t
   assert.deepStrictEqual([metrics.silentNodes, metrics.lowestBattery, metrics.anomalies], [1, 15, 2]);
   assert.strictEqual(healthMetrics({ ...snapshot, nodes: [node('zigbee:c')] }, []).lowestBattery, null);
 });
+
+test('healthMetrics gives a score for each radio with the same rules as the whole', () => {
+  const { healthMetrics } = require('../lib/engine/AnomalyDetector');
+  const node = (id) => ({ id, protocol: id.split(':')[0], role: 'router' });
+  const snapshot = {
+    radios: { zigbee: true, zwave: true, matter: false },
+    nodes: [node('zigbee:a'), node('zigbee:b'), node('zwave:3')],
+  };
+  const anomalies = [
+    { type: 'silent_node', nodeId: 'zigbee:a' }, { type: 'overloaded_router', nodeId: 'zigbee:b' },
+    { type: 'route_flapping', nodeId: 'zwave:3' },
+  ];
+  const { score, radioScores } = healthMetrics(snapshot, anomalies);
+  assert.strictEqual(score, 80);
+  assert.deepStrictEqual(radioScores, { zigbee: 85, zwave: 95, matter: null });
+  // A radio that is not read, or has no nodes, has no score.
+  assert.deepStrictEqual(healthMetrics({ ...snapshot, radios: { zigbee: false, zwave: true, matter: false } }, []).radioScores, { zigbee: null, zwave: 100, matter: null });
+});
+
+test('firmware is read from the Zigbee node, changes are found, and models with different versions are listed', async () => {
+  const { mapZigbee } = require('../lib/collectors/ZigbeeCollector');
+  const { compact, nodeHistory } = require('../lib/history');
+  const raw = (swBuildId) => ({
+    zigbee_ready: true, nodes: { a: { ieeeAddress: 'aa:aa', networkAddress: 5, name: 'Lamp', swBuildId } },
+  });
+  const firmwareOf = (value) => mapZigbee(raw(value)).nodes.find((n) => n.id === 'zigbee:aa:aa').firmware;
+  assert.deepStrictEqual([firmwareOf('1.2.3'), firmwareOf(' 7 '), firmwareOf(42), firmwareOf(''), firmwareOf(undefined), firmwareOf('x'.repeat(100)).length], ['1.2.3', '7', '42', null, null, 40]);
+  const scan = (at, firmware) => compact({ timestamp: at, radios: { zigbee: true }, nodes: [{ id: 'zigbee:a', name: 'Lamp', firmware }] });
+  const { events } = nodeHistory([scan(1, null), scan(2, '1.0'), scan(3, '1.0'), scan(4, '1.1')], 'zigbee:a');
+  assert.deepStrictEqual(events.filter((e) => e.type === 'firmware'), [{ at: 4, type: 'firmware', from: '1.0', to: '1.1' }]);
+  const { firmwareMix } = await import('../web-ui/src/firmware.js');
+  const nodes = [
+    { id: 'a', name: 'A', manufacturer: 'IKEA', model: 'Bulb', firmware: '2.0' },
+    { id: 'b', name: 'B', manufacturer: 'IKEA', model: 'Bulb', firmware: '2.0' },
+    { id: 'c', name: 'C', manufacturer: 'IKEA', model: 'Bulb', firmware: '1.0' },
+    { id: 'd', name: 'D', manufacturer: 'LUMI', model: 'Sensor', firmware: '5' },
+    { id: 'e', name: 'E', manufacturer: 'LUMI', model: 'Sensor', firmware: null },
+  ];
+  const mix = firmwareMix(nodes);
+  assert.strictEqual(mix.length, 1);
+  assert.deepStrictEqual(mix[0].versions.map((v) => [v.version, v.nodes.map((n) => n.id)]), [['2.0', ['a', 'b']], ['1.0', ['c']]]);
+});

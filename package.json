@@ -1,6 +1,6 @@
 {
   "name": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Homey Network & RF Mesh Analyzer",
   "main": "app.js",
   "private": true,

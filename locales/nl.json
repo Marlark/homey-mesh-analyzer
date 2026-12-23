@@ -187,7 +187,8 @@
       "silent": "Werd stil",
       "answers": "Antwoordde weer",
       "route": "Nieuwe route: via __to__ in plaats van __from__",
-      "changes": "Routewijzigingen: __count__"
+      "changes": "Routewijzigingen: __count__",
+      "firmware": "Firmware: __from__ → __to__"
     },
     "ownSilent": "Eigen stiltetijd",
     "nodeSilent": {
@@ -215,7 +216,9 @@
       "caution": "Een verschil kan andere oorzaken hebben, zoals nieuwe batterijen of gewijzigde drempels.",
       "auto": {
         "homey_update": "Homey is bijgewerkt: __from__ → __to__",
-        "app_start": "De app is gestart (Homey is herstart, of de app is bijgewerkt of gestopt)"
+        "app_start": "De app is gestart (Homey is herstart, of de app is bijgewerkt of gestopt)",
+        "firmware": "Firmware gewijzigd: __node__ (__from__ → __to__)",
+        "firmware_many": "Firmware gewijzigd op __count__ nodes"
       }
     },
     "network": "Netwerk",
@@ -769,6 +772,44 @@
       "title": "Spraakzaamste Zigbee-nodes",
       "help": "Berichten die elke node per uur naar Homey stuurde, berekend uit de tellers tussen scans. Een sensor die te vaak meldt, belast het netwerk en maakt zijn batterij leeg. Kijk bovenaan de lijst en wijzig het meldinterval van het apparaat als er een opvalt. Heeft een paar uur scans nodig.",
       "rate": "__count__ per uur"
+    },
+    "planned": {
+      "label": "Hoort stil te zijn van (uur)",
+      "to": "tot",
+      "remove": "Verwijderen"
+    },
+    "suggest": {
+      "title": "Voorgestelde stiltetijden",
+      "help": "Deze Zigbee-nodes melden minder vaak dan hun stiltetijd. Ze waren minstens twee keer langer weg. Een langere tijd voorkomt vals alarm. Controleer elke node: een echt kapotte node zou ook een langere tijd krijgen.",
+      "now": "Nu __limit__ u, voorstel __suggested__ u",
+      "use": "Gebruik __hours__ u"
+    },
+    "comebacks": {
+      "title": "Nodes die steeds terugkomen",
+      "help": "Deze nodes antwoorden nu, maar sinds __since__ waren ze stil en kwamen ze minstens twee keer terug. Dat is vaak een vroeg teken van een zwakke verbinding, een slechte batterij of storing.",
+      "times": "__count__ keer, laatst terug __last__"
+    },
+    "durations": {
+      "title": "Hoe lang problemen duren",
+      "help": "Sinds __since__: hoe lang problemen duurden voor ze weg waren. Alleen problemen waarvan begin en einde zijn gezien tellen mee. Korte verdwijnen vanzelf. Lange vragen om actie.",
+      "summary": "__count__ voorbij, mediaan __median__ u, langste __longest__ u",
+      "short": "Minder dan 1 u",
+      "hours": "1 tot 6 u",
+      "day": "6 tot 24 u",
+      "long": "Meer dan 24 u"
+    },
+    "radioHealth": "Gezondheid __score__ %",
+    "firmware": "Firmware",
+    "firmwareMix": {
+      "title": "Verschillende firmware op hetzelfde model",
+      "help": "Nodes van hetzelfde model met verschillende firmwareversies. De meest voorkomende versie staat bovenaan. Een oude versie kan verklaren waarom een node zich anders gedraagt."
+    },
+    "longHealth": {
+      "title": "Gezondheid over 90 dagen",
+      "help": "Van __from__ tot __to__, één waarde per dag. De lijn is het gemiddelde. De stippellijn is het laagste uur van de dag. Het toont langzame veranderingen die het 7-dagendiagram mist.",
+      "average": "gemiddelde",
+      "lowest": "laagste uur",
+      "trend": "De eerste week lag gemiddeld op __before__ %, de laatste week op __now__ %."
     }
   },
   "notification": {

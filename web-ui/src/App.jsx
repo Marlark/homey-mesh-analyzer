@@ -47,6 +47,11 @@ import Glossary from './components/Glossary.jsx';
 import ModelStats from './components/ModelStats.jsx';
 import NodeAvailability from './components/NodeAvailability.jsx';
 import ChattyNodes from './components/ChattyNodes.jsx';
+import SilentSuggestions from './components/SilentSuggestions.jsx';
+import Comebacks from './components/Comebacks.jsx';
+import FirmwareMix from './components/FirmwareMix.jsx';
+import HealthLong from './components/HealthLong.jsx';
+import ProblemDurations from './components/ProblemDurations.jsx';
 import TypicalDay from './components/TypicalDay.jsx';
 import LatencyChart from './components/LatencyChart.jsx';
 import PauseAlarms from './components/PauseAlarms.jsx';
@@ -141,6 +146,7 @@ export default function App({ client }) {
   const followLatency = (nodeId, on) => change('/latency-nodes', { nodeId, on });
   const markImportant = (nodeId, important) => change('/important', { nodeId, important });
   const silentHours = (nodeId, hours) => change('/silent-hours', { nodeId, hours });
+  const plannedSilence = (nodeId, from, to) => change('/planned-silence', { nodeId, from, to });
   // The forecast is about now, so it is not shown beside an older scan.
   const shownForecast = snapshot && snapshot.timestamp === newest ? forecast : {};
   const view = useMemo(() => snapshot && filterSnapshot(snapshot, filter), [snapshot, filter]);
@@ -264,6 +270,7 @@ export default function App({ client }) {
                 note={config?.nodeNotes?.[selectedId] ?? ''}
                 onNoteSaved={config ? setConfig : null}
                 onSilent={config ? silentHours : null}
+                onPlanned={config ? plannedSilence : null}
                 busy={busy}
                 onClose={() => setSelectedId(null)}
                 t={t}
@@ -311,6 +318,11 @@ export default function App({ client }) {
             <TimeOfDay api={api} scannedAt={timestamps.at(-1)} t={t} />
             <LatencyChart api={api} chosen={(config?.latencyNodes ?? []).join(',')} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <NodeAvailability api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
+            <HealthLong api={api} scannedAt={timestamps.at(-1)} t={t} />
+            <FirmwareMix snapshot={snapshot} onSelect={pick} t={t} />
+            <Comebacks api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
+            <ProblemDurations api={api} scannedAt={timestamps.at(-1)} t={t} />
+            <SilentSuggestions api={api} scannedAt={timestamps.at(-1)} onAccept={config ? silentHours : null} busy={busy} onSelect={pick} t={t} />
             <ChattyNodes api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <ModelStats api={api} scannedAt={timestamps.at(-1)} t={t} />
             <SilencePattern api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />

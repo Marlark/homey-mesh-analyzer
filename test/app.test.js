@@ -37,14 +37,17 @@ const cleared = [];
 const notices = [];
 const reports = [];
 const anomalies = [];
+const batteryCards = [];
+const listeners = {};
 function fakeHomey(sent) {
   const data = new Map();
   const card = (id) => ({
-    registerRunListener: () => {},
+    registerRunListener: (fn) => { listeners[id] = fn; },
     registerArgumentAutocompleteListener: () => {},
     trigger: async (tokens) => {
       if (id === 'notice_sent') notices.push(tokens);
       else if (id === 'report_ready') reports.push(tokens);
+      else if (id === 'battery_replaced') batteryCards.push(tokens);
       else if (id === 'anomaly_detected' || id === 'anomaly_of_type') { anomalies.push({ id, tokens }); sent.push(id); }
       else sent.push(id);
     },
@@ -1048,4 +1051,49 @@ test('a muted problem type still gives the flow cards', async (t) => {
   anomalies.length = 0;
   await app.announce({ appeared: [{ type: 'low_battery', nodeId: 'zigbee:a', nodeName: 'Sensor', severity: 'warning' }], recovered: [] });
   assert.strictEqual(anomalies.length, 2);
+});
+
+test('the card "A battery was replaced" gives node, zone, radio and days', async (t) => {
+  const app = await startApp(t, []);
+  app.latest = { nodes: [
+    { id: 'zigbee:a', name: 'Lock', zone: 'Hall', protocol: 'zigbee' },
+    { id: 'zigbee:b', name: 'Ignored', zone: '', protocol: 'zigbee' },
+  ] };
+  app.config.setIgnored('zigbee:b', true);
+  batteryCards.length = 0;
+  await app.announceBatteries([
+    { id: 'zigbee:a', followedDays: 240 }, { id: 'zigbee:b', followedDays: 5 }, { id: 'zigbee:gone', followedDays: 1 },
+  ]);
+  assert.deepStrictEqual(batteryCards, [{ node: 'Lock', zone: 'Hall', radio: 'Zigbee', days: 240 }]);
+  await app.announceBatteries([{ id: 'zigbee:a', followedDays: null }]);
+  assert.strictEqual(batteryCards.at(-1).days, 0);
+});
+
+test('the condition "battery below" compares the level of the chosen node', async (t) => {
+  const app = await startApp(t, []);
+  app.latest = { nodes: [
+    { id: 'zigbee:a', battery: { level: 35 } }, { id: 'zigbee:b', battery: null }, { id: 'zigbee:c', battery: { level: 80 } },
+  ] };
+  const below = listeners.battery_below;
+  assert.deepStrictEqual(
+    [await below({ node: { id: 'zigbee:a' }, threshold: 40 }), await below({ node: { id: 'zigbee:a' }, threshold: 35 }),
+      await below({ node: { id: 'zigbee:b' }, threshold: 40 }), await below({ node: { id: 'zigbee:c' }, threshold: 40 }),
+      await below({ node: { id: 'zigbee:none' }, threshold: 40 })],
+    [true, false, false, false, false],
+  );
+});
+
+test('a change of firmware gives one mark for one node and one mark with a count for several', async (t) => {
+  const app = await startApp(t, []);
+  const marks = () => app.marksStore.listAuto().filter((m) => m.kind.startsWith('firmware'));
+  const node = (id, firmware) => ({ id, name: id, firmware });
+  const before = { nodes: [node('a', '1.0'), node('b', '1.0'), node('c', null), node('d', '2.0')] };
+  app.latest = { timestamp: Date.now(), nodes: [node('a', '1.1'), node('b', '1.0'), node('c', '3.0'), node('d', '2.0')] };
+  await app.markFirmware(before);
+  assert.deepStrictEqual(marks().map(({ kind, node: n, from, to }) => ({ kind, n, from, to })), [{ kind: 'firmware', n: 'a', from: '1.0', to: '1.1' }]);
+  app.latest = { timestamp: Date.now() + 1000, nodes: [node('a', '1.2'), node('b', '1.1'), node('c', '3.0'), node('d', '2.0')] };
+  await app.markFirmware({ nodes: [node('a', '1.1'), node('b', '1.0'), node('c', '3.0'), node('d', '2.0')] });
+  assert.deepStrictEqual(marks()[0], { at: app.latest.timestamp, kind: 'firmware_many', count: 2 });
+  await app.markFirmware(null);
+  assert.strictEqual(marks().length, 2);
 });

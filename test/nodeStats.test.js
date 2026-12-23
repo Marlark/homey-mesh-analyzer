@@ -80,3 +80,53 @@ test('the folder usage counts scans and other files apart', async (t) => {
   const empty = await new StorageManager({ dir: path.join(dir, 'missing') }).usage();
   assert.deepStrictEqual(empty, { snapshots: { count: 0, bytes: 0 }, other: [], bytes: 0 });
 });
+
+/** A scan with nodes that are silent or not, and problems "type|id". */
+function problemScan(minutes, silentIds, problems = [], ids = ['zigbee:a', 'zigbee:b']) {
+  return compact({
+    timestamp: T0 + minutes * 60 * 1000,
+    radios: { zigbee: true },
+    nodes: ids.map((id) => ({ id, name: id.split(':')[1], protocol: 'zigbee' })),
+    anomalies: [
+      ...silentIds.map((id) => ({ type: 'silent_node', nodeId: id })),
+      ...problems,
+    ],
+  });
+}
+
+test('comebacks lists nodes that answer now but were silent and returned at least twice', () => {
+  const { comebacks } = require('../lib/history');
+  // a: silent, back, silent, back, silent, back (3 returns). b: silent once and back. c: silent now.
+  const ids = ['zigbee:a', 'zigbee:b', 'zigbee:c'];
+  const states = [
+    [[], 0], [['zigbee:a', 'zigbee:b', 'zigbee:c'], 15], [['zigbee:c'], 30], [['zigbee:a', 'zigbee:c'], 45],
+    [['zigbee:c'], 60], [['zigbee:a', 'zigbee:c'], 75], [['zigbee:c'], 90],
+  ].map(([silent, at]) => problemScan(at, silent, [], ids));
+  const out = comebacks(states);
+  assert.deepStrictEqual(out.nodes.map((n) => [n.name, n.comebacks, n.last]), [['a', 3, T0 + 90 * 60 * 1000]]);
+  assert.deepStrictEqual(comebacks(states, ['zigbee:a']).nodes, []);
+  assert.deepStrictEqual(comebacks([]), { since: null, nodes: [] });
+});
+
+test('problem durations count only problems seen to start and to end', () => {
+  const { problemDurations } = require('../lib/history');
+  const p = (type, nodeId) => ({ type, nodeId });
+  const states = [
+    problemScan(0, [], [p('route_flapping', 'zigbee:a')]), // there at the start: unknown start
+    problemScan(15, [], []),
+    problemScan(30, ['zigbee:a']), // silent starts
+    problemScan(45, ['zigbee:a']),
+    problemScan(60, []), // ends after 30 minutes
+    problemScan(75, ['zigbee:b']),
+    problemScan(90, ['zigbee:b']),
+    problemScan(105, ['zigbee:b']),
+    problemScan(120, []), // 45 minutes
+    problemScan(135, ['zigbee:a']), // still there at the end: not counted
+  ];
+  const out = problemDurations(states);
+  assert.deepStrictEqual(out.types.map((t) => [t.type, t.count, t.median, t.longest, t.buckets]), [['silent_node', 2, 0.6, 0.8, [2, 0, 0, 0]]]);
+  assert.deepStrictEqual(problemDurations(states, ['zigbee:a', 'zigbee:b']).types, []);
+  // A gap in the scans: the problem that ended in the gap is not counted.
+  const gap = [problemScan(0, []), problemScan(15, ['zigbee:a']), problemScan(300, [])];
+  assert.deepStrictEqual(problemDurations(gap).types, []);
+});

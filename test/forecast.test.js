@@ -93,7 +93,8 @@ test('a battery change is kept after a restart and the forecast starts again', a
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   const storage = new StorageManager({ dir });
   for (let day = 0; day <= 20; day += 1) await storage.recordBatteries(scan(day, 80 - day));
-  await storage.recordBatteries(scan(21, 100));
+  assert.deepStrictEqual(await storage.recordBatteries(scan(21, 100)), [{ id: 'zigbee:a', followedDays: 20 }]);
+  assert.deepStrictEqual(await storage.recordBatteries(scan(22, 99)), []);
   const again = new StorageManager({ dir });
   assert.deepStrictEqual(await again.batteryChanges(), { 'zigbee:a': { at: START + 21 * DAY, followedDays: 20, whole: false } });
   assert.deepStrictEqual(await again.batteryForecasts(), {}); // the new battery has no history yet

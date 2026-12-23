@@ -187,7 +187,8 @@
       "silent": "Est devenu silencieux",
       "answers": "A répondu de nouveau",
       "route": "Nouvelle route : via __to__ au lieu de __from__",
-      "changes": "Changements de route : __count__"
+      "changes": "Changements de route : __count__",
+      "firmware": "Firmware : __from__ → __to__"
     },
     "ownSilent": "Durée de silence propre",
     "nodeSilent": {
@@ -215,7 +216,9 @@
       "caution": "Une différence peut avoir d'autres causes, comme de nouvelles batteries ou des seuils modifiés.",
       "auto": {
         "homey_update": "Homey a été mis à jour : __from__ → __to__",
-        "app_start": "L'application a démarré (Homey a redémarré, ou l'application a été mise à jour ou arrêtée)"
+        "app_start": "L'application a démarré (Homey a redémarré, ou l'application a été mise à jour ou arrêtée)",
+        "firmware": "Firmware modifié : __node__ (__from__ → __to__)",
+        "firmware_many": "Firmware modifié sur __count__ nœuds"
       }
     },
     "network": "Réseau",
@@ -769,6 +772,44 @@
       "title": "Nœuds Zigbee les plus bavards",
       "help": "Messages que chaque nœud a envoyés à Homey par heure, calculés à partir des compteurs entre les analyses. Un capteur qui rapporte trop souvent charge le réseau et vide sa pile. Regardez le haut de la liste et changez l'intervalle de rapport de l'appareil si l'un ressort. Demande quelques heures d'analyses.",
       "rate": "__count__ par heure"
+    },
+    "planned": {
+      "label": "Doit être silencieux de (heure)",
+      "to": "à",
+      "remove": "Retirer"
+    },
+    "suggest": {
+      "title": "Durées de silence suggérées",
+      "help": "Ces nœuds Zigbee rapportent moins souvent que leur durée de silence. Ils ont été absents au moins deux fois plus longtemps. Une durée plus longue évite les fausses alarmes. Vérifiez chaque nœud : un nœud vraiment en panne recevrait aussi une durée plus longue.",
+      "now": "Maintenant __limit__ h, suggéré __suggested__ h",
+      "use": "Utiliser __hours__ h"
+    },
+    "comebacks": {
+      "title": "Nœuds qui reviennent sans cesse",
+      "help": "Ces nœuds répondent maintenant, mais depuis __since__ ils ont été silencieux et sont revenus au moins deux fois. C'est souvent un signe précoce d'un lien faible, d'une mauvaise batterie ou de perturbations.",
+      "times": "__count__ fois, dernier retour __last__"
+    },
+    "durations": {
+      "title": "Durée des problèmes",
+      "help": "Depuis __since__ : durée des problèmes avant leur disparition. Seuls comptent les problèmes vus du début à la fin. Les courts disparaissent seuls. Les longs demandent une action.",
+      "summary": "__count__ terminés, médiane __median__ h, le plus long __longest__ h",
+      "short": "Moins de 1 h",
+      "hours": "1 à 6 h",
+      "day": "6 à 24 h",
+      "long": "Plus de 24 h"
+    },
+    "radioHealth": "Santé __score__ %",
+    "firmware": "Firmware",
+    "firmwareMix": {
+      "title": "Firmware différent sur le même modèle",
+      "help": "Des nœuds du même modèle avec des versions de firmware différentes. La version la plus courante est en premier. Une ancienne version peut expliquer qu'un nœud se comporte autrement."
+    },
+    "longHealth": {
+      "title": "Santé sur 90 jours",
+      "help": "Du __from__ au __to__, une valeur par jour. La ligne est la moyenne. La ligne en pointillés est l'heure la plus basse du jour. Elle montre des changements lents que le graphique de 7 jours ne voit pas.",
+      "average": "moyenne",
+      "lowest": "heure la plus basse",
+      "trend": "La première semaine a eu en moyenne __before__ %, la dernière __now__ %."
     }
   },
   "notification": {

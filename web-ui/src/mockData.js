@@ -92,7 +92,7 @@ function snapshot(timestamp) {
     }
   }
 
-  Object.assign(nodes.find((n) => n.id === 'zigbee:30'), { manufacturer: 'LUMI', model: 'lumi.sensor_ht.agl02', app: 'Aqara & Xiaomi' });
+  Object.assign(nodes.find((n) => n.id === 'zigbee:30'), { manufacturer: 'LUMI', model: 'lumi.sensor_ht.agl02', app: 'Aqara & Xiaomi', firmware: '0.0.0_0025' });
 
   const anomalies = [
     anomaly('overloaded_router', 'warning', 'zigbee:1', { children: 13 }),
@@ -117,7 +117,7 @@ function snapshot(timestamp) {
     edges,
     anomalies,
     metrics: {
-      score: 70, zigbeeNodes: 17, zwaveNodes: 4, matterNodes: 2, anomalies: anomalies.length,
+      score: 70, zigbeeNodes: 17, zwaveNodes: 4, matterNodes: 2, anomalies: anomalies.length, radioScores: { zigbee: 75, zwave: 90, matter: 100 },
     },
   };
 }
@@ -165,6 +165,7 @@ export function createMockApi() {
     latencyNodes: ['zwave:3'],
     ignored: [],
     silentHoursByNode: { 'zigbee:30': 200 },
+    plannedSilence: {},
   };
   const mark = (note, at) => ({
     at,
@@ -316,6 +317,16 @@ export function createMockApi() {
     if (route === '/ping') {
       return new Promise((resolve) => { setTimeout(() => resolve({ result: 'answered', ms: 48 }), 600); });
     }
+    if (route === '/planned-silence') {
+      const planned = { ...config.plannedSilence };
+      if (body.from === null) delete planned[body.nodeId];
+      else planned[body.nodeId] = { from: body.from, to: body.to };
+      config = { ...config, plannedSilence: planned };
+      return config;
+    }
+    if (route === '/silent-suggestions') {
+      return { since: Date.now() - 6 * 24 * 60 * 60 * 1000, nodes: [{ id: 'zigbee:30', name: 'Bathroom sensor', limit: 24, suggested: 60, gaps: 3 }] };
+    }
     if (route === '/silent-hours') {
       const own = { ...config.silentHoursByNode };
       if (body.hours === null) delete own[body.nodeId];
@@ -356,6 +367,28 @@ export function createMockApi() {
       if (body.on) on.add(body.nodeId); else on.delete(body.nodeId);
       config = { ...config, latencyNodes: [...on].slice(0, 3) };
       return config;
+    }
+    if (route === '/health-long') {
+      const now = Math.floor(Date.now() / HOUR) * HOUR;
+      return {
+        hours: Array.from({ length: 90 * 24 }, (_, i) => {
+          const at = now - (90 * 24 - 1 - i) * HOUR;
+          const base = 96 - (i / (90 * 24)) * 14;
+          return [at, Math.round(base * 10) / 10, Math.round(base - 6)];
+        }),
+      };
+    }
+    if (route === '/comebacks') {
+      return { since: Date.now() - 6 * 24 * 60 * 60 * 1000, nodes: [{ id: 'zigbee:a', name: 'Bathroom sensor', comebacks: 4, last: Date.now() - 5 * 60 * 60 * 1000 }] };
+    }
+    if (route === '/problem-durations') {
+      return {
+        since: Date.now() - 6 * 24 * 60 * 60 * 1000,
+        types: [
+          { type: 'silent_node', count: 9, median: 1.5, longest: 30.2, buckets: [3, 4, 1, 1] },
+          { type: 'route_flapping', count: 5, median: 0.5, longest: 2, buckets: [4, 1, 0, 0] },
+        ],
+      };
     }
     if (route === '/availability') {
       return {

@@ -60,7 +60,7 @@ export default function Marks({ api, t }) {
           <li key={m.at} className="rounded-md border border-slate-200 p-2">
             <div className="flex justify-between gap-2">
               <span>
-                <span className="font-medium">{m.kind ? t(`ui.marks.auto.${m.kind}`, { from: m.from, to: m.to }) : m.note}</span>
+                <span className="font-medium">{m.kind ? t(`ui.marks.auto.${m.kind}`, { from: m.from, to: m.to, node: m.node, count: m.count }) : m.note}</span>
                 {' '}
                 <span className="text-slate-500">{time(m.at)}</span>
               </span>

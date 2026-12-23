@@ -2,6 +2,18 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.7
+
+### Nytt
+
+- Nytt flödesvillkor "Batteriet i en nod är under en nivå" (nr 135) och ny utlösare "Ett batteri byttes" med taggarna nod, zon, radio och dagar (nr 134).
+- Planerad tystnad per nod (nr 139): du anger de timmar då en nod ska vara tyst, till exempel en trädgårdslampa som stängs av på natten. Den räknas då inte som tyst.
+- Under Analys: "Förslag på tystnadstid" (nr 132) för Zigbee-noder som rapporterar mer sällan än sin tystnadstid, med en knapp som sparar förslaget.
+- Under Analys: "Noder som kommer tillbaka gång på gång" (nr 123) och "Hur länge problem varar" (nr 124).
+- Hälsa per radio (nr 133): varje radiokort visar radions egen hälsa i procent.
+- Hälsa över 90 dagar (nr 137): appen sparar en hälsopunkt per timme och visar ett värde per dygn under Analys. Listan fylls på från de sparade skanningarna och växer sedan.
+- Firmware per nod (nr 128): versionen visas i noddetaljerna och nodhistoriken, en ändring ger en markering i "Före och efter", och "Olika firmware på samma modell" listar modeller med blandade versioner.
+
 ## 0.3.6
 
 ### Nytt

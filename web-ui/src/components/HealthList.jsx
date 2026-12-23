@@ -17,12 +17,14 @@ export default function HealthList({ snapshot, config, t }) {
     const advice = t(`ui.advice.${adviceKey(a, node)}`);
     return battery ? `${t('ui.battery')}: ${battery}. ${advice}` : advice;
   };
+  // Old scans have no score for each radio.
+  const radioScores = metrics.radioScores || {};
   const cards = [
     [t('ui.health'), metrics.score === null ? '–' : `${metrics.score} %`],
-    ['Zigbee', radios.zigbee ? `${metrics.zigbeeNodes} ${t('ui.nodes')}` : t('ui.off')],
-    ['Z-Wave', radios.zwave ? `${metrics.zwaveNodes} ${t('ui.nodes')}` : t('ui.off')],
+    ['Zigbee', radios.zigbee ? `${metrics.zigbeeNodes} ${t('ui.nodes')}` : t('ui.off'), radioScores.zigbee],
+    ['Z-Wave', radios.zwave ? `${metrics.zwaveNodes} ${t('ui.nodes')}` : t('ui.off'), radioScores.zwave],
     // Matter is only shown when the home has Matter devices.
-    ...(radios.matter ? [['Matter', `${metrics.matterNodes} ${t('ui.nodes')}`]] : []),
+    ...(radios.matter ? [['Matter', `${metrics.matterNodes} ${t('ui.nodes')}`, radioScores.matter]] : []),
   ];
 
   // Old scans have no channel.
@@ -44,10 +46,11 @@ export default function HealthList({ snapshot, config, t }) {
   return (
     <section className="space-y-3">
       <dl className={`grid gap-2 ${cards.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
-        {cards.map(([label, value]) => (
+        {cards.map(([label, value, score]) => (
           <div key={label} className="rounded-lg border border-slate-200 p-3">
             <dt className="text-xs text-slate-500">{label}</dt>
             <dd className="text-lg font-semibold">{value}</dd>
+            {typeof score === 'number' && <dd className="text-xs text-slate-500">{t('ui.radioHealth', { score })}</dd>}
           </div>
         ))}
       </dl>

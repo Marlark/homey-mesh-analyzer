@@ -46,6 +46,11 @@ module.exports = {
     return homey.app.storage.timeline(homey.app.config.get().ignored);
   },
 
+  /** PUT /planned-silence {nodeId, from, to}: the hours when a node is meant to be silent. from null removes it. */
+  async setPlannedSilence({ homey, body }) {
+    return homey.app.config.setPlannedSilence(body && body.nodeId, body ? body.from : null, body ? body.to : null);
+  },
+
   /** PUT /silent-hours {nodeId, hours}: own silent time. hours null removes it. */
   async setSilentHours({ homey, body }) {
     return homey.app.config.setSilentHours(body && body.nodeId, body ? body.hours : null);
@@ -106,6 +111,26 @@ module.exports = {
   /** GET /model-stats: silence and failed sends per model. */
   async getModelStats({ homey }) {
     return homey.app.modelStats();
+  },
+
+  /** GET /silent-suggestions: Zigbee nodes that report less often than their silent time. */
+  async getSilentSuggestions({ homey }) {
+    return homey.app.silentSuggestions();
+  },
+
+  /** GET /comebacks: nodes that were silent and came back several times. */
+  async getComebacks({ homey }) {
+    return homey.app.storage.comebacks(homey.app.config.get().ignored);
+  },
+
+  /** GET /problem-durations: how long problems lasted before they were gone. */
+  async getProblemDurations({ homey }) {
+    return homey.app.storage.problemDurations(homey.app.config.get().ignored);
+  },
+
+  /** GET /health-long: the health per hour for up to 90 days, [hour, average, lowest]. */
+  async getHealthLong({ homey }) {
+    return homey.app.storage.longHealth();
   },
 
   /** GET /availability: the share of scans in which each node answered. */

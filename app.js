@@ -97,6 +97,7 @@ class MeshAnalyzerApp extends Homey.App {
     this.service = new MeshService({
       api, storage: this.storage, routes: this.routes, config: this.config, log,
       healScope: () => this.pinger.takeHealScope(),
+      timeZone: () => this.homey.clock.getTimezone(),
     });
     [this.latest = null] = await this.storage.loadLatest(1);
     this.published = this.latest;
@@ -150,6 +151,15 @@ class MeshAnalyzerApp extends Homey.App {
 
     this.addedTrigger = this.homey.flow.getTriggerCard('node_added');
     this.goneTrigger = this.homey.flow.getTriggerCard('node_gone');
+    this.batteryTrigger = this.homey.flow.getTriggerCard('battery_replaced');
+    const batteryCard = this.homey.flow.getConditionCard('battery_below');
+    batteryCard.registerRunListener(async ({ node, threshold }) => {
+      const level = this.latest?.nodes.find((n) => n.id === node.id)?.battery?.level;
+      return typeof level === 'number' && level < threshold;
+    });
+    batteryCard.registerArgumentAutocompleteListener('node', async (query) => nodeChoices(
+      this.latest, query, (n) => typeof n.battery?.level === 'number',
+    ));
     this.homey.flow.getActionCard('scan_now')
       .registerRunListener(async () => {
         await this.scanIfOld();
@@ -361,11 +371,15 @@ class MeshAnalyzerApp extends Homey.App {
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
       // Before the widgets are told, so a page that reloads gets the new forecast.
-      await this.storage.recordBatteries(snapshot).catch((err) => this.fail('Battery history failed:', err));
+      const replaced = await this.storage.recordBatteries(snapshot)
+        .catch((err) => { this.fail('Battery history failed:', err); return []; });
       await this.tellWidgets();
       await this.updateSummary().catch((err) => this.fail('Summary token failed:', err));
       await this.announce(changes);
       await this.announceNodes().catch((err) => this.fail('Node trigger failed:', err));
+      await this.storage.recordHealth(snapshot).catch((err) => this.fail('Long health history failed:', err));
+      await this.markFirmware(scanBefore).catch((err) => this.fail('Firmware mark failed:', err));
+      await this.announceBatteries(replaced).catch((err) => this.fail('Battery card failed:', err));
       await this.announceHealth().catch((err) => this.fail('Health trigger failed:', err));
       await this.announceRadios().catch((err) => this.fail('Radio warning failed:', err));
       await this.announceChannel().catch((err) => this.fail('Channel warning failed:', err));
@@ -419,6 +433,17 @@ class MeshAnalyzerApp extends Homey.App {
       oldNames: states.flatMap((s) => [...s.nodes.values()].map((n) => n.name)),
       words: { node: this.homey.__('report.node'), zone: this.homey.__('report.zone') },
     });
+  }
+
+  /** Zigbee nodes that report less often than their silent time. The user can accept each suggestion. */
+  async silentSuggestions() {
+    const {
+      silentHours, silentHoursSleepy, silentHoursByNode, ignored,
+    } = this.config.get();
+    const limits = new Map((this.latest?.nodes || [])
+      .filter((n) => n.protocol === 'zigbee' && n.role !== 'coordinator')
+      .map((n) => [n.id, silentHoursByNode[n.id] ?? (n.sleepy ? silentHoursSleepy : silentHours)]));
+    return this.storage.silentSuggestions(limits, ignored);
   }
 
   /** Sends the weekly report when a new week has begun. */
@@ -479,7 +504,7 @@ class MeshAnalyzerApp extends Homey.App {
     const names = (items) => [...new Set(items.map((a) => a.nodeName))].slice(0, 10);
     const result = [];
     for (const {
-      at, note, kind, from, to,
+      at, note, kind, from, to, node, count,
     } of list) {
       const olderAt = times.filter((t) => t < at).at(-1);
       const newerAt = times.filter((t) => t >= at && t <= at + WINDOW_MS).at(-1);
@@ -489,7 +514,12 @@ class MeshAnalyzerApp extends Homey.App {
       const diff = older && newer ? diffSnapshots(this.counted(older), this.counted(newer)) : null;
       result.push({
         at,
-        ...(kind ? { kind, ...(from !== undefined ? { from, to } : {}) } : { note }),
+        ...(kind ? {
+          kind,
+          ...(from !== undefined ? { from, to } : {}),
+          ...(node !== undefined ? { node } : {}),
+          ...(count !== undefined ? { count } : {}),
+        } : { note }),
         ...compareWindows(points, at, now),
         problems: diff && { appeared: names(diff.appeared), cleared: names(diff.cleared) },
       });
@@ -581,6 +611,36 @@ class MeshAnalyzerApp extends Homey.App {
     };
     await send(this.addedTrigger, added);
     await send(this.goneTrigger, gone);
+  }
+
+  /**
+   * Marks a change of firmware in the timeline of "Before and after". One node gives
+   * a mark with its name and the versions. Several nodes in one scan give one mark
+   * with their number. A node that had no version before says nothing.
+   */
+  async markFirmware(before) {
+    const old = new Map((before?.nodes || []).map((n) => [n.id, n.firmware]));
+    const changed = this.latest.nodes.filter((n) => n.firmware && old.get(n.id) && old.get(n.id) !== n.firmware);
+    if (changed.length === 1) {
+      const [n] = changed;
+      this.marksStore.addAuto('firmware', { node: n.name, from: old.get(n.id), to: n.firmware }, this.latest.timestamp);
+    } else if (changed.length > 1) {
+      this.marksStore.addAuto('firmware_many', { count: changed.length }, this.latest.timestamp);
+    }
+  }
+
+  /** The flow card for each battery that was replaced in the last scan. */
+  async announceBatteries(replaced) {
+    const ignored = new Set(this.config.get().ignored);
+    for (const { id, followedDays } of replaced) {
+      const node = this.latest.nodes.find((n) => n.id === id);
+      if (!node || ignored.has(id)) continue;
+      await this.batteryTrigger
+        .trigger({
+          node: node.name, zone: node.zone || '', radio: RADIO_NAMES[node.protocol] || '', days: followedDays ?? 0,
+        })
+        .catch((err) => this.fail('Announcement failed:', err));
+    }
   }
 
   /** Warns once when Zigbee or Z-Wave can no longer be read. */

@@ -187,7 +187,8 @@
       "silent": "Went silent",
       "answers": "Answered again",
       "route": "New route: via __to__ instead of __from__",
-      "changes": "Route changes: __count__"
+      "changes": "Route changes: __count__",
+      "firmware": "Firmware: __from__ → __to__"
     },
     "ownSilent": "Own silent time",
     "nodeSilent": {
@@ -215,7 +216,9 @@
       "caution": "A difference can have other causes, such as new batteries or changed thresholds.",
       "auto": {
         "homey_update": "Homey was updated: __from__ → __to__",
-        "app_start": "The app started (Homey restarted, or the app was updated or stopped)"
+        "app_start": "The app started (Homey restarted, or the app was updated or stopped)",
+        "firmware": "Firmware changed: __node__ (__from__ → __to__)",
+        "firmware_many": "Firmware changed on __count__ nodes"
       }
     },
     "network": "Network",
@@ -769,6 +772,44 @@
       "title": "Chattiest Zigbee nodes",
       "help": "Messages that each node sent to Homey per hour, from the counters between scans. A sensor that reports too often loads the mesh and empties its battery. Look at the top of the list and change the reporting interval of the device if one stands out. Needs a few hours of scans.",
       "rate": "__count__ per hour"
+    },
+    "planned": {
+      "label": "Meant to be silent from (hour)",
+      "to": "to",
+      "remove": "Remove"
+    },
+    "suggest": {
+      "title": "Suggested silent times",
+      "help": "These Zigbee nodes report less often than their silent time. They were away at least twice for longer than that. A longer time stops false alarms. Check each one: a node that is really broken would also get a longer time.",
+      "now": "Now __limit__ h, suggested __suggested__ h",
+      "use": "Use __hours__ h"
+    },
+    "comebacks": {
+      "title": "Nodes that keep coming back",
+      "help": "These nodes answer now, but since __since__ they were silent and returned at least twice. That is often an early sign of a weak link, a bad battery or interference.",
+      "times": "__count__ times, last back __last__"
+    },
+    "durations": {
+      "title": "How long problems last",
+      "help": "Since __since__: how long problems lasted before they were gone. Only problems seen to start and to end count. Short ones go away alone. Long ones need action.",
+      "summary": "__count__ ended, median __median__ h, longest __longest__ h",
+      "short": "Under 1 h",
+      "hours": "1 to 6 h",
+      "day": "6 to 24 h",
+      "long": "Over 24 h"
+    },
+    "radioHealth": "Health __score__ %",
+    "firmware": "Firmware",
+    "firmwareMix": {
+      "title": "Different firmware on the same model",
+      "help": "Nodes of the same model that run different firmware versions. The most common version is listed first. An old version can explain why one node behaves differently."
+    },
+    "longHealth": {
+      "title": "Health over 90 days",
+      "help": "From __from__ to __to__, one value per day. The line is the average. The dashed line is the lowest hour of the day. It shows slow changes that the 7 day chart does not.",
+      "average": "average",
+      "lowest": "lowest hour",
+      "trend": "The first week averaged __before__ %, the last week __now__ %."
     }
   },
   "notification": {

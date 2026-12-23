@@ -1,0 +1,120 @@
+{
+  "title": {
+    "en": "A battery was replaced",
+    "sv": "Ett batteri byttes",
+    "nl": "Een batterij is vervangen",
+    "de": "Eine Batterie wurde gewechselt",
+    "no": "Et batteri ble byttet",
+    "da": "Et batteri blev skiftet",
+    "fr": "Une batterie a été remplacée",
+    "es": "Se cambió una batería",
+    "it": "Una batteria è stata sostituita"
+  },
+  "hint": {
+    "en": "Starts when the level of a node rises by more than 30 points between two scans. Days is how long the old battery was followed, 0 if that is not known.",
+    "sv": "Startar när nivån i en nod stiger med mer än 30 punkter mellan två skanningar. Dagar är hur länge det gamla batteriet följdes, 0 om det inte är känt.",
+    "nl": "Start als het niveau van een node tussen twee scans met meer dan 30 punten stijgt. Dagen is hoe lang de oude batterij is gevolgd, 0 als dat niet bekend is.",
+    "de": "Startet, wenn der Stand eines Knotens zwischen zwei Scans um mehr als 30 Punkte steigt. Tage ist, wie lange die alte Batterie beobachtet wurde, 0 wenn unbekannt.",
+    "no": "Starter når nivået i en node stiger med mer enn 30 poeng mellom to skanninger. Dager er hvor lenge det gamle batteriet ble fulgt, 0 hvis det ikke er kjent.",
+    "da": "Starter, når niveauet i en node stiger med mere end 30 point mellem to scanninger. Dage er, hvor længe det gamle batteri blev fulgt, 0 hvis det ikke er kendt.",
+    "fr": "Se déclenche quand le niveau d'un nœud monte de plus de 30 points entre deux analyses. Jours : durée de suivi de l'ancienne batterie, 0 si inconnue.",
+    "es": "Se inicia cuando el nivel de un nodo sube más de 30 puntos entre dos escaneos. Días es cuánto se siguió la batería vieja, 0 si no se sabe.",
+    "it": "Si avvia quando il livello di un nodo sale di più di 30 punti tra due scansioni. Giorni è per quanto la vecchia batteria è stata seguita, 0 se non è noto."
+  },
+  "tokens": [
+    {
+      "name": "node",
+      "type": "string",
+      "title": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      },
+      "example": {
+        "en": "Kitchen lamp",
+        "sv": "Kökslampan",
+        "nl": "Keukenlamp",
+        "de": "Küchenlampe",
+        "no": "Kjøkkenlampen",
+        "da": "Køkkenlampen",
+        "fr": "Lampe de cuisine",
+        "es": "Lámpara de la cocina",
+        "it": "Lampada della cucina"
+      }
+    },
+    {
+      "name": "zone",
+      "type": "string",
+      "title": {
+        "en": "Zone",
+        "sv": "Zon",
+        "nl": "Zone",
+        "de": "Zone",
+        "no": "Sone",
+        "da": "Zone",
+        "fr": "Zone",
+        "es": "Zona",
+        "it": "Zona"
+      },
+      "example": {
+        "en": "Kitchen",
+        "sv": "Köket",
+        "nl": "Keuken",
+        "de": "Küche",
+        "no": "Kjøkken",
+        "da": "Køkken",
+        "fr": "Cuisine",
+        "es": "Cocina",
+        "it": "Cucina"
+      }
+    },
+    {
+      "name": "radio",
+      "type": "string",
+      "title": {
+        "en": "Radio",
+        "sv": "Radio",
+        "nl": "Radio",
+        "de": "Funk",
+        "no": "Radio",
+        "da": "Radio",
+        "fr": "Radio",
+        "es": "Radio",
+        "it": "Radio"
+      },
+      "example": {
+        "en": "Zigbee",
+        "sv": "Zigbee",
+        "nl": "Zigbee",
+        "de": "Zigbee",
+        "no": "Zigbee",
+        "da": "Zigbee",
+        "fr": "Zigbee",
+        "es": "Zigbee",
+        "it": "Zigbee"
+      }
+    },
+    {
+      "name": "days",
+      "type": "number",
+      "title": {
+        "en": "Days the old battery lasted",
+        "sv": "Dagar det gamla batteriet höll",
+        "nl": "Dagen dat de oude batterij meeging",
+        "de": "Tage, die die alte Batterie hielt",
+        "no": "Dager det gamle batteriet holdt",
+        "da": "Dage det gamle batteri holdt",
+        "fr": "Jours de l'ancienne batterie",
+        "es": "Días que duró la batería vieja",
+        "it": "Giorni della vecchia batteria"
+      },
+      "example": 240
+    }
+  ]
+}

@@ -60,6 +60,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     reminderDays: 3,
     wifiChannel: 0,
     wifiChannels: [],
+    plannedSilence: {},
     notify: false,
     weeklyReport: true,
     timeline: true,

@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": [
@@ -162,6 +162,26 @@
     "getModelStats": {
       "method": "GET",
       "path": "/model-stats"
+    },
+    "setPlannedSilence": {
+      "method": "PUT",
+      "path": "/planned-silence"
+    },
+    "getSilentSuggestions": {
+      "method": "GET",
+      "path": "/silent-suggestions"
+    },
+    "getComebacks": {
+      "method": "GET",
+      "path": "/comebacks"
+    },
+    "getProblemDurations": {
+      "method": "GET",
+      "path": "/problem-durations"
+    },
+    "getHealthLong": {
+      "method": "GET",
+      "path": "/health-long"
     },
     "getAvailability": {
       "method": "GET",
@@ -724,6 +744,127 @@
           }
         ],
         "id": "anomaly_of_type"
+      },
+      {
+        "title": {
+          "en": "A battery was replaced",
+          "sv": "Ett batteri byttes",
+          "nl": "Een batterij is vervangen",
+          "de": "Eine Batterie wurde gewechselt",
+          "no": "Et batteri ble byttet",
+          "da": "Et batteri blev skiftet",
+          "fr": "Une batterie a été remplacée",
+          "es": "Se cambió una batería",
+          "it": "Una batteria è stata sostituita"
+        },
+        "hint": {
+          "en": "Starts when the level of a node rises by more than 30 points between two scans. Days is how long the old battery was followed, 0 if that is not known.",
+          "sv": "Startar när nivån i en nod stiger med mer än 30 punkter mellan två skanningar. Dagar är hur länge det gamla batteriet följdes, 0 om det inte är känt.",
+          "nl": "Start als het niveau van een node tussen twee scans met meer dan 30 punten stijgt. Dagen is hoe lang de oude batterij is gevolgd, 0 als dat niet bekend is.",
+          "de": "Startet, wenn der Stand eines Knotens zwischen zwei Scans um mehr als 30 Punkte steigt. Tage ist, wie lange die alte Batterie beobachtet wurde, 0 wenn unbekannt.",
+          "no": "Starter når nivået i en node stiger med mer enn 30 poeng mellom to skanninger. Dager er hvor lenge det gamle batteriet ble fulgt, 0 hvis det ikke er kjent.",
+          "da": "Starter, når niveauet i en node stiger med mere end 30 point mellem to scanninger. Dage er, hvor længe det gamle batteri blev fulgt, 0 hvis det ikke er kendt.",
+          "fr": "Se déclenche quand le niveau d'un nœud monte de plus de 30 points entre deux analyses. Jours : durée de suivi de l'ancienne batterie, 0 si inconnue.",
+          "es": "Se inicia cuando el nivel de un nodo sube más de 30 puntos entre dos escaneos. Días es cuánto se siguió la batería vieja, 0 si no se sabe.",
+          "it": "Si avvia quando il livello di un nodo sale di più di 30 punti tra due scansioni. Giorni è per quanto la vecchia batteria è stata seguita, 0 se non è noto."
+        },
+        "tokens": [
+          {
+            "name": "node",
+            "type": "string",
+            "title": {
+              "en": "Node",
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node",
+              "fr": "Nœud",
+              "es": "Nodo",
+              "it": "Nodo"
+            },
+            "example": {
+              "en": "Kitchen lamp",
+              "sv": "Kökslampan",
+              "nl": "Keukenlamp",
+              "de": "Küchenlampe",
+              "no": "Kjøkkenlampen",
+              "da": "Køkkenlampen",
+              "fr": "Lampe de cuisine",
+              "es": "Lámpara de la cocina",
+              "it": "Lampada della cucina"
+            }
+          },
+          {
+            "name": "zone",
+            "type": "string",
+            "title": {
+              "en": "Zone",
+              "sv": "Zon",
+              "nl": "Zone",
+              "de": "Zone",
+              "no": "Sone",
+              "da": "Zone",
+              "fr": "Zone",
+              "es": "Zona",
+              "it": "Zona"
+            },
+            "example": {
+              "en": "Kitchen",
+              "sv": "Köket",
+              "nl": "Keuken",
+              "de": "Küche",
+              "no": "Kjøkken",
+              "da": "Køkken",
+              "fr": "Cuisine",
+              "es": "Cocina",
+              "it": "Cucina"
+            }
+          },
+          {
+            "name": "radio",
+            "type": "string",
+            "title": {
+              "en": "Radio",
+              "sv": "Radio",
+              "nl": "Radio",
+              "de": "Funk",
+              "no": "Radio",
+              "da": "Radio",
+              "fr": "Radio",
+              "es": "Radio",
+              "it": "Radio"
+            },
+            "example": {
+              "en": "Zigbee",
+              "sv": "Zigbee",
+              "nl": "Zigbee",
+              "de": "Zigbee",
+              "no": "Zigbee",
+              "da": "Zigbee",
+              "fr": "Zigbee",
+              "es": "Zigbee",
+              "it": "Zigbee"
+            }
+          },
+          {
+            "name": "days",
+            "type": "number",
+            "title": {
+              "en": "Days the old battery lasted",
+              "sv": "Dagar det gamla batteriet höll",
+              "nl": "Dagen dat de oude batterij meeging",
+              "de": "Tage, die die alte Batterie hielt",
+              "no": "Dager det gamle batteriet holdt",
+              "da": "Dage det gamle batteri holdt",
+              "fr": "Jours de l'ancienne batterie",
+              "es": "Días que duró la batería vieja",
+              "it": "Giorni della vecchia batteria"
+            },
+            "example": 240
+          }
+        ],
+        "id": "battery_replaced"
       },
       {
         "title": {
@@ -1699,6 +1840,77 @@
           "it": "Vero durante una pausa avviata nell'app o con la card «Metti in pausa gli allarmi». Le ore di silenzio e la protezione dopo un avvio non contano."
         },
         "id": "alarms_paused"
+      },
+      {
+        "title": {
+          "en": "The battery of a node is below a level",
+          "sv": "Batteriet i en nod är under en nivå",
+          "nl": "De batterij van een node is onder een niveau",
+          "de": "Die Batterie eines Knotens liegt unter einem Wert",
+          "no": "Batteriet i en node er under et nivå",
+          "da": "Batteriet i en node er under et niveau",
+          "fr": "La batterie d'un nœud est sous un niveau",
+          "es": "La batería de un nodo está por debajo de un nivel",
+          "it": "La batteria di un nodo è sotto un livello"
+        },
+        "titleFormatted": {
+          "en": "Battery of [[node]] !{{is|is not}} below [[threshold]] %",
+          "sv": "Batteriet i [[node]] !{{är|är inte}} under [[threshold]] %",
+          "nl": "Batterij van [[node]] !{{is|is niet}} lager dan [[threshold]] %",
+          "de": "Batterie von [[node]] !{{ist|ist nicht}} unter [[threshold]] %",
+          "no": "Batteriet i [[node]] !{{er|er ikke}} under [[threshold]] %",
+          "da": "Batteriet i [[node]] !{{er|er ikke}} under [[threshold]] %",
+          "fr": "La batterie de [[node]] !{{est|n'est pas}} sous [[threshold]] %",
+          "es": "La batería de [[node]] !{{está|no está}} por debajo de [[threshold]] %",
+          "it": "La batteria di [[node]] !{{è|non è}} sotto [[threshold]] %"
+        },
+        "hint": {
+          "en": "Uses the last scan. A node without a battery reading is never below.",
+          "sv": "Använder den senaste skanningen. En nod utan batterivärde är aldrig under.",
+          "nl": "Gebruikt de laatste scan. Een node zonder batterijwaarde is nooit eronder.",
+          "de": "Nutzt den letzten Scan. Ein Knoten ohne Batteriewert liegt nie darunter.",
+          "no": "Bruker den siste skanningen. En node uten batteriverdi er aldri under.",
+          "da": "Bruger den seneste scanning. En node uden batteriværdi er aldrig under.",
+          "fr": "Utilise la dernière analyse. Un nœud sans valeur de batterie n'est jamais en dessous.",
+          "es": "Usa el último escaneo. Un nodo sin lectura de batería nunca está por debajo.",
+          "it": "Usa l'ultima scansione. Un nodo senza lettura della batteria non è mai sotto."
+        },
+        "args": [
+          {
+            "name": "node",
+            "type": "autocomplete",
+            "placeholder": {
+              "en": "Node",
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node",
+              "fr": "Nœud",
+              "es": "Nodo",
+              "it": "Nodo"
+            }
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Percent",
+              "sv": "Procent",
+              "nl": "Procent",
+              "de": "Prozent",
+              "no": "Prosent",
+              "da": "Procent",
+              "fr": "Pourcentage",
+              "es": "Porcentaje",
+              "it": "Percentuale"
+            }
+          }
+        ],
+        "id": "battery_below"
       },
       {
         "title": {

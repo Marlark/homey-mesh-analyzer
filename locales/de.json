@@ -187,7 +187,8 @@
       "silent": "Wurde still",
       "answers": "Antwortete wieder",
       "route": "Neue Route: über __to__ statt über __from__",
-      "changes": "Routenwechsel: __count__"
+      "changes": "Routenwechsel: __count__",
+      "firmware": "Firmware: __from__ → __to__"
     },
     "ownSilent": "Eigene Stillzeit",
     "nodeSilent": {
@@ -215,7 +216,9 @@
       "caution": "Ein Unterschied kann andere Ursachen haben, etwa neue Batterien oder geänderte Schwellenwerte.",
       "auto": {
         "homey_update": "Homey wurde aktualisiert: __from__ → __to__",
-        "app_start": "Die App wurde gestartet (Homey wurde neu gestartet, oder die App wurde aktualisiert oder gestoppt)"
+        "app_start": "Die App wurde gestartet (Homey wurde neu gestartet, oder die App wurde aktualisiert oder gestoppt)",
+        "firmware": "Firmware geändert: __node__ (__from__ → __to__)",
+        "firmware_many": "Firmware auf __count__ Knoten geändert"
       }
     },
     "network": "Netzwerk",
@@ -769,6 +772,44 @@
       "title": "Gesprächigste Zigbee-Knoten",
       "help": "Nachrichten, die jeder Knoten pro Stunde an Homey gesendet hat, berechnet aus den Zählern zwischen den Scans. Ein Sensor, der zu oft meldet, belastet das Netz und leert seine Batterie. Sieh dir den Anfang der Liste an und ändere das Meldeintervall des Geräts, wenn eines auffällt. Braucht einige Stunden Scans.",
       "rate": "__count__ pro Stunde"
+    },
+    "planned": {
+      "label": "Soll still sein von (Uhr)",
+      "to": "bis",
+      "remove": "Entfernen"
+    },
+    "suggest": {
+      "title": "Vorschläge für die Stillzeit",
+      "help": "Diese Zigbee-Knoten melden seltener als ihre Stillzeit. Sie waren mindestens zweimal länger weg. Eine längere Zeit verhindert Fehlalarme. Prüfe jeden Knoten: Ein wirklich defekter Knoten bekäme auch eine längere Zeit.",
+      "now": "Jetzt __limit__ h, Vorschlag __suggested__ h",
+      "use": "__hours__ h verwenden"
+    },
+    "comebacks": {
+      "title": "Knoten, die immer wiederkommen",
+      "help": "Diese Knoten antworten jetzt, waren aber seit __since__ mindestens zweimal still und kamen zurück. Das ist oft ein frühes Zeichen für eine schwache Verbindung, eine schlechte Batterie oder Störungen.",
+      "times": "__count__ Mal, zuletzt zurück __last__"
+    },
+    "durations": {
+      "title": "Wie lange Probleme dauern",
+      "help": "Seit __since__: wie lange Probleme dauerten, bis sie weg waren. Nur Probleme, deren Anfang und Ende zu sehen war, zählen. Kurze verschwinden von allein. Lange brauchen ein Eingreifen.",
+      "summary": "__count__ beendet, Median __median__ h, längstes __longest__ h",
+      "short": "Unter 1 h",
+      "hours": "1 bis 6 h",
+      "day": "6 bis 24 h",
+      "long": "Über 24 h"
+    },
+    "radioHealth": "Zustand __score__ %",
+    "firmware": "Firmware",
+    "firmwareMix": {
+      "title": "Unterschiedliche Firmware beim selben Modell",
+      "help": "Knoten desselben Modells mit unterschiedlichen Firmware-Versionen. Die häufigste Version steht zuerst. Eine alte Version kann erklären, warum sich ein Knoten anders verhält."
+    },
+    "longHealth": {
+      "title": "Zustand über 90 Tage",
+      "help": "Von __from__ bis __to__, ein Wert pro Tag. Die Linie ist der Durchschnitt. Die gestrichelte Linie ist die niedrigste Stunde des Tages. Sie zeigt langsame Änderungen, die das 7-Tage-Diagramm übersieht.",
+      "average": "Durchschnitt",
+      "lowest": "niedrigste Stunde",
+      "trend": "Die erste Woche lag im Schnitt bei __before__ %, die letzte bei __now__ %."
     }
   },
   "notification": {

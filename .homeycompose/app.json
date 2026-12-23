@@ -1,6 +1,6 @@
 {
   "id": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": [
@@ -161,6 +161,26 @@
     "getModelStats": {
       "method": "GET",
       "path": "/model-stats"
+    },
+    "setPlannedSilence": {
+      "method": "PUT",
+      "path": "/planned-silence"
+    },
+    "getSilentSuggestions": {
+      "method": "GET",
+      "path": "/silent-suggestions"
+    },
+    "getComebacks": {
+      "method": "GET",
+      "path": "/comebacks"
+    },
+    "getProblemDurations": {
+      "method": "GET",
+      "path": "/problem-durations"
+    },
+    "getHealthLong": {
+      "method": "GET",
+      "path": "/health-long"
     },
     "getAvailability": {
       "method": "GET",

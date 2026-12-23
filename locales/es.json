@@ -187,7 +187,8 @@
       "silent": "Pasó a estar en silencio",
       "answers": "Volvió a responder",
       "route": "Nueva ruta: por __to__ en lugar de __from__",
-      "changes": "Cambios de ruta: __count__"
+      "changes": "Cambios de ruta: __count__",
+      "firmware": "Firmware: __from__ → __to__"
     },
     "ownSilent": "Tiempo de silencio propio",
     "nodeSilent": {
@@ -215,7 +216,9 @@
       "caution": "Una diferencia puede tener otras causas, como baterías nuevas o umbrales cambiados.",
       "auto": {
         "homey_update": "Se actualizó Homey: __from__ → __to__",
-        "app_start": "La aplicación arrancó (Homey se reinició, o la aplicación se actualizó o se detuvo)"
+        "app_start": "La aplicación arrancó (Homey se reinició, o la aplicación se actualizó o se detuvo)",
+        "firmware": "Firmware cambiado: __node__ (__from__ → __to__)",
+        "firmware_many": "Firmware cambiado en __count__ nodos"
       }
     },
     "network": "Red",
@@ -769,6 +772,44 @@
       "title": "Nodos Zigbee más habladores",
       "help": "Mensajes que cada nodo envió a Homey por hora, calculados con los contadores entre escaneos. Un sensor que informa demasiado a menudo carga la red y agota su batería. Mira el principio de la lista y cambia el intervalo de informe del dispositivo si alguno destaca. Necesita unas horas de escaneos.",
       "rate": "__count__ por hora"
+    },
+    "planned": {
+      "label": "Debe estar en silencio desde (hora)",
+      "to": "hasta",
+      "remove": "Quitar"
+    },
+    "suggest": {
+      "title": "Tiempos de silencio sugeridos",
+      "help": "Estos nodos Zigbee informan con menos frecuencia que su tiempo de silencio. Estuvieron ausentes al menos dos veces más tiempo. Un tiempo mayor evita falsas alarmas. Revisa cada uno: un nodo realmente averiado también recibiría un tiempo mayor.",
+      "now": "Ahora __limit__ h, sugerido __suggested__ h",
+      "use": "Usar __hours__ h"
+    },
+    "comebacks": {
+      "title": "Nodos que vuelven una y otra vez",
+      "help": "Estos nodos responden ahora, pero desde __since__ estuvieron en silencio y volvieron al menos dos veces. A menudo es una señal temprana de un enlace débil, una batería mala o interferencias.",
+      "times": "__count__ veces, último regreso __last__"
+    },
+    "durations": {
+      "title": "Cuánto duran los problemas",
+      "help": "Desde __since__: cuánto duraron los problemas antes de desaparecer. Solo cuentan los problemas vistos empezar y terminar. Los cortos se van solos. Los largos requieren actuar.",
+      "summary": "__count__ terminados, mediana __median__ h, el más largo __longest__ h",
+      "short": "Menos de 1 h",
+      "hours": "1 a 6 h",
+      "day": "6 a 24 h",
+      "long": "Más de 24 h"
+    },
+    "radioHealth": "Salud __score__ %",
+    "firmware": "Firmware",
+    "firmwareMix": {
+      "title": "Firmware distinto en el mismo modelo",
+      "help": "Nodos del mismo modelo con versiones de firmware distintas. La versión más común va primero. Una versión antigua puede explicar por qué un nodo se comporta distinto."
+    },
+    "longHealth": {
+      "title": "Salud en 90 días",
+      "help": "De __from__ a __to__, un valor por día. La línea es la media. La línea discontinua es la hora más baja del día. Muestra cambios lentos que el gráfico de 7 días no ve.",
+      "average": "media",
+      "lowest": "hora más baja",
+      "trend": "La primera semana promedió __before__ %, la última __now__ %."
     }
   },
   "notification": {

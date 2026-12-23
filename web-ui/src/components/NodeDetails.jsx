@@ -9,6 +9,7 @@ import { checkPlacement } from '../../../lib/newDevice.mjs';
 import describe from '../describe.js';
 import NodeHistory from './NodeHistory.jsx';
 import NodeSilent from './NodeSilent.jsx';
+import NodePlanned from './NodePlanned.jsx';
 import NodePing from './NodePing.jsx';
 import NodeHeal from './NodeHeal.jsx';
 import NodeNote from './NodeNote.jsx';
@@ -23,7 +24,7 @@ import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, config, note, onNoteSaved, onSilent, busy, onClose, t,
+  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, config, note, onNoteSaved, onSilent, onPlanned, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
   const grade = info ? nodeGrades(snapshot).get(nodeId) : null;
@@ -56,6 +57,7 @@ export default function NodeDetails({
       ['address', node.address],
       ['manufacturer', node.manufacturer || '–'],
       ['model', node.model || '–'],
+      ...(node.firmware ? [['firmware', node.firmware]] : []),
       ['app', node.app || '–'],
       ['role', t(`ui.roles.${node.role}`)],
       ['parent', node.role === 'coordinator' ? '–' : (parent?.name ?? t('ui.unknown'))],
@@ -131,6 +133,9 @@ export default function NodeDetails({
           )}
           {onSilent && info.node.protocol === 'zigbee' && info.node.role !== 'coordinator' && (
             <NodeSilent key={`silent-${nodeId}`} config={config} node={info.node} busy={busy} onSave={onSilent} t={t} />
+          )}
+          {onPlanned && info.node.role !== 'coordinator' && (
+            <NodePlanned key={`planned-${nodeId}`} config={config} node={info.node} busy={busy} onSave={onPlanned} t={t} />
           )}
           <NodePing key={`ping-${nodeId}`} api={api} node={info.node} t={t} />
           <NodeHeal key={`heal-${nodeId}`} api={api} node={info.node} t={t} />
