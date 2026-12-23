@@ -1,4 +1,8 @@
 {
+  "0.3.3": {
+    "en": "The settings page now shows a text at once, and after 10 seconds without a start it also shows its address and whether its files can be fetched. This helps to find why it does not start on some phones.",
+    "sv": "Inställningssidan visar nu en text direkt, och efter 10 sekunder utan start också sin adress och om filerna går att hämta. Det hjälper att hitta varför den inte startar på vissa telefoner."
+  },
   "0.3.2": {
     "en": "If the settings page does not start within 10 seconds, it now shows what happened instead of a blank page with a spinner.",
     "sv": "Om inställningssidan inte startar inom 10 sekunder visas nu vad som hände i stället för en tom sida med snurra."

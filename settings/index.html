@@ -30,18 +30,33 @@
           mesh.errors.push('rejected: ' + (e.reason && (e.reason.message || e.reason)));
         });
         window.homeyReady.then(function (homey) { mesh.homey = homey; });
+        // Checks what the page can fetch, with the same rules as a module script.
+        function probe(label, url, mode) {
+          if (!url) return Promise.resolve(label + ': no address');
+          return fetch(url, { mode: mode }).then(
+            function (r) { return label + ': HTTP ' + r.status; },
+            function (e) { return label + ': failed (' + (e && e.message) + ')'; }
+          );
+        }
         setTimeout(function () {
           if (mesh.started) return;
+          var script = document.querySelector('script[type=module]');
           var lines = [
             'Mesh Analyzer has not started after 10 seconds.',
             (mesh.homey ? 'Homey: connected' : 'Homey: no answer from homey.js'),
-            'Script: ' + (mesh.moduleLoaded ? 'loaded' : 'did not run')
-          ].concat(mesh.errors.slice(0, 5), ['Browser: ' + navigator.userAgent]);
-          var pre = document.createElement('pre');
-          pre.style.cssText = 'white-space:pre-wrap;padding:16px;font-size:12px';
-          pre.textContent = lines.join('\n');
-          document.getElementById('root').replaceChildren(pre);
-          try { if (mesh.homey) mesh.homey.ready(); } catch (e) { /* nothing more to do */ }
+            'Script: ' + (mesh.moduleLoaded ? 'loaded' : 'did not run'),
+            'Page: ' + location.href
+          ].concat(mesh.errors.slice(0, 5));
+          Promise.all([
+            probe('homey.js', '/homey.js', 'no-cors'),
+            probe('bundle', script && script.src, 'cors')
+          ]).then(function (found) {
+            var pre = document.createElement('pre');
+            pre.style.cssText = 'white-space:pre-wrap;padding:16px;font-size:12px;color:#000;background:#fff';
+            pre.textContent = lines.concat(found, ['Browser: ' + navigator.userAgent]).join('\n');
+            document.getElementById('root').replaceChildren(pre);
+            try { if (mesh.homey) mesh.homey.ready(); } catch (e) { /* nothing more to do */ }
+          });
         }, 10000);
       })();
     </script>
@@ -50,6 +65,6 @@
     <link rel="stylesheet" crossorigin href="./assets/index-C5qc842v.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p style="padding:16px;font:14px sans-serif;color:#555">Mesh Analyzer is loading. If this text stays for more than 10 seconds, the page script did not start.</p></div>
   </body>
 </html>

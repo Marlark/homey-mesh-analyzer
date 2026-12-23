@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.3
+
+### Rättat
+
+- Inställningssidan visar nu en text direkt, och efter 10 sekunder utan start också sidans adress samt om Homeys skript och sidans skript går att hämta (med HTTP-status). Det hjälper att hitta varför sidan inte startar i vissa Homey-appar.
+
 ## 0.3.2
 
 ### Rättat
