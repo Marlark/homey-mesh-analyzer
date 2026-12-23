@@ -1,4 +1,8 @@
 {
+  "0.3.1": {
+    "en": "If the settings page fails, the error is now shown as text instead of a blank page. Reading the Zigbee network has a time limit, so a slow radio no longer stops the scan.",
+    "sv": "Om inställningssidan går sönder visas nu felet som text i stället för en tom sida. Läsningen av Zigbee-nätet har en tidsgräns, så att en långsam radio inte längre stoppar skanningen."
+  },
   "0.3.0": {
     "en": "Now also in Dutch, German, Norwegian, Danish, French, Spanish and Italian. New flow cards to pause and resume the alarms, mark a change, and react when a node changes route. New: demo mode, a start-up guard period, a score explanation, battery change detection and lists of names and routers to fix. Faster storage and a faster settings page.",
     "sv": "Nu även på nederländska, tyska, norska, danska, franska, spanska och italienska. Nya flödeskort för att pausa och återuppta larmen, markera en ändring och reagera när en nod byter väg. Nytt: demo-läge, skyddstid efter start, förklaring av hälsopoängen, upptäckt av batteribyte samt listor över namn och routrar att rätta. Snabbare lagring och snabbare inställningssida."

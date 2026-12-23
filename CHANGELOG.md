@@ -2,6 +2,13 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.1
+
+### Rättat
+
+- Om inställningssidan går sönder visas nu felet som text i stället för en tom sida med snurra.
+- Läsningen av Zigbee-nätet har en tidsgräns på 60 sekunder, så att en långsam radio inte stoppar hela skanningen. Loggen visar hur lång tid den tog.
+
 ## 0.3.0
 
 ### Tillagt
