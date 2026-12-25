@@ -833,6 +833,8 @@
       "health": "Salute per ora",
       "problems": "Problemi per ora",
       "batteries": "Livelli della batteria",
+      "semicolon": "Usa il punto e virgola (per Excel in italiano, tedesco e simili)",
+      "preview": "Sono mostrate le prime __shown__ righe su __total__. Scaricare e copiare danno l'intera tabella.",
       "error": "Non è stato possibile leggere la tabella."
     }
   },

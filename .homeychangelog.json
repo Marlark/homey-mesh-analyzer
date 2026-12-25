@@ -1,4 +1,8 @@
 {
+  "0.3.9": {
+    "en": "Fixes: the health score and the alarm are steadier after a Homey restart, low batteries no longer set the alarm, the analysis loads faster, and damaged history files are kept as .bad. Changing a setting no longer runs a new scan, the graph keeps its zoom, the settings page is smaller, and the CSV export works better in Excel.",
+    "sv": "Rättningar: hälsopoängen och larmet är stabilare efter en omstart av Homey, låga batterier sätter inte längre larmet, analysen laddas snabbare och skadade historikfiler sparas som .bad. En ändrad inställning gör inte längre en ny skanning, grafen behåller sin zoom, inställningssidan är mindre och CSV-exporten fungerar bättre i Excel."
+  },
   "0.3.8": {
     "en": "The graph can be used with the keyboard and a screen reader, and the Network tab has a new Table view of all nodes. New under Analysis: export health, problems and battery levels as CSV for a spreadsheet.",
     "sv": "Grafen går att använda med tangentbord och skärmläsare, och fliken Nät har en ny tabellvy med alla noder. Nytt under Analys: exportera hälsa, problem och batterinivåer som CSV för ett kalkylblad."

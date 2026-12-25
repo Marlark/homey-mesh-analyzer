@@ -97,6 +97,7 @@ class MeshAnalyzerApp extends Homey.App {
     this.service = new MeshService({
       api, storage: this.storage, routes: this.routes, config: this.config, log,
       healScope: () => this.pinger.takeHealScope(),
+      settling: () => this.inStartupGuard(),
       timeZone: () => this.homey.clock.getTimezone(),
     });
     [this.latest = null] = await this.storage.loadLatest(1);
@@ -341,6 +342,25 @@ class MeshAnalyzerApp extends Homey.App {
   }
 
   /** @returns {Promise<import('./lib/types').MeshSnapshot>} */
+  /**
+   * Applies changed settings to the latest scan without a new scan: the problems
+   * are found again and the same scan is saved again. Notices are not sent, the next
+   * scan does that. Without a scan, or when the scan is old, a real scan runs.
+   */
+  async rescore() {
+    const old = this.latest;
+    if (!old || Date.now() - old.timestamp > 2 * 60 * 60 * 1000) return this.scanNow();
+    const snapshot = await this.service.redetect(old);
+    // A scan that ran meanwhile is newer: its result is used and nothing is changed.
+    if (this.latest !== old) return this.latest;
+    this.latest = snapshot;
+    this.published = snapshot;
+    this.homey.emit('mesh:snapshot', snapshot);
+    await this.tellWidgets();
+    await this.updateSummary().catch((err) => this.fail('Summary token failed:', err));
+    return snapshot;
+  }
+
   async scanNow() {
     const startedAt = Date.now();
     let snapshot;
@@ -384,7 +404,9 @@ class MeshAnalyzerApp extends Homey.App {
       await this.announceRadios().catch((err) => this.fail('Radio warning failed:', err));
       await this.announceChannel().catch((err) => this.fail('Channel warning failed:', err));
       await this.announceRouteMoves(scanBefore).catch((err) => this.fail('Route change card failed:', err));
-      this.homey.settings.set('moveGuide', checkGuide(this.homey.settings.get('moveGuide'), this.latest, Date.now()) ?? null);
+      const guideBefore = this.homey.settings.get('moveGuide') ?? null;
+      const guide = checkGuide(guideBefore, this.latest, Date.now()) ?? null;
+      if (JSON.stringify(guide) !== JSON.stringify(guideBefore)) this.homey.settings.set('moveGuide', guide);
       await this.notifyHeld(changes).catch((err) => this.fail('Notification failed:', err));
       await this.dailyNotice(changes.known).catch((err) => this.fail('Daily summary failed:', err));
       await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
@@ -396,7 +418,8 @@ class MeshAnalyzerApp extends Homey.App {
 
   fail(message, err) {
     this.diag.add('error', [message, err]);
-    this.error(message, err);
+    // The same cleaning as the diagnostics, so a key never reaches the log of Homey. The stack is kept.
+    this.error(message, this.diag.clean(err instanceof Error ? err.stack || err.message : err));
   }
 
   /** How the app itself is doing. Counts and states only, no device names. */
@@ -456,14 +479,12 @@ class MeshAnalyzerApp extends Homey.App {
     // Wait for the quiet hours to end. The week is not marked, so it stays due.
     if (due && (this.quiet() || this.paused())) return;
     const { week } = localTime(now, timeZone);
+    // The week is marked after the report is sent, so a failed report is tried again at the next scan.
+    if (due && this.config.get().weeklyReport) await this.sendReport();
     this.homey.settings.set('reportWeek', week);
-    try {
-      if (due && this.config.get().weeklyReport) await this.sendReport();
-    } finally {
-      // After the report, which compares with the week before.
-      const average = weekAverage(await this.storage.series(now - WEEK_MS), now);
-      if (average !== null) this.homey.settings.set('reportAverage', { week, average });
-    }
+    // After the report, which compares with the week before.
+    const average = weekAverage(await this.storage.series(now - WEEK_MS), now);
+    if (average !== null) this.homey.settings.set('reportAverage', { week, average });
   }
 
   /** A snapshot without the problems of ignored nodes. */

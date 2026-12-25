@@ -833,6 +833,8 @@
       "health": "Helse per time",
       "problems": "Problemer per time",
       "batteries": "Batterinivåer",
+      "semicolon": "Bruk semikolon (for Excel på norsk, tysk og lignende)",
+      "preview": "De første __shown__ av __total__ radene vises. Last ned og kopier gir hele tabellen.",
       "error": "Tabellen kunne ikke leses."
     }
   },

@@ -63,14 +63,16 @@ test('a node is not silent in its planned hours, also when the window passes mid
 
 test('a node that reports less often than its silent time gets a longer one suggested', () => {
   const { compact, silentSuggestions } = require('../lib/history');
-  // Scans every 6 hours. The node reports: day 0, day 2, day 4, day 6 (gaps of 48 hours), and a quick one after 3 hours.
+  // Scans every 30 minutes. The node reports at hour 0, 48, 96, 99 and 144 (gaps of 48, 48, 3 and 45 hours).
   const reports = [0, 48, 96, 99, 144].map((h) => h * HOUR);
   const scan = (hour, lastSeen, extra = []) => compact({
     timestamp: hour * HOUR,
     radios: { zigbee: true },
     nodes: [{ id: 'zigbee:a', name: 'Sensor', protocol: 'zigbee', lastSeen }, ...extra],
   });
-  const states = [0, 48, 96, 99, 144].map((h, i) => scan(h, reports[i]));
+  const lastReport = (hour) => reports.filter((r) => r <= hour * HOUR).at(-1);
+  const every = (from, to, report) => Array.from({ length: (to - from) * 2 + 1 }, (_, i) => scan(from + i / 2, report(from + i / 2)));
+  const states = every(0, 144, lastReport);
   const out = silentSuggestions(states, new Map([['zigbee:a', 24]]));
   // gaps: 48, 48, 3, 45 hours. Three are over 24. The second longest is 48: 48 x 1.25 = 60.
   assert.deepStrictEqual(out.nodes, [{ id: 'zigbee:a', name: 'Sensor', limit: 24, suggested: 60, gaps: 3 }]);
@@ -79,8 +81,14 @@ test('a node that reports less often than its silent time gets a longer one sugg
   assert.deepStrictEqual(silentSuggestions(states, new Map()).nodes, []);
   assert.deepStrictEqual(silentSuggestions(states, new Map([['zigbee:a', 24]]), ['zigbee:a']).nodes, []);
   // One long gap is not enough: it can be a real fault.
-  const once = [0, 3, 60].map((h) => scan(h, h * HOUR));
+  const once = [...every(0, 3, (h) => h * HOUR), ...every(3, 60, () => 3 * HOUR)];
   assert.deepStrictEqual(silentSuggestions(once, new Map([['zigbee:a', 24]])).nodes, []);
+  // A gap in the scans (the app was off) is not a gap between reports.
+  const off = [
+    ...every(0, 1, () => 0), scan(50, 49 * HOUR), scan(50.5, 49 * HOUR), scan(100, 99 * HOUR), scan(100.5, 99 * HOUR),
+    scan(150, 149 * HOUR), scan(150.5, 149 * HOUR),
+  ];
+  assert.deepStrictEqual(silentSuggestions(off, new Map([['zigbee:a', 24]])).nodes, []);
   // Without lastSeen nothing is said.
   assert.deepStrictEqual(silentSuggestions([scan(0, null), scan(60, null)], new Map([['zigbee:a', 24]])).nodes, []);
 });

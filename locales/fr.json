@@ -833,6 +833,8 @@
       "health": "Santé par heure",
       "problems": "Problèmes par heure",
       "batteries": "Niveaux de batterie",
+      "semicolon": "Utiliser des points-virgules (pour Excel en français, allemand et similaires)",
+      "preview": "Les __shown__ premières lignes sur __total__ sont affichées. Le téléchargement et la copie donnent tout le tableau.",
       "error": "Le tableau n'a pas pu être lu."
     }
   },

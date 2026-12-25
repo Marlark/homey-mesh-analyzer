@@ -192,6 +192,7 @@ export function createMockApi() {
       if (method !== 'GET') saved = method === 'PUT';
       return { saved, state: saved ? 'ok' : 'no_token' };
     }
+    if (method === 'POST' && route === '/rescore') return latest();
     if (method === 'POST' && route === '/scan-now') {
       timestamps = [...timestamps, Date.now()];
       return latest();

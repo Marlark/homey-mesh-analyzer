@@ -465,3 +465,31 @@ test('muted problem types: kept in the backup, and a wrong list is skipped', () 
   config.set({ maxChildren: 10 });
   assert.deepStrictEqual(config.get().mutedTypes, [], 'other changes keep it');
 });
+
+test('a low battery is kept as known when the device list could not be read', () => {
+  const low = () => snap({ anomalies: [anomaly('low_battery', 'zigbee:a')] });
+  const first = updateKnown({}, low());
+  assert.strictEqual(first.appeared.length, 1);
+  // One failed read of the device list: the battery is not checked, so nothing is lost.
+  const unread = updateKnown(first.known, snap({ anomalies: [], devicesKnown: false }));
+  assert.strictEqual(Object.keys(unread.known).length, 1);
+  // The next scan sees it again: not new.
+  assert.strictEqual(updateKnown(unread.known, low()).appeared.length, 0);
+  // A read that worked and shows no problem clears it.
+  assert.strictEqual(Object.keys(updateKnown(first.known, snap({ anomalies: [], devicesKnown: true })).known).length, 0);
+});
+
+test('problems of Matter nodes that are gone are not kept for ever', () => {
+  const low = () => snap({ anomalies: [anomaly('low_battery', 'matter:a')], radios: { zigbee: true, zwave: false, matter: true } });
+  const first = updateKnown({}, low());
+  const gone = snap({ anomalies: [], radios: { zigbee: true, zwave: false, matter: false }, devicesKnown: true });
+  assert.strictEqual(Object.keys(updateKnown(first.known, gone).known).length, 0);
+  const unread = snap({ anomalies: [], radios: { zigbee: true, zwave: false, matter: false }, devicesKnown: false });
+  assert.strictEqual(Object.keys(updateKnown(first.known, unread).known).length, 1);
+});
+
+test('a call that never answers is stopped by withTimeout', async () => {
+  const { withTimeout } = require('../lib/collectors/common');
+  await assert.rejects(withTimeout(new Promise(() => {}), 20, 'The device list'), /The device list took longer than 0.02 s/);
+  assert.strictEqual(await withTimeout(Promise.resolve(5), 20, 'x'), 5);
+});

@@ -833,6 +833,8 @@
       "health": "Health per hour",
       "problems": "Problems per hour",
       "batteries": "Battery levels",
+      "semicolon": "Use semicolons (for Excel in Swedish, German and similar)",
+      "preview": "The first __shown__ of __total__ rows are shown. Download and copy give the whole table.",
       "error": "The table could not be read."
     }
   },

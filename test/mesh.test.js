@@ -98,7 +98,7 @@ test('a full scan finds anomalies and stores no secrets', async (t) => {
 
   assert.deepStrictEqual(snapshot.anomalies.map((a) => a.type).sort(), ['overloaded_router', 'silent_node']);
   assert.deepStrictEqual(snapshot.metrics, {
-    score: 85, zigbeeNodes: 14, zwaveNodes: 2, matterNodes: 0, anomalies: 2, silentNodes: 1, lowestBattery: null, radioScores: { zigbee: 90, zwave: 95, matter: null },
+    score: 85, zigbeeNodes: 14, zwaveNodes: 2, matterNodes: 0, anomalies: 2, meshProblems: 2, silentNodes: 1, lowestBattery: null, radioScores: { zigbee: 90, zwave: 95, matter: null },
   });
   const [file] = await fs.readdir(dir);
   assert.doesNotMatch(await fs.readFile(path.join(dir, file), 'utf8'), /SECRET/);
@@ -322,4 +322,23 @@ test('a refused stored key is not used again, but a network error is retried', a
   await access.read();
   await access.read();
   assert.strictEqual(sent.length, 4);
+});
+
+test('a refused stored key is read again after six hours', async () => {
+  let failure = null;
+  const { access, sent } = routeAccess(() => {
+    if (failure) throw new Error(failure);
+    return {};
+  });
+  await access.save('key');
+  failure = 'Missing Scopes';
+  await access.read();
+  const before = sent.length;
+  await access.read();
+  assert.strictEqual(sent.length, before); // too soon
+  access.refusedAt = Date.now() - 7 * 60 * 60 * 1000;
+  failure = null;
+  await access.read();
+  assert.strictEqual(sent.length, before + 1);
+  assert.strictEqual(access.status().state, 'ok');
 });

@@ -44,3 +44,37 @@ test('more snapshots than one batch are all cached', async () => {
   const points = await new StorageManager({ dir }).series(0);
   assert.strictEqual(points.length, 20);
 });
+
+test('calls at the same time read each stored scan once', async () => {
+  const dir = await tempDir();
+  const storage = new StorageManager({ dir });
+  for (const t of [1000, 2000, 3000]) await storage.save(snap(t));
+  const fresh = new StorageManager({ dir });
+  let reads = 0;
+  const load = fresh.load.bind(fresh);
+  fresh.load = async (t) => { reads += 1; return load(t); };
+  const results = await Promise.all(Array.from({ length: 8 }, () => fresh.allStates()));
+  assert.strictEqual(reads, 3);
+  results.forEach((r) => assert.strictEqual(r.length, 3));
+});
+
+test('a damaged history file is kept as .bad and not written over', async () => {
+  const dir = await tempDir();
+  await fs.writeFile(path.join(dir, 'battery-history.json'), '{"broken');
+  const logs = [];
+  const storage = new StorageManager({ dir, log: (...a) => logs.push(a.join(' ')) });
+  assert.deepStrictEqual(await storage.batteryHistory(), {});
+  assert.ok((await fs.readdir(dir)).includes('battery-history.json.bad'));
+  assert.strictEqual(logs.length, 1);
+});
+
+test('reading the long health before the first scan does not stop it from starting at the stored scans', async () => {
+  const dir = await tempDir();
+  const storage = new StorageManager({ dir });
+  const HOUR = 60 * 60 * 1000;
+  for (const h of [1, 2, 3]) await storage.save({ ...snap(h * HOUR), metrics: { score: 80, anomalies: 0 } });
+  const fresh = new StorageManager({ dir });
+  assert.deepStrictEqual((await fresh.longHealth()).hours, []);
+  await fresh.recordHealth({ ...snap(4 * HOUR), metrics: { score: 90, anomalies: 0 } });
+  assert.strictEqual((await fresh.longHealth()).hours.length, 4);
+});

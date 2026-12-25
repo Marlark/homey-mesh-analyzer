@@ -833,6 +833,8 @@
       "health": "Gesundheit pro Stunde",
       "problems": "Probleme pro Stunde",
       "batteries": "Batteriestände",
+      "semicolon": "Semikolon verwenden (für Excel auf Deutsch und ähnlichen Sprachen)",
+      "preview": "Die ersten __shown__ von __total__ Zeilen werden angezeigt. Herunterladen und Kopieren liefern die ganze Tabelle.",
       "error": "Die Tabelle konnte nicht gelesen werden."
     }
   },

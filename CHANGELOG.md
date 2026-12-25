@@ -2,6 +2,30 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.9
+
+### Rättat
+
+- Flera anrop samtidigt (fliken Analys) läser nu lagrade skanningar en gång, inte en gång per anrop.
+- Ruttbyten i skanningar från startskyddet räknas inte som flappning. Det minskar fel poäng efter en omstart.
+- Larmet på Mesh monitor räknar inte längre låga batterier.
+- Ett misslyckat läsförsök av enhetslistan gör inte att låga batterier meddelas igen.
+- Problemtider räknar inte problem som började före skanningarna eller i en lucka.
+- Förslag på tystnadstid räknar inte glapp över luckor i skanningarna.
+- En skadad historikfil (hälsa, batteri, svarstider) döps om till .bad och skrivs inte över.
+- Hälsohistoriken över 90 dagar startar från lagrade skanningar även om sidan öppnades före första skanningen.
+- Veckorapporten markeras som skickad först efter att den har skickats, så en misslyckad rapport försöks igen.
+- Ett fel när gamla skanningar tas bort stoppar inte resten av skanningen.
+- Matter-problem blir inte kvar för alltid när Matter-noderna är borta.
+- Z-Wave-läsningen och enhetslistan har en tidsgräns på 60 sekunder, så en hängande läsning stoppar inte alla skanningar.
+- En nyckel som Homey avvisade används för att läsa rutter igen efter 6 timmar.
+- CSV-export: BOM så att å, ä och ö blir rätt i Excel, val för semikolon, och en förhandsvisning av de första 50 raderna.
+- Tabellvyn: tog bort ogiltig ARIA (aria-selected) på tabellrader.
+- Ignorera, viktig, planerad tystnad, tystnadstid och följ svarstid gör inte längre en ny skanning. Problemen räknas om på den senaste skanningen, så inga extra filer sparas.
+- Inställningssidan är 350 kB mindre (883 kB i stället för 1 234 kB): språkfilerna ligger inte längre i sidan, eftersom Homey ger texterna.
+- Grafen behåller zoom och panorering när en ny skanning kommer in och noderna är desamma.
+- Fel i Homeys logg rensas på samma sätt som i diagnostiken, så en nyckel hamnar aldrig där.
+
 ## 0.3.8
 
 ### Nytt

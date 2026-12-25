@@ -129,4 +129,9 @@ test('problem durations count only problems seen to start and to end', () => {
   // A gap in the scans: the problem that ended in the gap is not counted.
   const gap = [problemScan(0, []), problemScan(15, ['zigbee:a']), problemScan(300, [])];
   assert.deepStrictEqual(problemDurations(gap).types, []);
+  // A problem that was there after a gap began at an unknown time: it is not counted when it ends.
+  const after = [problemScan(0, []), problemScan(300, ['zigbee:a']), problemScan(315, ['zigbee:a']), problemScan(330, [])];
+  assert.deepStrictEqual(problemDurations(after).types, []);
+  const first = [problemScan(0, ['zigbee:a']), problemScan(15, ['zigbee:a']), problemScan(30, [])];
+  assert.deepStrictEqual(problemDurations(first).types, []);
 });

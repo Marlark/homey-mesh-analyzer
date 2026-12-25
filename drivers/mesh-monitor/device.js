@@ -38,7 +38,7 @@ class MeshMonitorDevice extends Homey.Device {
       set('measure_anomalies', metrics.anomalies),
       set('measure_silent_nodes', metrics.silentNodes ?? null),
       set('measure_lowest_battery', metrics.lowestBattery ?? null),
-      set('alarm_mesh', metrics.anomalies > 0),
+      set('alarm_mesh', (metrics.meshProblems ?? metrics.anomalies) > 0),
     ]);
 
     const anyRadio = radios.zigbee || radios.zwave;

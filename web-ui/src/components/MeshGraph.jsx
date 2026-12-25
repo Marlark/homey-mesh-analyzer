@@ -76,6 +76,8 @@ export default function MeshGraph({
   // Where each node was drawn. A scan with the same nodes keeps them in place, so
   // playing the time line shows the routes change and not the nodes jump around.
   const places = useRef(new Map());
+  // The zoom and pan of the graph that was drawn before, so a new scan does not reset the view.
+  const view = useRef(null);
 
   useEffect(() => {
     const elements = toElements(snapshot, patterns, rings, zones);
@@ -92,6 +94,8 @@ export default function MeshGraph({
         },
     });
     cy.nodes().forEach((node) => places.current.set(node.id(), { ...node.position() }));
+    // The same nodes in the same places: keep the view that the user chose.
+    if (allKnown && view.current) cy.viewport(view.current);
     cy.on('tap', 'node', (event) => {
       if (!event.target.isParent()) onSelect(event.target.id());
     });
@@ -100,7 +104,10 @@ export default function MeshGraph({
     });
     graph.current = cy;
     if (graphRef) graphRef.current = cy;
-    return () => cy.destroy();
+    return () => {
+      view.current = { zoom: cy.zoom(), pan: { ...cy.pan() } };
+      cy.destroy();
+    };
     // onSelect is a state setter and never changes, so the layout stays put.
   }, [snapshot, onSelect, patterns, rings, zones, graphRef]);
 

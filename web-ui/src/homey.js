@@ -10,7 +10,11 @@ import it from '../../locales/it.json';
 import { createMockApi } from './mockData.js';
 import { readDemo } from './demo.js';
 
-const dictionaries = { en, sv, nl, de, no, da, fr, es, it };
+// Inside Homey the texts come from Homey.__, so the build keeps only English for a
+// page opened without Homey. The dev server has all languages.
+const dictionaries = import.meta.env.DEV ? {
+  en, sv, nl, de, no, da, fr, es, it,
+} : { en };
 
 /** Browsers report Norwegian as nb or nn, Homey as no. */
 function pickDictionary(language) {

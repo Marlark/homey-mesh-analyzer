@@ -833,6 +833,8 @@
       "health": "Salud por hora",
       "problems": "Problemas por hora",
       "batteries": "Niveles de batería",
+      "semicolon": "Usar punto y coma (para Excel en español, alemán y similares)",
+      "preview": "Se muestran las primeras __shown__ de __total__ filas. Descargar y copiar dan la tabla completa.",
       "error": "No se pudo leer la tabla."
     }
   },

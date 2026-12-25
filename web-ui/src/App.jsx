@@ -118,7 +118,7 @@ export default function App({ client }) {
   }, []);
 
   const load = useCallback(async (request) => {
-    const [next, history] = [await request(), await api('GET', '/history?hours=24')];
+    const [next, history] = [await request(), await api('GET', '/history?hours=24')]; // in order: the list must include a new scan
     setSnapshot(next);
     setTimestamps(history.timestamps);
   }, [api]);
@@ -139,10 +139,10 @@ export default function App({ client }) {
     api('GET', '/config').then(setConfig, (err) => setError(err.message || String(err)));
   }, [api]);
 
-  // Save, then scan so the result shows the new settings.
+  // Save, then find the problems of the latest scan again, so the result shows the new settings.
   const change = (path, body) => run(async () => {
     setConfig(await api('PUT', path, body));
-    await load(() => api('POST', '/scan-now'));
+    await load(() => api('POST', '/rescore'));
   });
   const ignore = (nodeId, ignored) => change('/ignore', { nodeId, ignored });
   const followLatency = (nodeId, on) => change('/latency-nodes', { nodeId, on });

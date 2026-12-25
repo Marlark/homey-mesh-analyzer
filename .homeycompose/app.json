@@ -1,6 +1,6 @@
 {
   "id": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": [
@@ -301,6 +301,10 @@
     "getAnomalies": {
       "method": "GET",
       "path": "/anomalies"
+    },
+    "rescore": {
+      "method": "POST",
+      "path": "/rescore"
     },
     "scanNow": {
       "method": "POST",

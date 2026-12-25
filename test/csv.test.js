@@ -56,3 +56,13 @@ test('the storage gives each table and refuses an unknown one', async () => {
     await fs.rm(dir, { recursive: true, force: true });
   }
 });
+
+test('a semicolon table quotes fields with a semicolon and not with a comma', () => {
+  const { field, batteriesCsv } = require('../lib/csv');
+  assert.strictEqual(field('a;b', ';'), '"a;b"');
+  assert.strictEqual(field('a,b', ';'), 'a,b');
+  assert.strictEqual(field('a;b'), 'a;b');
+  const text = batteriesCsv({ 'zigbee:a': [[0, 50]] }, [{ id: 'zigbee:a', name: 'Hall; lamp' }], ';');
+  assert.strictEqual(text.split('\r\n')[0], 'node_id;name;time_utc;battery_percent');
+  assert.strictEqual(text.split('\r\n')[1], 'zigbee:a;"Hall; lamp";1970-01-01T00:00:00.000Z;50');
+});

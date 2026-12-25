@@ -149,3 +149,22 @@ test('the outage setting is a whole number from 0 to 50, 5 by default', () => {
   assert.strictEqual(store({ outageNodes: 0 }).get().outageNodes, 0);
   assert.strictEqual(store({ outageNodes: 51 }).get().outageNodes, 5);
 });
+
+test('route changes in scans from the guard after a start are not flapping', () => {
+  const AnomalyDetector = require('../lib/engine/AnomalyDetector');
+  const scan = (timestamp, parent, extra = {}) => ({
+    timestamp,
+    nodes: [{ id: 'zigbee:a', name: 'A', protocol: 'zigbee', role: 'endDevice' }],
+    edges: [{ source: 'zigbee:a', target: parent, routeKnown: true }],
+    radios: { zigbee: true },
+    ...extra,
+  });
+  const detector = new AnomalyDetector();
+  const flapping = (current, history) => detector.detect(current, history).some((a) => a.type === 'route_flapping');
+  // Two changes after the start, in scans from the guard: not flapping.
+  const before = [scan(1, 'zigbee:r1')];
+  const guard = [scan(2, 'zigbee:r2', { settling: true })];
+  assert.strictEqual(flapping(scan(3, 'zigbee:r3', { settling: true }), [...before, ...guard]), false);
+  // The same changes outside the guard still count.
+  assert.strictEqual(flapping(scan(3, 'zigbee:r3'), [...before, scan(2, 'zigbee:r2')]), true);
+});

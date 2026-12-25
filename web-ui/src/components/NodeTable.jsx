@@ -19,7 +19,7 @@ export default function NodeTable({ snapshot, selectedId, onSelect, t }) {
         </thead>
         <tbody className="divide-y divide-slate-100">
           {rows.map((r) => (
-            <tr key={r.id} aria-selected={r.id === selectedId} className={r.id === selectedId ? 'bg-amber-50' : ''}>
+            <tr key={r.id} className={r.id === selectedId ? 'bg-amber-50' : ''}>
               <th scope="row" className="px-2 py-1 text-left font-medium">
                 <button type="button" onClick={() => onSelect(r.id)} aria-current={r.id === selectedId ? 'true' : undefined} className="text-left text-blue-600">
                   {r.name}

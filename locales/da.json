@@ -833,6 +833,8 @@
       "health": "Sundhed pr. time",
       "problems": "Problemer pr. time",
       "batteries": "Batteriniveauer",
+      "semicolon": "Brug semikolon (til Excel på dansk, tysk og lignende)",
+      "preview": "De første __shown__ af __total__ rækker vises. Download og kopiér giver hele tabellen.",
       "error": "Tabellen kunne ikke læses."
     }
   },

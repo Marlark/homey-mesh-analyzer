@@ -1097,3 +1097,42 @@ test('a change of firmware gives one mark for one node and one mark with a count
   await app.markFirmware(null);
   assert.strictEqual(marks().length, 2);
 });
+
+test('rescore applies a new ignore setting to the latest scan without a new scan', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey([]);
+  await app.onInit();
+  app.storage.dir = dir;
+  app.latest = null;
+
+  const scanned = await app.scanNow();
+  const problem = scanned.anomalies.find((a) => !a.ignored);
+  assert.ok(problem, 'the test data has a problem');
+  const before = (await app.storage.list()).length;
+  app.config.setIgnored(problem.nodeId, true);
+  const again = await app.rescore();
+  assert.strictEqual(again.timestamp, scanned.timestamp);
+  assert.strictEqual((await app.storage.list()).length, before);
+  assert.strictEqual(again.anomalies.find((a) => a.nodeId === problem.nodeId && a.type === problem.type).ignored, true);
+  assert.ok(again.metrics.anomalies < scanned.metrics.anomalies);
+  assert.strictEqual(app.latest, again);
+  assert.deepStrictEqual(app.errors, []);
+});
+
+test('an error in the log of Homey never holds the key', async () => {
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey([]);
+  const key = 'user-id:session:secret-value';
+  app.homey.settings.set('routesToken', key);
+  await app.onInit();
+  const logged = [];
+  app.error = (...args) => logged.push(args);
+  app.fail('Failed:', new Error(`bad ${key}`));
+  assert.strictEqual(logged.length, 1);
+  assert.ok(logged[0][1].includes('bad ***'));
+  assert.ok(!JSON.stringify(logged).includes(key));
+});

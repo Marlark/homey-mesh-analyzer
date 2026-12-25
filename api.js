@@ -140,7 +140,8 @@ module.exports = {
     const { kind } = query;
     if (!csv.KINDS.includes(kind)) throw new Error('Unknown table');
     const { app } = homey;
-    const text = await app.storage.exportCsv(kind, { ignored: app.config.get().ignored, nodes: app.latest ? app.latest.nodes : [] });
+    const delimiter = query.delimiter === 'semicolon' ? ';' : ',';
+    const text = await app.storage.exportCsv(kind, { ignored: app.config.get().ignored, nodes: app.latest ? app.latest.nodes : [], delimiter });
     return { filename: `mesh-${kind}.csv`, csv: text };
   },
 
@@ -309,6 +310,11 @@ module.exports = {
   /** POST /report: send the weekly report now. */
   async sendReport({ homey }) {
     return homey.app.sendReport();
+  },
+
+  /** POST /rescore: the settings changed, find the problems of the latest scan again. */
+  async rescore({ homey }) {
+    return homey.app.rescore();
   },
 
   /** POST /scan-now */

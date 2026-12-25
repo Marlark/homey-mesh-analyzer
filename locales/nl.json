@@ -833,6 +833,8 @@
       "health": "Gezondheid per uur",
       "problems": "Problemen per uur",
       "batteries": "Batterijniveaus",
+      "semicolon": "Gebruik puntkomma's (voor Excel in het Nederlands, Duits en dergelijke)",
+      "preview": "De eerste __shown__ van __total__ rijen worden getoond. Downloaden en kopiëren geeft de hele tabel.",
       "error": "De tabel kon niet worden gelezen."
     }
   },
