@@ -677,6 +677,7 @@
     "floor": {
       "view": "Ansicht",
       "view_graph": "Grafik",
+      "view_table": "Tabelle",
       "view_plan": "Grundriss",
       "name": "Name der Etage",
       "add": "Etage hinzufügen",
@@ -810,6 +811,29 @@
       "average": "Durchschnitt",
       "lowest": "niedrigste Stunde",
       "trend": "Die erste Woche lag im Schnitt bei __before__ %, die letzte bei __now__ %."
+    },
+    "graphKeys": {
+      "label": "Netzgrafik",
+      "hint": "Mit Tab gelangen Sie in die Grafik. Die Pfeiltasten springen zum nächsten Knoten. Escape hebt die Auswahl auf. Die Tabellenansicht zeigt dieselben Knoten."
+    },
+    "nodeTable": {
+      "none": "Es gibt keine Knoten zum Anzeigen.",
+      "caption": "Alle Knoten mit Zone, Funk, Rolle, Route und Problemen",
+      "name": "Name",
+      "zone": "Zone",
+      "radio": "Funk",
+      "role": "Rolle",
+      "route": "Route über",
+      "status": "Status",
+      "ok": "Kein Problem"
+    },
+    "exportCsv": {
+      "title": "Verlauf als CSV exportieren",
+      "help": "Für eine Tabellenkalkulation. Die Zeiten sind in UTC. Gesundheit und Probleme pro Stunde, Batteriestände pro Tag.",
+      "health": "Gesundheit pro Stunde",
+      "problems": "Probleme pro Stunde",
+      "batteries": "Batteriestände",
+      "error": "Die Tabelle konnte nicht gelesen werden."
     }
   },
   "notification": {

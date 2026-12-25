@@ -390,6 +390,10 @@ export function createMockApi() {
         ],
       };
     }
+    if (route === '/export-csv') {
+      const kind = new URLSearchParams(query).get('kind');
+      return { filename: `mesh-${kind}.csv`, csv: 'time_utc,value\r\n2026-01-01T00:00:00.000Z,90\r\n' };
+    }
     if (route === '/availability') {
       return {
         since: Date.now() - 6 * 24 * 60 * 60 * 1000,

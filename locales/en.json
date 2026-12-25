@@ -677,6 +677,7 @@
     "floor": {
       "view": "View",
       "view_graph": "Graph",
+      "view_table": "Table",
       "view_plan": "Floor plan",
       "name": "Name of floor",
       "add": "Add floor",
@@ -810,6 +811,29 @@
       "average": "average",
       "lowest": "lowest hour",
       "trend": "The first week averaged __before__ %, the last week __now__ %."
+    },
+    "graphKeys": {
+      "label": "Mesh graph",
+      "hint": "Press Tab to enter the graph. The arrow keys go to the next node. Escape clears the choice. The table view lists the same nodes."
+    },
+    "nodeTable": {
+      "none": "There are no nodes to show.",
+      "caption": "All nodes with zone, radio, role, route and problems",
+      "name": "Name",
+      "zone": "Zone",
+      "radio": "Radio",
+      "role": "Role",
+      "route": "Route via",
+      "status": "Status",
+      "ok": "No problem"
+    },
+    "exportCsv": {
+      "title": "Export history as CSV",
+      "help": "For a spreadsheet. Times are in UTC. Health and problems per hour, battery levels per day.",
+      "health": "Health per hour",
+      "problems": "Problems per hour",
+      "batteries": "Battery levels",
+      "error": "The table could not be read."
     }
   },
   "notification": {

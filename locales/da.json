@@ -677,6 +677,7 @@
     "floor": {
       "view": "Visning",
       "view_graph": "Graf",
+      "view_table": "Tabel",
       "view_plan": "Plantegning",
       "name": "Etagens navn",
       "add": "Tilføj etage",
@@ -810,6 +811,29 @@
       "average": "gennemsnit",
       "lowest": "laveste time",
       "trend": "Første uge lå i gennemsnit på __before__ %, seneste uge på __now__ %."
+    },
+    "graphKeys": {
+      "label": "Netgraf",
+      "hint": "Tryk på Tab for at gå ind i grafen. Piletasterne går til næste knude. Escape fjerner valget. Tabelvisningen viser de samme knuder."
+    },
+    "nodeTable": {
+      "none": "Der er ingen knuder at vise.",
+      "caption": "Alle knuder med zone, radio, rolle, rute og problemer",
+      "name": "Navn",
+      "zone": "Zone",
+      "radio": "Radio",
+      "role": "Rolle",
+      "route": "Rute via",
+      "status": "Status",
+      "ok": "Ingen problemer"
+    },
+    "exportCsv": {
+      "title": "Eksportér historik som CSV",
+      "help": "Til et regneark. Tiderne er i UTC. Sundhed og problemer pr. time, batteriniveauer pr. dag.",
+      "health": "Sundhed pr. time",
+      "problems": "Problemer pr. time",
+      "batteries": "Batteriniveauer",
+      "error": "Tabellen kunne ikke læses."
     }
   },
   "notification": {

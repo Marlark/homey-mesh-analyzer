@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import cytoscape from 'cytoscape';
 import { silenceOf } from '../../../lib/silence.mjs';
+import { nextNode, nodeTable } from '../../../lib/graphTable.mjs';
+import { radioName } from '../radio.js';
 
 const STYLE = [
   {
@@ -67,7 +69,7 @@ function toElements({
 }
 
 export default function MeshGraph({
-  snapshot, selectedId, focus, onSelect, dark, patterns = false, rings = false, zones = false, graphRef = null,
+  snapshot, selectedId, focus, onSelect, dark, patterns = false, rings = false, zones = false, graphRef = null, t = (key) => key,
 }) {
   const container = useRef(null);
   const graph = useRef(null);
@@ -125,5 +127,42 @@ export default function MeshGraph({
     cy.center(node);
   }, [focus]);
 
-  return <div ref={container} className="h-[28rem] w-full rounded-lg border border-slate-200" />;
+  // The arrow keys move to the node in that direction, Escape clears the choice.
+  const onKeyDown = (event) => {
+    const cy = graph.current;
+    if (event.key === 'Escape') {
+      onSelect(null);
+      return;
+    }
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const points = cy.nodes().filter((n) => !n.isParent()).map((n) => ({ id: n.id(), ...n.position() }));
+    const id = nextNode(points, selectedId, event.key);
+    if (!id) return;
+    onSelect(id);
+    const at = cy.getElementById(id).renderedPosition();
+    if (at.x < 0 || at.y < 0 || at.x > cy.width() || at.y > cy.height()) cy.center(cy.getElementById(id));
+  };
+
+  // What a screen reader says when a node is chosen.
+  const row = selectedId ? nodeTable(snapshot).find((r) => r.id === selectedId) : null;
+  const spoken = row
+    ? [row.name, radioName(row.protocol), t(`ui.roles.${row.role}`), ...row.problems.map((p) => t(`ui.testAlarm.types.${p}`))].join(', ')
+    : '';
+
+  return (
+    <>
+      <div
+        ref={container}
+        role="group"
+        tabIndex={0}
+        aria-label={t('ui.graphKeys.label')}
+        aria-describedby="graph-keys-hint"
+        onKeyDown={onKeyDown}
+        className="h-[28rem] w-full rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <p id="graph-keys-hint" className="text-xs text-slate-500">{t('ui.graphKeys.hint')}</p>
+      <p className="sr-only" aria-live="polite">{spoken}</p>
+    </>
+  );
 }

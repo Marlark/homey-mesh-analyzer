@@ -677,6 +677,7 @@
     "floor": {
       "view": "Vista",
       "view_graph": "Grafico",
+      "view_table": "Tabella",
       "view_plan": "Planimetria",
       "name": "Nome del piano",
       "add": "Aggiungi piano",
@@ -810,6 +811,29 @@
       "average": "media",
       "lowest": "ora più bassa",
       "trend": "La prima settimana ha avuto in media __before__ %, l'ultima __now__ %."
+    },
+    "graphKeys": {
+      "label": "Grafico della rete",
+      "hint": "Premi Tab per entrare nel grafico. I tasti freccia vanno al nodo successivo. Esc cancella la scelta. La vista a tabella mostra gli stessi nodi."
+    },
+    "nodeTable": {
+      "none": "Non ci sono nodi da mostrare.",
+      "caption": "Tutti i nodi con zona, radio, ruolo, percorso e problemi",
+      "name": "Nome",
+      "zone": "Zona",
+      "radio": "Radio",
+      "role": "Ruolo",
+      "route": "Percorso via",
+      "status": "Stato",
+      "ok": "Nessun problema"
+    },
+    "exportCsv": {
+      "title": "Esporta la cronologia come CSV",
+      "help": "Per un foglio di calcolo. Gli orari sono in UTC. Salute e problemi per ora, livelli della batteria per giorno.",
+      "health": "Salute per ora",
+      "problems": "Problemi per ora",
+      "batteries": "Livelli della batteria",
+      "error": "Non è stato possibile leggere la tabella."
     }
   },
   "notification": {

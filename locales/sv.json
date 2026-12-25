@@ -677,6 +677,7 @@
     "floor": {
       "view": "Vy",
       "view_graph": "Graf",
+      "view_table": "Tabell",
       "view_plan": "Planritning",
       "name": "Våningens namn",
       "add": "Lägg till våning",
@@ -810,6 +811,29 @@
       "average": "medel",
       "lowest": "lägsta timmen",
       "trend": "Första veckan låg i snitt på __before__ %, senaste veckan på __now__ %."
+    },
+    "graphKeys": {
+      "label": "Nätgraf",
+      "hint": "Tryck på Tab för att gå in i grafen. Piltangenterna går till nästa nod. Escape tar bort valet. Tabellvyn visar samma noder."
+    },
+    "nodeTable": {
+      "none": "Det finns inga noder att visa.",
+      "caption": "Alla noder med zon, radio, roll, rutt och problem",
+      "name": "Namn",
+      "zone": "Zon",
+      "radio": "Radio",
+      "role": "Roll",
+      "route": "Rutt via",
+      "status": "Status",
+      "ok": "Inga problem"
+    },
+    "exportCsv": {
+      "title": "Exportera historiken som CSV",
+      "help": "För ett kalkylblad. Tiderna är i UTC. Hälsa och problem per timme, batterinivåer per dag.",
+      "health": "Hälsa per timme",
+      "problems": "Problem per timme",
+      "batteries": "Batterinivåer",
+      "error": "Tabellen gick inte att läsa."
     }
   },
   "notification": {

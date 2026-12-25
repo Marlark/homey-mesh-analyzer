@@ -1,5 +1,7 @@
 'use strict';
 
+const csv = require('./lib/csv');
+
 const DEFAULT_HISTORY_HOURS = 24;
 
 module.exports = {
@@ -131,6 +133,15 @@ module.exports = {
   /** GET /health-long: the health per hour for up to 90 days, [hour, average, lowest]. */
   async getHealthLong({ homey }) {
     return homey.app.storage.longHealth();
+  },
+
+  /** GET /export-csv?kind=health|problems|batteries: one table as CSV text, for a spreadsheet. */
+  async getExportCsv({ homey, query }) {
+    const { kind } = query;
+    if (!csv.KINDS.includes(kind)) throw new Error('Unknown table');
+    const { app } = homey;
+    const text = await app.storage.exportCsv(kind, { ignored: app.config.get().ignored, nodes: app.latest ? app.latest.nodes : [] });
+    return { filename: `mesh-${kind}.csv`, csv: text };
   },
 
   /** GET /availability: the share of scans in which each node answered. */

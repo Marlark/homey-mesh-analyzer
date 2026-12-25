@@ -677,6 +677,7 @@
     "floor": {
       "view": "Weergave",
       "view_graph": "Grafiek",
+      "view_table": "Tabel",
       "view_plan": "Plattegrond",
       "name": "Naam van verdieping",
       "add": "Verdieping toevoegen",
@@ -810,6 +811,29 @@
       "average": "gemiddelde",
       "lowest": "laagste uur",
       "trend": "De eerste week lag gemiddeld op __before__ %, de laatste week op __now__ %."
+    },
+    "graphKeys": {
+      "label": "Netwerkgrafiek",
+      "hint": "Druk op Tab om de grafiek in te gaan. De pijltjestoetsen gaan naar het volgende knooppunt. Escape wist de keuze. De tabelweergave toont dezelfde knooppunten."
+    },
+    "nodeTable": {
+      "none": "Er zijn geen knooppunten om te tonen.",
+      "caption": "Alle knooppunten met zone, radio, rol, route en problemen",
+      "name": "Naam",
+      "zone": "Zone",
+      "radio": "Radio",
+      "role": "Rol",
+      "route": "Route via",
+      "status": "Status",
+      "ok": "Geen problemen"
+    },
+    "exportCsv": {
+      "title": "Geschiedenis exporteren als CSV",
+      "help": "Voor een rekenblad. De tijden zijn in UTC. Gezondheid en problemen per uur, batterijniveaus per dag.",
+      "health": "Gezondheid per uur",
+      "problems": "Problemen per uur",
+      "batteries": "Batterijniveaus",
+      "error": "De tabel kon niet worden gelezen."
     }
   },
   "notification": {

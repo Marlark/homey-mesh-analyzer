@@ -677,6 +677,7 @@
     "floor": {
       "view": "Visning",
       "view_graph": "Graf",
+      "view_table": "Tabell",
       "view_plan": "Plantegning",
       "name": "Etasjens navn",
       "add": "Legg til etasje",
@@ -810,6 +811,29 @@
       "average": "gjennomsnitt",
       "lowest": "laveste time",
       "trend": "Første uke lå i snitt på __before__ %, siste uke på __now__ %."
+    },
+    "graphKeys": {
+      "label": "Nettgraf",
+      "hint": "Trykk på Tab for å gå inn i grafen. Piltastene går til neste node. Escape fjerner valget. Tabellvisningen viser de samme nodene."
+    },
+    "nodeTable": {
+      "none": "Det er ingen noder å vise.",
+      "caption": "Alle noder med sone, radio, rolle, rute og problemer",
+      "name": "Navn",
+      "zone": "Sone",
+      "radio": "Radio",
+      "role": "Rolle",
+      "route": "Rute via",
+      "status": "Status",
+      "ok": "Ingen problemer"
+    },
+    "exportCsv": {
+      "title": "Eksporter historikken som CSV",
+      "help": "For et regneark. Tidene er i UTC. Helse og problemer per time, batterinivåer per dag.",
+      "health": "Helse per time",
+      "problems": "Problemer per time",
+      "batteries": "Batterinivåer",
+      "error": "Tabellen kunne ikke leses."
     }
   },
   "notification": {

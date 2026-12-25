@@ -1,6 +1,6 @@
 {
   "id": "io.github.marlark.mesh.analyzer",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "sdk": 3,
   "compatibility": ">=12.1.0",
   "platforms": [
@@ -181,6 +181,10 @@
     "getHealthLong": {
       "method": "GET",
       "path": "/health-long"
+    },
+    "getExportCsv": {
+      "method": "GET",
+      "path": "/export-csv"
     },
     "getAvailability": {
       "method": "GET",

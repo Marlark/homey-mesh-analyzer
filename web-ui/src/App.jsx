@@ -51,6 +51,8 @@ import SilentSuggestions from './components/SilentSuggestions.jsx';
 import Comebacks from './components/Comebacks.jsx';
 import FirmwareMix from './components/FirmwareMix.jsx';
 import HealthLong from './components/HealthLong.jsx';
+import NodeTable from './components/NodeTable.jsx';
+import ExportCsv from './components/ExportCsv.jsx';
 import ProblemDurations from './components/ProblemDurations.jsx';
 import TypicalDay from './components/TypicalDay.jsx';
 import LatencyChart from './components/LatencyChart.jsx';
@@ -85,7 +87,7 @@ export default function App({ client }) {
   const [patterns, setPatterns] = usePatterns();
   const [rings, setRings] = useRings();
   const [zoneBoxes, setZoneBoxes] = useZoneBoxes();
-  const [mapView, setMapView] = useState('graph'); // 'graph' or 'plan'
+  const [mapView, setMapView] = useState('graph'); // 'graph', 'table' or 'plan'
   const graphRef = useRef(null);
   const [config, setConfig] = useState(null);
   const [forecast, setForecast] = useState({});
@@ -228,7 +230,7 @@ export default function App({ client }) {
           <>
             <GraphFilter snapshot={snapshot} filter={filter} onChange={setFilter} onPick={pick} t={t} />
             <div role="group" aria-label={t('ui.floor.view')} className="flex gap-2 text-sm">
-              {['graph', 'plan'].map((v) => (
+              {['graph', 'table', 'plan'].map((v) => (
                 <button
                   key={v}
                   type="button"
@@ -242,13 +244,16 @@ export default function App({ client }) {
             </div>
             {tab === 'network' && mapView === 'graph' && (
               <Suspense fallback={<p className="text-xs text-slate-500">…</p>}>
-                <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} patterns={patterns} rings={rings} zones={zoneBoxes} graphRef={graphRef} />
+                <MeshGraph dark={theme.dark} snapshot={view} selectedId={selectedId} focus={focus} onSelect={setSelectedId} patterns={patterns} rings={rings} zones={zoneBoxes} graphRef={graphRef} t={t} />
               </Suspense>
             )}
             {mapView === 'graph' && <p className="text-xs text-slate-500">{t('ui.legend')}</p>}
             {mapView === 'graph' && patterns && <p className="text-xs text-slate-500">{t('ui.graphTools.legend')}</p>}
             {mapView === 'graph' && rings && <p className="text-xs text-slate-500">{t('ui.graphTools.ringsLegend')}</p>}
             {mapView === 'graph' && <GraphTools graphRef={graphRef} patterns={patterns} onPatterns={setPatterns} rings={rings} onRings={setRings} zones={zoneBoxes} onZones={setZoneBoxes} dark={theme.dark} t={t} />}
+            {tab === 'network' && mapView === 'table' && (
+              <NodeTable snapshot={view} selectedId={selectedId} onSelect={setSelectedId} t={t} />
+            )}
             {tab === 'network' && mapView === 'plan' && (
               <FloorPlan api={api} snapshot={snapshot} selectedId={selectedId} onSelect={setSelectedId} t={t} />
             )}
@@ -331,6 +336,7 @@ export default function App({ client }) {
             <CompareView api={api} snapshot={snapshot} t={t} />
             <PrintReport snapshot={snapshot} forecast={shownForecast} t={t} />
             <ExportScan snapshot={snapshot} t={t} />
+            <ExportCsv api={api} t={t} />
           </>
         )}
       </div>

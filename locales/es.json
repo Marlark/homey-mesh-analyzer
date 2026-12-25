@@ -677,6 +677,7 @@
     "floor": {
       "view": "Vista",
       "view_graph": "Gráfico",
+      "view_table": "Tabla",
       "view_plan": "Plano de planta",
       "name": "Nombre de la planta",
       "add": "Añadir planta",
@@ -810,6 +811,29 @@
       "average": "media",
       "lowest": "hora más baja",
       "trend": "La primera semana promedió __before__ %, la última __now__ %."
+    },
+    "graphKeys": {
+      "label": "Gráfico de la malla",
+      "hint": "Pulse Tab para entrar en el gráfico. Las flechas van al nodo siguiente. Escape borra la selección. La vista de tabla muestra los mismos nodos."
+    },
+    "nodeTable": {
+      "none": "No hay nodos que mostrar.",
+      "caption": "Todos los nodos con zona, radio, función, ruta y problemas",
+      "name": "Nombre",
+      "zone": "Zona",
+      "radio": "Radio",
+      "role": "Función",
+      "route": "Ruta por",
+      "status": "Estado",
+      "ok": "Sin problemas"
+    },
+    "exportCsv": {
+      "title": "Exportar el historial como CSV",
+      "help": "Para una hoja de cálculo. Las horas están en UTC. Salud y problemas por hora, niveles de batería por día.",
+      "health": "Salud por hora",
+      "problems": "Problemas por hora",
+      "batteries": "Niveles de batería",
+      "error": "No se pudo leer la tabla."
     }
   },
   "notification": {

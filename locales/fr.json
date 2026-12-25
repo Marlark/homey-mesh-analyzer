@@ -677,6 +677,7 @@
     "floor": {
       "view": "Vue",
       "view_graph": "Graphique",
+      "view_table": "Tableau",
       "view_plan": "Plan d'étage",
       "name": "Nom de l'étage",
       "add": "Ajouter un étage",
@@ -810,6 +811,29 @@
       "average": "moyenne",
       "lowest": "heure la plus basse",
       "trend": "La première semaine a eu en moyenne __before__ %, la dernière __now__ %."
+    },
+    "graphKeys": {
+      "label": "Graphique du maillage",
+      "hint": "Appuyez sur Tab pour entrer dans le graphique. Les flèches vont au nœud suivant. Échap efface le choix. La vue en tableau montre les mêmes nœuds."
+    },
+    "nodeTable": {
+      "none": "Il n'y a aucun nœud à afficher.",
+      "caption": "Tous les nœuds avec zone, radio, rôle, route et problèmes",
+      "name": "Nom",
+      "zone": "Zone",
+      "radio": "Radio",
+      "role": "Rôle",
+      "route": "Route via",
+      "status": "État",
+      "ok": "Aucun problème"
+    },
+    "exportCsv": {
+      "title": "Exporter l'historique en CSV",
+      "help": "Pour un tableur. Les heures sont en UTC. Santé et problèmes par heure, niveaux de batterie par jour.",
+      "health": "Santé par heure",
+      "problems": "Problèmes par heure",
+      "batteries": "Niveaux de batterie",
+      "error": "Le tableau n'a pas pu être lu."
     }
   },
   "notification": {

@@ -2,6 +2,13 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.8
+
+### Nytt
+
+- Tangentbord och skärmläsare för grafen (nr 126). Fliken Nät har en ny vy "Tabell" med alla noder: namn, zon, radio, roll, rutt via och status. Grafen går att fokusera med Tab. Piltangenterna går till närmaste nod åt det hållet, Escape tar bort valet och en skärmläsare får höra namn, radio, roll och problem för den valda noden.
+- Under Analys: "Exportera historiken som CSV" (nr 125), för ett kalkylblad. Tre tabeller: hälsa per timme, problem och sändningar per timme och batterinivåer per dag. Tiderna är i UTC. Du kan ladda ner filen eller kopiera texten.
+
 ## 0.3.7
 
 ### Nytt

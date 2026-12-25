@@ -1,4 +1,8 @@
 {
+  "0.3.8": {
+    "en": "The graph can be used with the keyboard and a screen reader, and the Network tab has a new Table view of all nodes. New under Analysis: export health, problems and battery levels as CSV for a spreadsheet.",
+    "sv": "Grafen går att använda med tangentbord och skärmläsare, och fliken Nät har en ny tabellvy med alla noder. Nytt under Analys: exportera hälsa, problem och batterinivåer som CSV för ett kalkylblad."
+  },
   "0.3.7": {
     "en": "New flow condition for battery level and a flow card for replaced batteries. Plan the hours when a node is meant to be silent. New in Analysis: suggested silent times, nodes that keep coming back, how long problems last, health over 90 days and different firmware on the same model. Health per radio.",
     "sv": "Nytt flödesvillkor för batterinivå och flödeskort för bytta batterier. Planera de timmar då en nod ska vara tyst. Nytt under Analys: förslag på tystnadstid, noder som kommer tillbaka, hur länge problem varar, hälsa över 90 dagar och olika firmware på samma modell. Hälsa per radio."
