@@ -78,3 +78,29 @@ test('reading the long health before the first scan does not stop it from starti
   await fresh.recordHealth({ ...snap(4 * HOUR), metrics: { score: 90, anomalies: 0 } });
   assert.strictEqual((await fresh.longHealth()).hours.length, 4);
 });
+
+test('an analysis is counted once until a scan is added, and a caller cannot change the kept answer', async () => {
+  const dir = await tempDir();
+  const storage = new StorageManager({ dir });
+  await storage.save(snap(1000));
+  let runs = 0;
+  const compute = () => { runs += 1; return { list: [1, 2] }; };
+  const first = await storage.derived('x', ['a'], compute);
+  first.list.push(3);
+  assert.deepStrictEqual(await storage.derived('x', ['a'], compute), { list: [1, 2] });
+  assert.strictEqual(runs, 1);
+  await storage.derived('x', ['b'], compute); // other arguments: counted again
+  assert.strictEqual(runs, 2);
+  await storage.save(snap(2000)); // a new scan: counted again
+  await storage.derived('x', ['a'], compute);
+  assert.strictEqual(runs, 3);
+});
+
+test('the baseline of a scan in memory gives the counters without reading the file', async () => {
+  const dir = await tempDir();
+  const storage = new StorageManager({ dir });
+  await storage.save({ ...snap(1000), nodes: [{ id: 'zigbee:a', name: 'A', stats: { tx: 10, txError: 1 } }] });
+  storage.load = async () => { throw new Error('the file was read'); };
+  const baseline = await storage.baseline(1000);
+  assert.deepStrictEqual(baseline, { timestamp: 1000, nodes: [{ id: 'zigbee:a', stats: { tx: 10, txError: 1 } }] });
+});

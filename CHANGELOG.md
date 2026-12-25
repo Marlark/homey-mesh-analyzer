@@ -2,6 +2,13 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## 0.3.10
+
+### Snabbare
+
+- Analysresultaten (tidslinje, modeller, tystnad, återkomster, problemtider, tillgänglighet, pratigaste noder, ruttstabilitet och förslag på tystnadstid) räknas en gång tills en ny skanning kommer. Att öppna fliken Analys igen går snabbt.
+- Jämförelsen med den äldre skanningen (för antal sändningar på senaste tiden) läser inte längre en hel skanning från disk, när den redan finns i minnet.
+
 ## 0.3.9
 
 ### Rättat

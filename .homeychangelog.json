@@ -1,4 +1,8 @@
 {
+  "0.3.10": {
+    "en": "Faster: the Analysis tab counts its results once until a new scan comes in, so opening it again is quick. Each scan also reads less from the disk.",
+    "sv": "Snabbare: fliken Analys räknar sina resultat en gång tills en ny skanning kommer, så att den går snabbt att öppna igen. Varje skanning läser också mindre från disken."
+  },
   "0.3.9": {
     "en": "Fixes: the health score and the alarm are steadier after a Homey restart, low batteries no longer set the alarm, the analysis loads faster, and damaged history files are kept as .bad. Changing a setting no longer runs a new scan, the graph keeps its zoom, the settings page is smaller, and the CSV export works better in Excel.",
     "sv": "Rättningar: hälsopoängen och larmet är stabilare efter en omstart av Homey, låga batterier sätter inte längre larmet, analysen laddas snabbare och skadade historikfiler sparas som .bad. En ändrad inställning gör inte längre en ny skanning, grafen behåller sin zoom, inställningssidan är mindre och CSV-exporten fungerar bättre i Excel."
