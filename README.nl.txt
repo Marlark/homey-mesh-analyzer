@@ -1,3 +1,5 @@
 Is een apparaat traag of reageert het niet? Meshanalyse tekent je Zigbee-, Z-Wave- en Matter-netwerk op Homey Pro, houdt bij hoe het verandert en laat zien waar de zwakke plekken zitten, zoals stille apparaten, overbelaste routers, routes die steeds wisselen en bijna lege batterijen. Bij elk probleem krijg je een tip over wat je kunt doen.
 
 Open de app-instellingen om de kaart en de geschiedenis te zien, voeg het apparaat Netwerkmonitor of de widget toe voor een snelle blik en gebruik Flows om gewaarschuwd te worden. De Z-Wave-routes kunnen ook worden gelezen met een API-sleutel die je zelf aanmaakt. Vereist Homey Pro (Early 2023) of nieuwer.
+
+De app gebruikt de toestemming om de eigen API van Homey te lezen. Ze leest je apparaten, zones, flows en de Zigbee-, Z-Wave- en Matter-netwerken en verandert niets. Alles blijft op je Homey: de app stuurt niets naar internet en heeft geen account. De geschiedenis wordt op je Homey bewaard: scans 7 dagen, gezondheid per uur 90 dagen en batterijniveaus 180 dagen.

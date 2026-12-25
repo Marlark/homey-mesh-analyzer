@@ -1,3 +1,5 @@
 Ist ein Gerät langsam oder antwortet es nicht? Die Mesh-Analyse zeichnet dein Zigbee-, Z-Wave- und Matter-Netzwerk auf dem Homey Pro, verfolgt, wie es sich verändert, und zeigt dir die Schwachstellen, etwa stille Geräte, überlastete Router, ständig wechselnde Routen und schwache Batterien. Zu jedem Problem gibt es einen Vorschlag, was du tun kannst.
 
 Öffne die App-Einstellungen, um die Karte und den Verlauf zu sehen, füge das Gerät Netzwerk-Monitor oder das Widget für einen schnellen Überblick hinzu und nutze Flows, um gewarnt zu werden. Die Z-Wave-Routen lassen sich auch mit einem API-Schlüssel lesen, den du selbst erstellst. Erfordert Homey Pro (Early 2023) oder neuer.
+
+Die App nutzt die Berechtigung, die eigene API von Homey zu lesen. Sie liest deine Geräte, Zonen, Flows und die Zigbee-, Z-Wave- und Matter-Netzwerke und ändert nichts. Alles bleibt auf deinem Homey: Die App sendet nichts ins Internet und hat kein Konto. Der Verlauf wird auf deinem Homey gespeichert: Scans für 7 Tage, der Zustand pro Stunde für 90 Tage und Batteriestände für 180 Tage.
