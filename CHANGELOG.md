@@ -25,6 +25,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Inställningssidan är 350 kB mindre (883 kB i stället för 1 234 kB): språkfilerna ligger inte längre i sidan, eftersom Homey ger texterna.
 - Grafen behåller zoom och panorering när en ny skanning kommer in och noderna är desamma.
 - Fel i Homeys logg rensas på samma sätt som i diagnostiken, så en nyckel hamnar aldrig där.
+- Tidslinjens markeringar läser skanningarna en gång per markering, inte vid varje anrop.
 
 ## 0.3.8
 

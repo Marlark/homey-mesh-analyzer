@@ -1136,3 +1136,21 @@ test('an error in the log of Homey never holds the key', async () => {
   assert.ok(logged[0][1].includes('bad ***'));
   assert.ok(!JSON.stringify(logged).includes(key));
 });
+
+test('the problems before and after a mark are read from the stored scans once', async (t) => {
+  const app = await startApp(t, []);
+  const base = Date.now() - 4 * 60 * 60 * 1000;
+  const scan = (at) => ({ timestamp: at, nodes: [], edges: [], anomalies: [], radios: { zigbee: true, zwave: true }, metrics: { score: 90, anomalies: 0 } });
+  for (const at of [base, base + 15 * 60 * 1000, base + 30 * 60 * 1000]) await app.storage.save(scan(at));
+  app.marksStore.add('moved a lamp', base + 20 * 60 * 1000);
+  const load = app.storage.load.bind(app.storage);
+  let reads = 0;
+  app.storage.load = async (at) => { reads += 1; return load(at); };
+  const first = await app.marks();
+  const afterFirst = reads;
+  const second = await app.marks();
+  assert.ok(afterFirst > 0);
+  assert.strictEqual(reads, afterFirst);
+  assert.deepStrictEqual(second, first);
+  assert.deepStrictEqual(first.find((m) => m.note === 'moved a lamp').problems, { appeared: [], cleared: [] });
+});

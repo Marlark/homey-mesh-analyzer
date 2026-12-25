@@ -351,6 +351,7 @@ class MeshAnalyzerApp extends Homey.App {
     const old = this.latest;
     if (!old || Date.now() - old.timestamp > 2 * 60 * 60 * 1000) return this.scanNow();
     const snapshot = await this.service.redetect(old);
+    this.markProblems?.clear(); // the stored scan changed
     // A scan that ran meanwhile is newer: its result is used and nothing is changed.
     if (this.latest !== old) return this.latest;
     this.latest = snapshot;
@@ -523,16 +524,29 @@ class MeshAnalyzerApp extends Homey.App {
     const points = await this.storage.series(list.at(-1).at - WINDOW_MS);
     const times = await this.storage.list();
     const names = (items) => [...new Set(items.map((a) => a.nodeName))].slice(0, 10);
+    const ignoredKey = [...this.config.get().ignored].sort().join(',');
+    this.markProblems ??= new Map();
     const result = [];
     for (const {
       at, note, kind, from, to, node, count,
     } of list) {
       const olderAt = times.filter((t) => t < at).at(-1);
       const newerAt = times.filter((t) => t >= at && t <= at + WINDOW_MS).at(-1);
-      const [older, newer] = olderAt !== undefined && newerAt !== undefined
-        ? await Promise.all([this.storage.load(olderAt), this.storage.load(newerAt)])
-        : [null, null];
-      const diff = older && newer ? diffSnapshots(this.counted(older), this.counted(newer)) : null;
+      // The same pair of scans gives the same answer, so it is read from the files once.
+      const key = `${olderAt}|${newerAt}|${ignoredKey}`;
+      let problems = null;
+      if (olderAt !== undefined && newerAt !== undefined) {
+        problems = this.markProblems.get(key) ?? null;
+        if (!problems) {
+          const [older, newer] = await Promise.all([this.storage.load(olderAt), this.storage.load(newerAt)]);
+          if (older && newer) {
+            const diff = diffSnapshots(this.counted(older), this.counted(newer));
+            problems = { appeared: names(diff.appeared), cleared: names(diff.cleared) };
+            this.markProblems.set(key, problems);
+            if (this.markProblems.size > 300) this.markProblems.delete(this.markProblems.keys().next().value);
+          }
+        }
+      }
       result.push({
         at,
         ...(kind ? {
@@ -542,7 +556,7 @@ class MeshAnalyzerApp extends Homey.App {
           ...(count !== undefined ? { count } : {}),
         } : { note }),
         ...compareWindows(points, at, now),
-        problems: diff && { appeared: names(diff.appeared), cleared: names(diff.cleared) },
+        problems,
       });
     }
     return result;
