@@ -2,7 +2,7 @@
 
 const Homey = require('homey');
 
-const NEW_CAPABILITIES = ['measure_silent_nodes', 'measure_lowest_battery', 'alarm_mesh'];
+const NEW_CAPABILITIES = ['measure_matter_nodes', 'measure_silent_nodes', 'measure_lowest_battery', 'alarm_mesh'];
 
 class MeshMonitorDevice extends Homey.Device {
 
@@ -35,13 +35,14 @@ class MeshMonitorDevice extends Homey.Device {
       set('measure_health_score', metrics.score),
       set('measure_zigbee_nodes', radios.zigbee ? metrics.zigbeeNodes : null),
       set('measure_zwave_nodes', radios.zwave ? metrics.zwaveNodes : null),
+      set('measure_matter_nodes', radios.matter ? metrics.matterNodes : null),
       set('measure_anomalies', metrics.anomalies),
       set('measure_silent_nodes', metrics.silentNodes ?? null),
       set('measure_lowest_battery', metrics.lowestBattery ?? null),
       set('alarm_mesh', (metrics.meshProblems ?? metrics.anomalies) > 0),
     ]);
 
-    const anyRadio = radios.zigbee || radios.zwave;
+    const anyRadio = radios.zigbee || radios.zwave || radios.matter;
     await (anyRadio ? this.setAvailable() : this.setUnavailable('No radio could be read'))
       .catch((err) => this.error(err));
   }

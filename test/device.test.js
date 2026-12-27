@@ -1,0 +1,38 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+const Module = require('node:module');
+
+// The `homey` module exists only on a Homey.
+const load = Module._load;
+Module._load = function stub(request, ...rest) {
+  if (request === 'homey') return { Device: class {} };
+  return load.call(this, request, ...rest);
+};
+const MeshMonitorDevice = require('../drivers/mesh-monitor/device');
+
+Module._load = load;
+
+async function update(radios, metrics) {
+  const device = new MeshMonitorDevice();
+  const seen = { values: {}, available: null };
+  device.setCapabilityValue = async (capability, value) => { seen.values[capability] = value; };
+  device.setAvailable = async () => { seen.available = true; };
+  device.setUnavailable = async () => { seen.available = false; };
+  await device.update({ radios, metrics });
+  return seen;
+}
+
+test('a home with only Matter keeps the device available and counts the nodes', async () => {
+  const seen = await update({ zigbee: false, zwave: false, matter: true }, { score: 100, anomalies: 0, matterNodes: 3 });
+  assert.strictEqual(seen.available, true);
+  assert.strictEqual(seen.values.measure_matter_nodes, 3);
+  assert.strictEqual(seen.values.measure_zigbee_nodes, null);
+});
+
+test('no readable radio makes the device unavailable, with no Matter count', async () => {
+  const seen = await update({ zigbee: false, zwave: false, matter: false }, { score: null, anomalies: 0, matterNodes: 0 });
+  assert.strictEqual(seen.available, false);
+  assert.strictEqual(seen.values.measure_matter_nodes, null);
+});

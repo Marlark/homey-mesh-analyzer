@@ -2281,6 +2281,7 @@
         "measure_health_score",
         "measure_zigbee_nodes",
         "measure_zwave_nodes",
+        "measure_matter_nodes",
         "measure_anomalies",
         "measure_silent_nodes",
         "measure_lowest_battery",
@@ -2587,6 +2588,37 @@
       "insights": true,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/battery.svg"
+    },
+    "measure_matter_nodes": {
+      "type": "number",
+      "title": {
+        "en": "Matter nodes",
+        "sv": "Matter-noder",
+        "nl": "Matter-nodes",
+        "de": "Matter-Knoten",
+        "no": "Matter-noder",
+        "da": "Matter-noder",
+        "fr": "Nœuds Matter",
+        "es": "Nodos Matter",
+        "it": "Nodi Matter"
+      },
+      "units": {
+        "en": "",
+        "sv": "",
+        "nl": "",
+        "de": "",
+        "no": "",
+        "da": "",
+        "fr": "",
+        "es": "",
+        "it": ""
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/matter.svg"
     },
     "measure_silent_nodes": {
       "type": "number",

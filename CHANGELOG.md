@@ -2,6 +2,16 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## Nästa version
+
+### Nytt
+
+- Enheten Nätövervakare har ett nytt värde: "Matter-noder" (nr 140). En enhet som redan finns får det vid nästa start.
+
+### Rättat
+
+- Enheten Nätövervakare blev otillgänglig ("No radio could be read") i ett hem med bara Matter.
+
 ## 0.3.10
 
 ### Snabbare
