@@ -2491,7 +2491,7 @@
       "setable": false,
       "insights": true,
       "uiComponent": "sensor",
-      "icon": "/assets/icon.svg"
+      "icon": "/assets/capabilities/alarm.svg"
     },
     "measure_anomalies": {
       "type": "number",
@@ -2522,7 +2522,7 @@
       "setable": false,
       "insights": true,
       "uiComponent": "sensor",
-      "icon": "/assets/icon.svg"
+      "icon": "/assets/capabilities/anomalies.svg"
     },
     "measure_health_score": {
       "type": "number",
@@ -2553,7 +2553,7 @@
       "setable": false,
       "insights": true,
       "uiComponent": "sensor",
-      "icon": "/assets/icon.svg"
+      "icon": "/assets/capabilities/health.svg"
     },
     "measure_lowest_battery": {
       "type": "number",
@@ -2586,7 +2586,7 @@
       "setable": false,
       "insights": true,
       "uiComponent": "sensor",
-      "icon": "/assets/icon.svg"
+      "icon": "/assets/capabilities/battery.svg"
     },
     "measure_silent_nodes": {
       "type": "number",
@@ -2617,7 +2617,7 @@
       "setable": false,
       "insights": true,
       "uiComponent": "sensor",
-      "icon": "/assets/icon.svg"
+      "icon": "/assets/capabilities/silent.svg"
     },
     "measure_zigbee_nodes": {
       "type": "number",
@@ -2648,7 +2648,7 @@
       "setable": false,
       "insights": true,
       "uiComponent": "sensor",
-      "icon": "/assets/icon.svg"
+      "icon": "/assets/capabilities/zigbee.svg"
     },
     "measure_zwave_nodes": {
       "type": "number",
@@ -2679,7 +2679,7 @@
       "setable": false,
       "insights": true,
       "uiComponent": "sensor",
-      "icon": "/assets/icon.svg"
+      "icon": "/assets/capabilities/zwave.svg"
     }
   }
 }

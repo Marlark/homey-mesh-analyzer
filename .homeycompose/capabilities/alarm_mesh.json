@@ -37,5 +37,5 @@
   "setable": false,
   "insights": true,
   "uiComponent": "sensor",
-  "icon": "/assets/icon.svg"
+  "icon": "/assets/capabilities/alarm.svg"
 }
