@@ -2,7 +2,10 @@
 
 const Homey = require('homey');
 
-const NEW_CAPABILITIES = ['measure_matter_nodes', 'measure_silent_nodes', 'measure_lowest_battery', 'alarm_mesh'];
+const NEW_CAPABILITIES = [
+  'measure_matter_nodes', 'measure_silent_nodes', 'measure_lowest_battery', 'alarm_mesh',
+  'measure_health_zigbee', 'measure_health_zwave', 'measure_health_matter',
+];
 
 class MeshMonitorDevice extends Homey.Device {
 
@@ -33,6 +36,10 @@ class MeshMonitorDevice extends Homey.Device {
 
     await Promise.all([
       set('measure_health_score', metrics.score),
+      // Null when the radio is not read or has no nodes.
+      set('measure_health_zigbee', metrics.radioScores?.zigbee ?? null),
+      set('measure_health_zwave', metrics.radioScores?.zwave ?? null),
+      set('measure_health_matter', metrics.radioScores?.matter ?? null),
       set('measure_zigbee_nodes', radios.zigbee ? metrics.zigbeeNodes : null),
       set('measure_zwave_nodes', radios.zwave ? metrics.zwaveNodes : null),
       set('measure_matter_nodes', radios.matter ? metrics.matterNodes : null),

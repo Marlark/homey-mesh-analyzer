@@ -360,6 +360,9 @@ export default function App({ client }) {
             onUnignoreType={(id, type) => ignoreType(id, type, false)}
             paused={paused}
             onEndPause={(id) => pauseNode(id, 0)}
+            onUnimportant={(id) => markImportant(id, false)}
+            onRemovePlanned={(id) => plannedSilence(id, null, null)}
+            onRemoveNote={(id) => run(async () => setConfig(await api('PUT', '/node-note', { nodeId: id, note: '' })))}
             onResetSilent={(id) => silentHours(id, null)}
             onReport={() => api('POST', '/report')}
             busy={busy}

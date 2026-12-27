@@ -851,6 +851,12 @@
       "end": "Avslutt pausen",
       "hint": "Problemene vises og telles som vanlig, så helsen og alarmen på nettverksmonitoren kan likevel endres. Et problem som står igjen etter pausen, meldes da.",
       "heading": "Noder på pause"
+    },
+    "choices": {
+      "important": "Viktige noder",
+      "planned": "Planlagt stillhet",
+      "notes": "Dine notater",
+      "removeNote": "Fjern notatet"
     }
   },
   "notification": {

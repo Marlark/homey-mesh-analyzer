@@ -851,6 +851,12 @@
       "end": "Terminer la pause",
       "hint": "Les problèmes restent affichés et comptés, la santé et l’alarme du moniteur peuvent donc encore changer. Un problème qui persiste après la pause est alors signalé.",
       "heading": "Nœuds en pause"
+    },
+    "choices": {
+      "important": "Nœuds importants",
+      "planned": "Silence prévu",
+      "notes": "Vos notes",
+      "removeNote": "Supprimer la note"
     }
   },
   "notification": {

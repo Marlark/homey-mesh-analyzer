@@ -288,6 +288,11 @@ export function createMockApi() {
       config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
       return config;
     }
+    if (route === '/important') {
+      const rest = config.important.filter((id) => id !== body.nodeId);
+      config = { ...config, important: body.important ? [...rest, body.nodeId] : rest };
+      return config;
+    }
     if (route === '/ignore-type') {
       const types = (config.ignoredTypes[body.nodeId] || []).filter((type) => type !== body.type);
       if (body.ignored) types.push(body.type);

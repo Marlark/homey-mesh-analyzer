@@ -1,0 +1,31 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Z-Wave health",
+    "sv": "Hälsa Z-Wave",
+    "nl": "Gezondheid Z-Wave",
+    "de": "Zustand Z-Wave",
+    "no": "Helse Z-Wave",
+    "da": "Sundhed Z-Wave",
+    "fr": "Santé Z-Wave",
+    "es": "Salud Z-Wave",
+    "it": "Salute Z-Wave"
+  },
+  "units": {
+    "en": "%",
+    "sv": "%",
+    "nl": "%",
+    "de": "%",
+    "no": "%",
+    "da": "%",
+    "fr": "%",
+    "es": "%",
+    "it": "%"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/zwave.svg"
+}

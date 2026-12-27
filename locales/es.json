@@ -851,6 +851,12 @@
       "end": "Terminar la pausa",
       "hint": "Los problemas se siguen mostrando y contando, así que la salud y la alarma del monitor aún pueden cambiar. Un problema que continúe tras la pausa se avisará entonces.",
       "heading": "Nodos en pausa"
+    },
+    "choices": {
+      "important": "Nodos importantes",
+      "planned": "Silencio previsto",
+      "notes": "Tus notas",
+      "removeNote": "Borrar la nota"
     }
   },
   "notification": {

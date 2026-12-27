@@ -13,6 +13,9 @@
   "class": "sensor",
   "capabilities": [
     "measure_health_score",
+    "measure_health_zigbee",
+    "measure_health_zwave",
+    "measure_health_matter",
     "measure_zigbee_nodes",
     "measure_zwave_nodes",
     "measure_matter_nodes",

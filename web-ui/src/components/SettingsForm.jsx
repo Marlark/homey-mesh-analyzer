@@ -31,7 +31,7 @@ const FIELDS = [
 
 /** Thresholds, notifications and the ignored nodes. */
 export default function SettingsForm({
-  config, nodes, onSave, onUnignore, onUnignoreType, paused = {}, onEndPause, onResetSilent, onReport, busy, t,
+  config, nodes, onSave, onUnignore, onUnignoreType, paused = {}, onEndPause, onUnimportant, onRemovePlanned, onRemoveNote, onResetSilent, onReport, busy, t,
 }) {
   const [report, setReport] = useState(null);
   const sendReport = async () => {
@@ -47,6 +47,13 @@ export default function SettingsForm({
   const names = new Map(nodes.map((n) => [n.id, n.name]));
   const typed = Object.entries(config.ignoredTypes ?? {}).flatMap(([id, types]) => types.map((type) => [id, type]));
   const resting = Object.entries(paused).filter(([, until]) => until > Date.now());
+  const hour = (h) => String(h).padStart(2, '0');
+  // The choices that are one row per node: [heading, rows of [id, text], button, action].
+  const choices = [
+    ['ui.choices.important', (config.important ?? []).map((id) => [id, null]), 'ui.important.off', onUnimportant],
+    ['ui.choices.planned', Object.entries(config.plannedSilence ?? {}).map(([id, w]) => [id, `${hour(w.from)}–${hour(w.to)}`]), 'ui.planned.remove', onRemovePlanned],
+    ['ui.choices.notes', Object.entries(config.nodeNotes ?? {}), 'ui.choices.removeNote', onRemoveNote],
+  ].filter(([, rows]) => rows.length > 0);
 
   const submit = async (event) => {
     event.preventDefault();
@@ -145,7 +152,7 @@ export default function SettingsForm({
           {t('ui.save')}
         </button>
       </form>
-      {(config.ignored.length > 0 || Object.keys(config.silentHoursByNode).length > 0 || typed.length > 0 || resting.length > 0) && (
+      {(config.ignored.length > 0 || Object.keys(config.silentHoursByNode).length > 0 || typed.length > 0 || resting.length > 0 || choices.length > 0) && (
         <Section title={t('ui.section.nodes')}>
         {config.ignored.length > 0 && (
           <div className="mt-3">
@@ -186,6 +193,19 @@ export default function SettingsForm({
             </ul>
           </div>
         )}
+        {choices.map(([heading, rows, button, act]) => (
+          <div key={heading} className="mt-3">
+            <h3 className="font-medium">{t(heading)}</h3>
+            <ul>
+              {rows.map(([id, text]) => (
+                <li key={id} className="flex justify-between gap-3 py-1">
+                  <span className="min-w-0 break-words">{text === null ? (names.get(id) ?? id) : `${names.get(id) ?? id}: ${text}`}</span>
+                  <button type="button" disabled={busy} onClick={() => act(id)} className="shrink-0 text-blue-600">{t(button)}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
         {Object.keys(config.silentHoursByNode).length > 0 && (
           <div className="mt-3">
             <h3 className="font-medium">{t('ui.ownSilent')}</h3>

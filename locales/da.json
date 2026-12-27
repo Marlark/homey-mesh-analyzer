@@ -851,6 +851,12 @@
       "end": "Afslut pausen",
       "hint": "Problemerne vises og tælles som normalt, så sundheden og alarmen på netværksmonitoren kan stadig ændre sig. Et problem, der stadig findes efter pausen, meldes så.",
       "heading": "Noder på pause"
+    },
+    "choices": {
+      "important": "Vigtige noder",
+      "planned": "Planlagt stilhed",
+      "notes": "Dine noter",
+      "removeNote": "Fjern noten"
     }
   },
   "notification": {

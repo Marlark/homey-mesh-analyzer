@@ -2526,6 +2526,9 @@
       "class": "sensor",
       "capabilities": [
         "measure_health_score",
+        "measure_health_zigbee",
+        "measure_health_zwave",
+        "measure_health_matter",
         "measure_zigbee_nodes",
         "measure_zwave_nodes",
         "measure_matter_nodes",
@@ -2772,6 +2775,37 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/anomalies.svg"
     },
+    "measure_health_matter": {
+      "type": "number",
+      "title": {
+        "en": "Matter health",
+        "sv": "Hälsa Matter",
+        "nl": "Gezondheid Matter",
+        "de": "Zustand Matter",
+        "no": "Helse Matter",
+        "da": "Sundhed Matter",
+        "fr": "Santé Matter",
+        "es": "Salud Matter",
+        "it": "Salute Matter"
+      },
+      "units": {
+        "en": "%",
+        "sv": "%",
+        "nl": "%",
+        "de": "%",
+        "no": "%",
+        "da": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/matter.svg"
+    },
     "measure_health_score": {
       "type": "number",
       "title": {
@@ -2802,6 +2836,68 @@
       "insights": true,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/health.svg"
+    },
+    "measure_health_zigbee": {
+      "type": "number",
+      "title": {
+        "en": "Zigbee health",
+        "sv": "Hälsa Zigbee",
+        "nl": "Gezondheid Zigbee",
+        "de": "Zustand Zigbee",
+        "no": "Helse Zigbee",
+        "da": "Sundhed Zigbee",
+        "fr": "Santé Zigbee",
+        "es": "Salud Zigbee",
+        "it": "Salute Zigbee"
+      },
+      "units": {
+        "en": "%",
+        "sv": "%",
+        "nl": "%",
+        "de": "%",
+        "no": "%",
+        "da": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/zigbee.svg"
+    },
+    "measure_health_zwave": {
+      "type": "number",
+      "title": {
+        "en": "Z-Wave health",
+        "sv": "Hälsa Z-Wave",
+        "nl": "Gezondheid Z-Wave",
+        "de": "Zustand Z-Wave",
+        "no": "Helse Z-Wave",
+        "da": "Sundhed Z-Wave",
+        "fr": "Santé Z-Wave",
+        "es": "Salud Z-Wave",
+        "it": "Salute Z-Wave"
+      },
+      "units": {
+        "en": "%",
+        "sv": "%",
+        "nl": "%",
+        "de": "%",
+        "no": "%",
+        "da": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/zwave.svg"
     },
     "measure_lowest_battery": {
       "type": "number",

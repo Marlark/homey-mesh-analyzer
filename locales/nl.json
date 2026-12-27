@@ -851,6 +851,12 @@
       "end": "Pauze beëindigen",
       "hint": "Problemen worden nog getoond en geteld, dus de gezondheid en het alarm van de netwerkmonitor kunnen toch veranderen. Een probleem dat na de pauze blijft, wordt dan gemeld.",
       "heading": "Gepauzeerde nodes"
+    },
+    "choices": {
+      "important": "Belangrijke nodes",
+      "planned": "Geplande stilte",
+      "notes": "Je notities",
+      "removeNote": "Notitie verwijderen"
     }
   },
   "notification": {

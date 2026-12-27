@@ -36,3 +36,14 @@ test('no readable radio makes the device unavailable, with no Matter count', asy
   assert.strictEqual(seen.available, false);
   assert.strictEqual(seen.values.measure_matter_nodes, null);
 });
+
+test('each radio gets its own health, and none when it has no score', async () => {
+  const seen = await update(
+    { zigbee: true, zwave: true, matter: false },
+    { score: 90, anomalies: 1, radioScores: { zigbee: 95, zwave: 0, matter: null } },
+  );
+  assert.deepStrictEqual(
+    ['zigbee', 'zwave', 'matter'].map((radio) => seen.values[`measure_health_${radio}`]),
+    [95, 0, null],
+  );
+});

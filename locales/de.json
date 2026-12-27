@@ -851,6 +851,12 @@
       "end": "Pause beenden",
       "hint": "Probleme werden weiterhin angezeigt und gezählt, daher können sich Zustand und Alarm des Netzwerk-Monitors trotzdem ändern. Ein Problem, das nach der Pause noch besteht, wird dann gemeldet.",
       "heading": "Pausierte Knoten"
+    },
+    "choices": {
+      "important": "Wichtige Knoten",
+      "planned": "Geplante Stille",
+      "notes": "Deine Notizen",
+      "removeNote": "Notiz löschen"
     }
   },
   "notification": {

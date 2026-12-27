@@ -851,6 +851,12 @@
       "end": "End the pause",
       "hint": "Problems are still shown and counted, so the health and the alarm of the mesh monitor can still change. A problem that remains after the pause is announced then.",
       "heading": "Paused nodes"
+    },
+    "choices": {
+      "important": "Important nodes",
+      "planned": "Planned silence",
+      "notes": "Your notes",
+      "removeNote": "Remove note"
     }
   },
   "notification": {

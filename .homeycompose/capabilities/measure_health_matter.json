@@ -1,0 +1,31 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Matter health",
+    "sv": "Hälsa Matter",
+    "nl": "Gezondheid Matter",
+    "de": "Zustand Matter",
+    "no": "Helse Matter",
+    "da": "Sundhed Matter",
+    "fr": "Santé Matter",
+    "es": "Salud Matter",
+    "it": "Salute Matter"
+  },
+  "units": {
+    "en": "%",
+    "sv": "%",
+    "nl": "%",
+    "de": "%",
+    "no": "%",
+    "da": "%",
+    "fr": "%",
+    "es": "%",
+    "it": "%"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/matter.svg"
+}
