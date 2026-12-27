@@ -151,6 +151,7 @@ export function createMockApi() {
     quietTo: 7,
     startupGraceMinutes: 30,
     outageNodes: 5,
+    zoneOutageNodes: 3,
     slowAnswerMs: 0,
     staleReportDays: 3,
     reminderDays: 3,
@@ -167,6 +168,7 @@ export function createMockApi() {
     ignoredTypes: {},
     silentHoursByNode: { 'zigbee:30': 200 },
     plannedSilence: {},
+    plannedPeriods: {},
   };
   const mark = (note, at) => ({
     at,
@@ -345,8 +347,20 @@ export function createMockApi() {
     if (route === '/planned-silence') {
       const planned = { ...config.plannedSilence };
       if (body.from === null) delete planned[body.nodeId];
-      else planned[body.nodeId] = { from: body.from, to: body.to };
+      else planned[body.nodeId] = { from: body.from, to: body.to, ...(body.days?.length < 7 ? { days: body.days } : {}) };
       config = { ...config, plannedSilence: planned };
+      return config;
+    }
+    if (route === '/gone-choices') return [{ id: 'zwave:99', name: 'Old plug', note: null }];
+    if (route === '/move-choices') return { moved: ['nodeNotes'], kept: [], config, paused: pausedNodes };
+    if (route === '/clear-history') return { cleared: true };
+    if (route === '/history-export') return { app: 'io.github.marlark.mesh.analyzer', format: 1, kind: 'history', health: [], marks: [] };
+    if (route === '/history-import') return { imported: body.part };
+    if (route === '/planned-period') {
+      const periods = { ...config.plannedPeriods };
+      if (body.start === null) delete periods[body.nodeId];
+      else periods[body.nodeId] = { start: body.start, end: body.end };
+      config = { ...config, plannedPeriods: periods };
       return config;
     }
     if (route === '/silent-suggestions') {

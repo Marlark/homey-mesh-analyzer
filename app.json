@@ -163,6 +163,30 @@
       "method": "GET",
       "path": "/model-stats"
     },
+    "getGoneChoices": {
+      "method": "GET",
+      "path": "/gone-choices"
+    },
+    "moveChoices": {
+      "method": "POST",
+      "path": "/move-choices"
+    },
+    "clearHistory": {
+      "method": "POST",
+      "path": "/clear-history"
+    },
+    "exportHistory": {
+      "method": "GET",
+      "path": "/history-export"
+    },
+    "importHistory": {
+      "method": "POST",
+      "path": "/history-import"
+    },
+    "setPlannedPeriod": {
+      "method": "PUT",
+      "path": "/planned-period"
+    },
     "setPlannedSilence": {
       "method": "PUT",
       "path": "/planned-silence"
@@ -1466,15 +1490,15 @@
           "it": "È stato inviato un avviso"
         },
         "hint": {
-          "en": "For new problems, a power cut, the daily summary, reminders, a lost radio and a changed Zigbee channel. Sent also when notices are not shown on the timeline.",
-          "sv": "För nya problem, strömavbrott, den dagliga sammanfattningen, påminnelser, en förlorad radio och en ändrad Zigbee-kanal. Skickas även när aviseringar inte visas i tidslinjen.",
-          "nl": "Voor nieuwe problemen, een stroomstoring, de dagelijkse samenvatting, herinneringen, een verloren radio en een gewijzigd Zigbee-kanaal. Ook als meldingen niet op de tijdlijn staan.",
-          "de": "Für neue Probleme, einen Stromausfall, die tägliche Zusammenfassung, Erinnerungen, einen verlorenen Funkstandard und einen geänderten Zigbee-Kanal. Auch wenn Meldungen nicht in der Timeline erscheinen.",
-          "no": "For nye problemer, strømbrudd, den daglige oppsummeringen, påminnelser, en tapt radio og en endret Zigbee-kanal. Sendes også når varsler ikke vises på tidslinjen.",
-          "da": "For nye problemer, strømafbrud, den daglige oversigt, påmindelser, en mistet radio og en ændret Zigbee-kanal. Sendes også, når beskeder ikke vises på tidslinjen.",
-          "fr": "Pour les nouveaux problèmes, une coupure de courant, le résumé quotidien, les rappels, une radio perdue et un canal Zigbee modifié. Envoyé aussi quand les notifications ne sont pas affichées dans la timeline.",
-          "es": "Para problemas nuevos, un corte de luz, el resumen diario, los recordatorios, una radio perdida y un canal Zigbee cambiado. Se envía también cuando los avisos no se muestran en la línea de tiempo.",
-          "it": "Per nuovi problemi, un'interruzione di corrente, il riepilogo giornaliero, i promemoria, una radio persa e un canale Zigbee cambiato. Inviato anche quando gli avvisi non sono mostrati nella timeline."
+          "en": "For new problems, a power cut, the daily summary, reminders, a lost radio and a changed Zigbee channel. Sent also when notices are not shown on the timeline. Also for silent nodes in one zone.",
+          "sv": "För nya problem, strömavbrott, den dagliga sammanfattningen, påminnelser, en förlorad radio och en ändrad Zigbee-kanal. Skickas även när aviseringar inte visas i tidslinjen. Även för tysta noder i en zon.",
+          "nl": "Voor nieuwe problemen, een stroomstoring, de dagelijkse samenvatting, herinneringen, een verloren radio en een gewijzigd Zigbee-kanaal. Ook als meldingen niet op de tijdlijn staan. Ook voor stille nodes in een zone.",
+          "de": "Für neue Probleme, einen Stromausfall, die tägliche Zusammenfassung, Erinnerungen, einen verlorenen Funkstandard und einen geänderten Zigbee-Kanal. Auch wenn Meldungen nicht in der Timeline erscheinen. Auch für stille Knoten in einer Zone.",
+          "no": "For nye problemer, strømbrudd, den daglige oppsummeringen, påminnelser, en tapt radio og en endret Zigbee-kanal. Sendes også når varsler ikke vises på tidslinjen. Også for stille noder i en sone.",
+          "da": "For nye problemer, strømafbrud, den daglige oversigt, påmindelser, en mistet radio og en ændret Zigbee-kanal. Sendes også, når beskeder ikke vises på tidslinjen. Også for stille noder i en zone.",
+          "fr": "Pour les nouveaux problèmes, une coupure de courant, le résumé quotidien, les rappels, une radio perdue et un canal Zigbee modifié. Envoyé aussi quand les notifications ne sont pas affichées dans la timeline. Aussi pour des nœuds silencieux dans une zone.",
+          "es": "Para problemas nuevos, un corte de luz, el resumen diario, los recordatorios, una radio perdida y un canal Zigbee cambiado. Se envía también cuando los avisos no se muestran en la línea de tiempo. También para nodos en silencio en una zona.",
+          "it": "Per nuovi problemi, un'interruzione di corrente, il riepilogo giornaliero, i promemoria, una radio persa e un canale Zigbee cambiato. Inviato anche quando gli avvisi non sono mostrati nella timeline. Anche per nodi silenziosi in una zona."
         },
         "tokens": [
           {

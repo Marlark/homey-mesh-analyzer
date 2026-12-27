@@ -1263,3 +1263,18 @@ test('the report card sends nothing right after a report, also from a flow on th
   await listener({});
   assert.strictEqual(sends, 1);
 });
+
+test('choices move only from a node that is gone to one in the mesh', async (t) => {
+  const app = await startApp(t, []);
+  app.latest = {
+    timestamp: Date.now(), radios: { zigbee: true, zwave: false }, nodes: [{ id: 'zigbee:new', name: 'New' }], edges: [], anomalies: [],
+  };
+  app.rescore = async () => app.latest;
+  app.config.setNote('zigbee:old', 'behind the sofa');
+  app.config.setNote('zwave:4', 'unread radio');
+  assert.deepStrictEqual((await app.goneChoices()).map((g) => g.id), ['zigbee:old']);
+  await assert.rejects(app.moveChoices('zwave:4', 'zigbee:new'));
+  await assert.rejects(app.moveChoices('zigbee:old', 'zigbee:missing'));
+  const { moved } = await app.moveChoices('zigbee:old', 'zigbee:new');
+  assert.deepStrictEqual(moved, ['nodeNotes']);
+});

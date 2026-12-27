@@ -162,6 +162,30 @@
       "method": "GET",
       "path": "/model-stats"
     },
+    "getGoneChoices": {
+      "method": "GET",
+      "path": "/gone-choices"
+    },
+    "moveChoices": {
+      "method": "POST",
+      "path": "/move-choices"
+    },
+    "clearHistory": {
+      "method": "POST",
+      "path": "/clear-history"
+    },
+    "exportHistory": {
+      "method": "GET",
+      "path": "/history-export"
+    },
+    "importHistory": {
+      "method": "POST",
+      "path": "/history-import"
+    },
+    "setPlannedPeriod": {
+      "method": "PUT",
+      "path": "/planned-period"
+    },
     "setPlannedSilence": {
       "method": "PUT",
       "path": "/planned-silence"

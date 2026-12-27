@@ -777,7 +777,8 @@
     "planned": {
       "label": "Meant to be silent from (hour)",
       "to": "to",
-      "remove": "Remove"
+      "remove": "Remove",
+      "wholeDay": "With chosen weekdays, the same start and end hour means the whole day."
     },
     "suggest": {
       "title": "Suggested silent times",
@@ -856,7 +857,48 @@
       "important": "Important nodes",
       "planned": "Planned silence",
       "notes": "Your notes",
-      "removeNote": "Remove note"
+      "removeNote": "Remove note",
+      "periods": "Silent during dates"
+    },
+    "zoneOutageHint": "When this many mains powered nodes of one zone become silent at about the same time, one notice names the zone. Check the fuse and power strips. Zigbee nodes are noticed only after their silent time (24 h by default).",
+    "period": {
+      "label": "Silent from date",
+      "start": "First date",
+      "end": "Last date"
+    },
+    "historyTools": {
+      "title": "History: save and remove",
+      "help": "Show gives the long history as text: health, batteries, answer times, heals and marks. Copy it and keep it. Load merges it with what is here. Single scans are not included. Z-Wave data is only taken for nodes that are still the same device, and marks older than 7 days are dropped.",
+      "notHistory": "This is not a history file from Mesh Analyzer.",
+      "merged": "The history was merged.",
+      "clear": "Remove the history…",
+      "confirm": "All history except the newest scan is removed: health, batteries, answer times, heals and marks. It cannot be undone, so save a copy first. Your settings stay.",
+      "clearNode": "Remove the history of this node…",
+      "confirmNode": "The history, battery levels, answer times and heals of this node are removed. It cannot be undone. The health of the whole mesh and older scans in the time slider do not change.",
+      "yes": "Yes, remove",
+      "no": "Cancel",
+      "cleared": "The history was removed.",
+      "failed": "It did not work."
+    },
+    "moveChoices": {
+      "label": "Take over the choices of a node that is gone:",
+      "button": "Move here",
+      "done": "Moved. Flows and widgets that point to the old node must be changed by hand.",
+      "partly": "Moved, except what this node already had. Flows and widgets must be changed by hand."
+    },
+    "troubleshoot": {
+      "start": "Troubleshoot step by step",
+      "power": "Check that the device has power: the plug, the switch and the fuse.",
+      "battery": "Change the battery.",
+      "batteryLevel": "Change the battery. The last known level was __level__ %, which can be old.",
+      "parent": "It goes through __name__, which is also silent. Start there.",
+      "zone": "__count__ other nodes in __zone__ are silent. Check what they share: a fuse or a power strip.",
+      "wake": "Wake the device, for example by pressing its button or opening the door it watches.",
+      "scan": "Wait a few minutes, then scan again with the button below.",
+      "last": "Still silent: move a mains powered router closer, or add the device again. After that you can move its choices to the new node here.",
+      "again": "Scan again",
+      "answers": "The node answers now.",
+      "notYet": "No answer yet. A battery device can take hours to report."
     }
   },
   "notification": {
@@ -877,7 +919,8 @@
     "channel": "Mesh Analyzer: the Zigbee channel changed from __from__ to __to__. Devices may need a moment to find the network again.",
     "test": "Mesh Analyzer: this is a test alarm (__type__). It is not a real problem.",
     "testNode": "Test node",
-    "daily": "Mesh Analyzer, daily summary of smaller problems (__count__): __list__"
+    "daily": "Mesh Analyzer, daily summary of smaller problems (__count__): __list__",
+    "zone": "Mesh Analyzer: __count__ nodes in __zone__ became silent at about the same time, check the fuse or power strip: __list__"
   },
   "insights": {
     "health": "Mesh health"

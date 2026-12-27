@@ -777,7 +777,8 @@
     "planned": {
       "label": "Ska vara tyst från (timme)",
       "to": "till",
-      "remove": "Ta bort"
+      "remove": "Ta bort",
+      "wholeDay": "Med valda veckodagar betyder samma start- och sluttimme hela dygnet."
     },
     "suggest": {
       "title": "Förslag på tystnadstid",
@@ -856,7 +857,48 @@
       "important": "Viktiga noder",
       "planned": "Planerad tystnad",
       "notes": "Dina anteckningar",
-      "removeNote": "Ta bort anteckningen"
+      "removeNote": "Ta bort anteckningen",
+      "periods": "Tyst under datum"
+    },
+    "zoneOutageHint": "När så här många nätdrivna noder i en zon blir tysta ungefär samtidigt nämner en notis zonen. Kontrollera säkringen och grenuttagen. Zigbee-noder märks först efter sin tystnadstid (24 h som standard).",
+    "period": {
+      "label": "Tyst från datum",
+      "start": "Första datum",
+      "end": "Sista datum"
+    },
+    "historyTools": {
+      "title": "Historik: spara och rensa",
+      "help": "Visa ger den långa historiken som text: hälsa, batterier, svarstider, reparationer och markeringar. Kopiera och spara den. Läs in slår ihop den med det som finns. Enskilda skanningar ingår inte. Z-Wave-data tas bara för noder som fortfarande är samma enhet, och markeringar äldre än 7 dygn tas bort.",
+      "notHistory": "Det här är ingen historikfil från Meshanalys.",
+      "merged": "Historiken är inläst.",
+      "clear": "Rensa historiken…",
+      "confirm": "All historik utom den senaste skanningen tas bort: hälsa, batterier, svarstider, reparationer och markeringar. Det går inte att ångra, så spara en kopia först. Dina inställningar finns kvar.",
+      "clearNode": "Rensa nodens historik…",
+      "confirmNode": "Nodens historik, batterinivåer, svarstider och reparationer tas bort. Det går inte att ångra. Hela nätets hälsa och äldre skanningar i tidsreglaget ändras inte.",
+      "yes": "Ja, ta bort",
+      "no": "Avbryt",
+      "cleared": "Historiken är borttagen.",
+      "failed": "Det gick inte."
+    },
+    "moveChoices": {
+      "label": "Ta över valen från en nod som är borta:",
+      "button": "Flytta hit",
+      "done": "Flyttat. Flöden och widgets som pekar på den gamla noden får du ändra själv.",
+      "partly": "Flyttat, utom det som den här noden redan hade. Flöden och widgets får du ändra själv."
+    },
+    "troubleshoot": {
+      "start": "Felsök steg för steg",
+      "power": "Kontrollera att enheten har ström: kontakten, strömbrytaren och säkringen.",
+      "battery": "Byt batteriet.",
+      "batteryLevel": "Byt batteriet. Senast kända nivå var __level__ %, och den kan vara gammal.",
+      "parent": "Den går via __name__, som också är tyst. Börja där.",
+      "zone": "__count__ andra noder i __zone__ är tysta. Kontrollera vad de delar: säkring eller grenuttag.",
+      "wake": "Väck enheten, till exempel genom att trycka på dess knapp eller öppna dörren den bevakar.",
+      "scan": "Vänta några minuter och skanna sedan igen med knappen nedan.",
+      "last": "Fortfarande tyst: flytta en nätdriven router närmare, eller lägg till enheten på nytt. Sedan kan du flytta valen till den nya noden här.",
+      "again": "Skanna igen",
+      "answers": "Noden svarar nu.",
+      "notYet": "Inget svar än. En batterienhet kan dröja flera timmar med att rapportera."
     }
   },
   "notification": {
@@ -877,7 +919,8 @@
     "channel": "Mesh Analyzer: Zigbee-kanalen ändrades från __from__ till __to__. Enheter kan behöva en stund för att hitta nätet igen.",
     "test": "Mesh Analyzer: detta är ett testlarm (__type__). Det är inget riktigt problem.",
     "testNode": "Testnod",
-    "daily": "Meshanalys, daglig sammanfattning av mindre problem (__count__): __list__"
+    "daily": "Meshanalys, daglig sammanfattning av mindre problem (__count__): __list__",
+    "zone": "Mesh Analyzer: __count__ noder i __zone__ blev tysta ungefär samtidigt, kontrollera säkring eller grenuttag: __list__"
   },
   "insights": {
     "health": "Nätets hälsa"

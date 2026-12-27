@@ -777,7 +777,8 @@
     "planned": {
       "label": "Debe estar en silencio desde (hora)",
       "to": "hasta",
-      "remove": "Quitar"
+      "remove": "Quitar",
+      "wholeDay": "Con días elegidos, la misma hora de inicio y fin significa todo el día."
     },
     "suggest": {
       "title": "Tiempos de silencio sugeridos",
@@ -856,7 +857,48 @@
       "important": "Nodos importantes",
       "planned": "Silencio previsto",
       "notes": "Tus notas",
-      "removeNote": "Borrar la nota"
+      "removeNote": "Borrar la nota",
+      "periods": "En silencio entre fechas"
+    },
+    "zoneOutageHint": "Cuando tantos nodos con corriente de una zona se quedan en silencio más o menos a la vez, un aviso nombra la zona. Revisa el fusible y las regletas. Los nodos Zigbee solo se detectan tras su tiempo de silencio (24 h por defecto).",
+    "period": {
+      "label": "En silencio desde la fecha",
+      "start": "Primera fecha",
+      "end": "Última fecha"
+    },
+    "historyTools": {
+      "title": "Historial: guardar y borrar",
+      "help": "Mostrar da el historial largo como texto: salud, baterías, tiempos de respuesta, reparaciones y marcas. Cópialo y guárdalo. Cargar lo combina con lo que hay. No incluye escaneos sueltos. Los datos Z-Wave solo se usan para nodos que siguen siendo el mismo dispositivo, y las marcas de más de 7 días se descartan.",
+      "notHistory": "No es un archivo de historial de Mesh Analyzer.",
+      "merged": "El historial se ha combinado.",
+      "clear": "Borrar el historial…",
+      "confirm": "Se borra todo el historial salvo el último escaneo: salud, baterías, tiempos de respuesta, reparaciones y marcas. No se puede deshacer, guarda antes una copia. Tus ajustes se conservan.",
+      "clearNode": "Borrar el historial de este nodo…",
+      "confirmNode": "Se borran el historial, los niveles de batería, los tiempos de respuesta y las reparaciones de este nodo. No se puede deshacer. La salud de toda la red y los escaneos antiguos del control de tiempo no cambian.",
+      "yes": "Sí, borrar",
+      "no": "Cancelar",
+      "cleared": "El historial se ha borrado.",
+      "failed": "No ha funcionado."
+    },
+    "moveChoices": {
+      "label": "Tomar los ajustes de un nodo desaparecido:",
+      "button": "Mover aquí",
+      "done": "Movido. Los flows y widgets que apuntan al nodo antiguo debes cambiarlos a mano.",
+      "partly": "Movido, salvo lo que este nodo ya tenía. Los flows y widgets debes cambiarlos a mano."
+    },
+    "troubleshoot": {
+      "start": "Solucionar paso a paso",
+      "power": "Comprueba que el dispositivo tiene corriente: enchufe, interruptor y fusible.",
+      "battery": "Cambia la pila.",
+      "batteryLevel": "Cambia la pila. El último nivel conocido era __level__ %, puede ser antiguo.",
+      "parent": "Pasa por __name__, que también está en silencio. Empieza por ahí.",
+      "zone": "__count__ nodos más en __zone__ están en silencio. Revisa lo que comparten: fusible o regleta.",
+      "wake": "Despierta el dispositivo, por ejemplo con su botón o abriendo la puerta que vigila.",
+      "scan": "Espera unos minutos y escanea de nuevo con el botón de abajo.",
+      "last": "Sigue en silencio: acerca un router con corriente o añade de nuevo el dispositivo. Después puedes mover aquí sus ajustes.",
+      "again": "Escanear de nuevo",
+      "answers": "El nodo responde ahora.",
+      "notYet": "Aún sin respuesta. Un dispositivo con pila puede tardar horas."
     }
   },
   "notification": {
@@ -877,7 +919,8 @@
     "channel": "Mesh Analyzer: el canal Zigbee cambió de __from__ a __to__. Puede que los dispositivos necesiten un momento para volver a encontrar la red.",
     "test": "Mesh Analyzer: esto es una alarma de prueba (__type__). No es un problema real.",
     "testNode": "Nodo de prueba",
-    "daily": "Mesh Analyzer, resumen diario de problemas menores (__count__): __list__"
+    "daily": "Mesh Analyzer, resumen diario de problemas menores (__count__): __list__",
+    "zone": "Mesh Analyzer: __count__ nodos en __zone__ se quedaron en silencio más o menos a la vez, revisa el fusible o la regleta: __list__"
   },
   "insights": {
     "health": "Salud de la red"

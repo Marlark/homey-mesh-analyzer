@@ -32,10 +32,11 @@ const { isMinor, summaryDue } = require('./lib/dailySummary');
 const { batteryLifetimes, fastDrains } = require('./lib/batteryLife');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
 const { isQuiet, holdProblems, stillThere } = require('./lib/quietHours');
-const { splitOutage } = require('./lib/outage');
+const { splitOutage, splitZoneOutage } = require('./lib/outage');
 const { summarize } = require('./lib/summary');
 const { pingTarget } = require('./lib/Pinger');
 const StorageManager = require('./lib/engine/StorageManager');
+const historyBackup = require('./lib/historyBackup');
 const Diagnostics = require('./lib/Diagnostics');
 const { anonymousReport } = require('./lib/anonymize');
 
@@ -425,6 +426,100 @@ class MeshAnalyzerApp extends Homey.App {
     const run = () => this.rescoreOnce();
     this.rescoring = (this.rescoring || Promise.resolve()).then(run, run);
     return this.rescoring;
+  }
+
+  /**
+   * Removes the history, or that of one node. Alarms that are known stay known,
+   * so nothing is announced again. It waits its turn with rescore(), which would
+   * otherwise save a removed scan again.
+   *
+   * @param {string} [nodeId]
+   */
+  async clearHistory(nodeId) {
+    const run = async () => {
+      if (nodeId) {
+        await this.storage.clearNode(nodeId);
+      } else {
+        await this.storage.clearAll();
+        this.marksStore.clear();
+      }
+      this.markProblems?.clear();
+      await this.tellWidgets();
+      return { cleared: true };
+    };
+    const result = (this.rescoring || Promise.resolve()).then(run, run);
+    this.rescoring = result.catch(() => {}).then(() => this.latest);
+    return result;
+  }
+
+  /** Node id -> device id of the latest scan, to tell a node from another with the same number. */
+  deviceIds() {
+    return Object.fromEntries((this.latest?.nodes || []).filter((n) => n.deviceId).map((n) => [n.id, n.deviceId]));
+  }
+
+  /** The long history as one object to save in a file. No scans and no key. */
+  async exportHistory() {
+    return {
+      app: historyBackup.APP_ID,
+      format: 1,
+      kind: 'history',
+      devices: this.deviceIds(),
+      ...await this.storage.exportHistory(),
+      marks: this.marksStore.list(),
+    };
+  }
+
+  /** Merges one part of a history file, see historyBackup.js. */
+  async importHistory(part, value, devices) {
+    if (!historyBackup.PARTS.includes(part)) throw new Error('Unknown part of the history.');
+    if (part === 'marks') {
+      this.marksStore.merge(value);
+      this.markProblems?.clear();
+    } else {
+      const now = this.deviceIds();
+      await this.storage.importPart(part, value, (id) => historyBackup.sameNode(id, devices, now));
+    }
+    return { imported: part };
+  }
+
+  /**
+   * Nodes that have choices but are no longer in the mesh. A radio that was not
+   * read says nothing about its nodes.
+   * @returns {Promise<{id: string, name: string|null, note: string|null}[]>}
+   */
+  async goneChoices() {
+    if (!this.latest) return [];
+    const present = new Set(this.latest.nodes.map((n) => n.id));
+    const ids = [...new Set([...this.config.chosenIds(), ...Object.keys(this.pausedNodes())])]
+      .filter((id) => !present.has(id) && this.latest.radios[id.split(':')[0]]);
+    const names = await this.storage.namesOf(ids);
+    const { nodeNotes } = this.config.get();
+    return ids.map((id) => ({ id, name: names[id] ?? null, note: nodeNotes[id] ?? null }));
+  }
+
+  /** Moves the choices and the place on the floor plan of a node that is gone to one that is there. */
+  async moveChoices(from, to) {
+    const gone = await this.goneChoices();
+    if (!gone.some((g) => g.id === from) || !this.latest.nodes.some((n) => n.id === to && n.role !== 'coordinator')) {
+      throw new Error('The choices can only move from a node that is gone to one in the mesh.');
+    }
+    const result = this.config.moveChoices(from, to);
+    const paused = this.pausedNodes();
+    if (paused[from]) {
+      paused[to] = Math.max(paused[from], paused[to] ?? 0);
+      delete paused[from];
+      this.homey.settings.set('pausedNodes', paused);
+      result.moved.push('pausedNodes');
+    }
+    const plan = await this.storage.floorPlan();
+    if (plan.positions[from] && !plan.positions[to]) {
+      const positions = { ...plan.positions, [to]: plan.positions[from] };
+      delete positions[from];
+      await this.storage.saveFloorPlan({ floors: plan.floors.map(({ id, name }) => ({ id, name })), positions });
+      result.moved.push('floorPlan');
+    }
+    await this.rescore().catch((err) => this.fail('Rescore failed:', err));
+    return { ...result, config: this.config.get(), paused: this.pausedNodes() };
   }
 
   async rescoreOnce(tries = RESCORE_TRIES) {
@@ -1083,14 +1178,27 @@ class MeshAnalyzerApp extends Homey.App {
       minNodes: this.config.get().outageNodes, windowMs: OUTAGE_WINDOW_MS,
     });
     const { outage } = split;
-    const rest = split.rest.filter((p) => !muted.has(p.type));
     if (outage.length > 0) {
       const names = outage.slice(0, 5).map((w) => w.nodeName);
       if (outage.length > names.length) names.push('…');
       await this.notice('outage', this.homey.__('notification.outage', { count: outage.length, list: names.join(', ') }));
       // Sent, so a failure of the next notice does not send this one again.
-      this.hold({ problems: rest, radios: this.held().radios });
+      this.hold({ problems: split.rest, radios: this.held().radios });
     }
+    // Before the muted types are left out, like the check for a power cut.
+    const zoned = splitZoneOutage(split.rest, known, this.latest.nodes, {
+      minNodes: this.config.get().zoneOutageNodes, windowMs: OUTAGE_WINDOW_MS, paused: Object.keys(this.pausedNodes()),
+    });
+    let left = split.rest;
+    for (const { zone, members } of zoned.groups) {
+      const names = members.slice(0, 5).map((m) => m.nodeName);
+      if (members.length > names.length) names.push('…');
+      await this.notice('zone', this.homey.__('notification.zone', { count: members.length, zone, list: names.join(', ') }));
+      const sent = new Set(members.map((m) => m.nodeId));
+      left = left.filter((p) => !(p.type === 'silent_node' && sent.has(p.nodeId)));
+      this.hold({ problems: left, radios: this.held().radios });
+    }
+    const rest = zoned.rest.filter((p) => !muted.has(p.type));
     if (rest.length > 0) {
       const shown = rest.slice(0, 5)
         .map((w) => `${w.nodeName} (${this.homey.__(`notification.${w.type}`)})`);

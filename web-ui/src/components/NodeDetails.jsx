@@ -8,6 +8,9 @@ import { ROW_TERM } from '../glossary.js';
 import { checkPlacement } from '../../../lib/newDevice.mjs';
 import describe from '../describe.js';
 import NodeHistory from './NodeHistory.jsx';
+import Troubleshoot from './Troubleshoot.jsx';
+import MoveChoices from './MoveChoices.jsx';
+import NodeClear from './NodeClear.jsx';
 import NodeSilent from './NodeSilent.jsx';
 import NodePlanned from './NodePlanned.jsx';
 import NodePing from './NodePing.jsx';
@@ -24,7 +27,7 @@ import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, ignoredTypes = [], onIgnoreType, pausedUntil, onPause, config, note, onNoteSaved, onSilent, onPlanned, busy, onClose, t,
+  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, ignoredTypes = [], onIgnoreType, pausedUntil, onPause, config, note, onNoteSaved, onSilent, onPlanned, onPeriod, onScan, onMoved, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
   const grade = info ? nodeGrades(snapshot).get(nodeId) : null;
@@ -120,6 +123,12 @@ export default function NodeDetails({
               )}
             </div>
           ))}
+          {onScan && info.node.role !== 'coordinator' && (
+            <Troubleshoot key={`trouble-${nodeId}`} snapshot={snapshot} node={info.node} onScan={onScan} busy={busy} t={t} />
+          )}
+          {onMoved && info.node.role !== 'coordinator' && (
+            <MoveChoices key={`move-${nodeId}`} api={api} nodeId={nodeId} onMoved={onMoved} t={t} />
+          )}
           {onIgnore && info.node.role !== 'coordinator' && (
             <div className="mt-2">
               <button type="button" disabled={busy} onClick={() => onIgnore(nodeId, !ignored)} className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-50">
@@ -170,7 +179,7 @@ export default function NodeDetails({
             <NodeSilent key={`silent-${nodeId}`} config={config} node={info.node} busy={busy} onSave={onSilent} t={t} />
           )}
           {onPlanned && info.node.role !== 'coordinator' && (
-            <NodePlanned key={`planned-${nodeId}`} config={config} node={info.node} busy={busy} onSave={onPlanned} t={t} />
+            <NodePlanned key={`planned-${nodeId}`} config={config} node={info.node} busy={busy} onSave={onPlanned} onPeriod={onPeriod} t={t} />
           )}
           <NodePing key={`ping-${nodeId}`} api={api} node={info.node} t={t} />
           <NodeHeal key={`heal-${nodeId}`} api={api} node={info.node} t={t} />
@@ -189,6 +198,7 @@ export default function NodeDetails({
             </div>
           )}
           <NodeHistory key={`history-${nodeId}`} api={api} nodeId={nodeId} t={t} />
+          {info.node.role !== 'coordinator' && <NodeClear key={`clear-${nodeId}`} api={api} nodeId={nodeId} t={t} />}
           {info.node.protocol === 'matter' && info.node.role !== 'coordinator' && <p className="mt-2 text-xs text-slate-500">{t('ui.matterNote')}</p>}
           {info.failureRate !== null && <p className="mt-2 text-xs text-slate-500">{t('ui.sendsNote')}</p>}
         </>

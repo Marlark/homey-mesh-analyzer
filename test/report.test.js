@@ -32,7 +32,7 @@ test('the typed flow card runs only for the chosen type', async () => {
 test('ISO weeks follow the local time zone', () => {
   // Sunday 23:30 UTC is already Monday in Stockholm.
   const local = localTime(Date.parse('2026-12-20T23:30:00Z'), ZONE);
-  assert.deepStrictEqual(local, { weekday: 1, hour: 0, week: '2026-W52' });
+  assert.deepStrictEqual(local, { weekday: 1, hour: 0, date: '2026-12-21', week: '2026-W52' });
   assert.strictEqual(localTime(Date.parse('2027-01-02T12:00:00Z'), ZONE).week, '2026-W53');
 });
 

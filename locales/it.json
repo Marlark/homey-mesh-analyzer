@@ -777,7 +777,8 @@
     "planned": {
       "label": "Deve essere silenzioso dalle (ora)",
       "to": "alle",
-      "remove": "Rimuovi"
+      "remove": "Rimuovi",
+      "wholeDay": "Con giorni scelti, la stessa ora di inizio e fine indica tutto il giorno."
     },
     "suggest": {
       "title": "Tempi di silenzio suggeriti",
@@ -856,7 +857,48 @@
       "important": "Nodi importanti",
       "planned": "Silenzio previsto",
       "notes": "Le tue note",
-      "removeNote": "Elimina la nota"
+      "removeNote": "Elimina la nota",
+      "periods": "Silenzioso in date"
+    },
+    "zoneOutageHint": "Quando tanti nodi alimentati da rete di una zona diventano silenziosi circa nello stesso momento, una notifica indica la zona. Controlla il fusibile e le ciabatte. I nodi Zigbee vengono rilevati solo dopo il loro tempo di silenzio (24 h di default).",
+    "period": {
+      "label": "Silenzioso dalla data",
+      "start": "Prima data",
+      "end": "Ultima data"
+    },
+    "historyTools": {
+      "title": "Cronologia: salva e cancella",
+      "help": "Mostra fornisce la cronologia lunga come testo: salute, batterie, tempi di risposta, riparazioni e segni. Copiala e conservala. Carica la unisce a quella presente. Le singole scansioni non sono incluse. I dati Z-Wave vengono presi solo per nodi che sono ancora lo stesso dispositivo, e i segni più vecchi di 7 giorni vengono scartati.",
+      "notHistory": "Non è un file di cronologia di Mesh Analyzer.",
+      "merged": "La cronologia è stata unita.",
+      "clear": "Cancella la cronologia…",
+      "confirm": "Tutta la cronologia tranne l’ultima scansione viene rimossa: salute, batterie, tempi di risposta, riparazioni e segni. Non si può annullare, salva prima una copia. Le impostazioni restano.",
+      "clearNode": "Cancella la cronologia di questo nodo…",
+      "confirmNode": "La cronologia, i livelli della batteria, i tempi di risposta e le riparazioni di questo nodo vengono rimossi. Non si può annullare. La salute di tutta la rete e le scansioni precedenti nel cursore non cambiano.",
+      "yes": "Sì, cancella",
+      "no": "Annulla",
+      "cleared": "La cronologia è stata cancellata.",
+      "failed": "Non ha funzionato."
+    },
+    "moveChoices": {
+      "label": "Riprendi le scelte di un nodo scomparso:",
+      "button": "Sposta qui",
+      "done": "Spostato. Flow e widget che puntano al vecchio nodo vanno modificati a mano.",
+      "partly": "Spostato, tranne ciò che il nodo aveva già. Flow e widget vanno modificati a mano."
+    },
+    "troubleshoot": {
+      "start": "Risolvi passo dopo passo",
+      "power": "Controlla che il dispositivo sia alimentato: spina, interruttore e fusibile.",
+      "battery": "Sostituisci la batteria.",
+      "batteryLevel": "Sostituisci la batteria. L’ultimo livello noto era __level__ %, può essere vecchio.",
+      "parent": "Passa da __name__, anch’esso silenzioso. Inizia da lì.",
+      "zone": "__count__ altri nodi in __zone__ sono silenziosi. Controlla cosa condividono: fusibile o ciabatta.",
+      "wake": "Riattiva il dispositivo, ad esempio con il suo pulsante o aprendo la porta che controlla.",
+      "scan": "Attendi qualche minuto, poi scansiona di nuovo con il pulsante qui sotto.",
+      "last": "Ancora silenzioso: avvicina un router alimentato da rete o aggiungi di nuovo il dispositivo. Poi potrai spostare qui le scelte.",
+      "again": "Scansiona di nuovo",
+      "answers": "Il nodo ora risponde.",
+      "notYet": "Ancora nessuna risposta. Un dispositivo a batteria può impiegare ore."
     }
   },
   "notification": {
@@ -877,7 +919,8 @@
     "channel": "Mesh Analyzer: il canale Zigbee è passato da __from__ a __to__. I dispositivi possono aver bisogno di un momento per ritrovare la rete.",
     "test": "Mesh Analyzer: questo è un allarme di prova (__type__). Non è un problema reale.",
     "testNode": "Nodo di prova",
-    "daily": "Mesh Analyzer, riepilogo giornaliero dei problemi minori (__count__): __list__"
+    "daily": "Mesh Analyzer, riepilogo giornaliero dei problemi minori (__count__): __list__",
+    "zone": "Mesh Analyzer: __count__ nodi in __zone__ sono diventati silenziosi circa nello stesso momento, controlla fusibile o ciabatta: __list__"
   },
   "insights": {
     "health": "Salute della rete"

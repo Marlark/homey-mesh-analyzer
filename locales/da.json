@@ -777,7 +777,8 @@
     "planned": {
       "label": "Skal være tavs fra (time)",
       "to": "til",
-      "remove": "Fjern"
+      "remove": "Fjern",
+      "wholeDay": "Med valgte ugedage betyder samme start- og sluttime hele døgnet."
     },
     "suggest": {
       "title": "Forslag til tavshedstid",
@@ -856,7 +857,48 @@
       "important": "Vigtige noder",
       "planned": "Planlagt stilhed",
       "notes": "Dine noter",
-      "removeNote": "Fjern noten"
+      "removeNote": "Fjern noten",
+      "periods": "Stille i datoperiode"
+    },
+    "zoneOutageHint": "Når så mange netforsynede noder i en zone bliver stille nogenlunde samtidig, nævner én besked zonen. Tjek sikringen og stikdåserne. Zigbee-noder bemærkes først efter deres stilletid (24 t som standard).",
+    "period": {
+      "label": "Stille fra dato",
+      "start": "Første dato",
+      "end": "Sidste dato"
+    },
+    "historyTools": {
+      "title": "Historik: gem og slet",
+      "help": "Vis giver den lange historik som tekst: sundhed, batterier, svartider, reparationer og markeringer. Kopiér og gem den. Indlæs fletter den med det, der findes. Enkelte scanninger er ikke med. Z-Wave-data tages kun for noder, der stadig er samme enhed, og markeringer ældre end 7 døgn fjernes.",
+      "notHistory": "Dette er ikke en historikfil fra Mesh Analyzer.",
+      "merged": "Historikken er flettet.",
+      "clear": "Slet historikken…",
+      "confirm": "Al historik undtagen den nyeste scanning slettes: sundhed, batterier, svartider, reparationer og markeringer. Det kan ikke fortrydes, så gem en kopi først. Dine indstillinger bevares.",
+      "clearNode": "Slet nodens historik…",
+      "confirmNode": "Nodens historik, batteriniveauer, svartider og reparationer slettes. Det kan ikke fortrydes. Hele netværkets sundhed og ældre scanninger i tidslinjen ændres ikke.",
+      "yes": "Ja, slet",
+      "no": "Annuller",
+      "cleared": "Historikken er slettet.",
+      "failed": "Det lykkedes ikke."
+    },
+    "moveChoices": {
+      "label": "Overtag valgene fra en node, der er væk:",
+      "button": "Flyt hertil",
+      "done": "Flyttet. Flows og widgets, der peger på den gamle node, skal du selv ændre.",
+      "partly": "Flyttet, undtagen det noden allerede havde. Flows og widgets skal du selv ændre."
+    },
+    "troubleshoot": {
+      "start": "Fejlsøg trin for trin",
+      "power": "Tjek, at enheden har strøm: stikket, afbryderen og sikringen.",
+      "battery": "Skift batteriet.",
+      "batteryLevel": "Skift batteriet. Sidst kendte niveau var __level__ %, og det kan være gammelt.",
+      "parent": "Den går via __name__, som også er stille. Start dér.",
+      "zone": "__count__ andre noder i __zone__ er stille. Tjek, hvad de deler: sikring eller stikdåse.",
+      "wake": "Væk enheden, fx med knappen eller ved at åbne døren, den overvåger.",
+      "scan": "Vent et par minutter, og scan igen med knappen nedenfor.",
+      "last": "Stadig stille: flyt en netforsynet router tættere på, eller tilføj enheden igen. Derefter kan du flytte valgene hertil.",
+      "again": "Scan igen",
+      "answers": "Noden svarer nu.",
+      "notYet": "Intet svar endnu. En batterienhed kan være timer om at rapportere."
     }
   },
   "notification": {
@@ -877,7 +919,8 @@
     "channel": "Mesh Analyzer: Zigbee-kanalen blev ændret fra __from__ til __to__. Enheder skal måske bruge et øjeblik på at finde nettet igen.",
     "test": "Mesh Analyzer: dette er en testalarm (__type__). Det er ikke et rigtigt problem.",
     "testNode": "Testnode",
-    "daily": "Mesh Analyzer, daglig opsummering af mindre problemer (__count__): __list__"
+    "daily": "Mesh Analyzer, daglig opsummering af mindre problemer (__count__): __list__",
+    "zone": "Mesh Analyzer: __count__ noder i __zone__ blev stille nogenlunde samtidig, tjek sikring eller stikdåse: __list__"
   },
   "insights": {
     "health": "Netværkssundhed"

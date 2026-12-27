@@ -777,7 +777,8 @@
     "planned": {
       "label": "Soll still sein von (Uhr)",
       "to": "bis",
-      "remove": "Entfernen"
+      "remove": "Entfernen",
+      "wholeDay": "Bei gewählten Wochentagen bedeutet dieselbe Start- und Endstunde den ganzen Tag."
     },
     "suggest": {
       "title": "Vorschläge für die Stillzeit",
@@ -856,7 +857,48 @@
       "important": "Wichtige Knoten",
       "planned": "Geplante Stille",
       "notes": "Deine Notizen",
-      "removeNote": "Notiz löschen"
+      "removeNote": "Notiz löschen",
+      "periods": "Still an Daten"
+    },
+    "zoneOutageHint": "Wenn so viele Knoten mit Netzstrom in einer Zone etwa gleichzeitig still werden, nennt eine Meldung die Zone. Prüfe Sicherung und Steckdosenleisten. Zigbee-Knoten werden erst nach ihrer Stillezeit bemerkt (Standard 24 h).",
+    "period": {
+      "label": "Still ab Datum",
+      "start": "Erstes Datum",
+      "end": "Letztes Datum"
+    },
+    "historyTools": {
+      "title": "Verlauf: sichern und löschen",
+      "help": "Anzeigen liefert den langen Verlauf als Text: Zustand, Batterien, Antwortzeiten, Reparaturen und Markierungen. Kopiere und bewahre ihn auf. Einlesen führt ihn mit dem Vorhandenen zusammen. Einzelne Scans sind nicht enthalten. Z-Wave-Daten werden nur für Knoten übernommen, die noch dasselbe Gerät sind, und Markierungen älter als 7 Tage entfallen.",
+      "notHistory": "Das ist keine Verlaufsdatei von Mesh Analyzer.",
+      "merged": "Der Verlauf wurde zusammengeführt.",
+      "clear": "Verlauf löschen…",
+      "confirm": "Der gesamte Verlauf außer dem neuesten Scan wird entfernt: Zustand, Batterien, Antwortzeiten, Reparaturen und Markierungen. Das lässt sich nicht rückgängig machen, sichere also zuerst eine Kopie. Deine Einstellungen bleiben.",
+      "clearNode": "Verlauf dieses Knotens löschen…",
+      "confirmNode": "Verlauf, Batteriestände, Antwortzeiten und Reparaturen dieses Knotens werden entfernt. Das lässt sich nicht rückgängig machen. Der Zustand des ganzen Netzes und ältere Scans im Zeitregler ändern sich nicht.",
+      "yes": "Ja, löschen",
+      "no": "Abbrechen",
+      "cleared": "Der Verlauf wurde gelöscht.",
+      "failed": "Das hat nicht geklappt."
+    },
+    "moveChoices": {
+      "label": "Auswahl eines verschwundenen Knotens übernehmen:",
+      "button": "Hierher verschieben",
+      "done": "Verschoben. Flows und Widgets, die auf den alten Knoten zeigen, musst du selbst ändern.",
+      "partly": "Verschoben, außer dem, was dieser Knoten schon hatte. Flows und Widgets musst du selbst ändern."
+    },
+    "troubleshoot": {
+      "start": "Schritt für Schritt Fehler suchen",
+      "power": "Prüfe, ob das Gerät Strom hat: Stecker, Schalter und Sicherung.",
+      "battery": "Wechsle die Batterie.",
+      "batteryLevel": "Wechsle die Batterie. Der letzte bekannte Stand war __level__ %, er kann alt sein.",
+      "parent": "Er läuft über __name__, der auch still ist. Fang dort an.",
+      "zone": "__count__ andere Knoten in __zone__ sind still. Prüfe, was sie teilen: Sicherung oder Steckdosenleiste.",
+      "wake": "Wecke das Gerät, etwa mit seiner Taste oder durch Öffnen der überwachten Tür.",
+      "scan": "Warte ein paar Minuten und scanne dann mit der Taste unten erneut.",
+      "last": "Immer noch still: Stelle einen Router mit Netzstrom näher oder füge das Gerät neu hinzu. Danach kannst du hier die Auswahl verschieben.",
+      "again": "Erneut scannen",
+      "answers": "Der Knoten antwortet jetzt.",
+      "notYet": "Noch keine Antwort. Ein Batteriegerät kann Stunden brauchen."
     }
   },
   "notification": {
@@ -877,7 +919,8 @@
     "channel": "Mesh Analyzer: Der Zigbee-Kanal hat sich von __from__ auf __to__ geändert. Geräte brauchen vielleicht einen Moment, um das Netz wiederzufinden.",
     "test": "Mesh Analyzer: Dies ist ein Testalarm (__type__). Es ist kein echtes Problem.",
     "testNode": "Testknoten",
-    "daily": "Mesh Analyzer, tägliche Zusammenfassung kleinerer Probleme (__count__): __list__"
+    "daily": "Mesh Analyzer, tägliche Zusammenfassung kleinerer Probleme (__count__): __list__",
+    "zone": "Mesh Analyzer: __count__ Knoten in __zone__ wurden etwa gleichzeitig still, prüfe Sicherung oder Steckdosenleiste: __list__"
   },
   "insights": {
     "health": "Netzwerkzustand"

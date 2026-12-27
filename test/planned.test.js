@@ -92,3 +92,42 @@ test('a node that reports less often than its silent time gets a longer one sugg
   // Without lastSeen nothing is said.
   assert.deepStrictEqual(silentSuggestions([scan(0, null), scan(60, null)], new Map([['zigbee:a', 24]])).nodes, []);
 });
+
+test('weekdays, the night after a chosen day, and a period of dates', () => {
+  const { inWindow, inPeriod, unplannedHours } = require('../lib/planned');
+  const friday = { from: 23, to: 6, days: [5] };
+  assert.strictEqual(inWindow(friday, { hour: 23, weekday: 5 }), true);
+  assert.strictEqual(inWindow(friday, { hour: 2, weekday: 6 }), true, 'Saturday night belongs to Friday');
+  assert.strictEqual(inWindow(friday, { hour: 2, weekday: 5 }), false);
+  assert.strictEqual(inWindow({ from: 0, to: 0, days: [6, 7] }, { hour: 13, weekday: 7 }), true);
+  assert.strictEqual(inWindow({ from: 23, to: 6, days: [7] }, { hour: 2, weekday: 1 }), true, 'the week wraps');
+  assert.strictEqual(inPeriod({ start: '2026-07-01', end: '2026-07-14' }, { date: '2026-07-14' }), true);
+  assert.strictEqual(inPeriod({ start: '2026-07-01', end: '2026-07-14' }, { date: '2026-07-15' }), false);
+  const HOUR = 3600000;
+  assert.strictEqual(unplannedHours(0, 1000 * HOUR, 24, (at) => at < 999 * HOUR), 1, 'right after a long holiday');
+  assert.ok(unplannedHours(0, 1000 * HOUR, 24, (at) => Math.floor(at / HOUR) % 24 < 8) > 24, 'a dead node is still found');
+});
+
+test('the local date follows the calendar over a change to daylight saving time', () => {
+  const { localTime } = require('../lib/report');
+  const night = localTime(Date.parse('2026-03-29T01:30:00Z'), 'Europe/Stockholm');
+  assert.deepStrictEqual([night.date, night.weekday, night.hour], ['2026-03-29', 7, 3]);
+});
+
+test('a node does not alarm the moment its period ends', () => {
+  const AnomalyDetector = require('../lib/engine/AnomalyDetector');
+  const { localTime } = require('../lib/report');
+  const lastSeen = Date.parse('2026-07-01T00:00:00Z');
+  const detect = (now) => new AnomalyDetector({
+    plannedPeriods: { 'zigbee:a': { start: '2026-07-01', end: '2026-07-14' } },
+    localDay: (at) => localTime(at, 'UTC'),
+    localHour: (at) => localTime(at, 'UTC').hour,
+  }).detect({
+    timestamp: Date.parse(now),
+    nodes: [{ id: 'zigbee:a', protocol: 'zigbee', role: 'end_device', name: 'a', lastSeen }],
+    edges: [],
+  }).filter((a) => a.type === 'silent_node').length;
+  assert.strictEqual(detect('2026-07-10T12:00:00Z'), 0);
+  assert.strictEqual(detect('2026-07-15T01:00:00Z'), 0);
+  assert.strictEqual(detect('2026-07-16T02:00:00Z'), 1);
+});

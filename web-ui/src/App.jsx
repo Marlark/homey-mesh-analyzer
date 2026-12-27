@@ -55,6 +55,7 @@ import NodeTable from './components/NodeTable.jsx';
 import ExportCsv from './components/ExportCsv.jsx';
 import ProblemDurations from './components/ProblemDurations.jsx';
 import TypicalDay from './components/TypicalDay.jsx';
+import HistoryTools from './components/HistoryTools.jsx';
 import LatencyChart from './components/LatencyChart.jsx';
 import PauseAlarms from './components/PauseAlarms.jsx';
 import PriorityList from './components/PriorityList.jsx';
@@ -153,7 +154,10 @@ export default function App({ client }) {
   const followLatency = (nodeId, on) => change('/latency-nodes', { nodeId, on });
   const markImportant = (nodeId, important) => change('/important', { nodeId, important });
   const silentHours = (nodeId, hours) => change('/silent-hours', { nodeId, hours });
-  const plannedSilence = (nodeId, from, to) => change('/planned-silence', { nodeId, from, to });
+  const plannedSilence = (nodeId, from, to, days) => change('/planned-silence', {
+    nodeId, from, to, days,
+  });
+  const plannedPeriod = (nodeId, start, end) => change('/planned-period', { nodeId, start, end });
   // The forecast is about now, so it is not shown beside an older scan.
   const shownForecast = snapshot && snapshot.timestamp === newest ? forecast : {};
   const view = useMemo(() => snapshot && filterSnapshot(snapshot, filter), [snapshot, filter]);
@@ -285,6 +289,13 @@ export default function App({ client }) {
                 onNoteSaved={config ? setConfig : null}
                 onSilent={config ? silentHours : null}
                 onPlanned={config ? plannedSilence : null}
+                onPeriod={config ? plannedPeriod : null}
+                onScan={snapshot.timestamp === newest ? scan : null}
+                onMoved={config ? async (result) => {
+                  setConfig(result.config);
+                  setPaused(result.paused);
+                  await load(() => api('POST', '/rescore'));
+                } : null}
                 busy={busy}
                 onClose={() => setSelectedId(null)}
                 t={t}
@@ -362,6 +373,7 @@ export default function App({ client }) {
             onEndPause={(id) => pauseNode(id, 0)}
             onUnimportant={(id) => markImportant(id, false)}
             onRemovePlanned={(id) => plannedSilence(id, null, null)}
+            onRemovePeriod={(id) => plannedPeriod(id, null, null)}
             onRemoveNote={(id) => run(async () => setConfig(await api('PUT', '/node-note', { nodeId: id, note: '' })))}
             onResetSilent={(id) => silentHours(id, null)}
             onReport={() => api('POST', '/report')}
@@ -371,6 +383,7 @@ export default function App({ client }) {
         )}
         <TestAlarm api={api} t={t} />
         <SettingsBackup api={api} t={t} onImported={() => api('GET', '/config').then(setConfig)} />
+        <HistoryTools api={api} onCleared={scan} t={t} />
         <RouteKey api={api} t={t} onSaved={scan} />
         <Diagnostics api={api} t={t} />
         {!client.isMock && <DemoMode t={t} />}

@@ -777,7 +777,8 @@
     "planned": {
       "label": "Hoort stil te zijn van (uur)",
       "to": "tot",
-      "remove": "Verwijderen"
+      "remove": "Verwijderen",
+      "wholeDay": "Met gekozen weekdagen betekent hetzelfde begin- en einduur de hele dag."
     },
     "suggest": {
       "title": "Voorgestelde stiltetijden",
@@ -856,7 +857,48 @@
       "important": "Belangrijke nodes",
       "planned": "Geplande stilte",
       "notes": "Je notities",
-      "removeNote": "Notitie verwijderen"
+      "removeNote": "Notitie verwijderen",
+      "periods": "Stil tijdens datums"
+    },
+    "zoneOutageHint": "Als zoveel netgevoede nodes van een zone ongeveer tegelijk stil worden, noemt één melding de zone. Controleer de zekering en stekkerdozen. Zigbee-nodes worden pas na hun stiltetijd opgemerkt (standaard 24 u).",
+    "period": {
+      "label": "Stil vanaf datum",
+      "start": "Eerste datum",
+      "end": "Laatste datum"
+    },
+    "historyTools": {
+      "title": "Geschiedenis: opslaan en wissen",
+      "help": "Tonen geeft de lange geschiedenis als tekst: gezondheid, batterijen, antwoordtijden, herstellingen en markeringen. Kopieer en bewaar die. Inlezen voegt hem samen met wat er is. Losse scans zitten er niet in. Z-Wave-gegevens worden alleen overgenomen voor nodes die nog hetzelfde apparaat zijn, en markeringen ouder dan 7 dagen vervallen.",
+      "notHistory": "Dit is geen geschiedenisbestand van Mesh Analyzer.",
+      "merged": "De geschiedenis is samengevoegd.",
+      "clear": "Geschiedenis wissen…",
+      "confirm": "Alle geschiedenis behalve de nieuwste scan wordt verwijderd: gezondheid, batterijen, antwoordtijden, herstellingen en markeringen. Dit kan niet ongedaan worden gemaakt, dus bewaar eerst een kopie. Je instellingen blijven.",
+      "clearNode": "Geschiedenis van deze node wissen…",
+      "confirmNode": "De geschiedenis, batterijniveaus, antwoordtijden en herstellingen van deze node worden verwijderd. Dit kan niet ongedaan worden gemaakt. De gezondheid van het hele netwerk en oudere scans in de tijdbalk veranderen niet.",
+      "yes": "Ja, wissen",
+      "no": "Annuleren",
+      "cleared": "De geschiedenis is gewist.",
+      "failed": "Het is niet gelukt."
+    },
+    "moveChoices": {
+      "label": "Keuzes overnemen van een node die weg is:",
+      "button": "Hierheen verplaatsen",
+      "done": "Verplaatst. Flows en widgets die naar de oude node wijzen, pas je zelf aan.",
+      "partly": "Verplaatst, behalve wat deze node al had. Flows en widgets pas je zelf aan."
+    },
+    "troubleshoot": {
+      "start": "Stap voor stap oplossen",
+      "power": "Controleer of het apparaat stroom heeft: stekker, schakelaar en zekering.",
+      "battery": "Vervang de batterij.",
+      "batteryLevel": "Vervang de batterij. Het laatst bekende niveau was __level__ %, dat kan oud zijn.",
+      "parent": "Hij loopt via __name__, die ook stil is. Begin daar.",
+      "zone": "__count__ andere nodes in __zone__ zijn stil. Controleer wat ze delen: zekering of stekkerdoos.",
+      "wake": "Maak het apparaat wakker, bijvoorbeeld met de knop of door de deur te openen.",
+      "scan": "Wacht een paar minuten en scan dan opnieuw met de knop hieronder.",
+      "last": "Nog steeds stil: zet een netgevoede router dichterbij of voeg het apparaat opnieuw toe. Daarna kun je hier de keuzes verplaatsen.",
+      "again": "Opnieuw scannen",
+      "answers": "De node antwoordt nu.",
+      "notYet": "Nog geen antwoord. Een batterijapparaat kan er uren over doen."
     }
   },
   "notification": {
@@ -877,7 +919,8 @@
     "channel": "Mesh Analyzer: het Zigbee-kanaal is gewijzigd van __from__ naar __to__. Apparaten hebben misschien even nodig om het netwerk weer te vinden.",
     "test": "Mesh Analyzer: dit is een testalarm (__type__). Het is geen echt probleem.",
     "testNode": "Testnode",
-    "daily": "Mesh Analyzer, dagelijkse samenvatting van kleinere problemen (__count__): __list__"
+    "daily": "Mesh Analyzer, dagelijkse samenvatting van kleinere problemen (__count__): __list__",
+    "zone": "Mesh Analyzer: __count__ nodes in __zone__ werden ongeveer tegelijk stil, controleer zekering of stekkerdoos: __list__"
   },
   "insights": {
     "health": "Netwerkgezondheid"

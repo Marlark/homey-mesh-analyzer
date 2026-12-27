@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import weekdayName from '../weekdays.js';
 
 const PROBLEM_TYPES = ['silent_node', 'low_battery', 'overloaded_router', 'route_flapping', 'tx_failure'];
 
@@ -31,7 +32,7 @@ const FIELDS = [
 
 /** Thresholds, notifications and the ignored nodes. */
 export default function SettingsForm({
-  config, nodes, onSave, onUnignore, onUnignoreType, paused = {}, onEndPause, onUnimportant, onRemovePlanned, onRemoveNote, onResetSilent, onReport, busy, t,
+  config, nodes, onSave, onUnignore, onUnignoreType, paused = {}, onEndPause, onUnimportant, onRemovePlanned, onRemovePeriod, onRemoveNote, onResetSilent, onReport, busy, t,
 }) {
   const [report, setReport] = useState(null);
   const sendReport = async () => {
@@ -51,7 +52,8 @@ export default function SettingsForm({
   // The choices that are one row per node: [heading, rows of [id, text], button, action].
   const choices = [
     ['ui.choices.important', (config.important ?? []).map((id) => [id, null]), 'ui.important.off', onUnimportant],
-    ['ui.choices.planned', Object.entries(config.plannedSilence ?? {}).map(([id, w]) => [id, `${hour(w.from)}–${hour(w.to)}`]), 'ui.planned.remove', onRemovePlanned],
+    ['ui.choices.planned', Object.entries(config.plannedSilence ?? {}).map(([id, w]) => [id, `${hour(w.from)}–${hour(w.to)}${w.days ? `, ${w.days.map(weekdayName).join(' ')}` : ''}`]), 'ui.planned.remove', onRemovePlanned],
+    ['ui.choices.periods', Object.entries(config.plannedPeriods ?? {}).map(([id, p]) => [id, `${p.start} – ${p.end}`]), 'ui.planned.remove', onRemovePeriod],
     ['ui.choices.notes', Object.entries(config.nodeNotes ?? {}), 'ui.choices.removeNote', onRemoveNote],
   ].filter(([, rows]) => rows.length > 0);
 
@@ -124,6 +126,8 @@ export default function SettingsForm({
           {hint('ui.startupGraceHint')}
           {numberField(['outageNodes', 0, 50])}
           {hint('ui.outageHint')}
+          {numberField(['zoneOutageNodes', 0, 20])}
+          {hint('ui.zoneOutageHint')}
           {numberField(['reminderDays', 0, 30])}
           {hint('ui.reminderHint')}
         </Section>

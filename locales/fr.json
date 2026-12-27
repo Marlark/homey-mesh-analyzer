@@ -777,7 +777,8 @@
     "planned": {
       "label": "Doit être silencieux de (heure)",
       "to": "à",
-      "remove": "Retirer"
+      "remove": "Retirer",
+      "wholeDay": "Avec des jours choisis, la même heure de début et de fin signifie toute la journée."
     },
     "suggest": {
       "title": "Durées de silence suggérées",
@@ -856,7 +857,48 @@
       "important": "Nœuds importants",
       "planned": "Silence prévu",
       "notes": "Vos notes",
-      "removeNote": "Supprimer la note"
+      "removeNote": "Supprimer la note",
+      "periods": "Silencieux pendant des dates"
+    },
+    "zoneOutageHint": "Quand ce nombre de nœuds sur secteur d’une zone deviennent silencieux à peu près en même temps, une notification nomme la zone. Vérifiez le fusible et les multiprises. Les nœuds Zigbee ne sont remarqués qu’après leur délai de silence (24 h par défaut).",
+    "period": {
+      "label": "Silencieux à partir du",
+      "start": "Première date",
+      "end": "Dernière date"
+    },
+    "historyTools": {
+      "title": "Historique : enregistrer et effacer",
+      "help": "Afficher donne le long historique sous forme de texte : santé, batteries, temps de réponse, réparations et repères. Copiez-le et conservez-le. Charger le fusionne avec l’existant. Les analyses isolées ne sont pas incluses. Les données Z-Wave ne sont reprises que pour les nœuds qui sont toujours le même appareil, et les repères de plus de 7 jours sont supprimés.",
+      "notHistory": "Ce n’est pas un fichier d’historique de Mesh Analyzer.",
+      "merged": "L’historique a été fusionné.",
+      "clear": "Effacer l’historique…",
+      "confirm": "Tout l’historique sauf la dernière analyse est supprimé : santé, batteries, temps de réponse, réparations et repères. C’est définitif, enregistrez d’abord une copie. Vos réglages restent.",
+      "clearNode": "Effacer l’historique de ce nœud…",
+      "confirmNode": "L’historique, les niveaux de batterie, les temps de réponse et les réparations de ce nœud sont supprimés. C’est définitif. La santé du réseau et les anciennes analyses du curseur ne changent pas.",
+      "yes": "Oui, effacer",
+      "no": "Annuler",
+      "cleared": "L’historique a été effacé.",
+      "failed": "Cela n’a pas fonctionné."
+    },
+    "moveChoices": {
+      "label": "Reprendre les choix d’un nœud disparu :",
+      "button": "Déplacer ici",
+      "done": "Déplacé. Les flows et widgets qui visent l’ancien nœud sont à modifier à la main.",
+      "partly": "Déplacé, sauf ce que ce nœud avait déjà. Les flows et widgets sont à modifier à la main."
+    },
+    "troubleshoot": {
+      "start": "Dépanner pas à pas",
+      "power": "Vérifiez que l’appareil est alimenté : prise, interrupteur et fusible.",
+      "battery": "Changez la pile.",
+      "batteryLevel": "Changez la pile. Le dernier niveau connu était de __level__ %, il peut être ancien.",
+      "parent": "Il passe par __name__, également silencieux. Commencez par là.",
+      "zone": "__count__ autres nœuds de __zone__ sont silencieux. Vérifiez ce qu’ils partagent : fusible ou multiprise.",
+      "wake": "Réveillez l’appareil, par exemple avec son bouton ou en ouvrant la porte surveillée.",
+      "scan": "Attendez quelques minutes, puis relancez l’analyse avec le bouton ci-dessous.",
+      "last": "Toujours silencieux : rapprochez un routeur sur secteur ou ajoutez à nouveau l’appareil. Vous pourrez ensuite déplacer ses choix ici.",
+      "again": "Relancer l’analyse",
+      "answers": "Le nœud répond maintenant.",
+      "notYet": "Pas encore de réponse. Un appareil à pile peut mettre des heures."
     }
   },
   "notification": {
@@ -877,7 +919,8 @@
     "channel": "Mesh Analyzer : le canal Zigbee est passé de __from__ à __to__. Les appareils peuvent avoir besoin d'un moment pour retrouver le réseau.",
     "test": "Mesh Analyzer : ceci est une alarme de test (__type__). Ce n'est pas un vrai problème.",
     "testNode": "Nœud de test",
-    "daily": "Mesh Analyzer, résumé quotidien des problèmes mineurs (__count__) : __list__"
+    "daily": "Mesh Analyzer, résumé quotidien des problèmes mineurs (__count__) : __list__",
+    "zone": "Mesh Analyzer : __count__ nœuds dans __zone__ sont devenus silencieux à peu près en même temps, vérifiez le fusible ou la multiprise : __list__"
   },
   "insights": {
     "health": "Santé du réseau"

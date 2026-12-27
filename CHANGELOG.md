@@ -9,6 +9,12 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Enheten Nätövervakare har ett nytt värde: "Matter-noder" (nr 140). En enhet som redan finns får det vid nästa start.
 - Pausa larm för en enda nod i 1 timme, 1 dygn eller 7 dygn (nr 142), i noddetaljerna.
 - Ignorera en problemtyp för en enda nod (nr 143), till exempel lågt batteri utan att dölja att noden blir tyst.
+- Dina val för en nod som är borta går att flytta till en ny nod, i den nya nodens detaljer (nr 145).
+- Felsökning steg för steg för en tyst nod (nr 152).
+- Historiken (hälsa, batterier, svarstider, reparationer och markeringar) går att spara som text och läsa in igen (nr 146).
+- Historiken går att rensa, helt eller för en nod, efter en bekräftelse (nr 153).
+- Planerad tystnad kan gälla valda veckodagar, hela dygn och en period med datum, till exempel en semester (nr 151). Efter en period räknas bara tiden utanför den, så noden larmas inte direkt.
+- Ny notis när minst 3 nätdrivna noder i samma zon blir tysta ungefär samtidigt (nr 150), till exempel när en säkring har löst ut. Antalet ställs in under Inställningar.
 - Under Inställningar, "Val per nod", listas nu även viktiga noder, planerad tystnad och dina anteckningar, med en knapp för att ta bort (nr 144).
 - Rättat: "Markera som viktig" gav ett fel med demodata.
 - Enheten Nätövervakare har hälsan per radio: Zigbee, Z-Wave och Matter (nr 149). Värdena går att använda i flöden och Insights.

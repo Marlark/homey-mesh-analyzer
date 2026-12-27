@@ -50,7 +50,12 @@ module.exports = {
 
   /** PUT /planned-silence {nodeId, from, to}: the hours when a node is meant to be silent. from null removes it. */
   async setPlannedSilence({ homey, body }) {
-    return homey.app.config.setPlannedSilence(body && body.nodeId, body ? body.from : null, body ? body.to : null);
+    return homey.app.config.setPlannedSilence(body && body.nodeId, body ? body.from : null, body ? body.to : null, body ? body.days : undefined);
+  },
+
+  /** PUT /planned-period {nodeId, start, end}: the dates when a node is meant to be silent. start null removes them. */
+  async setPlannedPeriod({ homey, body }) {
+    return homey.app.config.setPlannedPeriod(body && body.nodeId, body ? body.start : null, body ? body.end : null);
   },
 
   /** PUT /silent-hours {nodeId, hours}: own silent time. hours null removes it. */
@@ -314,6 +319,34 @@ module.exports = {
   /** PUT /node-pause {nodeId, hours}: 1, 24 or 168 pauses the alarms of the node, 0 ends the pause. */
   async setNodePause({ homey, body }) {
     return homey.app.setNodePause(body && body.nodeId, body && body.hours);
+  },
+
+  /** POST /clear-history {confirm: true, nodeId?}: removes the history, or that of one node. */
+  async clearHistory({ homey, body }) {
+    if (!body || body.confirm !== true) return { result: 'unconfirmed' };
+    const id = typeof body.nodeId === 'string' && body.nodeId.length <= 100 ? body.nodeId : undefined;
+    if (body.nodeId !== undefined && !id) return { result: 'unknown_node' };
+    return homey.app.clearHistory(id);
+  },
+
+  /** GET /history-export: the long history, to save in a file. */
+  async exportHistory({ homey }) {
+    return homey.app.exportHistory();
+  },
+
+  /** POST /history-import {part, value, devices}: merges one part of a history file. */
+  async importHistory({ homey, body }) {
+    return homey.app.importHistory(body && body.part, body && body.value, body && body.devices);
+  },
+
+  /** GET /gone-choices: nodes that have choices but are no longer in the mesh. */
+  async getGoneChoices({ homey }) {
+    return homey.app.goneChoices();
+  },
+
+  /** POST /move-choices {from, to}: moves the choices of a node that is gone to another. */
+  async moveChoices({ homey, body }) {
+    return homey.app.moveChoices(body && body.from, body && body.to);
   },
 
   /** GET /metrics?hours=168: health of the stored snapshots, oldest first. */
