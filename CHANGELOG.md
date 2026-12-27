@@ -6,6 +6,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ### Nytt
 
+- Värdena på Nätövervakaren har en ny ordning, samlad per radio. En enhet som redan finns ordnas om en gång, och Insights-historiken nollställs för alla värden utom "Nätets hälsa".
 - Enheten Nätövervakare har ett nytt värde: "Matter-noder" (nr 140). En enhet som redan finns får det vid nästa start.
 - Pausa larm för en enda nod i 1 timme, 1 dygn eller 7 dygn (nr 142), i noddetaljerna.
 - Ignorera en problemtyp för en enda nod (nr 143), till exempel lågt batteri utan att dölja att noden blir tyst.

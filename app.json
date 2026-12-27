@@ -2978,16 +2978,16 @@
       "class": "sensor",
       "capabilities": [
         "measure_health_score",
-        "measure_health_zigbee",
-        "measure_health_zwave",
-        "measure_health_matter",
-        "measure_zigbee_nodes",
-        "measure_zwave_nodes",
-        "measure_matter_nodes",
+        "alarm_mesh",
         "measure_anomalies",
         "measure_silent_nodes",
-        "measure_lowest_battery",
-        "alarm_mesh"
+        "measure_health_zigbee",
+        "measure_zigbee_nodes",
+        "measure_health_zwave",
+        "measure_zwave_nodes",
+        "measure_health_matter",
+        "measure_matter_nodes",
+        "measure_lowest_battery"
       ],
       "platforms": [
         "local"
