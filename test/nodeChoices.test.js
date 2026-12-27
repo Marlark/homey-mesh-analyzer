@@ -82,3 +82,16 @@ test('ignored types are saved, restored from a file and cleaned', () => {
   assert.deepStrictEqual(config.get().ignoredTypes, {});
   assert.deepStrictEqual(config.importAll(file).config.ignoredTypes, { [A]: ['low_battery'] });
 });
+
+test('the condition for a type of problem leaves out ignored ones and keeps what an unread radio knew', () => {
+  const { hasProblem } = require('../lib/flow');
+  const latest = scan(0, [silent(A)]);
+  assert.strictEqual(hasProblem(latest, {}, [], 'silent_node'), true);
+  assert.strictEqual(hasProblem(latest, {}, [], 'low_battery'), false);
+  assert.strictEqual(hasProblem(latest, {}, [A], 'silent_node'), false);
+  assert.strictEqual(hasProblem(scan(0, [{ ...silent(A), ignored: true }]), {}, [], 'silent_node'), false);
+  assert.strictEqual(hasProblem(null, {}, [], 'silent_node'), false);
+  const known = { 'silent_node|zwave:3': { type: 'silent_node', nodeId: 'zwave:3' } };
+  assert.strictEqual(hasProblem(scan(0), known, [], 'silent_node'), true, 'Z-Wave is not read');
+  assert.strictEqual(hasProblem({ ...scan(0), radios: { zwave: true } }, known, [], 'silent_node'), false);
+});

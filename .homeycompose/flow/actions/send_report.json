@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Send the weekly report now",
+    "sv": "Skicka veckorapporten nu",
+    "nl": "Het weekrapport nu versturen",
+    "de": "Den Wochenbericht jetzt senden",
+    "no": "Send ukesrapporten nå",
+    "da": "Send ugerapporten nu",
+    "fr": "Envoyer le rapport hebdomadaire maintenant",
+    "es": "Enviar ahora el informe semanal",
+    "it": "Invia ora il rapporto settimanale"
+  },
+  "hint": {
+    "en": "Does nothing if a report was sent less than a minute ago.",
+    "sv": "Gör ingenting om en rapport skickades för mindre än en minut sedan.",
+    "nl": "Doet niets als er minder dan een minuut geleden een rapport is verstuurd.",
+    "de": "Tut nichts, wenn vor weniger als einer Minute ein Bericht gesendet wurde.",
+    "no": "Gjør ingenting hvis en rapport ble sendt for under ett minutt siden.",
+    "da": "Gør ingenting, hvis en rapport blev sendt for under et minut siden.",
+    "fr": "Ne fait rien si un rapport a été envoyé il y a moins d’une minute.",
+    "es": "No hace nada si se envió un informe hace menos de un minuto.",
+    "it": "Non fa nulla se un rapporto è stato inviato meno di un minuto fa."
+  }
+}

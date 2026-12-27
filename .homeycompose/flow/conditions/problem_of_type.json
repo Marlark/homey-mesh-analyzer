@@ -1,0 +1,113 @@
+{
+  "title": {
+    "en": "There is !{{a|no}} problem of a type",
+    "sv": "Det !{{finns|finns inte}} ett problem av en typ",
+    "nl": "Er is !{{een|geen}} probleem van een soort",
+    "de": "Es gibt !{{ein|kein}} Problem einer Art",
+    "no": "Det !{{finnes|finnes ikke}} et problem av en type",
+    "da": "Der !{{er|er ikke}} et problem af en type",
+    "fr": "Il !{{y a|n’y a pas}} un problème d’un type",
+    "es": "!{{Hay|No hay}} un problema de un tipo",
+    "it": "!{{C’è|Non c’è}} un problema di un tipo"
+  },
+  "titleFormatted": {
+    "en": "There is !{{a|no}} problem: [[type]]",
+    "sv": "Det !{{finns|finns inte}} ett problem: [[type]]",
+    "nl": "Er is !{{een|geen}} probleem: [[type]]",
+    "de": "Es gibt !{{ein|kein}} Problem: [[type]]",
+    "no": "Det !{{finnes|finnes ikke}} et problem: [[type]]",
+    "da": "Der !{{er|er ikke}} et problem: [[type]]",
+    "fr": "Il !{{y a|n’y a pas}} un problème : [[type]]",
+    "es": "!{{Hay|No hay}} un problema: [[type]]",
+    "it": "!{{C’è|Non c’è}} un problema: [[type]]"
+  },
+  "hint": {
+    "en": "Ignored problems do not count. Paused nodes count.",
+    "sv": "Ignorerade problem räknas inte. Pausade noder räknas.",
+    "nl": "Genegeerde problemen tellen niet. Gepauzeerde nodes tellen wel.",
+    "de": "Ignorierte Probleme zählen nicht. Pausierte Knoten zählen.",
+    "no": "Ignorerte problemer telles ikke. Noder på pause telles.",
+    "da": "Ignorerede problemer tæller ikke. Noder på pause tæller.",
+    "fr": "Les problèmes ignorés ne comptent pas. Les nœuds en pause comptent.",
+    "es": "Los problemas ignorados no cuentan. Los nodos en pausa sí cuentan.",
+    "it": "I problemi ignorati non contano. I nodi in pausa contano."
+  },
+  "args": [
+    {
+      "name": "type",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "overloaded_router",
+          "title": {
+            "en": "Overloaded router",
+            "sv": "Överbelastad router",
+            "nl": "Overbelaste router",
+            "de": "Überlasteter Router",
+            "no": "Overbelastet ruter",
+            "da": "Overbelastet router",
+            "fr": "Routeur surchargé",
+            "es": "Router sobrecargado",
+            "it": "Router sovraccarico"
+          }
+        },
+        {
+          "id": "route_flapping",
+          "title": {
+            "en": "Unstable route",
+            "sv": "Instabil rutt",
+            "nl": "Onstabiele route",
+            "de": "Instabile Route",
+            "no": "Ustabil rute",
+            "da": "Ustabil rute",
+            "fr": "Route instable",
+            "es": "Ruta inestable",
+            "it": "Percorso instabile"
+          }
+        },
+        {
+          "id": "silent_node",
+          "title": {
+            "en": "Silent node",
+            "sv": "Tyst nod",
+            "nl": "Stille node",
+            "de": "Stiller Knoten",
+            "no": "Stille node",
+            "da": "Stille node",
+            "fr": "Nœud silencieux",
+            "es": "Nodo en silencio",
+            "it": "Nodo silenzioso"
+          }
+        },
+        {
+          "id": "tx_failure",
+          "title": {
+            "en": "Failed sends",
+            "sv": "Misslyckade sändningar",
+            "nl": "Mislukte verzendingen",
+            "de": "Fehlgeschlagene Sendungen",
+            "no": "Mislykkede sendinger",
+            "da": "Mislykkede afsendelser",
+            "fr": "Envois échoués",
+            "es": "Envíos fallidos",
+            "it": "Invii non riusciti"
+          }
+        },
+        {
+          "id": "low_battery",
+          "title": {
+            "en": "Low battery",
+            "sv": "Lågt batteri",
+            "nl": "Batterij bijna leeg",
+            "de": "Batterie schwach",
+            "no": "Lavt batteri",
+            "da": "Lavt batteri",
+            "fr": "Batterie faible",
+            "es": "Batería baja",
+            "it": "Batteria scarica"
+          }
+        }
+      ]
+    }
+  ]
+}

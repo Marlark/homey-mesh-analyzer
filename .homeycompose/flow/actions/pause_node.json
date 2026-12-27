@@ -1,0 +1,114 @@
+{
+  "title": {
+    "en": "Pause the alarms of a node",
+    "sv": "Pausa larm för en nod",
+    "nl": "Alarmen van een node pauzeren",
+    "de": "Alarme eines Knotens pausieren",
+    "no": "Sett alarmene for en node på pause",
+    "da": "Sæt alarmerne for en node på pause",
+    "fr": "Mettre en pause les alarmes d’un nœud",
+    "es": "Pausar las alarmas de un nodo",
+    "it": "Metti in pausa gli allarmi di un nodo"
+  },
+  "titleFormatted": {
+    "en": "Pause the alarms of [[node]]: [[hours]]",
+    "sv": "Pausa larm för [[node]]: [[hours]]",
+    "nl": "Alarmen van [[node]] pauzeren: [[hours]]",
+    "de": "Alarme von [[node]] pausieren: [[hours]]",
+    "no": "Sett alarmene for [[node]] på pause: [[hours]]",
+    "da": "Sæt alarmerne for [[node]] på pause: [[hours]]",
+    "fr": "Mettre en pause les alarmes de [[node]] : [[hours]]",
+    "es": "Pausar las alarmas de [[node]]: [[hours]]",
+    "it": "Metti in pausa gli allarmi di [[node]]: [[hours]]"
+  },
+  "hint": {
+    "en": "A longer pause is not shortened. A problem that remains after the pause is announced then.",
+    "sv": "En längre paus kortas inte. Ett problem som finns kvar efter pausen meddelas då.",
+    "nl": "Een langere pauze wordt niet ingekort. Een probleem dat blijft, wordt na de pauze gemeld.",
+    "de": "Eine längere Pause wird nicht verkürzt. Ein Problem, das bleibt, wird nach der Pause gemeldet.",
+    "no": "En lengre pause blir ikke kortet ned. Et problem som står igjen, meldes etter pausen.",
+    "da": "En længere pause forkortes ikke. Et problem, der stadig findes, meldes efter pausen.",
+    "fr": "Une pause plus longue n’est pas raccourcie. Un problème qui persiste est signalé après la pause.",
+    "es": "No se acorta una pausa más larga. Un problema que continúe se avisa tras la pausa.",
+    "it": "Una pausa più lunga non viene accorciata. Un problema che resta viene segnalato dopo la pausa."
+  },
+  "args": [
+    {
+      "name": "node",
+      "type": "autocomplete",
+      "placeholder": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "hours",
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "1 hour",
+            "sv": "1 timme",
+            "nl": "1 uur",
+            "de": "1 Stunde",
+            "no": "1 time",
+            "da": "1 time",
+            "fr": "1 heure",
+            "es": "1 hora",
+            "it": "1 ora"
+          }
+        },
+        {
+          "id": "24",
+          "title": {
+            "en": "1 day",
+            "sv": "1 dygn",
+            "nl": "1 dag",
+            "de": "1 Tag",
+            "no": "1 døgn",
+            "da": "1 døgn",
+            "fr": "1 jour",
+            "es": "1 día",
+            "it": "1 giorno"
+          }
+        },
+        {
+          "id": "168",
+          "title": {
+            "en": "7 days",
+            "sv": "7 dygn",
+            "nl": "7 dagen",
+            "de": "7 Tage",
+            "no": "7 døgn",
+            "da": "7 døgn",
+            "fr": "7 jours",
+            "es": "7 días",
+            "it": "7 giorni"
+          }
+        },
+        {
+          "id": "0",
+          "title": {
+            "en": "end the pause",
+            "sv": "avsluta pausen",
+            "nl": "pauze beëindigen",
+            "de": "Pause beenden",
+            "no": "avslutt pausen",
+            "da": "afslut pausen",
+            "fr": "terminer la pause",
+            "es": "terminar la pausa",
+            "it": "termina la pausa"
+          }
+        }
+      ]
+    }
+  ]
+}

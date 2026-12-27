@@ -14,7 +14,7 @@ const {
   localTime, isReportDue, healthSummary, weekAverage, weekTrend,
 } = require('./lib/report');
 const {
-  matchesType, isSilent, zoneBelow, zoneChoices,
+  matchesType, isSilent, hasProblem, zoneBelow, zoneChoices,
 } = require('./lib/flow');
 const { watchNodes } = require('./lib/nodeWatch');
 const { watchRadios } = require('./lib/radioWatch');
@@ -58,6 +58,11 @@ const NEW_DEVICE_MS = 3 * DAY_MS;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 // The flow card "scan now" does not scan again this soon after a scan.
 const FLOW_SCAN_GAP_MS = 60 * 1000;
+// The card "Send the weekly report" sends nothing this soon after a report, so a flow
+// that starts on the report cannot send one after another.
+const REPORT_GAP_MS = 60 * 1000;
+// A new look at the latest scan is tried this many times when a scan comes in meanwhile.
+const RESCORE_TRIES = 3;
 // The pause of one node can be this many hours. 0 ends it.
 const NODE_PAUSE_HOURS = [0, 1, 24, 168];
 const MAX_PAUSED_NODES = 200;
@@ -97,6 +102,7 @@ class MeshAnalyzerApp extends Homey.App {
     this.marksStore = new Marks(this.homey.settings);
     this.noteStart();
     this.lastTestAlarm = -Infinity;
+    this.lastReport = -Infinity;
     this.homeyApi = api; // the Web API of the app, for reading flows
     this.service = new MeshService({
       api, storage: this.storage, routes: this.routes, config: this.config, log,
@@ -171,6 +177,7 @@ class MeshAnalyzerApp extends Homey.App {
         await this.scanIfOld();
         return true;
       });
+    this.registerChoiceCards();
     const silentCard = this.homey.flow.getConditionCard('node_silent');
     silentCard.registerRunListener(async ({ node }) => isSilent(
       this.latest, this.homey.settings.get('knownAnomalies'), this.config.ignoredFor('silent_node'), node.id,
@@ -189,6 +196,43 @@ class MeshAnalyzerApp extends Homey.App {
   }
 
   /** The node picker in the settings of the widget. A failure must not stop the app. */
+  /** The flow cards for the choices of the user about problems, nodes and the report. */
+  registerChoiceCards() {
+    this.homey.flow.getConditionCard('problem_of_type').registerRunListener(async ({ type }) => hasProblem(
+      this.latest, this.homey.settings.get('knownAnomalies'), this.config.ignoredFor(type), type,
+    ));
+    const nodeCard = (id, run) => {
+      const card = this.homey.flow.getActionCard(id);
+      card.registerArgumentAutocompleteListener('node', async (query) => nodeChoices(this.latest, query));
+      card.registerRunListener(async (args) => {
+        await run(args);
+        return true;
+      });
+    };
+    nodeCard('ignore_node', ({ node, state }) => this.chooseForNode('ignored', 'setIgnored', node.id, state === 'on'));
+    nodeCard('important_node', ({ node, state }) => this.chooseForNode('important', 'setImportant', node.id, state === 'on'));
+    nodeCard('pause_node', ({ node, hours }) => this.pauseNodeFromFlow(node.id, Number(hours)));
+    this.homey.flow.getActionCard('send_report').registerRunListener(async () => {
+      if (Date.now() - this.lastReport < REPORT_GAP_MS) return true;
+      if (!(await this.sendReport()).sent) throw new Error(this.homey.__('ui.reportEmpty'));
+      return true;
+    });
+  }
+
+  /** Saves a choice about one node, and finds the problems again. Nothing is done when it already holds. */
+  async chooseForNode(list, setter, nodeId, on) {
+    if (this.config.get()[list].includes(nodeId) === on) return;
+    this.config[setter](nodeId, on);
+    // The choice is saved, so a failed new look does not fail the card. The next scan uses it.
+    await this.rescore().catch((err) => this.fail('Rescore failed:', err));
+  }
+
+  /** A flow can end a pause, but not shorten one that already runs longer. */
+  pauseNodeFromFlow(nodeId, hours) {
+    if (hours && (this.pausedNodes()[nodeId] ?? 0) >= Date.now() + hours * 60 * 60 * 1000) return;
+    this.setNodePause(nodeId, hours);
+  }
+
   registerWidget() {
     try {
       this.homey.dashboards.getWidget('mesh-health')
@@ -377,12 +421,19 @@ class MeshAnalyzerApp extends Homey.App {
    * scan does that. Without a scan, or when the scan is old, a real scan runs.
    */
   async rescore() {
+    // One at a time: several flow cards can change choices at the same moment.
+    const run = () => this.rescoreOnce();
+    this.rescoring = (this.rescoring || Promise.resolve()).then(run, run);
+    return this.rescoring;
+  }
+
+  async rescoreOnce(tries = RESCORE_TRIES) {
     const old = this.latest;
     if (!old || Date.now() - old.timestamp > 2 * 60 * 60 * 1000) return this.scanNow();
     const snapshot = await this.service.redetect(old);
     this.markProblems?.clear(); // the stored scan changed
-    // A scan that ran meanwhile is newer: its result is used and nothing is changed.
-    if (this.latest !== old) return this.latest;
+    // A scan that ran meanwhile read the choices when it started, so it is looked at again.
+    if (this.latest !== old) return tries > 1 ? this.rescoreOnce(tries - 1) : this.latest;
     this.latest = snapshot;
     this.published = snapshot;
     this.homey.emit('mesh:snapshot', snapshot);
@@ -595,6 +646,7 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** One timeline notification about the last 7 days. */
   async sendReport() {
+    this.lastReport = Date.now(); // before the first await
     const points = await this.storage.series(Date.now() - WEEK_MS);
     const newer = this.latest;
     const older = points.length ? await this.storage.load(points[0].timestamp) : null;

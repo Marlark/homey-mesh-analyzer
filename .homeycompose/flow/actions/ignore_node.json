@@ -1,0 +1,86 @@
+{
+  "title": {
+    "en": "Ignore a node",
+    "sv": "Ignorera en nod",
+    "nl": "Een node negeren",
+    "de": "Einen Knoten ignorieren",
+    "no": "Ignorer en node",
+    "da": "Ignorer en node",
+    "fr": "Ignorer un nœud",
+    "es": "Ignorar un nodo",
+    "it": "Ignora un nodo"
+  },
+  "titleFormatted": {
+    "en": "Ignore [[node]]: [[state]]",
+    "sv": "Ignorera [[node]]: [[state]]",
+    "nl": "[[node]] negeren: [[state]]",
+    "de": "[[node]] ignorieren: [[state]]",
+    "no": "Ignorer [[node]]: [[state]]",
+    "da": "Ignorer [[node]]: [[state]]",
+    "fr": "Ignorer [[node]] : [[state]]",
+    "es": "Ignorar [[node]]: [[state]]",
+    "it": "Ignora [[node]]: [[state]]"
+  },
+  "hint": {
+    "en": "A problem that is still there when you stop ignoring is not announced. For a short time, pause the node instead.",
+    "sv": "Ett problem som finns kvar när du slutar ignorera meddelas inte. Pausa hellre noden för en kort tid.",
+    "nl": "Een probleem dat er nog is als je stopt met negeren, wordt niet gemeld. Pauzeer de node liever voor korte tijd.",
+    "de": "Ein Problem, das beim Beenden des Ignorierens noch besteht, wird nicht gemeldet. Für kurze Zeit den Knoten lieber pausieren.",
+    "no": "Et problem som fortsatt finnes når du slutter å ignorere, meldes ikke. Sett heller noden på pause for en kort tid.",
+    "da": "Et problem, der stadig findes, når du stopper med at ignorere, meldes ikke. Sæt hellere noden på pause i kort tid.",
+    "fr": "Un problème encore présent quand vous arrêtez d’ignorer n’est pas signalé. Pour peu de temps, mettez plutôt le nœud en pause.",
+    "es": "Un problema que siga al dejar de ignorar no se avisa. Para poco tiempo, mejor pausa el nodo.",
+    "it": "Un problema ancora presente quando smetti di ignorare non viene segnalato. Per poco tempo, metti invece in pausa il nodo."
+  },
+  "args": [
+    {
+      "name": "node",
+      "type": "autocomplete",
+      "placeholder": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "values": [
+        {
+          "id": "on",
+          "title": {
+            "en": "on",
+            "sv": "på",
+            "nl": "aan",
+            "de": "an",
+            "no": "på",
+            "da": "til",
+            "fr": "activé",
+            "es": "activado",
+            "it": "attivo"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "off",
+            "sv": "av",
+            "nl": "uit",
+            "de": "aus",
+            "no": "av",
+            "da": "fra",
+            "fr": "désactivé",
+            "es": "desactivado",
+            "it": "disattivo"
+          }
+        }
+      ]
+    }
+  ]
+}

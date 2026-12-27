@@ -2278,6 +2278,120 @@
       },
       {
         "title": {
+          "en": "There is !{{a|no}} problem of a type",
+          "sv": "Det !{{finns|finns inte}} ett problem av en typ",
+          "nl": "Er is !{{een|geen}} probleem van een soort",
+          "de": "Es gibt !{{ein|kein}} Problem einer Art",
+          "no": "Det !{{finnes|finnes ikke}} et problem av en type",
+          "da": "Der !{{er|er ikke}} et problem af en type",
+          "fr": "Il !{{y a|n’y a pas}} un problème d’un type",
+          "es": "!{{Hay|No hay}} un problema de un tipo",
+          "it": "!{{C’è|Non c’è}} un problema di un tipo"
+        },
+        "titleFormatted": {
+          "en": "There is !{{a|no}} problem: [[type]]",
+          "sv": "Det !{{finns|finns inte}} ett problem: [[type]]",
+          "nl": "Er is !{{een|geen}} probleem: [[type]]",
+          "de": "Es gibt !{{ein|kein}} Problem: [[type]]",
+          "no": "Det !{{finnes|finnes ikke}} et problem: [[type]]",
+          "da": "Der !{{er|er ikke}} et problem: [[type]]",
+          "fr": "Il !{{y a|n’y a pas}} un problème : [[type]]",
+          "es": "!{{Hay|No hay}} un problema: [[type]]",
+          "it": "!{{C’è|Non c’è}} un problema: [[type]]"
+        },
+        "hint": {
+          "en": "Ignored problems do not count. Paused nodes count.",
+          "sv": "Ignorerade problem räknas inte. Pausade noder räknas.",
+          "nl": "Genegeerde problemen tellen niet. Gepauzeerde nodes tellen wel.",
+          "de": "Ignorierte Probleme zählen nicht. Pausierte Knoten zählen.",
+          "no": "Ignorerte problemer telles ikke. Noder på pause telles.",
+          "da": "Ignorerede problemer tæller ikke. Noder på pause tæller.",
+          "fr": "Les problèmes ignorés ne comptent pas. Les nœuds en pause comptent.",
+          "es": "Los problemas ignorados no cuentan. Los nodos en pausa sí cuentan.",
+          "it": "I problemi ignorati non contano. I nodi in pausa contano."
+        },
+        "args": [
+          {
+            "name": "type",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "overloaded_router",
+                "title": {
+                  "en": "Overloaded router",
+                  "sv": "Överbelastad router",
+                  "nl": "Overbelaste router",
+                  "de": "Überlasteter Router",
+                  "no": "Overbelastet ruter",
+                  "da": "Overbelastet router",
+                  "fr": "Routeur surchargé",
+                  "es": "Router sobrecargado",
+                  "it": "Router sovraccarico"
+                }
+              },
+              {
+                "id": "route_flapping",
+                "title": {
+                  "en": "Unstable route",
+                  "sv": "Instabil rutt",
+                  "nl": "Onstabiele route",
+                  "de": "Instabile Route",
+                  "no": "Ustabil rute",
+                  "da": "Ustabil rute",
+                  "fr": "Route instable",
+                  "es": "Ruta inestable",
+                  "it": "Percorso instabile"
+                }
+              },
+              {
+                "id": "silent_node",
+                "title": {
+                  "en": "Silent node",
+                  "sv": "Tyst nod",
+                  "nl": "Stille node",
+                  "de": "Stiller Knoten",
+                  "no": "Stille node",
+                  "da": "Stille node",
+                  "fr": "Nœud silencieux",
+                  "es": "Nodo en silencio",
+                  "it": "Nodo silenzioso"
+                }
+              },
+              {
+                "id": "tx_failure",
+                "title": {
+                  "en": "Failed sends",
+                  "sv": "Misslyckade sändningar",
+                  "nl": "Mislukte verzendingen",
+                  "de": "Fehlgeschlagene Sendungen",
+                  "no": "Mislykkede sendinger",
+                  "da": "Mislykkede afsendelser",
+                  "fr": "Envois échoués",
+                  "es": "Envíos fallidos",
+                  "it": "Invii non riusciti"
+                }
+              },
+              {
+                "id": "low_battery",
+                "title": {
+                  "en": "Low battery",
+                  "sv": "Lågt batteri",
+                  "nl": "Batterij bijna leeg",
+                  "de": "Batterie schwach",
+                  "no": "Lavt batteri",
+                  "da": "Lavt batteri",
+                  "fr": "Batterie faible",
+                  "es": "Batería baja",
+                  "it": "Batteria scarica"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "problem_of_type"
+      },
+      {
+        "title": {
           "en": "The health of a zone !{{is|is not}} below ...",
           "sv": "Hälsan i en zon !{{är|är inte}} under ...",
           "nl": "De gezondheid van een zone !{{is|is niet}} lager dan ...",
@@ -2349,6 +2463,180 @@
       }
     ],
     "actions": [
+      {
+        "title": {
+          "en": "Ignore a node",
+          "sv": "Ignorera en nod",
+          "nl": "Een node negeren",
+          "de": "Einen Knoten ignorieren",
+          "no": "Ignorer en node",
+          "da": "Ignorer en node",
+          "fr": "Ignorer un nœud",
+          "es": "Ignorar un nodo",
+          "it": "Ignora un nodo"
+        },
+        "titleFormatted": {
+          "en": "Ignore [[node]]: [[state]]",
+          "sv": "Ignorera [[node]]: [[state]]",
+          "nl": "[[node]] negeren: [[state]]",
+          "de": "[[node]] ignorieren: [[state]]",
+          "no": "Ignorer [[node]]: [[state]]",
+          "da": "Ignorer [[node]]: [[state]]",
+          "fr": "Ignorer [[node]] : [[state]]",
+          "es": "Ignorar [[node]]: [[state]]",
+          "it": "Ignora [[node]]: [[state]]"
+        },
+        "hint": {
+          "en": "A problem that is still there when you stop ignoring is not announced. For a short time, pause the node instead.",
+          "sv": "Ett problem som finns kvar när du slutar ignorera meddelas inte. Pausa hellre noden för en kort tid.",
+          "nl": "Een probleem dat er nog is als je stopt met negeren, wordt niet gemeld. Pauzeer de node liever voor korte tijd.",
+          "de": "Ein Problem, das beim Beenden des Ignorierens noch besteht, wird nicht gemeldet. Für kurze Zeit den Knoten lieber pausieren.",
+          "no": "Et problem som fortsatt finnes når du slutter å ignorere, meldes ikke. Sett heller noden på pause for en kort tid.",
+          "da": "Et problem, der stadig findes, når du stopper med at ignorere, meldes ikke. Sæt hellere noden på pause i kort tid.",
+          "fr": "Un problème encore présent quand vous arrêtez d’ignorer n’est pas signalé. Pour peu de temps, mettez plutôt le nœud en pause.",
+          "es": "Un problema que siga al dejar de ignorar no se avisa. Para poco tiempo, mejor pausa el nodo.",
+          "it": "Un problema ancora presente quando smetti di ignorare non viene segnalato. Per poco tempo, metti invece in pausa il nodo."
+        },
+        "args": [
+          {
+            "name": "node",
+            "type": "autocomplete",
+            "placeholder": {
+              "en": "Node",
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node",
+              "fr": "Nœud",
+              "es": "Nodo",
+              "it": "Nodo"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "sv": "på",
+                  "nl": "aan",
+                  "de": "an",
+                  "no": "på",
+                  "da": "til",
+                  "fr": "activé",
+                  "es": "activado",
+                  "it": "attivo"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "sv": "av",
+                  "nl": "uit",
+                  "de": "aus",
+                  "no": "av",
+                  "da": "fra",
+                  "fr": "désactivé",
+                  "es": "desactivado",
+                  "it": "disattivo"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "ignore_node"
+      },
+      {
+        "title": {
+          "en": "Mark a node as important",
+          "sv": "Markera en nod som viktig",
+          "nl": "Een node als belangrijk markeren",
+          "de": "Einen Knoten als wichtig markieren",
+          "no": "Merk en node som viktig",
+          "da": "Markér en node som vigtig",
+          "fr": "Marquer un nœud comme important",
+          "es": "Marcar un nodo como importante",
+          "it": "Segna un nodo come importante"
+        },
+        "titleFormatted": {
+          "en": "[[node]] is important: [[state]]",
+          "sv": "[[node]] är viktig: [[state]]",
+          "nl": "[[node]] is belangrijk: [[state]]",
+          "de": "[[node]] ist wichtig: [[state]]",
+          "no": "[[node]] er viktig: [[state]]",
+          "da": "[[node]] er vigtig: [[state]]",
+          "fr": "[[node]] est important : [[state]]",
+          "es": "[[node]] es importante: [[state]]",
+          "it": "[[node]] è importante: [[state]]"
+        },
+        "args": [
+          {
+            "name": "node",
+            "type": "autocomplete",
+            "placeholder": {
+              "en": "Node",
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node",
+              "fr": "Nœud",
+              "es": "Nodo",
+              "it": "Nodo"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "sv": "på",
+                  "nl": "aan",
+                  "de": "an",
+                  "no": "på",
+                  "da": "til",
+                  "fr": "activé",
+                  "es": "activado",
+                  "it": "attivo"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "sv": "av",
+                  "nl": "uit",
+                  "de": "aus",
+                  "no": "av",
+                  "da": "fra",
+                  "fr": "désactivé",
+                  "es": "desactivado",
+                  "it": "disattivo"
+                }
+              }
+            ]
+          }
+        ],
+        "hint": {
+          "en": "An important node is warned about at once and counts as silent after half the time.",
+          "sv": "En viktig nod larmas direkt och räknas som tyst efter halva tiden.",
+          "nl": "Een belangrijke node wordt direct gemeld en telt na de helft van de tijd als stil.",
+          "de": "Ein wichtiger Knoten wird sofort gemeldet und gilt nach der halben Zeit als still.",
+          "no": "En viktig node varsles straks og regnes som stille etter halve tiden.",
+          "da": "En vigtig node varsles straks og regnes som stille efter den halve tid.",
+          "fr": "Un nœud important est signalé aussitôt et compte comme silencieux après la moitié du temps.",
+          "es": "Un nodo importante se avisa enseguida y cuenta como silencioso tras la mitad del tiempo.",
+          "it": "Un nodo importante viene segnalato subito e conta come silenzioso dopo metà del tempo."
+        },
+        "id": "important_node"
+      },
       {
         "title": {
           "en": "Mark a change",
@@ -2460,6 +2748,121 @@
       },
       {
         "title": {
+          "en": "Pause the alarms of a node",
+          "sv": "Pausa larm för en nod",
+          "nl": "Alarmen van een node pauzeren",
+          "de": "Alarme eines Knotens pausieren",
+          "no": "Sett alarmene for en node på pause",
+          "da": "Sæt alarmerne for en node på pause",
+          "fr": "Mettre en pause les alarmes d’un nœud",
+          "es": "Pausar las alarmas de un nodo",
+          "it": "Metti in pausa gli allarmi di un nodo"
+        },
+        "titleFormatted": {
+          "en": "Pause the alarms of [[node]]: [[hours]]",
+          "sv": "Pausa larm för [[node]]: [[hours]]",
+          "nl": "Alarmen van [[node]] pauzeren: [[hours]]",
+          "de": "Alarme von [[node]] pausieren: [[hours]]",
+          "no": "Sett alarmene for [[node]] på pause: [[hours]]",
+          "da": "Sæt alarmerne for [[node]] på pause: [[hours]]",
+          "fr": "Mettre en pause les alarmes de [[node]] : [[hours]]",
+          "es": "Pausar las alarmas de [[node]]: [[hours]]",
+          "it": "Metti in pausa gli allarmi di [[node]]: [[hours]]"
+        },
+        "hint": {
+          "en": "A longer pause is not shortened. A problem that remains after the pause is announced then.",
+          "sv": "En längre paus kortas inte. Ett problem som finns kvar efter pausen meddelas då.",
+          "nl": "Een langere pauze wordt niet ingekort. Een probleem dat blijft, wordt na de pauze gemeld.",
+          "de": "Eine längere Pause wird nicht verkürzt. Ein Problem, das bleibt, wird nach der Pause gemeldet.",
+          "no": "En lengre pause blir ikke kortet ned. Et problem som står igjen, meldes etter pausen.",
+          "da": "En længere pause forkortes ikke. Et problem, der stadig findes, meldes efter pausen.",
+          "fr": "Une pause plus longue n’est pas raccourcie. Un problème qui persiste est signalé après la pause.",
+          "es": "No se acorta una pausa más larga. Un problema que continúe se avisa tras la pausa.",
+          "it": "Una pausa più lunga non viene accorciata. Un problema che resta viene segnalato dopo la pausa."
+        },
+        "args": [
+          {
+            "name": "node",
+            "type": "autocomplete",
+            "placeholder": {
+              "en": "Node",
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node",
+              "fr": "Nœud",
+              "es": "Nodo",
+              "it": "Nodo"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "hours",
+            "values": [
+              {
+                "id": "1",
+                "title": {
+                  "en": "1 hour",
+                  "sv": "1 timme",
+                  "nl": "1 uur",
+                  "de": "1 Stunde",
+                  "no": "1 time",
+                  "da": "1 time",
+                  "fr": "1 heure",
+                  "es": "1 hora",
+                  "it": "1 ora"
+                }
+              },
+              {
+                "id": "24",
+                "title": {
+                  "en": "1 day",
+                  "sv": "1 dygn",
+                  "nl": "1 dag",
+                  "de": "1 Tag",
+                  "no": "1 døgn",
+                  "da": "1 døgn",
+                  "fr": "1 jour",
+                  "es": "1 día",
+                  "it": "1 giorno"
+                }
+              },
+              {
+                "id": "168",
+                "title": {
+                  "en": "7 days",
+                  "sv": "7 dygn",
+                  "nl": "7 dagen",
+                  "de": "7 Tage",
+                  "no": "7 døgn",
+                  "da": "7 døgn",
+                  "fr": "7 jours",
+                  "es": "7 días",
+                  "it": "7 giorni"
+                }
+              },
+              {
+                "id": "0",
+                "title": {
+                  "en": "end the pause",
+                  "sv": "avsluta pausen",
+                  "nl": "pauze beëindigen",
+                  "de": "Pause beenden",
+                  "no": "avslutt pausen",
+                  "da": "afslut pausen",
+                  "fr": "terminer la pause",
+                  "es": "terminar la pausa",
+                  "it": "termina la pausa"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "pause_node"
+      },
+      {
+        "title": {
           "en": "Resume the alarms",
           "sv": "Återuppta larmen",
           "nl": "Hervat de alarmen",
@@ -2507,6 +2910,31 @@
           "it": "Non fa nulla se l'ultima scansione ha meno di un minuto."
         },
         "id": "scan_now"
+      },
+      {
+        "title": {
+          "en": "Send the weekly report now",
+          "sv": "Skicka veckorapporten nu",
+          "nl": "Het weekrapport nu versturen",
+          "de": "Den Wochenbericht jetzt senden",
+          "no": "Send ukesrapporten nå",
+          "da": "Send ugerapporten nu",
+          "fr": "Envoyer le rapport hebdomadaire maintenant",
+          "es": "Enviar ahora el informe semanal",
+          "it": "Invia ora il rapporto settimanale"
+        },
+        "hint": {
+          "en": "Does nothing if a report was sent less than a minute ago.",
+          "sv": "Gör ingenting om en rapport skickades för mindre än en minut sedan.",
+          "nl": "Doet niets als er minder dan een minuut geleden een rapport is verstuurd.",
+          "de": "Tut nichts, wenn vor weniger als einer Minute ein Bericht gesendet wurde.",
+          "no": "Gjør ingenting hvis en rapport ble sendt for under ett minutt siden.",
+          "da": "Gør ingenting, hvis en rapport blev sendt for under et minut siden.",
+          "fr": "Ne fait rien si un rapport a été envoyé il y a moins d’une minute.",
+          "es": "No hace nada si se envió un informe hace menos de un minuto.",
+          "it": "Non fa nulla se un rapporto è stato inviato meno di un minuto fa."
+        },
+        "id": "send_report"
       }
     ]
   },

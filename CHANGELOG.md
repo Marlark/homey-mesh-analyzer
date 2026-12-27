@@ -12,6 +12,8 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Under Inställningar, "Val per nod", listas nu även viktiga noder, planerad tystnad och dina anteckningar, med en knapp för att ta bort (nr 144).
 - Rättat: "Markera som viktig" gav ett fel med demodata.
 - Enheten Nätövervakare har hälsan per radio: Zigbee, Z-Wave och Matter (nr 149). Värdena går att använda i flöden och Insights.
+- Nya flödeskort (nr 148): villkoret "Det finns ett problem av en typ" och åtgärderna ignorera en nod, markera en nod som viktig, pausa larm för en nod och skicka veckorapporten nu.
+- Rättat: val som gjordes strax efter varandra, eller under en skanning, kunde dröja till nästa skanning.
 - Nytt flödeskort "Ett problem är löst" (nr 141) med taggarna typ, nod, zon, radio och text. En tyst nod som svarar startar både det och "En tyst nod svarar igen".
 - Fler taggar på flödeskorten (nr 147): zon på "En avvikelse upptäcktes", typ på avvikelse av en viss typ och radio på "En tyst nod svarar igen".
 

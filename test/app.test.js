@@ -1212,3 +1212,54 @@ test('the pause of a node ends by itself or on request, and its waiting notices 
   app.homey.settings.set('pausedNodes', { 'zigbee:a': Date.now() - 1 });
   assert.deepStrictEqual(app.pausedNodes(), {});
 });
+
+test('choices made at the same time, and during a scan, all reach the latest scan', async (t) => {
+  const app = await startApp(t, []);
+  await app.scanNow();
+  const redetect = app.service.redetect.bind(app.service);
+  let calls = 0;
+  app.service.redetect = async (snapshot) => {
+    calls += 1;
+    const next = await redetect(snapshot);
+    // A scan comes in while the first look runs.
+    if (calls === 1) app.latest = { ...app.latest };
+    return next;
+  };
+  await Promise.all([
+    app.chooseForNode('ignored', 'setIgnored', 'zigbee:a', true),
+    app.chooseForNode('ignored', 'setIgnored', 'zigbee:b', true),
+  ]);
+  assert.strictEqual(calls, 3, 'the first look is done again');
+  assert.deepStrictEqual(app.config.get().ignored, ['zigbee:a', 'zigbee:b']);
+  await app.chooseForNode('ignored', 'setIgnored', 'zigbee:a', true);
+  assert.strictEqual(calls, 3, 'nothing to do when the choice already holds');
+});
+
+test('a flow can end the pause of a node but not shorten it', async (t) => {
+  const app = await startApp(t, []);
+  app.pauseNodeFromFlow('zigbee:a', 168);
+  const long = app.pausedNodes()['zigbee:a'];
+  app.pauseNodeFromFlow('zigbee:a', 1);
+  assert.strictEqual(app.pausedNodes()['zigbee:a'], long);
+  app.pauseNodeFromFlow('zigbee:a', 0);
+  assert.deepStrictEqual(app.pausedNodes(), {});
+});
+
+test('the report card sends nothing right after a report, also from a flow on that report', async (t) => {
+  const app = await startApp(t, []);
+  let listener;
+  app.homey.flow.getActionCard = () => ({
+    registerArgumentAutocompleteListener() {},
+    registerRunListener(fn) { listener = fn; }, // the report card is registered last
+  });
+  app.registerChoiceCards();
+  let sends = 0;
+  app.sendReport = async () => {
+    app.lastReport = Date.now();
+    sends += 1;
+    await listener({}); // the flow "the weekly report is ready" runs the card again
+    return { sent: true };
+  };
+  await listener({});
+  assert.strictEqual(sends, 1);
+});

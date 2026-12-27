@@ -1,0 +1,86 @@
+{
+  "title": {
+    "en": "Mark a node as important",
+    "sv": "Markera en nod som viktig",
+    "nl": "Een node als belangrijk markeren",
+    "de": "Einen Knoten als wichtig markieren",
+    "no": "Merk en node som viktig",
+    "da": "Markér en node som vigtig",
+    "fr": "Marquer un nœud comme important",
+    "es": "Marcar un nodo como importante",
+    "it": "Segna un nodo come importante"
+  },
+  "titleFormatted": {
+    "en": "[[node]] is important: [[state]]",
+    "sv": "[[node]] är viktig: [[state]]",
+    "nl": "[[node]] is belangrijk: [[state]]",
+    "de": "[[node]] ist wichtig: [[state]]",
+    "no": "[[node]] er viktig: [[state]]",
+    "da": "[[node]] er vigtig: [[state]]",
+    "fr": "[[node]] est important : [[state]]",
+    "es": "[[node]] es importante: [[state]]",
+    "it": "[[node]] è importante: [[state]]"
+  },
+  "args": [
+    {
+      "name": "node",
+      "type": "autocomplete",
+      "placeholder": {
+        "en": "Node",
+        "sv": "Nod",
+        "nl": "Node",
+        "de": "Knoten",
+        "no": "Node",
+        "da": "Node",
+        "fr": "Nœud",
+        "es": "Nodo",
+        "it": "Nodo"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "values": [
+        {
+          "id": "on",
+          "title": {
+            "en": "on",
+            "sv": "på",
+            "nl": "aan",
+            "de": "an",
+            "no": "på",
+            "da": "til",
+            "fr": "activé",
+            "es": "activado",
+            "it": "attivo"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "off",
+            "sv": "av",
+            "nl": "uit",
+            "de": "aus",
+            "no": "av",
+            "da": "fra",
+            "fr": "désactivé",
+            "es": "desactivado",
+            "it": "disattivo"
+          }
+        }
+      ]
+    }
+  ],
+  "hint": {
+    "en": "An important node is warned about at once and counts as silent after half the time.",
+    "sv": "En viktig nod larmas direkt och räknas som tyst efter halva tiden.",
+    "nl": "Een belangrijke node wordt direct gemeld en telt na de helft van de tijd als stil.",
+    "de": "Ein wichtiger Knoten wird sofort gemeldet und gilt nach der halben Zeit als still.",
+    "no": "En viktig node varsles straks og regnes som stille etter halve tiden.",
+    "da": "En vigtig node varsles straks og regnes som stille efter den halve tid.",
+    "fr": "Un nœud important est signalé aussitôt et compte comme silencieux après la moitié du temps.",
+    "es": "Un nodo importante se avisa enseguida y cuenta como silencioso tras la mitad del tiempo.",
+    "it": "Un nodo importante viene segnalato subito e conta come silenzioso dopo metà del tempo."
+  }
+}
