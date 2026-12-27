@@ -110,6 +110,7 @@ class MeshAnalyzerApp extends Homey.App {
 
     this.anomalyTrigger = this.homey.flow.getTriggerCard('anomaly_detected');
     this.recoveredTrigger = this.homey.flow.getTriggerCard('node_recovered');
+    this.solvedTrigger = this.homey.flow.getTriggerCard('problem_solved');
     this.typedTrigger = this.homey.flow.getTriggerCard('anomaly_of_type');
     this.typedTrigger.registerRunListener(matchesType);
     this.radioTrigger = this.homey.flow.getTriggerCard('radio_unreadable');
@@ -383,6 +384,7 @@ class MeshAnalyzerApp extends Homey.App {
         confirmMs: CONFIRM_MS,
         notBefore: this.notBefore(),
         immediate: important,
+        settling: this.inStartupGuard(),
         remindMs: reminderDays * DAY_MS,
         // notBefore() is 0 only outside the startup guard and a pause.
         canRemind: notify && !this.quiet() && this.notBefore() === 0,
@@ -808,8 +810,17 @@ class MeshAnalyzerApp extends Homey.App {
     this.lastTestAlarm = now;
     try {
       const node = this.homey.__('notification.testNode');
-      await this.anomalyTrigger.trigger({ type, node });
-      await this.typedTrigger.trigger({ node, zone: '' }, { type });
+      // Every tag that the cards declare gets a value.
+      const tokens = {
+        type,
+        node,
+        zone: '',
+        severity: type === 'silent_node' ? 'critical' : 'warning',
+        radio: '',
+        text: `${node} (${this.homey.__(`notification.${type}`)})`,
+      };
+      await this.anomalyTrigger.trigger({ ...tokens });
+      await this.typedTrigger.trigger({ ...tokens }, { type });
       await this.homey.notifications.createNotification({
         excerpt: this.homey.__('notification.test', { type: this.homey.__(`notification.${type}`) }),
       });
@@ -1051,7 +1062,7 @@ class MeshAnalyzerApp extends Homey.App {
   }
 
   /** Flow cards for each change. The notification is sent by notifyHeld. */
-  async announce({ appeared, recovered }) {
+  async announce({ appeared, recovered, solved = [] }) {
     const failed = (err) => this.fail('Announcement failed:', err);
     const zones = new Map(this.latest.nodes.map((n) => [n.id, n.zone]));
     const radios = new Map(this.latest.nodes.map((n) => [n.id, RADIO_NAMES[n.protocol] || '']));
@@ -1062,13 +1073,28 @@ class MeshAnalyzerApp extends Homey.App {
         radio: radios.get(nodeId) || '',
         text: `${nodeName} (${this.homey.__(`notification.${type}`)})`,
       };
-      await this.anomalyTrigger.trigger({ type, node: nodeName, ...extra }).catch(failed);
+      await this.anomalyTrigger.trigger({
+          type, node: nodeName, zone: zones.get(nodeId) || '', ...extra,
+        }).catch(failed);
       await this.typedTrigger
-        .trigger({ node: nodeName, zone: zones.get(nodeId) || '', ...extra }, { type })
+        .trigger({
+          type, node: nodeName, zone: zones.get(nodeId) || '', ...extra,
+        }, { type })
         .catch(failed);
     }
-    for (const { name, zone } of recovered) {
-      await this.recoveredTrigger.trigger({ node: name, zone: zone || '' }).catch(failed);
+    for (const { name, zone, protocol } of recovered) {
+      await this.recoveredTrigger
+        .trigger({ node: name, zone: zone || '', radio: RADIO_NAMES[protocol] || '' })
+        .catch(failed);
+    }
+    for (const { type, node } of solved) {
+      await this.solvedTrigger.trigger({
+        type,
+        node: node.name,
+        zone: node.zone || '',
+        radio: RADIO_NAMES[node.protocol] || '',
+        text: `${node.name} (${this.homey.__(`notification.${type}`)})`,
+      }).catch(failed);
     }
   }
 

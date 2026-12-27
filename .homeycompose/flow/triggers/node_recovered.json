@@ -62,6 +62,32 @@
         "es": "Cocina",
         "it": "Cucina"
       }
+    },
+    {
+      "name": "radio",
+      "type": "string",
+      "title": {
+        "en": "Radio",
+        "sv": "Radio",
+        "nl": "Radio",
+        "de": "Funkstandard",
+        "no": "Radio",
+        "da": "Radio",
+        "fr": "Radio",
+        "es": "Radio",
+        "it": "Radio"
+      },
+      "example": {
+        "en": "Zigbee",
+        "sv": "Zigbee",
+        "nl": "Zigbee",
+        "de": "Zigbee",
+        "no": "Zigbee",
+        "da": "Zigbee",
+        "fr": "Zigbee",
+        "es": "Zigbee",
+        "it": "Zigbee"
+      }
     }
   ]
 }

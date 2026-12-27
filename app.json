@@ -427,6 +427,32 @@
             }
           },
           {
+            "name": "zone",
+            "type": "string",
+            "title": {
+              "en": "Zone",
+              "sv": "Zon",
+              "nl": "Zone",
+              "de": "Zone",
+              "no": "Sone",
+              "da": "Zone",
+              "fr": "Zone",
+              "es": "Zona",
+              "it": "Zona"
+            },
+            "example": {
+              "en": "Kitchen",
+              "sv": "Köket",
+              "nl": "Keuken",
+              "de": "Küche",
+              "no": "Kjøkken",
+              "da": "Køkken",
+              "fr": "Cuisine",
+              "es": "Cocina",
+              "it": "Cucina"
+            }
+          },
+          {
             "name": "severity",
             "type": "string",
             "title": {
@@ -620,6 +646,32 @@
           }
         ],
         "tokens": [
+          {
+            "name": "type",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "sv": "Typ",
+              "nl": "Type",
+              "de": "Typ",
+              "no": "Type",
+              "da": "Type",
+              "fr": "Type",
+              "es": "Tipo",
+              "it": "Tipo"
+            },
+            "example": {
+              "en": "silent_node",
+              "sv": "silent_node",
+              "nl": "silent_node",
+              "de": "silent_node",
+              "no": "silent_node",
+              "da": "silent_node",
+              "fr": "silent_node",
+              "es": "silent_node",
+              "it": "silent_node"
+            }
+          },
           {
             "name": "node",
             "type": "string",
@@ -1200,6 +1252,32 @@
               "es": "Cocina",
               "it": "Cucina"
             }
+          },
+          {
+            "name": "radio",
+            "type": "string",
+            "title": {
+              "en": "Radio",
+              "sv": "Radio",
+              "nl": "Radio",
+              "de": "Funkstandard",
+              "no": "Radio",
+              "da": "Radio",
+              "fr": "Radio",
+              "es": "Radio",
+              "it": "Radio"
+            },
+            "example": {
+              "en": "Zigbee",
+              "sv": "Zigbee",
+              "nl": "Zigbee",
+              "de": "Zigbee",
+              "no": "Zigbee",
+              "da": "Zigbee",
+              "fr": "Zigbee",
+              "es": "Zigbee",
+              "it": "Zigbee"
+            }
           }
         ],
         "id": "node_recovered"
@@ -1441,6 +1519,163 @@
           }
         ],
         "id": "notice_sent"
+      },
+      {
+        "title": {
+          "en": "A problem is solved",
+          "sv": "Ett problem är löst",
+          "nl": "Een probleem is opgelost",
+          "de": "Ein Problem ist gelöst",
+          "no": "Et problem er løst",
+          "da": "Et problem er løst",
+          "fr": "Un problème est résolu",
+          "es": "Un problema está resuelto",
+          "it": "Un problema è risolto"
+        },
+        "hint": {
+          "en": "Starts when a reported problem is gone. A silent node that answers also starts \"A silent node answers again\". It can also start when you change a limit.",
+          "sv": "Startar när ett rapporterat problem är borta. En tyst nod som svarar startar också \"En tyst nod svarar igen\". Kortet kan även starta när du ändrar en gräns.",
+          "nl": "Start wanneer een gemeld probleem weg is. Een stille node die antwoordt start ook \"Een stille node antwoordt weer\". De kaart kan ook starten als je een grens wijzigt.",
+          "de": "Startet, wenn ein gemeldetes Problem weg ist. Ein stiller Knoten, der antwortet, startet auch \"Ein stiller Knoten antwortet wieder\". Die Karte kann auch starten, wenn du einen Grenzwert änderst.",
+          "no": "Starter når et meldt problem er borte. En stille node som svarer, starter også \"En stille node svarer igjen\". Kortet kan også starte når du endrer en grense.",
+          "da": "Starter, når et meldt problem er væk. En stille node, der svarer, starter også \"En stille node svarer igen\". Kortet kan også starte, når du ændrer en grænse.",
+          "fr": "Se déclenche quand un problème signalé a disparu. Un nœud silencieux qui répond déclenche aussi « Un nœud silencieux répond à nouveau ». La carte peut aussi se déclencher quand vous modifiez une limite.",
+          "es": "Se activa cuando desaparece un problema notificado. Un nodo en silencio que responde también activa \"Un nodo en silencio vuelve a responder\". También puede activarse al cambiar un límite.",
+          "it": "Si avvia quando un problema segnalato scompare. Un nodo silenzioso che risponde avvia anche \"Un nodo silenzioso risponde di nuovo\". La scheda può avviarsi anche quando cambi un limite."
+        },
+        "tokens": [
+          {
+            "name": "type",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "sv": "Typ",
+              "nl": "Type",
+              "de": "Typ",
+              "no": "Type",
+              "da": "Type",
+              "fr": "Type",
+              "es": "Tipo",
+              "it": "Tipo"
+            },
+            "example": {
+              "en": "silent_node",
+              "sv": "silent_node",
+              "nl": "silent_node",
+              "de": "silent_node",
+              "no": "silent_node",
+              "da": "silent_node",
+              "fr": "silent_node",
+              "es": "silent_node",
+              "it": "silent_node"
+            }
+          },
+          {
+            "name": "node",
+            "type": "string",
+            "title": {
+              "en": "Node",
+              "sv": "Nod",
+              "nl": "Node",
+              "de": "Knoten",
+              "no": "Node",
+              "da": "Node",
+              "fr": "Nœud",
+              "es": "Nodo",
+              "it": "Nodo"
+            },
+            "example": {
+              "en": "Kitchen lamp",
+              "sv": "Kökslampan",
+              "nl": "Keukenlamp",
+              "de": "Küchenlampe",
+              "no": "Kjøkkenlampen",
+              "da": "Køkkenlampen",
+              "fr": "Lampe de cuisine",
+              "es": "Lámpara de la cocina",
+              "it": "Lampada della cucina"
+            }
+          },
+          {
+            "name": "zone",
+            "type": "string",
+            "title": {
+              "en": "Zone",
+              "sv": "Zon",
+              "nl": "Zone",
+              "de": "Zone",
+              "no": "Sone",
+              "da": "Zone",
+              "fr": "Zone",
+              "es": "Zona",
+              "it": "Zona"
+            },
+            "example": {
+              "en": "Kitchen",
+              "sv": "Köket",
+              "nl": "Keuken",
+              "de": "Küche",
+              "no": "Kjøkken",
+              "da": "Køkken",
+              "fr": "Cuisine",
+              "es": "Cocina",
+              "it": "Cucina"
+            }
+          },
+          {
+            "name": "radio",
+            "type": "string",
+            "title": {
+              "en": "Radio",
+              "sv": "Radio",
+              "nl": "Radio",
+              "de": "Funkstandard",
+              "no": "Radio",
+              "da": "Radio",
+              "fr": "Radio",
+              "es": "Radio",
+              "it": "Radio"
+            },
+            "example": {
+              "en": "Zigbee",
+              "sv": "Zigbee",
+              "nl": "Zigbee",
+              "de": "Zigbee",
+              "no": "Zigbee",
+              "da": "Zigbee",
+              "fr": "Zigbee",
+              "es": "Zigbee",
+              "it": "Zigbee"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Text",
+              "sv": "Text",
+              "nl": "Tekst",
+              "de": "Text",
+              "no": "Tekst",
+              "da": "Tekst",
+              "fr": "Texte",
+              "es": "Texto",
+              "it": "Testo"
+            },
+            "example": {
+              "en": "Kitchen lamp (silent node)",
+              "sv": "Kökslampan (tyst nod)",
+              "nl": "Keukenlamp (stille node)",
+              "de": "Küchenlampe (stiller Knoten)",
+              "no": "Kjøkkenlampen (stille node)",
+              "da": "Køkkenlampen (stille node)",
+              "fr": "Lampe de cuisine (nœud silencieux)",
+              "es": "Lámpara de la cocina (nodo en silencio)",
+              "it": "Lampada della cucina (nodo silenzioso)"
+            }
+          }
+        ],
+        "id": "problem_solved"
       },
       {
         "title": {

@@ -7,9 +7,12 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 ### Nytt
 
 - Enheten Nätövervakare har ett nytt värde: "Matter-noder" (nr 140). En enhet som redan finns får det vid nästa start.
+- Nytt flödeskort "Ett problem är löst" (nr 141) med taggarna typ, nod, zon, radio och text. En tyst nod som svarar startar både det och "En tyst nod svarar igen".
+- Fler taggar på flödeskorten (nr 147): zon på "En avvikelse upptäcktes", typ på avvikelse av en viss typ och radio på "En tyst nod svarar igen".
 
 ### Rättat
 
+- Testlarmet skickade inte alla taggar som flödeskorten har.
 - Enheten Nätövervakare blev otillgänglig ("No radio could be read") i ett hem med bara Matter.
 
 ## 0.3.10

@@ -646,9 +646,17 @@ test('a test alarm fires the two problem cards and one notice, saves nothing and
   const before = JSON.stringify([app.homey.settings.get('knownAnomalies'), app.held(), app.latest]);
 
   assert.deepStrictEqual(await app.testAlarm('silent_node', 1000), { result: 'sent' });
+  const tags = {
+    type: 'silent_node',
+    node: 'notification.testNode',
+    zone: '',
+    severity: 'critical',
+    radio: '',
+    text: 'notification.testNode (notification.silent_node)',
+  };
   assert.deepStrictEqual(calls, [
-    ['detected', { type: 'silent_node', node: 'notification.testNode' }],
-    ['typed', { node: 'notification.testNode', zone: '' }, { type: 'silent_node' }],
+    ['detected', tags],
+    ['typed', tags, { type: 'silent_node' }],
   ]);
   assert.deepStrictEqual(excerpts, ['notification.test notification.silent_node']);
   assert.strictEqual(JSON.stringify([app.homey.settings.get('knownAnomalies'), app.held(), app.latest]), before, 'nothing is saved');
@@ -1153,4 +1161,34 @@ test('the problems before and after a mark are read from the stored scans once',
   assert.strictEqual(reads, afterFirst);
   assert.deepStrictEqual(second, first);
   assert.deepStrictEqual(first.find((m) => m.note === 'moved a lamp').problems, { appeared: [], cleared: [] });
+});
+
+test('each problem card gets exactly the tags it declares, from a scan and from a test alarm', async (t) => {
+  const app = await startApp(t, []);
+  const sent = {};
+  const cards = {
+    anomaly_detected: 'anomalyTrigger',
+    anomaly_of_type: 'typedTrigger',
+    node_recovered: 'recoveredTrigger',
+    problem_solved: 'solvedTrigger',
+  };
+  for (const [card, field] of Object.entries(cards)) {
+    app[field].trigger = async (tokens) => { sent[card] = Object.keys(tokens).sort(); };
+  }
+  const declared = (card) => require(`../.homeycompose/flow/triggers/${card}.json`).tokens.map((x) => x.name).sort();
+  const node = {
+    id: 'zigbee:a', protocol: 'zigbee', name: 'Lamp', zone: 'Hall',
+  };
+  app.latest = { nodes: [node] };
+  await app.announce({
+    appeared: [{ type: 'silent_node', nodeId: node.id, nodeName: node.name }],
+    recovered: [node],
+    solved: [{ type: 'silent_node', node }],
+  });
+  for (const card of Object.keys(cards)) assert.deepStrictEqual(sent[card], declared(card), card);
+
+  delete sent.anomaly_detected;
+  delete sent.anomaly_of_type;
+  await app.testAlarm('silent_node', 1000);
+  for (const card of ['anomaly_detected', 'anomaly_of_type']) assert.deepStrictEqual(sent[card], declared(card), card);
 });

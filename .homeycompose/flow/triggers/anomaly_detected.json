@@ -64,6 +64,32 @@
       }
     },
     {
+      "name": "zone",
+      "type": "string",
+      "title": {
+        "en": "Zone",
+        "sv": "Zon",
+        "nl": "Zone",
+        "de": "Zone",
+        "no": "Sone",
+        "da": "Zone",
+        "fr": "Zone",
+        "es": "Zona",
+        "it": "Zona"
+      },
+      "example": {
+        "en": "Kitchen",
+        "sv": "Köket",
+        "nl": "Keuken",
+        "de": "Küche",
+        "no": "Kjøkken",
+        "da": "Køkken",
+        "fr": "Cuisine",
+        "es": "Cocina",
+        "it": "Cucina"
+      }
+    },
+    {
       "name": "severity",
       "type": "string",
       "title": {

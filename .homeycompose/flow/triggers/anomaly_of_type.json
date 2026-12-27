@@ -112,6 +112,32 @@
   ],
   "tokens": [
     {
+      "name": "type",
+      "type": "string",
+      "title": {
+        "en": "Type",
+        "sv": "Typ",
+        "nl": "Type",
+        "de": "Typ",
+        "no": "Type",
+        "da": "Type",
+        "fr": "Type",
+        "es": "Tipo",
+        "it": "Tipo"
+      },
+      "example": {
+        "en": "silent_node",
+        "sv": "silent_node",
+        "nl": "silent_node",
+        "de": "silent_node",
+        "no": "silent_node",
+        "da": "silent_node",
+        "fr": "silent_node",
+        "es": "silent_node",
+        "it": "silent_node"
+      }
+    },
+    {
       "name": "node",
       "type": "string",
       "title": {
