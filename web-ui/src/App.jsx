@@ -90,6 +90,7 @@ export default function App({ client }) {
   const [mapView, setMapView] = useState('graph'); // 'graph', 'table' or 'plan'
   const graphRef = useRef(null);
   const [config, setConfig] = useState(null);
+  const [paused, setPaused] = useState({});
   const [forecast, setForecast] = useState({});
   const [replaced, setReplaced] = useState({});
   const [added, setAdded] = useState([]);
@@ -137,6 +138,7 @@ export default function App({ client }) {
   }, [api, newest]);
   useEffect(() => {
     api('GET', '/config').then(setConfig, (err) => setError(err.message || String(err)));
+    api('GET', '/node-pause').then(setPaused, () => {});
   }, [api]);
 
   // Save, then find the problems of the latest scan again, so the result shows the new settings.
@@ -145,6 +147,9 @@ export default function App({ client }) {
     await load(() => api('POST', '/rescore'));
   });
   const ignore = (nodeId, ignored) => change('/ignore', { nodeId, ignored });
+  const ignoreType = (nodeId, type, ignored) => change('/ignore-type', { nodeId, type, ignored });
+  // A pause holds only the alarms, so no new look at the problems is needed.
+  const pauseNode = (nodeId, hours) => run(async () => setPaused(await api('PUT', '/node-pause', { nodeId, hours })));
   const followLatency = (nodeId, on) => change('/latency-nodes', { nodeId, on });
   const markImportant = (nodeId, important) => change('/important', { nodeId, important });
   const silentHours = (nodeId, hours) => change('/silent-hours', { nodeId, hours });
@@ -266,6 +271,10 @@ export default function App({ client }) {
                 replaced={replaced[selectedId]}
                 ignored={config?.ignored.includes(selectedId)}
                 onIgnore={config ? ignore : null}
+                ignoredTypes={config?.ignoredTypes?.[selectedId]}
+                onIgnoreType={config ? ignoreType : null}
+                pausedUntil={paused[selectedId]}
+                onPause={config ? pauseNode : null}
                 important={config?.important.includes(selectedId)}
                 onImportant={config ? markImportant : null}
                 latency={config?.latencyNodes.includes(selectedId)}
@@ -289,7 +298,7 @@ export default function App({ client }) {
         {snapshot && (
           <>
             <GettingStarted api={api} snapshot={snapshot} config={config} onOpenSettings={() => setTab('settings')} t={t} />
-            <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} replaced={replaced} t={t} />
+            <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} ignoredTypes={config?.ignoredTypes} replaced={replaced} t={t} />
             <ScoreExplain snapshot={snapshot} t={t} />
             <TypicalDay api={api} newest={timestamps.at(-1)} t={t} />
             <NewDevices snapshot={snapshot} added={added} onSelect={pick} t={t} />
@@ -348,6 +357,9 @@ export default function App({ client }) {
             nodes={snapshot?.nodes ?? []}
             onSave={(changes) => change('/config', changes)}
             onUnignore={(id) => ignore(id, false)}
+            onUnignoreType={(id, type) => ignoreType(id, type, false)}
+            paused={paused}
+            onEndPause={(id) => pauseNode(id, 0)}
             onResetSilent={(id) => silentHours(id, null)}
             onReport={() => api('POST', '/report')}
             busy={busy}

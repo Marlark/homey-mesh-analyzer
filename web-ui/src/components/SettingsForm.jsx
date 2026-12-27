@@ -31,7 +31,7 @@ const FIELDS = [
 
 /** Thresholds, notifications and the ignored nodes. */
 export default function SettingsForm({
-  config, nodes, onSave, onUnignore, onResetSilent, onReport, busy, t,
+  config, nodes, onSave, onUnignore, onUnignoreType, paused = {}, onEndPause, onResetSilent, onReport, busy, t,
 }) {
   const [report, setReport] = useState(null);
   const sendReport = async () => {
@@ -45,6 +45,8 @@ export default function SettingsForm({
   const [edits, setEdits] = useState({});
   const value = (key) => edits[key] ?? config[key];
   const names = new Map(nodes.map((n) => [n.id, n.name]));
+  const typed = Object.entries(config.ignoredTypes ?? {}).flatMap(([id, types]) => types.map((type) => [id, type]));
+  const resting = Object.entries(paused).filter(([, until]) => until > Date.now());
 
   const submit = async (event) => {
     event.preventDefault();
@@ -143,7 +145,7 @@ export default function SettingsForm({
           {t('ui.save')}
         </button>
       </form>
-      {(config.ignored.length > 0 || Object.keys(config.silentHoursByNode).length > 0) && (
+      {(config.ignored.length > 0 || Object.keys(config.silentHoursByNode).length > 0 || typed.length > 0 || resting.length > 0) && (
         <Section title={t('ui.section.nodes')}>
         {config.ignored.length > 0 && (
           <div className="mt-3">
@@ -153,6 +155,32 @@ export default function SettingsForm({
                 <li key={id} className="flex justify-between gap-3 py-1">
                   <span>{names.get(id) ?? id}</span>
                   <button type="button" disabled={busy} onClick={() => onUnignore(id)} className="text-blue-600">{t('ui.unignore')}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {typed.length > 0 && (
+          <div className="mt-3">
+            <h3 className="font-medium">{t('ui.ignoreType.heading')}</h3>
+            <ul>
+              {typed.map(([id, type]) => (
+                <li key={`${id}|${type}`} className="flex justify-between gap-3 py-1">
+                  <span>{`${names.get(id) ?? id}: ${t(`ui.scoreExplain.type.${type}`)}`}</span>
+                  <button type="button" disabled={busy} onClick={() => onUnignoreType(id, type)} className="text-blue-600">{t('ui.unignore')}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {resting.length > 0 && (
+          <div className="mt-3">
+            <h3 className="font-medium">{t('ui.pauseNode.heading')}</h3>
+            <ul>
+              {resting.map(([id, until]) => (
+                <li key={id} className="flex justify-between gap-3 py-1">
+                  <span>{`${names.get(id) ?? id}: ${t('ui.pauseNode.until', { time: new Date(until).toLocaleString() })}`}</span>
+                  <button type="button" disabled={busy} onClick={() => onEndPause(id)} className="text-blue-600">{t('ui.pauseNode.end')}</button>
                 </li>
               ))}
             </ul>

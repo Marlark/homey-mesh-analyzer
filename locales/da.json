@@ -618,7 +618,7 @@
       "notices": "Notifikationer og alarmer",
       "reports": "Rapporter",
       "network": "Wi-Fi",
-      "nodes": "Ignorerede noder og egne tavshedstider"
+      "nodes": "Valg pr. node"
     },
     "mute": {
       "title": "Send notifikation for",
@@ -836,6 +836,21 @@
       "semicolon": "Brug semikolon (til Excel på dansk, tysk og lignende)",
       "preview": "De første __shown__ af __total__ rækker vises. Download og kopiér giver hele tabellen.",
       "error": "Tabellen kunne ikke læses."
+    },
+    "ignoreType": {
+      "button": "Ignorer denne problemtype for noden",
+      "list": "Ignoreres for denne node:",
+      "heading": "Ignorerede problemtyper"
+    },
+    "pauseNode": {
+      "title": "Sæt alarmerne for denne node på pause:",
+      "hour": "1 time",
+      "day": "1 døgn",
+      "week": "7 døgn",
+      "until": "På pause indtil __time__",
+      "end": "Afslut pausen",
+      "hint": "Problemerne vises og tælles som normalt, så sundheden og alarmen på netværksmonitoren kan stadig ændre sig. Et problem, der stadig findes efter pausen, meldes så.",
+      "heading": "Noder på pause"
     }
   },
   "notification": {

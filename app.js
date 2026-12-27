@@ -3,6 +3,7 @@
 const Homey = require('homey');
 const { HomeyAPI } = require('homey-api');
 const MeshService = require('./lib/MeshService');
+const { markIgnored } = require('./lib/ignore');
 const RouteAccess = require('./lib/RouteAccess');
 const Pinger = require('./lib/Pinger');
 const Config = require('./lib/Config');
@@ -57,6 +58,9 @@ const NEW_DEVICE_MS = 3 * DAY_MS;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 // The flow card "scan now" does not scan again this soon after a scan.
 const FLOW_SCAN_GAP_MS = 60 * 1000;
+// The pause of one node can be this many hours. 0 ends it.
+const NODE_PAUSE_HOURS = [0, 1, 24, 168];
+const MAX_PAUSED_NODES = 200;
 const RADIO_NAMES = { zigbee: 'Zigbee', zwave: 'Z-Wave', matter: 'Matter' };
 
 class MeshAnalyzerApp extends Homey.App {
@@ -169,7 +173,7 @@ class MeshAnalyzerApp extends Homey.App {
       });
     const silentCard = this.homey.flow.getConditionCard('node_silent');
     silentCard.registerRunListener(async ({ node }) => isSilent(
-      this.latest, this.homey.settings.get('knownAnomalies'), this.config.get().ignored, node.id,
+      this.latest, this.homey.settings.get('knownAnomalies'), this.config.ignoredFor('silent_node'), node.id,
     ));
     silentCard.registerArgumentAutocompleteListener('node', async (query) => nodeChoices(this.latest, query));
 
@@ -263,7 +267,7 @@ class MeshAnalyzerApp extends Homey.App {
     const old = this.homey.settings.get('slowState') || {};
     // Only followed nodes keep a state.
     const kept = Object.fromEntries(Object.entries(old).filter(([key]) => latencyNodes.includes(key)));
-    const { state, fire } = watchSlow(kept, id, ms, slowAnswerMs, Date.now() < this.notBefore());
+    const { state, fire } = watchSlow(kept, id, ms, slowAnswerMs, Date.now() < this.notBefore() || id in this.pausedNodes());
     this.homey.settings.set('slowState', state);
     if (!fire) return;
     const node = (this.latest?.nodes || []).find((n) => n.id === id);
@@ -342,6 +346,30 @@ class MeshAnalyzerApp extends Homey.App {
     return this.pauseStatus();
   }
 
+  /** @returns {Record<string, number>} For each paused node when its pause ends. */
+  pausedNodes() {
+    const stored = this.homey.settings.get('pausedNodes') || {};
+    return Object.fromEntries(Object.entries(stored).filter(([, until]) => Date.now() < until));
+  }
+
+  /**
+   * Pauses the alarms of one node, or ends the pause. The problems are still
+   * shown and counted. One that is still there afterwards is announced once.
+   *
+   * @param {string} nodeId
+   * @param {number} hours 1, 24 or 168 to pause, 0 to end the pause
+   */
+  setNodePause(nodeId, hours) {
+    if (typeof nodeId !== 'string' || !nodeId || nodeId.length > 100 || !NODE_PAUSE_HOURS.includes(hours)) {
+      throw new Error('The pause of a node must be 0, 1, 24 or 168 hours.');
+    }
+    const paused = this.pausedNodes();
+    if (!hours) delete paused[nodeId];
+    else if (nodeId in paused || Object.keys(paused).length < MAX_PAUSED_NODES) paused[nodeId] = Date.now() + hours * 60 * 60 * 1000;
+    this.homey.settings.set('pausedNodes', paused);
+    return paused;
+  }
+
   /** @returns {Promise<import('./lib/types').MeshSnapshot>} */
   /**
    * Applies changed settings to the latest scan without a new scan: the problems
@@ -384,6 +412,7 @@ class MeshAnalyzerApp extends Homey.App {
         confirmMs: CONFIRM_MS,
         notBefore: this.notBefore(),
         immediate: important,
+        paused: Object.keys(this.pausedNodes()),
         settling: this.inStartupGuard(),
         remindMs: reminderDays * DAY_MS,
         // notBefore() is 0 only outside the startup guard and a pause.
@@ -410,8 +439,8 @@ class MeshAnalyzerApp extends Homey.App {
       const guideBefore = this.homey.settings.get('moveGuide') ?? null;
       const guide = checkGuide(guideBefore, this.latest, Date.now()) ?? null;
       if (JSON.stringify(guide) !== JSON.stringify(guideBefore)) this.homey.settings.set('moveGuide', guide);
-      await this.notifyHeld(changes).catch((err) => this.fail('Notification failed:', err));
-      await this.dailyNotice(changes.known).catch((err) => this.fail('Daily summary failed:', err));
+      await this.keepPaused('problems', () => this.notifyHeld(changes)).catch((err) => this.fail('Notification failed:', err));
+      await this.keepPaused('minor', () => this.dailyNotice(changes.known)).catch((err) => this.fail('Daily summary failed:', err));
       await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
       await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
       await this.reportIfDue().catch((err) => this.fail('Weekly report failed:', err));
@@ -464,12 +493,12 @@ class MeshAnalyzerApp extends Homey.App {
   /** Zigbee nodes that report less often than their silent time. The user can accept each suggestion. */
   async silentSuggestions() {
     const {
-      silentHours, silentHoursSleepy, silentHoursByNode, ignored,
+      silentHours, silentHoursSleepy, silentHoursByNode,
     } = this.config.get();
     const limits = new Map((this.latest?.nodes || [])
       .filter((n) => n.protocol === 'zigbee' && n.role !== 'coordinator')
       .map((n) => [n.id, silentHoursByNode[n.id] ?? (n.sleepy ? silentHoursSleepy : silentHours)]));
-    return this.storage.silentSuggestions(limits, ignored);
+    return this.storage.silentSuggestions(limits, this.config.ignoredFor('silent_node'));
   }
 
   /** Sends the weekly report when a new week has begun. */
@@ -492,8 +521,7 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** A snapshot without the problems of ignored nodes. */
   counted(snapshot) {
-    const ignored = new Set(this.config.get().ignored);
-    return { ...snapshot, anomalies: (snapshot.anomalies || []).filter((a) => !ignored.has(a.nodeId)) };
+    return { ...snapshot, anomalies: markIgnored(snapshot.anomalies || [], this.config.get()).filter((a) => !a.ignored) };
   }
 
   /**
@@ -526,7 +554,8 @@ class MeshAnalyzerApp extends Homey.App {
     const points = await this.storage.series(list.at(-1).at - WINDOW_MS);
     const times = await this.storage.list();
     const names = (items) => [...new Set(items.map((a) => a.nodeName))].slice(0, 10);
-    const ignoredKey = [...this.config.get().ignored].sort().join(',');
+    const { ignored, ignoredTypes } = this.config.get();
+    const ignoredKey = JSON.stringify([[...ignored].sort(), ignoredTypes]);
     this.markProblems ??= new Map();
     const result = [];
     for (const {
@@ -635,7 +664,7 @@ class MeshAnalyzerApp extends Homey.App {
   /** Flow cards for nodes that have joined or left the mesh. */
   async announceNodes() {
     const { state, added, gone } = watchNodes(
-      this.homey.settings.get('nodeState'), this.latest, { confirmMs: CONFIRM_MS, notBefore: this.notBefore() },
+      this.homey.settings.get('nodeState'), this.latest, { confirmMs: CONFIRM_MS, notBefore: this.notBefore(), paused: Object.keys(this.pausedNodes()) },
     );
     this.homey.settings.set('nodeState', state);
     const ignored = new Set(this.config.get().ignored);
@@ -843,7 +872,9 @@ class MeshAnalyzerApp extends Homey.App {
 
   async announceRouteMoves(before) {
     if (Date.now() < this.notBefore()) return;
-    const moves = routeMoves(before, this.latest);
+    const paused = this.pausedNodes();
+    // Left out before the hourly limit, so a paused node does not use it up.
+    const moves = routeMoves(before, this.latest).filter((m) => !(m.nodeId in paused));
     if (moves.length === 0) return;
     const { ignored, important } = this.config.get();
     const { send, told } = allowMoves(moves, this.homey.settings.get('routeMoveAt') || {}, { now: Date.now(), ignored });
@@ -924,6 +955,23 @@ class MeshAnalyzerApp extends Homey.App {
   /** Changes the parts that are given. The other parts stay as they are. */
   hold(held) {
     this.homey.settings.set('heldNotices', { ...this.held(), ...held });
+  }
+
+  /**
+   * Runs a step that sends waiting notices, without those of paused nodes. They
+   * are put back afterwards and wait until the pause of the node ends.
+   * @param {'problems'|'minor'} part
+   */
+  async keepPaused(part, step) {
+    const paused = this.pausedNodes();
+    const waiting = this.held()[part].filter((p) => p.nodeId in paused);
+    if (waiting.length === 0) return step();
+    this.hold({ [part]: this.held()[part].filter((p) => !(p.nodeId in paused)) });
+    try {
+      return await step();
+    } finally {
+      this.hold({ [part]: holdProblems(this.held()[part], waiting) });
+    }
   }
 
   /**

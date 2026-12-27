@@ -122,7 +122,7 @@ module.exports = {
 
   /** GET /comebacks: nodes that were silent and came back several times. */
   async getComebacks({ homey }) {
-    return homey.app.storage.comebacks(homey.app.config.get().ignored);
+    return homey.app.storage.comebacks(homey.app.config.ignoredFor('silent_node'));
   },
 
   /** GET /problem-durations: how long problems lasted before they were gone. */
@@ -157,7 +157,7 @@ module.exports = {
 
   /** GET /silence-times: when nodes became silent, for a pattern in the time of day. */
   async getSilenceTimes({ homey }) {
-    return homey.app.storage.silenceStarts(homey.app.config.get().ignored);
+    return homey.app.storage.silenceStarts(homey.app.config.ignoredFor('silent_node'));
   },
 
   /** GET /new-devices: the nodes that joined in the last 3 days. */
@@ -299,6 +299,21 @@ module.exports = {
   /** PUT /ignore {nodeId, ignored} */
   async setIgnore({ homey, body }) {
     return homey.app.config.setIgnored(body && body.nodeId, Boolean(body && body.ignored));
+  },
+
+  /** PUT /ignore-type {nodeId, type, ignored} */
+  async setIgnoreType({ homey, body }) {
+    return homey.app.config.setIgnoredType(body && body.nodeId, body && body.type, Boolean(body && body.ignored));
+  },
+
+  /** GET /node-pause: for each paused node when its pause ends. */
+  async getNodePause({ homey }) {
+    return homey.app.pausedNodes();
+  },
+
+  /** PUT /node-pause {nodeId, hours}: 1, 24 or 168 pauses the alarms of the node, 0 ends the pause. */
+  async setNodePause({ homey, body }) {
+    return homey.app.setNodePause(body && body.nodeId, body && body.hours);
   },
 
   /** GET /metrics?hours=168: health of the stored snapshots, oldest first. */

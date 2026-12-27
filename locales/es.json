@@ -618,7 +618,7 @@
       "notices": "Avisos y alarmas",
       "reports": "Informes",
       "network": "Wi-Fi",
-      "nodes": "Nodos ignorados y tiempos de silencio propios"
+      "nodes": "Ajustes por nodo"
     },
     "mute": {
       "title": "Enviar un aviso para",
@@ -836,6 +836,21 @@
       "semicolon": "Usar punto y coma (para Excel en español, alemán y similares)",
       "preview": "Se muestran las primeras __shown__ de __total__ filas. Descargar y copiar dan la tabla completa.",
       "error": "No se pudo leer la tabla."
+    },
+    "ignoreType": {
+      "button": "Ignorar este tipo de problema en este nodo",
+      "list": "Ignorado en este nodo:",
+      "heading": "Tipos de problema ignorados"
+    },
+    "pauseNode": {
+      "title": "Pausar las alarmas de este nodo:",
+      "hour": "1 hora",
+      "day": "1 día",
+      "week": "7 días",
+      "until": "En pausa hasta __time__",
+      "end": "Terminar la pausa",
+      "hint": "Los problemas se siguen mostrando y contando, así que la salud y la alarma del monitor aún pueden cambiar. Un problema que continúe tras la pausa se avisará entonces.",
+      "heading": "Nodos en pausa"
     }
   },
   "notification": {

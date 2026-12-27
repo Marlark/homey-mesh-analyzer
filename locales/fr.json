@@ -618,7 +618,7 @@
       "notices": "Notifications et alarmes",
       "reports": "Rapports",
       "network": "Wi-Fi",
-      "nodes": "Nœuds ignorés et durées de silence propres"
+      "nodes": "Choix par nœud"
     },
     "mute": {
       "title": "Envoyer une notification pour",
@@ -836,6 +836,21 @@
       "semicolon": "Utiliser des points-virgules (pour Excel en français, allemand et similaires)",
       "preview": "Les __shown__ premières lignes sur __total__ sont affichées. Le téléchargement et la copie donnent tout le tableau.",
       "error": "Le tableau n'a pas pu être lu."
+    },
+    "ignoreType": {
+      "button": "Ignorer ce type de problème pour ce nœud",
+      "list": "Ignoré pour ce nœud :",
+      "heading": "Types de problème ignorés"
+    },
+    "pauseNode": {
+      "title": "Mettre en pause les alarmes de ce nœud :",
+      "hour": "1 heure",
+      "day": "1 jour",
+      "week": "7 jours",
+      "until": "En pause jusqu'à __time__",
+      "end": "Terminer la pause",
+      "hint": "Les problèmes restent affichés et comptés, la santé et l’alarme du moniteur peuvent donc encore changer. Un problème qui persiste après la pause est alors signalé.",
+      "heading": "Nœuds en pause"
     }
   },
   "notification": {

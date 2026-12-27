@@ -24,7 +24,7 @@ import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, config, note, onNoteSaved, onSilent, onPlanned, busy, onClose, t,
+  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, ignoredTypes = [], onIgnoreType, pausedUntil, onPause, config, note, onNoteSaved, onSilent, onPlanned, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
   const grade = info ? nodeGrades(snapshot).get(nodeId) : null;
@@ -113,6 +113,11 @@ export default function NodeDetails({
             <div key={a.type} className="mt-2">
               <p className="text-red-600">{describe(a, t)}</p>
               <p>{t(`ui.advice.${adviceKey(a, info.node)}`)}</p>
+              {onIgnoreType && !ignored && !ignoredTypes.includes(a.type) && (
+                <button type="button" disabled={busy} onClick={() => onIgnoreType(nodeId, a.type, true)} className="text-blue-600 disabled:opacity-50">
+                  {t('ui.ignoreType.button')}
+                </button>
+              )}
             </div>
           ))}
           {onIgnore && info.node.role !== 'coordinator' && (
@@ -121,6 +126,36 @@ export default function NodeDetails({
                 {ignored ? t('ui.unignore') : t('ui.ignore')}
               </button>
               {ignored && <span className="ml-2 text-slate-500">{t('ui.isIgnored')}</span>}
+            </div>
+          )}
+          {onIgnoreType && !ignored && ignoredTypes.length > 0 && (
+            <div className="mt-2">
+              <p className="text-slate-500">{t('ui.ignoreType.list')}</p>
+              <ul>
+                {ignoredTypes.map((type) => (
+                  <li key={type} className="flex justify-between gap-3 py-1">
+                    <span>{t(`ui.scoreExplain.type.${type}`)}</span>
+                    <button type="button" disabled={busy} onClick={() => onIgnoreType(nodeId, type, false)} className="text-blue-600">{t('ui.unignore')}</button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {onPause && info.node.role !== 'coordinator' && !ignored && (
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span>{t('ui.pauseNode.title')}</span>
+              {[[1, 'hour'], [24, 'day'], [168, 'week']].map(([hours, key]) => (
+                <button key={key} type="button" disabled={busy} onClick={() => onPause(nodeId, hours)} className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-50">
+                  {t(`ui.pauseNode.${key}`)}
+                </button>
+              ))}
+              {pausedUntil > Date.now() && (
+                <>
+                  <span className="font-medium">{t('ui.pauseNode.until', { time: new Date(pausedUntil).toLocaleString() })}</span>
+                  <button type="button" disabled={busy} onClick={() => onPause(nodeId, 0)} className="text-blue-600">{t('ui.pauseNode.end')}</button>
+                </>
+              )}
+              <p className="w-full text-xs text-slate-500">{t('ui.pauseNode.hint')}</p>
             </div>
           )}
           {onImportant && info.node.role !== 'coordinator' && !ignored && (

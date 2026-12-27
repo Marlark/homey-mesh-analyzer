@@ -618,7 +618,7 @@
       "notices": "Mitteilungen und Alarme",
       "reports": "Berichte",
       "network": "WLAN",
-      "nodes": "Ignorierte Knoten und eigene Stillezeiten"
+      "nodes": "Auswahl pro Knoten"
     },
     "mute": {
       "title": "Mitteilung senden für",
@@ -836,6 +836,21 @@
       "semicolon": "Semikolon verwenden (für Excel auf Deutsch und ähnlichen Sprachen)",
       "preview": "Die ersten __shown__ von __total__ Zeilen werden angezeigt. Herunterladen und Kopieren liefern die ganze Tabelle.",
       "error": "Die Tabelle konnte nicht gelesen werden."
+    },
+    "ignoreType": {
+      "button": "Diese Problemart für diesen Knoten ignorieren",
+      "list": "Für diesen Knoten ignoriert:",
+      "heading": "Ignorierte Problemarten"
+    },
+    "pauseNode": {
+      "title": "Alarme dieses Knotens pausieren:",
+      "hour": "1 Stunde",
+      "day": "1 Tag",
+      "week": "7 Tage",
+      "until": "Pausiert bis __time__",
+      "end": "Pause beenden",
+      "hint": "Probleme werden weiterhin angezeigt und gezählt, daher können sich Zustand und Alarm des Netzwerk-Monitors trotzdem ändern. Ein Problem, das nach der Pause noch besteht, wird dann gemeldet.",
+      "heading": "Pausierte Knoten"
     }
   },
   "notification": {

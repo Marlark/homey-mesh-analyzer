@@ -8,10 +8,11 @@ const names = (list) => [...new Set(list.map((a) => a.nodeName))].slice(0, 5).jo
  * not follow the time slider. A problem that came and went in between is not seen.
  */
 export default function Summary({
-  api, oldest, newest, ignored, replaced, t,
+  api, oldest, newest, ignored, ignoredTypes, replaced, t,
 }) {
   const [result, setResult] = useState(null);
   const skip = (ignored || []).join(',');
+  const skipTypes = JSON.stringify(ignoredTypes || {});
 
   useEffect(() => {
     let stale = false;
@@ -19,11 +20,11 @@ export default function Summary({
     if (oldest === undefined || oldest === newest) return undefined;
     Promise.all([api('GET', `/history?at=${oldest}`), api('GET', `/history?at=${newest}`)])
       .then(([older, newer]) => {
-        if (!stale && older && newer) setResult(summarize(older, newer, skip ? skip.split(',') : []));
+        if (!stale && older && newer) setResult(summarize(older, newer, skip ? skip.split(',') : [], JSON.parse(skipTypes)));
       })
       .catch(() => {}); // The rest of the page works without the summary.
     return () => { stale = true; };
-  }, [api, oldest, newest, skip]);
+  }, [api, oldest, newest, skip, skipTypes]);
 
   if (!result) return null;
   // Batteries that were changed since the older scan.

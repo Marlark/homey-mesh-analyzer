@@ -7,6 +7,8 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 ### Nytt
 
 - Enheten Nätövervakare har ett nytt värde: "Matter-noder" (nr 140). En enhet som redan finns får det vid nästa start.
+- Pausa larm för en enda nod i 1 timme, 1 dygn eller 7 dygn (nr 142), i noddetaljerna.
+- Ignorera en problemtyp för en enda nod (nr 143), till exempel lågt batteri utan att dölja att noden blir tyst.
 - Nytt flödeskort "Ett problem är löst" (nr 141) med taggarna typ, nod, zon, radio och text. En tyst nod som svarar startar både det och "En tyst nod svarar igen".
 - Fler taggar på flödeskorten (nr 147): zon på "En avvikelse upptäcktes", typ på avvikelse av en viss typ och radio på "En tyst nod svarar igen".
 

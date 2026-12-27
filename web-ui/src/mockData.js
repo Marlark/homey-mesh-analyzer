@@ -164,6 +164,7 @@ export function createMockApi() {
     mutedTypes: [],
     latencyNodes: ['zwave:3'],
     ignored: [],
+    ignoredTypes: {},
     silentHoursByNode: { 'zigbee:30': 200 },
     plannedSilence: {},
   };
@@ -177,6 +178,7 @@ export function createMockApi() {
     problems: { appeared: [], cleared: ['Old socket'] },
   });
   let pausedUntil = null;
+  let pausedNodes = {};
   let marks = [
     mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000),
     { ...mark('', Date.now() - 30 * 60 * 60 * 1000), note: undefined, kind: 'homey_update', from: '13.5.2', to: '13.6.0' },
@@ -285,6 +287,23 @@ export function createMockApi() {
       const others = config.ignored.filter((id) => id !== body.nodeId);
       config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
       return config;
+    }
+    if (route === '/ignore-type') {
+      const types = (config.ignoredTypes[body.nodeId] || []).filter((type) => type !== body.type);
+      if (body.ignored) types.push(body.type);
+      const all = { ...config.ignoredTypes, [body.nodeId]: types };
+      if (types.length === 0) delete all[body.nodeId];
+      config = { ...config, ignoredTypes: all };
+      return config;
+    }
+    if (route === '/node-pause') {
+      if (method === 'PUT') {
+        const next = { ...pausedNodes };
+        if (body.hours) next[body.nodeId] = Date.now() + body.hours * 60 * 60 * 1000;
+        else delete next[body.nodeId];
+        pausedNodes = next;
+      }
+      return pausedNodes;
     }
     if (route === '/route-stability') {
       return {

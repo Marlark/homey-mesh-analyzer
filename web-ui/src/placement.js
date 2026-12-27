@@ -27,7 +27,7 @@ export function placementSuggestions({ nodes, edges, anomalies = [] }) {
   const roles = new Map(nodes.map((n) => [n.id, n.role]));
   const parents = new Map(edges.filter((e) => e.routeKnown).map((e) => [e.source, e.target]));
   const active = anomalies.filter((a) => !a.ignored);
-  const ignored = new Set(anomalies.filter((a) => a.ignored).map((a) => a.nodeId));
+  const ignored = new Set(anomalies.filter((a) => a.ignored && !a.ignoredType).map((a) => a.nodeId));
   const overloaded = new Set(active.filter((a) => a.type === 'overloaded_router').map((a) => a.nodeId));
 
   const zones = new Map();

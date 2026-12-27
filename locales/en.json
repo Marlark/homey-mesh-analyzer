@@ -618,7 +618,7 @@
       "notices": "Notices and alarms",
       "reports": "Reports",
       "network": "Wi-Fi",
-      "nodes": "Ignored nodes and own silent times"
+      "nodes": "Choices per node"
     },
     "mute": {
       "title": "Send a notice for",
@@ -836,6 +836,21 @@
       "semicolon": "Use semicolons (for Excel in Swedish, German and similar)",
       "preview": "The first __shown__ of __total__ rows are shown. Download and copy give the whole table.",
       "error": "The table could not be read."
+    },
+    "ignoreType": {
+      "button": "Ignore this kind of problem for this node",
+      "list": "Ignored for this node:",
+      "heading": "Ignored kinds of problem"
+    },
+    "pauseNode": {
+      "title": "Pause the alarms of this node:",
+      "hour": "1 hour",
+      "day": "1 day",
+      "week": "7 days",
+      "until": "Paused until __time__",
+      "end": "End the pause",
+      "hint": "Problems are still shown and counted, so the health and the alarm of the mesh monitor can still change. A problem that remains after the pause is announced then.",
+      "heading": "Paused nodes"
     }
   },
   "notification": {

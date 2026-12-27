@@ -5,7 +5,10 @@ const DAYS = 30;
 /** The batteries to buy soon, by type. Shown only when some battery is low or about to be empty. */
 export default function BatteryShopping({ snapshot, forecast, config, onSelect, t }) {
   const { items, unknown, nodes } = shoppingList(snapshot, forecast, {
-    days: DAYS, percent: config?.batteryPercent ?? 20, ignored: config?.ignored ?? [],
+    days: DAYS, percent: config?.batteryPercent ?? 20, ignored: [
+      ...(config?.ignored ?? []),
+      ...Object.entries(config?.ignoredTypes ?? {}).filter(([, types]) => types.includes('low_battery')).map(([id]) => id),
+    ],
   });
   if (nodes === 0) return null;
   const link = (n) => (

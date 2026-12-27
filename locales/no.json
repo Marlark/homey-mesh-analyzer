@@ -618,7 +618,7 @@
       "notices": "Varsler og alarmer",
       "reports": "Rapporter",
       "network": "Wi-Fi",
-      "nodes": "Ignorerte noder og egne stilletider"
+      "nodes": "Valg per node"
     },
     "mute": {
       "title": "Send varsel for",
@@ -836,6 +836,21 @@
       "semicolon": "Bruk semikolon (for Excel på norsk, tysk og lignende)",
       "preview": "De første __shown__ av __total__ radene vises. Last ned og kopier gir hele tabellen.",
       "error": "Tabellen kunne ikke leses."
+    },
+    "ignoreType": {
+      "button": "Ignorer denne problemtypen for noden",
+      "list": "Ignoreres for denne noden:",
+      "heading": "Ignorerte problemtyper"
+    },
+    "pauseNode": {
+      "title": "Sett alarmene for denne noden på pause:",
+      "hour": "1 time",
+      "day": "1 døgn",
+      "week": "7 døgn",
+      "until": "På pause til __time__",
+      "end": "Avslutt pausen",
+      "hint": "Problemene vises og telles som vanlig, så helsen og alarmen på nettverksmonitoren kan likevel endres. Et problem som står igjen etter pausen, meldes da.",
+      "heading": "Noder på pause"
     }
   },
   "notification": {

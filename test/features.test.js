@@ -65,7 +65,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     weeklyReport: true,
     timeline: true,
     dailySummary: false,
-    ignored: [],
+    ignored: [], ignoredTypes: {},
     important: [],
     latencyNodes: [],
     nodeNotes: {},

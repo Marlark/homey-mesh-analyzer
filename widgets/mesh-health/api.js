@@ -16,7 +16,7 @@ module.exports = {
       nodeId: (query && query.node) || null,
       // Only the battery view needs the forecast, which is read from a file.
       forecasts: query && query.battery ? await storage.batteryForecasts() : null,
-      ignored: homey.app.config.get().ignored,
+      ignored: homey.app.config.ignoredFor('low_battery'),
       text: (type) => homey.__(`notification.${type}`),
     });
   },

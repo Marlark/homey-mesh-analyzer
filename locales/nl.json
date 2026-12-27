@@ -618,7 +618,7 @@
       "notices": "Meldingen en alarmen",
       "reports": "Rapporten",
       "network": "Wi-Fi",
-      "nodes": "Genegeerde nodes en eigen stiltetijden"
+      "nodes": "Keuzes per node"
     },
     "mute": {
       "title": "Melding sturen voor",
@@ -836,6 +836,21 @@
       "semicolon": "Gebruik puntkomma's (voor Excel in het Nederlands, Duits en dergelijke)",
       "preview": "De eerste __shown__ van __total__ rijen worden getoond. Downloaden en kopiëren geeft de hele tabel.",
       "error": "De tabel kon niet worden gelezen."
+    },
+    "ignoreType": {
+      "button": "Dit soort probleem negeren voor deze node",
+      "list": "Genegeerd voor deze node:",
+      "heading": "Genegeerde soorten problemen"
+    },
+    "pauseNode": {
+      "title": "Alarmen van deze node pauzeren:",
+      "hour": "1 uur",
+      "day": "1 dag",
+      "week": "7 dagen",
+      "until": "Gepauzeerd tot __time__",
+      "end": "Pauze beëindigen",
+      "hint": "Problemen worden nog getoond en geteld, dus de gezondheid en het alarm van de netwerkmonitor kunnen toch veranderen. Een probleem dat na de pauze blijft, wordt dan gemeld.",
+      "heading": "Gepauzeerde nodes"
     }
   },
   "notification": {

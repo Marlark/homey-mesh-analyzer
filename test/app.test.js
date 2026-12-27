@@ -1192,3 +1192,23 @@ test('each problem card gets exactly the tags it declares, from a scan and from 
   await app.testAlarm('silent_node', 1000);
   for (const card of ['anomaly_detected', 'anomaly_of_type']) assert.deepStrictEqual(sent[card], declared(card), card);
 });
+
+test('the pause of a node ends by itself or on request, and its waiting notices are kept', async (t) => {
+  const app = await startApp(t, []);
+  assert.throws(() => app.setNodePause('zigbee:a', 5));
+  assert.throws(() => app.setNodePause('', 1));
+  assert.deepStrictEqual(Object.keys(app.setNodePause('zigbee:a', 1)), ['zigbee:a']);
+  const waiting = { type: 'silent_node', nodeId: 'zigbee:a', nodeName: 'A' };
+  const other = { type: 'silent_node', nodeId: 'zigbee:b', nodeName: 'B' };
+  app.hold({ problems: [waiting, other] });
+  let seen;
+  await app.keepPaused('problems', async () => {
+    seen = app.held().problems;
+    app.hold({ problems: [] });
+  });
+  assert.deepStrictEqual(seen, [other]);
+  assert.deepStrictEqual(app.held().problems, [waiting]);
+  assert.deepStrictEqual(app.setNodePause('zigbee:a', 0), {});
+  app.homey.settings.set('pausedNodes', { 'zigbee:a': Date.now() - 1 });
+  assert.deepStrictEqual(app.pausedNodes(), {});
+});
