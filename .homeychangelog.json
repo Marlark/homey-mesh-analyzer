@@ -1,4 +1,8 @@
 {
+  "0.3.11": {
+    "en": "New: Matter nodes and health per radio on the Mesh monitor, more Flow cards, pause or ignore single nodes, planned silence on weekdays and dates, a notice when a whole zone goes silent, troubleshooting for silent nodes, and backup or removal of the history. Fixes for Matter-only homes.",
+    "sv": "Nytt: Matter-noder och hälsa per radio på Nätövervakaren, fler flödeskort, pausa eller ignorera enskilda noder, planerad tystnad per veckodag och datum, notis när en hel zon tystnar, felsökning för tysta noder och säkerhetskopiering eller rensning av historiken. Rättningar för hem med bara Matter."
+  },
   "0.3.10": {
     "en": "Faster: the Analysis tab counts its results once until a new scan comes in, so opening it again is quick. Each scan also reads less from the disk.",
     "sv": "Snabbare: fliken Analys räknar sina resultat en gång tills en ny skanning kommer, så att den går snabbt att öppna igen. Varje skanning läser också mindre från disken."

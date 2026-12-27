@@ -2,7 +2,7 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
-## Nästa version
+## 0.3.11
 
 ### Nytt
 
@@ -16,15 +16,15 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 - Planerad tystnad kan gälla valda veckodagar, hela dygn och en period med datum, till exempel en semester (nr 151). Efter en period räknas bara tiden utanför den, så noden larmas inte direkt.
 - Ny notis när minst 3 nätdrivna noder i samma zon blir tysta ungefär samtidigt (nr 150), till exempel när en säkring har löst ut. Antalet ställs in under Inställningar.
 - Under Inställningar, "Val per nod", listas nu även viktiga noder, planerad tystnad och dina anteckningar, med en knapp för att ta bort (nr 144).
-- Rättat: "Markera som viktig" gav ett fel med demodata.
 - Enheten Nätövervakare har hälsan per radio: Zigbee, Z-Wave och Matter (nr 149). Värdena går att använda i flöden och Insights.
 - Nya flödeskort (nr 148): villkoret "Det finns ett problem av en typ" och åtgärderna ignorera en nod, markera en nod som viktig, pausa larm för en nod och skicka veckorapporten nu.
-- Rättat: val som gjordes strax efter varandra, eller under en skanning, kunde dröja till nästa skanning.
 - Nytt flödeskort "Ett problem är löst" (nr 141) med taggarna typ, nod, zon, radio och text. En tyst nod som svarar startar både det och "En tyst nod svarar igen".
 - Fler taggar på flödeskorten (nr 147): zon på "En avvikelse upptäcktes", typ på avvikelse av en viss typ och radio på "En tyst nod svarar igen".
 
 ### Rättat
 
+- "Markera som viktig" gav ett fel med demodata.
+- Val som gjordes strax efter varandra, eller under en skanning, kunde dröja till nästa skanning.
 - "Ett problem är löst" startar inte när ett problem försvinner för att du ändrade en gräns.
 - Testlarmet skickade inte alla taggar som flödeskorten har.
 - Enheten Nätövervakare blev otillgänglig ("No radio could be read") i ett hem med bara Matter.
