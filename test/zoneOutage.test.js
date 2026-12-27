@@ -33,3 +33,10 @@ test('nodes without a last contact are compared by when they were found silent',
   const nodes = ['a', 'b', 'c'].map((id) => node(id, 'Garage', { lastSeen: null }));
   assert.strictEqual(run(['a'], known('a', 'b', 'c'), nodes).groups.length, 1);
 });
+
+test('a new group is told although an older, larger group is still silent', () => {
+  const old = ['a', 'b', 'c', 'd'].map((id) => node(id, 'Kitchen', { lastSeen: 100 * MIN }));
+  const nodes = [...old, ...['e', 'f', 'g'].map((id) => node(id, 'Kitchen'))];
+  const result = run(['e', 'f', 'g'], known('a', 'b', 'c', 'd', 'e', 'f', 'g'), nodes);
+  assert.deepStrictEqual(result.groups[0].members.map((m) => m.nodeId), ['e', 'f', 'g']);
+});

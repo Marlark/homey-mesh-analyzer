@@ -25,6 +25,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ### Rättat
 
+- "Ett problem är löst" startar inte när ett problem försvinner för att du ändrade en gräns.
 - Testlarmet skickade inte alla taggar som flödeskorten har.
 - Enheten Nätövervakare blev otillgänglig ("No radio could be read") i ett hem med bara Matter.
 

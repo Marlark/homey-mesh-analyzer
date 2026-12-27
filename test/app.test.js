@@ -1278,3 +1278,31 @@ test('choices move only from a node that is gone to one in the mesh', async (t) 
   const { moved } = await app.moveChoices('zigbee:old', 'zigbee:new');
   assert.deepStrictEqual(moved, ['nodeNotes']);
 });
+
+test('a changed limit is noticed once, so it does not solve a problem', async (t) => {
+  const app = await startApp(t, []);
+  app.limitsChanged();
+  assert.strictEqual(app.limitsChanged(), false);
+  app.config.set({ batteryPercent: 10 });
+  assert.strictEqual(app.limitsChanged(), true);
+  assert.strictEqual(app.limitsChanged(), false);
+});
+
+test('after a report that could not be sent, the card tries again', async (t) => {
+  const app = await startApp(t, []);
+  let listener;
+  app.homey.flow.getActionCard = () => ({
+    registerArgumentAutocompleteListener() {},
+    registerRunListener(fn) { listener = fn; }, // the report card is registered last
+  });
+  app.registerChoiceCards();
+  let tries = 0;
+  app.sendReport = async () => {
+    app.lastReport = Date.now();
+    tries += 1;
+    return { sent: false };
+  };
+  await assert.rejects(listener({}));
+  await assert.rejects(listener({}));
+  assert.strictEqual(tries, 2);
+});

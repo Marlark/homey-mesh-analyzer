@@ -11,15 +11,15 @@
     "it": "Un problema è risolto"
   },
   "hint": {
-    "en": "Starts when a reported problem is gone. A silent node that answers also starts \"A silent node answers again\". It can also start when you change a limit.",
-    "sv": "Startar när ett rapporterat problem är borta. En tyst nod som svarar startar också \"En tyst nod svarar igen\". Kortet kan även starta när du ändrar en gräns.",
-    "nl": "Start wanneer een gemeld probleem weg is. Een stille node die antwoordt start ook \"Een stille node antwoordt weer\". De kaart kan ook starten als je een grens wijzigt.",
-    "de": "Startet, wenn ein gemeldetes Problem weg ist. Ein stiller Knoten, der antwortet, startet auch \"Ein stiller Knoten antwortet wieder\". Die Karte kann auch starten, wenn du einen Grenzwert änderst.",
-    "no": "Starter når et meldt problem er borte. En stille node som svarer, starter også \"En stille node svarer igjen\". Kortet kan også starte når du endrer en grense.",
-    "da": "Starter, når et meldt problem er væk. En stille node, der svarer, starter også \"En stille node svarer igen\". Kortet kan også starte, når du ændrer en grænse.",
-    "fr": "Se déclenche quand un problème signalé a disparu. Un nœud silencieux qui répond déclenche aussi « Un nœud silencieux répond à nouveau ». La carte peut aussi se déclencher quand vous modifiez une limite.",
-    "es": "Se activa cuando desaparece un problema notificado. Un nodo en silencio que responde también activa \"Un nodo en silencio vuelve a responder\". También puede activarse al cambiar un límite.",
-    "it": "Si avvia quando un problema segnalato scompare. Un nodo silenzioso che risponde avvia anche \"Un nodo silenzioso risponde di nuovo\". La scheda può avviarsi anche quando cambi un limite."
+    "en": "Starts when a reported problem is gone. A silent node that answers also starts \"A silent node answers again\".",
+    "sv": "Startar när ett rapporterat problem är borta. En tyst nod som svarar startar också \"En tyst nod svarar igen\".",
+    "nl": "Start wanneer een gemeld probleem weg is. Een stille node die antwoordt start ook \"Een stille node antwoordt weer\".",
+    "de": "Startet, wenn ein gemeldetes Problem weg ist. Ein stiller Knoten, der antwortet, startet auch \"Ein stiller Knoten antwortet wieder\".",
+    "no": "Starter når et meldt problem er borte. En stille node som svarer, starter også \"En stille node svarer igjen\".",
+    "da": "Starter, når et meldt problem er væk. En stille node, der svarer, starter også \"En stille node svarer igen\".",
+    "fr": "Se déclenche quand un problème signalé a disparu. Un nœud silencieux qui répond déclenche aussi « Un nœud silencieux répond à nouveau ».",
+    "es": "Se activa cuando desaparece un problema notificado. Un nodo en silencio que responde también activa \"Un nodo en silencio vuelve a responder\".",
+    "it": "Si avvia quando un problema segnalato scompare. Un nodo silenzioso che risponde avvia anche \"Un nodo silenzioso risponde di nuovo\"."
   },
   "tokens": [
     {

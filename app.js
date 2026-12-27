@@ -196,7 +196,6 @@ class MeshAnalyzerApp extends Homey.App {
     this.log('Mesh Analyzer started');
   }
 
-  /** The node picker in the settings of the widget. A failure must not stop the app. */
   /** The flow cards for the choices of the user about problems, nodes and the report. */
   registerChoiceCards() {
     this.homey.flow.getConditionCard('problem_of_type').registerRunListener(async ({ type }) => hasProblem(
@@ -215,7 +214,14 @@ class MeshAnalyzerApp extends Homey.App {
     nodeCard('pause_node', ({ node, hours }) => this.pauseNodeFromFlow(node.id, Number(hours)));
     this.homey.flow.getActionCard('send_report').registerRunListener(async () => {
       if (Date.now() - this.lastReport < REPORT_GAP_MS) return true;
-      if (!(await this.sendReport()).sent) throw new Error(this.homey.__('ui.reportEmpty'));
+      // A report that was not sent does not block the next try.
+      let sent = false;
+      try {
+        ({ sent } = await this.sendReport());
+      } finally {
+        if (!sent) this.lastReport = -Infinity;
+      }
+      if (!sent) throw new Error(this.homey.__('ui.reportEmpty'));
       return true;
     });
   }
@@ -234,6 +240,7 @@ class MeshAnalyzerApp extends Homey.App {
     this.setNodePause(nodeId, hours);
   }
 
+  /** The node picker in the settings of the widget. A failure must not stop the app. */
   registerWidget() {
     try {
       this.homey.dashboards.getWidget('mesh-health')
@@ -389,6 +396,20 @@ class MeshAnalyzerApp extends Homey.App {
     if (![0, 60, 1440].includes(minutes)) throw new Error('The pause must be 0, 60 or 1440 minutes.');
     this.homey.settings.set('pausedUntil', minutes ? Date.now() + minutes * 60 * 1000 : 0);
     return this.pauseStatus();
+  }
+
+  /**
+   * Has a limit for the problems changed since the last scan? A problem that is
+   * gone for that reason is not solved. The limits are remembered for next time.
+   */
+  limitsChanged() {
+    const {
+      maxChildren, batteryPercent, txErrorPercent, flapChanges,
+    } = this.config.get();
+    const limits = JSON.stringify([maxChildren, batteryPercent, txErrorPercent, flapChanges]);
+    const before = this.homey.settings.get('solvedLimits');
+    this.homey.settings.set('solvedLimits', limits);
+    return Boolean(before) && before !== limits;
   }
 
   /** @returns {Record<string, number>} For each paused node when its pause ends. */
@@ -559,7 +580,7 @@ class MeshAnalyzerApp extends Homey.App {
         notBefore: this.notBefore(),
         immediate: important,
         paused: Object.keys(this.pausedNodes()),
-        settling: this.inStartupGuard(),
+        settling: this.inStartupGuard() || this.limitsChanged(),
         remindMs: reminderDays * DAY_MS,
         // notBefore() is 0 only outside the startup guard and a pause.
         canRemind: notify && !this.quiet() && this.notBefore() === 0,
@@ -963,7 +984,7 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** Nodes whose battery falls much faster than others of the same model. */
   async batteryDrain() {
-    return fastDrains(this.latest?.nodes || [], await this.storage.batteryFalls(), this.config.get().ignored);
+    return fastDrains(this.latest?.nodes || [], await this.storage.batteryFalls(), this.config.ignoredFor('low_battery'));
   }
 
   /** The saved heals with the answer times before and after. */

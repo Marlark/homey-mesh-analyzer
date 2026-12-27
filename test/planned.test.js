@@ -131,3 +131,22 @@ test('a node does not alarm the moment its period ends', () => {
   assert.strictEqual(detect('2026-07-15T01:00:00Z'), 0);
   assert.strictEqual(detect('2026-07-16T02:00:00Z'), 1);
 });
+
+test('with a period, the hours of the nightly window do not count either', () => {
+  const AnomalyDetector = require('../lib/engine/AnomalyDetector');
+  const { localTime } = require('../lib/report');
+  const found = new AnomalyDetector({
+    silentHours: 6,
+    plannedSilence: { 'zigbee:a': { from: 23, to: 6 } },
+    plannedPeriods: { 'zigbee:a': { start: '2026-01-01', end: '2026-01-02' } },
+    localDay: (at) => localTime(at, 'UTC'),
+    localHour: (at) => localTime(at, 'UTC').hour,
+  }).detect({
+    timestamp: Date.parse('2026-07-02T07:00:00Z'),
+    nodes: [{
+      id: 'zigbee:a', protocol: 'zigbee', role: 'end_device', name: 'a', lastSeen: Date.parse('2026-07-01T23:00:00Z'),
+    }],
+    edges: [],
+  });
+  assert.deepStrictEqual(found.filter((a) => a.type === 'silent_node'), []);
+});
