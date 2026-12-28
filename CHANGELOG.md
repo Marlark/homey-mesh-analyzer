@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## Nästa version
+
+### Rättat
+
+- En nod med planerad tystnad på natten larmar inte längre direkt när natten är slut (nr 154). De planerade timmarna räknas inte in i tystnadstiden. En nod som verkligen är död larmas därför lite senare än förut.
+
 ## 0.3.11
 
 ### Nytt

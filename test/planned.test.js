@@ -43,7 +43,7 @@ test('a node is not silent in its planned hours, also when the window passes mid
   const silentAt = (hour, planned) => {
     const timestamp = (1000 * 24 + hour) * HOUR;
     const node = {
-      id: 'zigbee:a', name: 'Lamp', protocol: 'zigbee', role: 'endDevice', sleepy: false, unreachable: false, lastSeen: timestamp - 30 * HOUR,
+      id: 'zigbee:a', name: 'Lamp', protocol: 'zigbee', role: 'endDevice', sleepy: false, unreachable: false, lastSeen: timestamp - 48 * HOUR,
     };
     return new AnomalyDetector({ localHour, plannedSilence: planned })
       .detect({ timestamp, nodes: [node], edges: [], radios: { zigbee: true } }, [])
@@ -149,4 +149,21 @@ test('with a period, the hours of the nightly window do not count either', () =>
     edges: [],
   });
   assert.deepStrictEqual(found.filter((a) => a.type === 'silent_node'), []);
+});
+
+test('a node does not alarm the moment its nightly window ends', () => {
+  const AnomalyDetector = require('../lib/engine/AnomalyDetector');
+  const found = (now, lastSeen, planned = { 'zigbee:a': { from: 23, to: 6 } }) => new AnomalyDetector({
+    silentHours: 6, plannedSilence: planned, localHour: (at) => new Date(at).getUTCHours(),
+  }).detect({
+    timestamp: Date.parse(now),
+    nodes: [{
+      id: 'zigbee:a', protocol: 'zigbee', role: 'end_device', name: 'a', lastSeen: Date.parse(lastSeen),
+    }],
+    edges: [],
+  }).filter((a) => a.type === 'silent_node').length;
+  assert.strictEqual(found('2026-07-02T06:30:00Z', '2026-07-01T22:30:00Z'), 0, 'right after the night');
+  assert.strictEqual(found('2026-07-02T14:30:00Z', '2026-07-01T22:30:00Z'), 1, 'still silent in the afternoon');
+  assert.strictEqual(found('2026-07-05T06:30:00Z', '2026-07-01T22:30:00Z'), 1, 'dead for days');
+  assert.strictEqual(found('2026-07-02T06:30:00Z', '2026-07-01T22:30:00Z', {}), 1, 'without a window');
 });
