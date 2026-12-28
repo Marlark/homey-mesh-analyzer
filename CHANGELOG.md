@@ -6,6 +6,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ### Nytt
 
+- Välj en nod för att se hela vägen till Homey med betyg per länk, i grafen och i noddetaljerna (nr 175).
 - Länkbetyg per nod (nr 174): bra, godkänd, svag eller dålig efter hur ofta sändningarna till noden lyckas. En lista under Hälsa visar de svagaste först, och betyget syns i noddetaljerna.
 
 ### Rättat

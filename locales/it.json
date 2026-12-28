@@ -914,6 +914,11 @@
         "weak": "Debole",
         "bad": "Scarso"
       }
+    },
+    "path": {
+      "title": "Percorso verso Homey",
+      "noGrade": "nessun voto",
+      "unknown": "Il resto del percorso è sconosciuto."
     }
   },
   "notification": {

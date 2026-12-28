@@ -32,3 +32,16 @@ test('the weakest link comes first, with the next step when it is known', async 
   });
   assert.deepStrictEqual(found.map((l) => [l.node.id, l.level, l.parent?.id ?? null]), [['b', 'bad', null], ['a', 'good', 'hub']]);
 });
+
+test('the path to Homey, with the grade of each link', async () => {
+  const { pathHome } = await load();
+  const node = (id, role = 'router', stats = null) => ({ id, name: id, role, stats });
+  const nodes = [node('hub', 'coordinator'), node('a', 'router', { tx: 100, txError: 25 }), node('b', 'endDevice'), node('c'), node('d')];
+  const edge = (source, target) => ({ source, target, routeKnown: true });
+  const edges = [edge('a', 'hub'), edge('b', 'a'), edge('c', 'd'), edge('d', 'c')];
+  const path = pathHome({ nodes, edges }, 'b');
+  assert.deepStrictEqual(path.steps.map((s) => [s.from.id, s.to.id, s.link?.level ?? null]), [['b', 'a', null], ['a', 'hub', 'weak']]);
+  assert.strictEqual(path.complete, true);
+  assert.deepStrictEqual([pathHome({ nodes, edges }, 'c').complete, pathHome({ nodes, edges }, 'c').steps.length], [false, 2], 'a loop ends');
+  assert.deepStrictEqual(pathHome({ nodes, edges: [] }, 'b'), { steps: [], complete: false });
+});

@@ -914,6 +914,11 @@
         "weak": "Schwach",
         "bad": "Schlecht"
       }
+    },
+    "path": {
+      "title": "Weg zu Homey",
+      "noGrade": "keine Bewertung",
+      "unknown": "Der Rest des Weges ist unbekannt."
     }
   },
   "notification": {

@@ -914,6 +914,11 @@
         "weak": "Débil",
         "bad": "Malo"
       }
+    },
+    "path": {
+      "title": "Camino hasta Homey",
+      "noGrade": "sin nota",
+      "unknown": "El resto del camino es desconocido."
     }
   },
   "notification": {

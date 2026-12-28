@@ -914,6 +914,11 @@
         "weak": "Svak",
         "bad": "Dårlig"
       }
+    },
+    "path": {
+      "title": "Veien til Homey",
+      "noGrade": "ingen karakter",
+      "unknown": "Resten av veien er ukjent."
     }
   },
   "notification": {

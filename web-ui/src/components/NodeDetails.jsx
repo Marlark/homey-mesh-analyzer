@@ -21,6 +21,7 @@ import NodeCopy from './NodeCopy.jsx';
 import { gradeReasons } from './NodeGrades.jsx';
 import { nodeGrades } from '../../../lib/nodeGrade.mjs';
 import MoveGuide from './MoveGuide.jsx';
+import PathHome from './PathHome.jsx';
 import { linkText } from './LinkGrades.jsx';
 import { linkOf } from '../../../lib/linkGrade.mjs';
 import { orphans } from '../../../lib/orphans.mjs';
@@ -106,6 +107,7 @@ export default function NodeDetails({
               </div>
             ))}
           </dl>
+          {info.node.role !== 'coordinator' && <PathHome snapshot={snapshot} nodeId={nodeId} t={t} />}
           {orphans(snapshot).filter((o) => o.id === nodeId).map((o) => (
             <p key="orphan" className="mt-2 text-red-600">
               {o.reason === 'gone'

@@ -914,6 +914,11 @@
         "weak": "Zwak",
         "bad": "Slecht"
       }
+    },
+    "path": {
+      "title": "Weg naar Homey",
+      "noGrade": "geen beoordeling",
+      "unknown": "De rest van de weg is onbekend."
     }
   },
   "notification": {

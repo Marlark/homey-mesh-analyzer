@@ -3,6 +3,7 @@ import cytoscape from 'cytoscape';
 import { silenceOf } from '../../../lib/silence.mjs';
 import { nextNode, nodeTable } from '../../../lib/graphTable.mjs';
 import { radioName } from '../radio.js';
+import { pathHome } from '../../../lib/linkGrade.mjs';
 
 const STYLE = [
   {
@@ -37,6 +38,17 @@ const STYLE = [
   { selector: 'node:selected', style: { 'border-width': 4, 'border-color': '#f59e0b' } },
   { selector: 'edge', style: { width: 1.5, 'line-color': '#94a3b8', 'curve-style': 'straight' } },
   { selector: 'edge[!routeKnown]', style: { 'line-style': 'dashed', opacity: 0.5 } },
+  // The way from the chosen node to Homey, coloured by the grade of each link.
+  {
+    selector: 'edge.path',
+    style: {
+      width: 5, 'line-color': '#64748b', label: 'data(percent)', 'font-size': 9, 'text-background-color': '#ffffff', 'text-background-opacity': 0.9, 'text-background-padding': '2px', color: '#0f172a',
+    },
+  },
+  { selector: 'edge.path.good', style: { 'line-color': '#16a34a' } },
+  { selector: 'edge.path.fair', style: { 'line-color': '#84cc16' } },
+  { selector: 'edge.path.weak', style: { 'line-color': '#d97706' } },
+  { selector: 'edge.path.bad', style: { 'line-color': '#dc2626' } },
 ];
 
 function toElements({
@@ -115,8 +127,14 @@ export default function MeshGraph({
   useEffect(() => {
     const cy = graph.current;
     cy.nodes().unselect();
-    if (selectedId) cy.getElementById(selectedId).select();
-  }, [snapshot, selectedId]);
+    cy.edges().removeClass('path good fair weak bad').removeData('percent');
+    if (!selectedId) return;
+    cy.getElementById(selectedId).select();
+    for (const { from, to, link } of pathHome(snapshot, selectedId).steps) {
+      const edge = cy.getElementById(`${from.id}>${to.id}`);
+      edge.data('percent', link ? `${link.percent} %` : '').addClass(link ? `path ${link.level}` : 'path');
+    }
+  }, [snapshot, selectedId, patterns, rings, zones]);
 
   // Only a search or a list moves the view, not a click in the graph.
   // Labels follow the theme without a new layout. Also runs after a redraw.
