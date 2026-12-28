@@ -21,6 +21,8 @@ import NodeCopy from './NodeCopy.jsx';
 import { gradeReasons } from './NodeGrades.jsx';
 import { nodeGrades } from '../../../lib/nodeGrade.mjs';
 import MoveGuide from './MoveGuide.jsx';
+import { linkText } from './LinkGrades.jsx';
+import { linkOf } from '../../../lib/linkGrade.mjs';
 import { orphans } from '../../../lib/orphans.mjs';
 import { networkName, radioName } from '../radio.js';
 import { dependents } from '../graphFilter.js';
@@ -31,6 +33,8 @@ export default function NodeDetails({
 }) {
   const info = nodeDetails(snapshot, nodeId);
   const grade = info ? nodeGrades(snapshot).get(nodeId) : null;
+
+  const link = info && info.node.role !== 'coordinator' ? linkOf(info.node) : null;
 
   const share = ({ txError, tx }, rate) => `${txError} / ${tx} (${Math.round(rate * 100)} %)`;
   const recentText = ({ node, recentRate }) => {
@@ -70,6 +74,7 @@ export default function NodeDetails({
       ['lastSeen', node.lastSeen ? new Date(node.lastSeen).toLocaleString() : t('ui.unknown')],
       ['recent', recent],
       ['sends', failureRate === null ? '–' : share(node.stats, failureRate)],
+      ...(link ? [['linkRow', linkText(link, t)]] : []),
       ['device', node.deviceId ? t('ui.hasDevice') : t('ui.noDevice')],
       ['power', node.sleepy ? t('ui.sleepy') : t('ui.awake')],
       ['battery', batteryText(node, t) ?? '–'],

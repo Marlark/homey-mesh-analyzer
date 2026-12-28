@@ -899,6 +899,21 @@
       "again": "Opnieuw scannen",
       "answers": "De node antwoordt nu.",
       "notYet": "Nog geen antwoord. Een batterijapparaat kan er uren over doen."
+    },
+    "linkRow": "Verbinding",
+    "links": {
+      "title": "Verbindingen die niet goed zijn",
+      "help": "Hoe vaak de verzendingen naar een node slagen: goed 95 % of meer, redelijk 85 %, zwak 70 %, slecht onder 70 %. Homey telt per node, niet per radiosprong. De zwakste staan bovenaan. Er zijn minstens 20 verzendingen nodig, en Matter heeft geen tellers.",
+      "all": "Toon alle verbindingen (__count__)",
+      "allGood": "Alle verbindingen zijn goed.",
+      "none": "Nog geen node heeft genoeg verzendingen.",
+      "value": "__level__ (__percent__ %): __failed__ van __sent__ verzendingen mislukt",
+      "level": {
+        "good": "Goed",
+        "fair": "Redelijk",
+        "weak": "Zwak",
+        "bad": "Slecht"
+      }
     }
   },
   "notification": {

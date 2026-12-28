@@ -23,6 +23,7 @@ import BatteryDrain from './components/BatteryDrain.jsx';
 import RepairOrder from './components/RepairOrder.jsx';
 import PrintReport from './components/PrintReport.jsx';
 import NodeGrades from './components/NodeGrades.jsx';
+import LinkGrades from './components/LinkGrades.jsx';
 import GhostList from './components/GhostList.jsx';
 import HealthList from './components/HealthList.jsx';
 // Cytoscape is large, so the graph loads when the map is shown.
@@ -322,6 +323,7 @@ export default function App({ client }) {
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
             <BatteryList snapshot={snapshot} forecast={shownForecast} replaced={replaced} onSelect={pick} t={t} />
             <NodeGrades snapshot={snapshot} onSelect={pick} t={t} />
+            <LinkGrades snapshot={snapshot} onSelect={pick} t={t} />
             <RepairOrder api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <BatteryDrain api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <BatteryLife api={api} scannedAt={timestamps.at(-1)} t={t} />

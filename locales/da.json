@@ -899,6 +899,21 @@
       "again": "Scan igen",
       "answers": "Noden svarer nu.",
       "notYet": "Intet svar endnu. En batterienhed kan være timer om at rapportere."
+    },
+    "linkRow": "Forbindelse",
+    "links": {
+      "title": "Forbindelser, der ikke er gode",
+      "help": "Hvor ofte afsendelserne til en node lykkes: god 95 % eller mere, rimelig 85 %, svag 70 %, dårlig under 70 %. Homey tæller pr. node, ikke pr. radiohop. De svageste kommer først. Der kræves mindst 20 afsendelser, og Matter har ingen tællere.",
+      "all": "Vis alle forbindelser (__count__)",
+      "allGood": "Alle forbindelser er gode.",
+      "none": "Ingen node har nok afsendelser endnu.",
+      "value": "__level__ (__percent__ %): __failed__ af __sent__ afsendelser mislykkedes",
+      "level": {
+        "good": "God",
+        "fair": "Rimelig",
+        "weak": "Svag",
+        "bad": "Dårlig"
+      }
     }
   },
   "notification": {

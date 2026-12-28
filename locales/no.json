@@ -899,6 +899,21 @@
       "again": "Skann igjen",
       "answers": "Noden svarer nå.",
       "notYet": "Ikke noe svar ennå. En batterienhet kan bruke timer på å rapportere."
+    },
+    "linkRow": "Lenke",
+    "links": {
+      "title": "Lenker som ikke er gode",
+      "help": "Hvor ofte sendingene til en node lykkes: god 95 % eller mer, grei 85 %, svak 70 %, dårlig under 70 %. Homey teller per node, ikke per radiohopp. De svakeste kommer først. Det trengs minst 20 sendinger, og Matter har ingen tellere.",
+      "all": "Vis alle lenker (__count__)",
+      "allGood": "Alle lenker er gode.",
+      "none": "Ingen node har nok sendinger ennå.",
+      "value": "__level__ (__percent__ %): __failed__ av __sent__ sendinger mislyktes",
+      "level": {
+        "good": "God",
+        "fair": "Grei",
+        "weak": "Svak",
+        "bad": "Dårlig"
+      }
     }
   },
   "notification": {

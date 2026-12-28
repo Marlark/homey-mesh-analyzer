@@ -4,6 +4,10 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ## Nästa version
 
+### Nytt
+
+- Länkbetyg per nod (nr 174): bra, godkänd, svag eller dålig efter hur ofta sändningarna till noden lyckas. En lista under Hälsa visar de svagaste först, och betyget syns i noddetaljerna.
+
 ### Rättat
 
 - En nod med planerad tystnad på natten larmar inte längre direkt när natten är slut (nr 154). De planerade timmarna räknas inte in i tystnadstiden. En nod som verkligen är död larmas därför lite senare än förut.

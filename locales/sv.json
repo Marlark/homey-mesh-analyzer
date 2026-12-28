@@ -899,6 +899,21 @@
       "again": "Skanna igen",
       "answers": "Noden svarar nu.",
       "notYet": "Inget svar än. En batterienhet kan dröja flera timmar med att rapportera."
+    },
+    "linkRow": "Länk",
+    "links": {
+      "title": "Länkar som inte är bra",
+      "help": "Hur ofta sändningarna till en nod lyckas: bra 95 % eller mer, godkänd 85 %, svag 70 %, dålig under 70 %. Homey räknar per nod, inte per radiohopp. De svagaste kommer först. Det krävs minst 20 sändningar, och Matter har inga räknare.",
+      "all": "Visa alla länkar (__count__)",
+      "allGood": "Alla länkar är bra.",
+      "none": "Ingen nod har tillräckligt många sändningar än.",
+      "value": "__level__ (__percent__ %): __failed__ av __sent__ sändningar misslyckades",
+      "level": {
+        "good": "Bra",
+        "fair": "Godkänd",
+        "weak": "Svag",
+        "bad": "Dålig"
+      }
     }
   },
   "notification": {

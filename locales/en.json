@@ -899,6 +899,21 @@
       "again": "Scan again",
       "answers": "The node answers now.",
       "notYet": "No answer yet. A battery device can take hours to report."
+    },
+    "linkRow": "Link",
+    "links": {
+      "title": "Links that are not good",
+      "help": "How often the sends to a node succeed: good 95 % or more, fair 85 %, weak 70 %, bad under 70 %. Homey counts per node, not per radio hop. The weakest come first. At least 20 sends are needed, and Matter has no counters.",
+      "all": "Show all links (__count__)",
+      "allGood": "All links are good.",
+      "none": "No node has enough sends yet.",
+      "value": "__level__ (__percent__ %): __failed__ of __sent__ sends failed",
+      "level": {
+        "good": "Good",
+        "fair": "Fair",
+        "weak": "Weak",
+        "bad": "Bad"
+      }
     }
   },
   "notification": {

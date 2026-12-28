@@ -899,6 +899,21 @@
       "again": "Relancer l’analyse",
       "answers": "Le nœud répond maintenant.",
       "notYet": "Pas encore de réponse. Un appareil à pile peut mettre des heures."
+    },
+    "linkRow": "Liaison",
+    "links": {
+      "title": "Liaisons pas bonnes",
+      "help": "La part des envois vers un nœud qui réussissent : bonne à 95 % ou plus, correcte à 85 %, faible à 70 %, mauvaise sous 70 %. Homey compte par nœud, pas par saut radio. Les plus faibles viennent en premier. Il faut au moins 20 envois, et Matter n’a pas de compteurs.",
+      "all": "Afficher toutes les liaisons (__count__)",
+      "allGood": "Toutes les liaisons sont bonnes.",
+      "none": "Aucun nœud n’a encore assez d’envois.",
+      "value": "__level__ (__percent__ %) : __failed__ envois sur __sent__ ont échoué",
+      "level": {
+        "good": "Bonne",
+        "fair": "Correcte",
+        "weak": "Faible",
+        "bad": "Mauvaise"
+      }
     }
   },
   "notification": {

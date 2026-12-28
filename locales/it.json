@@ -899,6 +899,21 @@
       "again": "Scansiona di nuovo",
       "answers": "Il nodo ora risponde.",
       "notYet": "Ancora nessuna risposta. Un dispositivo a batteria può impiegare ore."
+    },
+    "linkRow": "Collegamento",
+    "links": {
+      "title": "Collegamenti non buoni",
+      "help": "Quanto spesso riescono gli invii a un nodo: buono dal 95 %, discreto dall’85 %, debole dal 70 %, scarso sotto il 70 %. Homey conta per nodo, non per salto radio. I più deboli vengono prima. Servono almeno 20 invii, e Matter non ha contatori.",
+      "all": "Mostra tutti i collegamenti (__count__)",
+      "allGood": "Tutti i collegamenti sono buoni.",
+      "none": "Nessun nodo ha ancora abbastanza invii.",
+      "value": "__level__ (__percent__ %): __failed__ invii su __sent__ falliti",
+      "level": {
+        "good": "Buono",
+        "fair": "Discreto",
+        "weak": "Debole",
+        "bad": "Scarso"
+      }
     }
   },
   "notification": {

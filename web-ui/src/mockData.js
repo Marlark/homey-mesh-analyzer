@@ -25,12 +25,12 @@ const edge = (source, target, routeKnown = true) => ({
 function snapshot(timestamp) {
   const nodes = [
     node('zigbee', 0, 'Homey', 'coordinator'),
-    node('zigbee', 1, 'Hallway plug', 'router'),
-    node('zigbee', 2, 'Kitchen plug', 'router'),
+    node('zigbee', 1, 'Hallway plug', 'router', { stats: { tx: 200, txError: 2 } }),
+    node('zigbee', 2, 'Kitchen plug', 'router', { stats: { tx: 80, txError: 8 } }),
     node('zigbee', 30, 'Cellar sensor', 'endDevice', {
       lastSeen: timestamp - 96 * HOUR, battery: { level: 80, alarm: false, updatedAt: timestamp - 90 * 24 * HOUR, types: ['CR2032'] },
     }),
-    node('zigbee', 31, 'Attic sensor', 'endDevice', { battery: { level: 12, alarm: false, updatedAt: timestamp, types: ['AAA', 'AAA'] } }),
+    node('zigbee', 31, 'Attic sensor', 'endDevice', { stats: { tx: 60, txError: 11 }, battery: { level: 12, alarm: false, updatedAt: timestamp, types: ['AAA', 'AAA'] } }),
     node('zwave', 1, 'Homey', 'coordinator'),
     node('zwave', 2, 'Porch dimmer', 'unknown'),
     node('zwave', 3, 'Garage door', 'endDevice', { battery: { level: 45, alarm: false, updatedAt: timestamp, types: ['CR123A'] } }),

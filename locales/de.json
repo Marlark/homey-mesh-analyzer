@@ -899,6 +899,21 @@
       "again": "Erneut scannen",
       "answers": "Der Knoten antwortet jetzt.",
       "notYet": "Noch keine Antwort. Ein Batteriegerät kann Stunden brauchen."
+    },
+    "linkRow": "Verbindung",
+    "links": {
+      "title": "Verbindungen, die nicht gut sind",
+      "help": "Wie oft Sendungen an einen Knoten gelingen: gut ab 95 %, ausreichend ab 85 %, schwach ab 70 %, schlecht unter 70 %. Homey zählt pro Knoten, nicht pro Funksprung. Die schwächsten stehen oben. Es braucht mindestens 20 Sendungen, und Matter hat keine Zähler.",
+      "all": "Alle Verbindungen zeigen (__count__)",
+      "allGood": "Alle Verbindungen sind gut.",
+      "none": "Noch hat kein Knoten genug Sendungen.",
+      "value": "__level__ (__percent__ %): __failed__ von __sent__ Sendungen fehlgeschlagen",
+      "level": {
+        "good": "Gut",
+        "fair": "Ausreichend",
+        "weak": "Schwach",
+        "bad": "Schlecht"
+      }
     }
   },
   "notification": {

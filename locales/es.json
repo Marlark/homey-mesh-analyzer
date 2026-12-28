@@ -899,6 +899,21 @@
       "again": "Escanear de nuevo",
       "answers": "El nodo responde ahora.",
       "notYet": "Aún sin respuesta. Un dispositivo con pila puede tardar horas."
+    },
+    "linkRow": "Enlace",
+    "links": {
+      "title": "Enlaces que no son buenos",
+      "help": "Con qué frecuencia llegan los envíos a un nodo: bueno 95 % o más, aceptable 85 %, débil 70 %, malo por debajo del 70 %. Homey cuenta por nodo, no por salto de radio. Los más débiles aparecen primero. Se necesitan al menos 20 envíos, y Matter no tiene contadores.",
+      "all": "Mostrar todos los enlaces (__count__)",
+      "allGood": "Todos los enlaces son buenos.",
+      "none": "Ningún nodo tiene aún suficientes envíos.",
+      "value": "__level__ (__percent__ %): fallaron __failed__ de __sent__ envíos",
+      "level": {
+        "good": "Bueno",
+        "fair": "Aceptable",
+        "weak": "Débil",
+        "bad": "Malo"
+      }
     }
   },
   "notification": {
