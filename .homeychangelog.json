@@ -1,4 +1,8 @@
 {
+  "0.3.12": {
+    "en": "New: a grade for the link of each node, and the whole way from a chosen node to Homey in the graph. Fixed: a node with planned night-time silence no longer alarms right after the night.",
+    "sv": "Nytt: betyg på varje nods länk, och hela vägen från en vald nod till Homey i grafen. Rättat: en nod med planerad tystnad på natten larmar inte längre direkt efter natten."
+  },
   "0.3.11": {
     "en": "New: Matter nodes and health per radio on the Mesh monitor, more Flow cards, pause or ignore single nodes, planned silence on weekdays and dates, a notice when a whole zone goes silent, troubleshooting for silent nodes, and backup or removal of the history. Fixes for Matter-only homes. The Mesh monitor values have a new order; the Insights history of all but the overall health starts over.",
     "sv": "Nytt: Matter-noder och hälsa per radio på Nätövervakaren, fler flödeskort, pausa eller ignorera enskilda noder, planerad tystnad per veckodag och datum, notis när en hel zon tystnar, felsökning för tysta noder och säkerhetskopiering eller rensning av historiken. Rättningar för hem med bara Matter. Nätövervakarens värden har en ny ordning; Insights-historiken börjar om för alla utom Nätets hälsa."
