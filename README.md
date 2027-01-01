@@ -2,7 +2,7 @@
 
 A Homey Pro app that shows how your Zigbee, Z-Wave and Matter network is doing, and where its weak spots are.
 
-![Illustration of a home with its devices linked in a mesh](assets/images/large.png)
+![Illustration of a home with its devices linked in a mesh](assets/images/large.jpg)
 
 ## What it does
 
