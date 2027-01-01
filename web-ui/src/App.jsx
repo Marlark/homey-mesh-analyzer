@@ -40,6 +40,7 @@ import NamingList from './components/NamingList.jsx';
 import OffRouters from './components/OffRouters.jsx';
 import Orphans from './components/Orphans.jsx';
 import BatteryShopping from './components/BatteryShopping.jsx';
+import Holiday from './components/Holiday.jsx';
 import SettingsBackup from './components/SettingsBackup.jsx';
 import TestAlarm from './components/TestAlarm.jsx';
 import StaleReports from './components/StaleReports.jsx';
@@ -331,6 +332,7 @@ export default function App({ client }) {
             <BatteryLife api={api} scannedAt={timestamps.at(-1)} t={t} />
             <StaleReports snapshot={snapshot} config={config} onSelect={pick} t={t} />
             <BatteryShopping snapshot={snapshot} forecast={shownForecast} config={config} onSelect={pick} t={t} />
+            <Holiday snapshot={snapshot} forecast={shownForecast} config={config} onSelect={pick} t={t} />
             <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
             <SinglePathList snapshot={snapshot} onSelect={pick} t={t} />

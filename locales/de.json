@@ -943,6 +943,16 @@
       "notSeen": "Seit mehr als __hours__ Std. nichts gehört.",
       "notSeenPlanned": "Seit mehr als __hours__ Std. nichts gehört, geplante Ruhe nicht mitgezählt.",
       "notSeenOff": "Wenn er wieder etwas sendet."
+    },
+    "holiday": {
+      "title": "Urlaubscheck für Batterien",
+      "help": "Welche Batterien könnten leer sein, bevor du zurück bist? Die Prognose ist eine Schätzung, also lieber früh wechseln.",
+      "home": "Wieder zu Hause",
+      "runsOut": "Könnten vorher leer sein",
+      "low": "Jetzt schon schwach",
+      "left": "noch etwa __days__ Tage",
+      "none": "Keine Batterie wird laut Prognose leer, und keine ist schwach.",
+      "unknown": "Batterien noch ohne Prognose: __count__. Über sie lässt sich nichts sagen."
     }
   },
   "notification": {

@@ -943,6 +943,16 @@
       "notSeen": "Aucune nouvelle depuis plus de __hours__ h.",
       "notSeenPlanned": "Aucune nouvelle depuis plus de __hours__ h, hors silence prévu.",
       "notSeenOff": "Quand il envoie à nouveau quelque chose."
+    },
+    "holiday": {
+      "title": "Contrôle des piles avant les vacances",
+      "help": "Quelles piles risquent d’être vides avant ton retour ? La prévision est une estimation : mieux vaut changer une pile qui en est proche.",
+      "home": "Retour à la maison",
+      "runsOut": "Peuvent être vides avant",
+      "low": "Déjà faibles",
+      "left": "environ __days__ jours restants",
+      "none": "Aucune pile ne devrait être vide, et aucune n’est faible.",
+      "unknown": "Piles encore sans prévision : __count__. On ne peut rien en dire."
     }
   },
   "notification": {

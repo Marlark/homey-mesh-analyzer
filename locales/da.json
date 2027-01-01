@@ -943,6 +943,16 @@
       "notSeen": "Den er ikke hørt fra i mere end __hours__ t.",
       "notSeenPlanned": "Den er ikke hørt fra i mere end __hours__ t, planlagt stilhed ikke medregnet.",
       "notSeenOff": "Når den sender noget igen."
+    },
+    "holiday": {
+      "title": "Ferietjek for batterier",
+      "help": "Hvilke batterier kan løbe tør, før du er hjemme? Prognosen er et skøn, så skift hellere et batteri, der ligger tæt på.",
+      "home": "Hjemme igen",
+      "runsOut": "Kan løbe tør inden da",
+      "low": "Allerede lave",
+      "left": "cirka __days__ dage tilbage",
+      "none": "Ingen batterier ventes at løbe tør, og ingen er lave.",
+      "unknown": "Batterier uden prognose endnu: __count__. Om dem kan der ikke siges noget."
     }
   },
   "notification": {

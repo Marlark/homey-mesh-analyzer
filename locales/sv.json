@@ -943,6 +943,16 @@
       "notSeen": "Den har inte hörts av på mer än __hours__ h.",
       "notSeenPlanned": "Den har inte hörts av på mer än __hours__ h, planerad tystnad oräknad.",
       "notSeenOff": "När den skickar något igen."
+    },
+    "holiday": {
+      "title": "Semesterkoll för batterier",
+      "help": "Vilka batterier kan ta slut innan du är hemma? Prognosen är en uppskattning, så byt hellre ett batteri som ligger nära.",
+      "home": "Hemma igen",
+      "runsOut": "Kan ta slut före dess",
+      "low": "Redan låga",
+      "left": "ungefär __days__ dagar kvar",
+      "none": "Inget batteri väntas ta slut, och inget är lågt.",
+      "unknown": "Batterier utan prognos än: __count__. Om dem går det inte att säga något."
     }
   },
   "notification": {

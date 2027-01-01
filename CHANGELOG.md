@@ -6,6 +6,7 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ### Nytt
 
+- Semesterkoll för batterier under Hälsa: välj när du är hemma igen och se vilka batterier som kan ta slut före dess (nr 157).
 - Vid varje problem står varför det larmar, med gränsen som gäller för noden, och vad som släcker det (nr 159).
 - Texten om en nod att klistra in på ett forum har nu även versioner, app, firmware, länkbetyg och vägen till Homey, fortfarande utan namn (nr 170).
 - Notis när en zon som har varit tyst svarar igen, med ungefär hur länge den var borta (nr 155). Alla noder måste ha hörts av på nytt. Gäller zonnotisen, inte notisen om troligt strömavbrott.

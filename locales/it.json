@@ -943,6 +943,16 @@
       "notSeen": "Non si fa sentire da più di __hours__ h.",
       "notSeenPlanned": "Non si fa sentire da più di __hours__ h, escluso il silenzio previsto.",
       "notSeenOff": "Quando invia di nuovo qualcosa."
+    },
+    "holiday": {
+      "title": "Controllo batterie prima delle vacanze",
+      "help": "Quali batterie potrebbero esaurirsi prima del tuo ritorno? La previsione è una stima: meglio cambiare quelle vicine al limite.",
+      "home": "Rientro a casa",
+      "runsOut": "Possono esaurirsi prima",
+      "low": "Già scariche",
+      "left": "circa __days__ giorni rimasti",
+      "none": "Non si prevede che si esaurisca alcuna batteria e nessuna è scarica.",
+      "unknown": "Batterie ancora senza previsione: __count__. Su di esse non si può dire nulla."
     }
   },
   "notification": {

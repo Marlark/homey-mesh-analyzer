@@ -943,6 +943,16 @@
       "notSeen": "No se sabe nada de él desde hace más de __hours__ h.",
       "notSeenPlanned": "No se sabe nada de él desde hace más de __hours__ h, sin contar el silencio previsto.",
       "notSeenOff": "Cuando vuelva a enviar algo."
+    },
+    "holiday": {
+      "title": "Revisión de baterías antes de viajar",
+      "help": "¿Qué baterías pueden agotarse antes de que vuelvas? La previsión es una estimación, así que cambia las que estén cerca.",
+      "home": "Vuelta a casa",
+      "runsOut": "Pueden agotarse antes",
+      "low": "Ya están bajas",
+      "left": "quedan unos __days__ días",
+      "none": "No se prevé que se agote ninguna batería y ninguna está baja.",
+      "unknown": "Baterías aún sin previsión: __count__. No se puede decir nada de ellas."
     }
   },
   "notification": {

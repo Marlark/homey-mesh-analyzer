@@ -943,6 +943,16 @@
       "notSeen": "It has not been heard for more than __hours__ h.",
       "notSeenPlanned": "It has not been heard for more than __hours__ h, not counting planned silence.",
       "notSeenOff": "When it sends something again."
+    },
+    "holiday": {
+      "title": "Holiday check for batteries",
+      "help": "Which batteries may run out before you are home? The forecast is an estimate, so change a battery that is close.",
+      "home": "Home again",
+      "runsOut": "May run out before that",
+      "low": "Low already",
+      "left": "about __days__ days left",
+      "none": "No battery is forecast to run out, and none is low.",
+      "unknown": "Batteries without a forecast yet: __count__. Nothing can be told about them."
     }
   },
   "notification": {

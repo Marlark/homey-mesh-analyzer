@@ -943,6 +943,16 @@
       "notSeen": "Er is al meer dan __hours__ u niets van gehoord.",
       "notSeenPlanned": "Er is al meer dan __hours__ u niets van gehoord, geplande stilte niet meegeteld.",
       "notSeenOff": "Als hij weer iets stuurt."
+    },
+    "holiday": {
+      "title": "Vakantiecheck voor batterijen",
+      "help": "Welke batterijen kunnen leeg raken voor je thuis bent? De voorspelling is een schatting, dus vervang liever een batterij die er dichtbij zit.",
+      "home": "Weer thuis",
+      "runsOut": "Kunnen daarvoor leeg raken",
+      "low": "Nu al laag",
+      "left": "nog ongeveer __days__ dagen",
+      "none": "Geen batterij raakt naar verwachting leeg, en geen is laag.",
+      "unknown": "Batterijen nog zonder voorspelling: __count__. Daarover valt niets te zeggen."
     }
   },
   "notification": {
