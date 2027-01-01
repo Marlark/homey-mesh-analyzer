@@ -919,6 +919,10 @@
       "title": "Camino hasta Homey",
       "noGrade": "sin nota",
       "unknown": "El resto del camino es desconocido."
+    },
+    "whatsNew": {
+      "title": "Novedades de esta versión",
+      "language": "en"
     }
   },
   "notification": {
@@ -940,7 +944,8 @@
     "test": "Mesh Analyzer: esto es una alarma de prueba (__type__). No es un problema real.",
     "testNode": "Nodo de prueba",
     "daily": "Mesh Analyzer, resumen diario de problemas menores (__count__): __list__",
-    "zone": "Mesh Analyzer: __count__ nodos en __zone__ se quedaron en silencio más o menos a la vez, revisa el fusible o la regleta: __list__"
+    "zone": "Mesh Analyzer: __count__ nodos en __zone__ se quedaron en silencio más o menos a la vez, revisa el fusible o la regleta: __list__",
+    "zoneBack": "Mesh Analyzer: __zone__ vuelve a responder tras unas __hours__ h (nodos: __count__)."
   },
   "insights": {
     "health": "Salud de la red"

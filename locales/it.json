@@ -919,6 +919,10 @@
       "title": "Percorso verso Homey",
       "noGrade": "nessun voto",
       "unknown": "Il resto del percorso è sconosciuto."
+    },
+    "whatsNew": {
+      "title": "Novità di questa versione",
+      "language": "en"
     }
   },
   "notification": {
@@ -940,7 +944,8 @@
     "test": "Mesh Analyzer: questo è un allarme di prova (__type__). Non è un problema reale.",
     "testNode": "Nodo di prova",
     "daily": "Mesh Analyzer, riepilogo giornaliero dei problemi minori (__count__): __list__",
-    "zone": "Mesh Analyzer: __count__ nodi in __zone__ sono diventati silenziosi circa nello stesso momento, controlla fusibile o ciabatta: __list__"
+    "zone": "Mesh Analyzer: __count__ nodi in __zone__ sono diventati silenziosi circa nello stesso momento, controlla fusibile o ciabatta: __list__",
+    "zoneBack": "Mesh Analyzer: __zone__ risponde di nuovo dopo circa __hours__ h (nodi: __count__)."
   },
   "insights": {
     "health": "Salute della rete"

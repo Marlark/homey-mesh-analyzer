@@ -919,6 +919,10 @@
       "title": "Weg naar Homey",
       "noGrade": "geen beoordeling",
       "unknown": "De rest van de weg is onbekend."
+    },
+    "whatsNew": {
+      "title": "Nieuw in deze versie",
+      "language": "en"
     }
   },
   "notification": {
@@ -940,7 +944,8 @@
     "test": "Mesh Analyzer: dit is een testalarm (__type__). Het is geen echt probleem.",
     "testNode": "Testnode",
     "daily": "Mesh Analyzer, dagelijkse samenvatting van kleinere problemen (__count__): __list__",
-    "zone": "Mesh Analyzer: __count__ nodes in __zone__ werden ongeveer tegelijk stil, controleer zekering of stekkerdoos: __list__"
+    "zone": "Mesh Analyzer: __count__ nodes in __zone__ werden ongeveer tegelijk stil, controleer zekering of stekkerdoos: __list__",
+    "zoneBack": "Mesh Analyzer: __zone__ antwoordt weer na ongeveer __hours__ u (nodes: __count__)."
   },
   "insights": {
     "health": "Netwerkgezondheid"

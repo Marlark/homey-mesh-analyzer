@@ -33,6 +33,8 @@ const { batteryLifetimes, fastDrains } = require('./lib/batteryLife');
 const { watchHealth, droppedBelow } = require('./lib/healthWatch');
 const { isQuiet, holdProblems, stillThere } = require('./lib/quietHours');
 const { splitOutage, splitZoneOutage } = require('./lib/outage');
+const { rememberZone, checkZones } = require('./lib/zoneReturn');
+const { unseen } = require('./lib/whatsNew');
 const { summarize } = require('./lib/summary');
 const { pingTarget } = require('./lib/Pinger');
 const StorageManager = require('./lib/engine/StorageManager');
@@ -101,6 +103,13 @@ class MeshAnalyzerApp extends Homey.App {
     });
     this.config = new Config(this.homey.settings);
     this.marksStore = new Marks(this.homey.settings);
+    // A new install has nothing new to read about. This must run before the start
+    // is noted, which leaves the first trace of an earlier run.
+    const { settings, manifest } = this.homey;
+    if (settings.get('seenVersion') == null && settings.get('homeyVersionSeen') == null
+      && settings.get('knownAnomalies') == null && manifest?.version) {
+      settings.set('seenVersion', manifest.version);
+    }
     this.noteStart();
     this.lastTestAlarm = -Infinity;
     this.lastReport = -Infinity;
@@ -607,6 +616,7 @@ class MeshAnalyzerApp extends Homey.App {
       const guide = checkGuide(guideBefore, this.latest, Date.now()) ?? null;
       if (JSON.stringify(guide) !== JSON.stringify(guideBefore)) this.homey.settings.set('moveGuide', guide);
       await this.keepPaused('problems', () => this.notifyHeld(changes)).catch((err) => this.fail('Notification failed:', err));
+      await this.announceZoneReturns(changes.known).catch((err) => this.fail('Zone return notice failed:', err));
       await this.keepPaused('minor', () => this.dailyNotice(changes.known)).catch((err) => this.fail('Daily summary failed:', err));
       await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
       await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
@@ -1218,6 +1228,8 @@ class MeshAnalyzerApp extends Homey.App {
       const sent = new Set(members.map((m) => m.nodeId));
       left = left.filter((p) => !(p.type === 'silent_node' && sent.has(p.nodeId)));
       this.hold({ problems: left, radios: this.held().radios });
+      // So that it can be told when the zone answers again.
+      this.homey.settings.set('silentZones', rememberZone(this.homey.settings.get('silentZones') || {}, zone, members, this.latest.nodes));
     }
     const rest = zoned.rest.filter((p) => !muted.has(p.type));
     if (rest.length > 0) {
@@ -1227,6 +1239,42 @@ class MeshAnalyzerApp extends Homey.App {
       await this.notice('new', this.homey.__('notification.new', { count: rest.length, list: shown.join(', ') }));
     }
     this.hold({ problems: [], radios: this.held().radios });
+  }
+
+  /**
+   * Tells that a zone which was told as silent answers again (nr 155). It waits
+   * for quiet hours, a pause and the guard after a start.
+   */
+  async announceZoneReturns(known) {
+    const stored = this.homey.settings.get('silentZones');
+    if (!stored || Object.keys(stored).length === 0) return;
+    // With the notices off, an old outage must not be told weeks later.
+    const { notify, zoneOutageNodes } = this.config.get();
+    if (!notify || !zoneOutageNodes) {
+      this.homey.settings.set('silentZones', {});
+      return;
+    }
+    // Just after a start the radios do not know yet who answers.
+    if (this.inStartupGuard()) return;
+    const { zones, back } = checkZones(stored, this.latest, known, Date.now());
+    this.homey.settings.set('silentZones', zones);
+    if (this.quiet() || this.paused()) return;
+    for (const { zone, count, hours } of back) {
+      await this.notice('zone_back', this.homey.__('notification.zoneBack', { zone, count, hours }));
+      delete zones[zone];
+      this.homey.settings.set('silentZones', zones);
+    }
+  }
+
+  /** The store texts of the versions that the user has not seen (nr 160). */
+  whatsNew() {
+    return { entries: unseen(this.homey.manifest?.version, this.homey.settings.get('seenVersion')) };
+  }
+
+  /** The user has closed the box about the new version. */
+  seeWhatsNew() {
+    this.homey.settings.set('seenVersion', this.homey.manifest?.version ?? null);
+    return this.whatsNew();
   }
 
   /**

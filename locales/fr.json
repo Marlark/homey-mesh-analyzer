@@ -919,6 +919,10 @@
       "title": "Chemin vers Homey",
       "noGrade": "pas de note",
       "unknown": "Le reste du chemin est inconnu."
+    },
+    "whatsNew": {
+      "title": "Nouveautés de cette version",
+      "language": "en"
     }
   },
   "notification": {
@@ -940,7 +944,8 @@
     "test": "Mesh Analyzer : ceci est une alarme de test (__type__). Ce n'est pas un vrai problème.",
     "testNode": "Nœud de test",
     "daily": "Mesh Analyzer, résumé quotidien des problèmes mineurs (__count__) : __list__",
-    "zone": "Mesh Analyzer : __count__ nœuds dans __zone__ sont devenus silencieux à peu près en même temps, vérifiez le fusible ou la multiprise : __list__"
+    "zone": "Mesh Analyzer : __count__ nœuds dans __zone__ sont devenus silencieux à peu près en même temps, vérifiez le fusible ou la multiprise : __list__",
+    "zoneBack": "Mesh Analyzer : __zone__ répond à nouveau après environ __hours__ h (nœuds : __count__)."
   },
   "insights": {
     "health": "Santé du réseau"

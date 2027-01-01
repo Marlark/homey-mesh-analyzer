@@ -919,6 +919,10 @@
       "title": "Weg zu Homey",
       "noGrade": "keine Bewertung",
       "unknown": "Der Rest des Weges ist unbekannt."
+    },
+    "whatsNew": {
+      "title": "Neu in dieser Version",
+      "language": "en"
     }
   },
   "notification": {
@@ -940,7 +944,8 @@
     "test": "Mesh Analyzer: Dies ist ein Testalarm (__type__). Es ist kein echtes Problem.",
     "testNode": "Testknoten",
     "daily": "Mesh Analyzer, tägliche Zusammenfassung kleinerer Probleme (__count__): __list__",
-    "zone": "Mesh Analyzer: __count__ Knoten in __zone__ wurden etwa gleichzeitig still, prüfe Sicherung oder Steckdosenleiste: __list__"
+    "zone": "Mesh Analyzer: __count__ Knoten in __zone__ wurden etwa gleichzeitig still, prüfe Sicherung oder Steckdosenleiste: __list__",
+    "zoneBack": "Mesh Analyzer: __zone__ antwortet wieder nach etwa __hours__ Std. (Knoten: __count__)."
   },
   "insights": {
     "health": "Netzwerkzustand"

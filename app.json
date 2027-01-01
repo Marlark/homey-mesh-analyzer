@@ -343,6 +343,14 @@
       "method": "POST",
       "path": "/report"
     },
+    "getWhatsNew": {
+      "method": "GET",
+      "path": "/whats-new"
+    },
+    "seeWhatsNew": {
+      "method": "PUT",
+      "path": "/whats-new"
+    },
     "getConfig": {
       "method": "GET",
       "path": "/config"

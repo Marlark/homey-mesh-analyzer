@@ -18,6 +18,7 @@ import { usePatterns, useRings, useZoneBoxes } from './patterns.js';
 import GraphTools from './components/GraphTools.jsx';
 import FloorPlan from './components/FloorPlan.jsx';
 import GettingStarted from './components/GettingStarted.jsx';
+import WhatsNew from './components/WhatsNew.jsx';
 import BatteryLife from './components/BatteryLife.jsx';
 import BatteryDrain from './components/BatteryDrain.jsx';
 import RepairOrder from './components/RepairOrder.jsx';
@@ -212,6 +213,7 @@ export default function App({ client }) {
           </button>
         </p>
       )}
+      <WhatsNew api={api} t={t} />
       <PauseAlarms api={api} t={t} />
       {error && <p className="rounded-md bg-red-100 p-2 text-sm">{t('ui.error', { message: error })}</p>}
       {!snapshot && !error && (

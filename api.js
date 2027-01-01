@@ -355,6 +355,16 @@ module.exports = {
     return homey.app.storage.series(Date.now() - hours * 60 * 60 * 1000);
   },
 
+  /** GET /whats-new: the store texts of the versions the user has not seen. */
+  async getWhatsNew({ homey }) {
+    return homey.app.whatsNew();
+  },
+
+  /** PUT /whats-new: the box was closed. */
+  async seeWhatsNew({ homey }) {
+    return homey.app.seeWhatsNew();
+  },
+
   /** POST /report: send the weekly report now. */
   async sendReport({ homey }) {
     return homey.app.sendReport();

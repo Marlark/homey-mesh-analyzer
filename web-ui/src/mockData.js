@@ -180,6 +180,7 @@ export function createMockApi() {
     problems: { appeared: [], cleared: ['Old socket'] },
   });
   let pausedUntil = null;
+  let seenNews = false;
   let pausedNodes = {};
   let marks = [
     mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000),
@@ -289,6 +290,10 @@ export function createMockApi() {
       const others = config.ignored.filter((id) => id !== body.nodeId);
       config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
       return config;
+    }
+    if (route === '/whats-new') {
+      if (method === 'PUT') seenNews = true;
+      return { entries: seenNews ? [] : [{ version: '0.3.13', en: 'Example of the text about a new version.', sv: 'Exempel på texten om en ny version.' }] };
     }
     if (route === '/important') {
       const rest = config.important.filter((id) => id !== body.nodeId);

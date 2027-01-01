@@ -1306,3 +1306,36 @@ test('after a report that could not be sent, the card tries again', async (t) =>
   await assert.rejects(listener({}));
   assert.strictEqual(tries, 2);
 });
+
+test('a zone that answers again is told once, after quiet hours and also when the first send fails', async (t) => {
+  const sent = [];
+  const app = await startApp(t, sent);
+  const excerpts = [];
+  let fail = false;
+  app.homey.notifications.createNotification = async ({ excerpt }) => {
+    if (fail) throw new Error('no');
+    excerpts.push(excerpt);
+  };
+  app.inStartupGuard = () => false;
+  app.latest = { radios: { zigbee: true }, nodes: [{ id: 'zigbee:a', lastSeen: 2000 }], anomalies: [] };
+  // The record is in the settings, so it is there after a restart too.
+  app.homey.settings.set('silentZones', { Garage: { since: Date.now() - 3600000, members: [{ nodeId: 'zigbee:a', seen: 1000 }] } });
+  app.quiet = () => true;
+  await app.announceZoneReturns({});
+  assert.deepStrictEqual(excerpts, [], 'quiet hours');
+  app.quiet = () => false;
+  fail = true;
+  await assert.rejects(app.announceZoneReturns({}));
+  fail = false;
+  await app.announceZoneReturns({});
+  await app.announceZoneReturns({});
+  assert.deepStrictEqual(excerpts, ['notification.zoneBack'], 'once');
+});
+
+test('a new install has nothing new to read, and closing the box is remembered', async (t) => {
+  const app = await startApp(t, []);
+  app.homey.manifest = { version: '0.3.12' };
+  assert.deepStrictEqual(app.whatsNew().entries.map((e) => e.version), ['0.3.12'], 'an earlier user');
+  app.seeWhatsNew();
+  assert.deepStrictEqual(app.whatsNew().entries, []);
+});

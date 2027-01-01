@@ -919,6 +919,10 @@
       "title": "Vägen till Homey",
       "noGrade": "inget betyg",
       "unknown": "Resten av vägen är okänd."
+    },
+    "whatsNew": {
+      "title": "Nytt i den här versionen",
+      "language": "sv"
     }
   },
   "notification": {
@@ -940,7 +944,8 @@
     "test": "Mesh Analyzer: detta är ett testlarm (__type__). Det är inget riktigt problem.",
     "testNode": "Testnod",
     "daily": "Meshanalys, daglig sammanfattning av mindre problem (__count__): __list__",
-    "zone": "Mesh Analyzer: __count__ noder i __zone__ blev tysta ungefär samtidigt, kontrollera säkring eller grenuttag: __list__"
+    "zone": "Mesh Analyzer: __count__ noder i __zone__ blev tysta ungefär samtidigt, kontrollera säkring eller grenuttag: __list__",
+    "zoneBack": "Mesh Analyzer: __zone__ svarar igen efter ungefär __hours__ h (noder: __count__)."
   },
   "insights": {
     "health": "Nätets hälsa"

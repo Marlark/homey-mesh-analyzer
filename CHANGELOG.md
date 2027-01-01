@@ -2,6 +2,13 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## Nästa version
+
+### Nytt
+
+- Notis när en zon som har varit tyst svarar igen, med ungefär hur länge den var borta (nr 155). Alla noder måste ha hörts av på nytt. Gäller zonnotisen, inte notisen om troligt strömavbrott.
+- Rutan "Nytt i den här versionen" på inställningssidan efter en uppdatering, tills du stänger den (nr 160).
+
 ## 0.3.12
 
 ### Nytt

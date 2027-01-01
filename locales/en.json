@@ -919,6 +919,10 @@
       "title": "Way to Homey",
       "noGrade": "no grade",
       "unknown": "The rest of the way is unknown."
+    },
+    "whatsNew": {
+      "title": "New in this version",
+      "language": "en"
     }
   },
   "notification": {
@@ -940,7 +944,8 @@
     "test": "Mesh Analyzer: this is a test alarm (__type__). It is not a real problem.",
     "testNode": "Test node",
     "daily": "Mesh Analyzer, daily summary of smaller problems (__count__): __list__",
-    "zone": "Mesh Analyzer: __count__ nodes in __zone__ became silent at about the same time, check the fuse or power strip: __list__"
+    "zone": "Mesh Analyzer: __count__ nodes in __zone__ became silent at about the same time, check the fuse or power strip: __list__",
+    "zoneBack": "Mesh Analyzer: __zone__ answers again after about __hours__ h (nodes: __count__)."
   },
   "insights": {
     "health": "Mesh health"

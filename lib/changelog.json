@@ -1,0 +1,58 @@
+{
+  "0.3.12": {
+    "en": "New: a grade for the link of each node, and the whole way from a chosen node to Homey in the graph. Fixed: a node with planned night-time silence no longer alarms right after the night.",
+    "sv": "Nytt: betyg på varje nods länk, och hela vägen från en vald nod till Homey i grafen. Rättat: en nod med planerad tystnad på natten larmar inte längre direkt efter natten."
+  },
+  "0.3.11": {
+    "en": "New: Matter nodes and health per radio on the Mesh monitor, more Flow cards, pause or ignore single nodes, planned silence on weekdays and dates, a notice when a whole zone goes silent, troubleshooting for silent nodes, and backup or removal of the history. Fixes for Matter-only homes. The Mesh monitor values have a new order; the Insights history of all but the overall health starts over.",
+    "sv": "Nytt: Matter-noder och hälsa per radio på Nätövervakaren, fler flödeskort, pausa eller ignorera enskilda noder, planerad tystnad per veckodag och datum, notis när en hel zon tystnar, felsökning för tysta noder och säkerhetskopiering eller rensning av historiken. Rättningar för hem med bara Matter. Nätövervakarens värden har en ny ordning; Insights-historiken börjar om för alla utom Nätets hälsa."
+  },
+  "0.3.10": {
+    "en": "Faster: the Analysis tab counts its results once until a new scan comes in, so opening it again is quick. Each scan also reads less from the disk.",
+    "sv": "Snabbare: fliken Analys räknar sina resultat en gång tills en ny skanning kommer, så att den går snabbt att öppna igen. Varje skanning läser också mindre från disken."
+  },
+  "0.3.9": {
+    "en": "Fixes: the health score and the alarm are steadier after a Homey restart, low batteries no longer set the alarm, the analysis loads faster, and damaged history files are kept as .bad. Changing a setting no longer runs a new scan, the graph keeps its zoom, the settings page is smaller, and the CSV export works better in Excel.",
+    "sv": "Rättningar: hälsopoängen och larmet är stabilare efter en omstart av Homey, låga batterier sätter inte längre larmet, analysen laddas snabbare och skadade historikfiler sparas som .bad. En ändrad inställning gör inte längre en ny skanning, grafen behåller sin zoom, inställningssidan är mindre och CSV-exporten fungerar bättre i Excel."
+  },
+  "0.3.8": {
+    "en": "The graph can be used with the keyboard and a screen reader, and the Network tab has a new Table view of all nodes. New under Analysis: export health, problems and battery levels as CSV for a spreadsheet.",
+    "sv": "Grafen går att använda med tangentbord och skärmläsare, och fliken Nät har en ny tabellvy med alla noder. Nytt under Analys: exportera hälsa, problem och batterinivåer som CSV för ett kalkylblad."
+  },
+  "0.3.7": {
+    "en": "New flow condition for battery level and a flow card for replaced batteries. Plan the hours when a node is meant to be silent. New in Analysis: suggested silent times, nodes that keep coming back, how long problems last, health over 90 days and different firmware on the same model. Health per radio.",
+    "sv": "Nytt flödesvillkor för batterinivå och flödeskort för bytta batterier. Planera de timmar då en nod ska vara tyst. Nytt under Analys: förslag på tystnadstid, noder som kommer tillbaka, hur länge problem varar, hälsa över 90 dagar och olika firmware på samma modell. Hälsa per radio."
+  },
+  "0.3.6": {
+    "en": "The Mesh monitor device has three new values: silent nodes, lowest battery level and a mesh problem alarm. They work in dashboards, Insights and flows.",
+    "sv": "Enheten Nätövervakare har tre nya värden: tysta noder, lägsta batterinivå och ett larm för problem i nätet. De fungerar i dashboards, Insights och flöden."
+  },
+  "0.3.5": {
+    "en": "New in Analysis: availability per node, and the chattiest Zigbee nodes (messages per hour). Diagnostics shows how much storage the app uses.",
+    "sv": "Nytt under Analys: tillgänglighet per nod och de pratigaste Zigbee-noderna (meddelanden per timme). Diagnostiken visar hur mycket lagring appen använder."
+  },
+  "0.3.4": {
+    "en": "You can give several Wi-Fi channels. New flow cards \"The weekly report is ready\" and \"A notice was sent\", and a setting to keep notices and the report off the timeline, for a log server or email. The anomaly cards also give Severity, Radio and a ready Text.",
+    "sv": "Du kan ange flera Wi-Fi-kanaler. Nya flödeskort \"Veckorapporten är klar\" och \"En avisering skickades\", och en inställning för att hålla aviseringar och rapport borta från tidslinjen, till exempel för en loggserver eller e-post. Avvikelsekorten ger också Allvarlighet, Radio och en färdig Text."
+  },
+  "0.3.3": {
+    "en": "Fixed a settings page that stayed blank on some phones: it is now built as a plain script that the protected frame cannot block. It also shows a text at once, and after 10 seconds without a start it shows its address and whether its files can be fetched.",
+    "sv": "Rättat: en inställningssida som var tom på vissa telefoner. Den är nu byggd som ett vanligt skript som den skyddade ramen inte kan blockera. Den visar också en text direkt, och efter 10 sekunder utan start sin adress och om filerna går att hämta."
+  },
+  "0.3.2": {
+    "en": "If the settings page does not start within 10 seconds, it now shows what happened instead of a blank page with a spinner.",
+    "sv": "Om inställningssidan inte startar inom 10 sekunder visas nu vad som hände i stället för en tom sida med snurra."
+  },
+  "0.3.1": {
+    "en": "Fixed a blank settings page that never finished loading when the browser storage is blocked. If the page fails, the error is now shown as text. Reading the Zigbee network has a time limit, so a slow radio no longer stops the scan.",
+    "sv": "Rättat: en tom inställningssida som aldrig blev klar när webbläsarens lagring är blockerad. Om sidan går sönder visas felet nu som text. Läsningen av Zigbee-nätet har en tidsgräns, så att en långsam radio inte längre stoppar skanningen."
+  },
+  "0.3.0": {
+    "en": "Now also in Dutch, German, Norwegian, Danish, French, Spanish and Italian. New flow cards to pause and resume the alarms, mark a change, and react when a node changes route. New: demo mode, a start-up guard period, a score explanation, battery change detection and lists of names and routers to fix. Faster storage and a faster settings page.",
+    "sv": "Nu även på nederländska, tyska, norska, danska, franska, spanska och italienska. Nya flödeskort för att pausa och återuppta larmen, markera en ändring och reagera när en nod byter väg. Nytt: demo-läge, skyddstid efter start, förklaring av hälsopoängen, upptäckt av batteribyte samt listor över namn och routrar att rätta. Snabbare lagring och snabbare inställningssida."
+  },
+  "0.2.0": {
+    "en": "First version: see your Zigbee, Z-Wave and Matter network, its routes, batteries and problems.",
+    "sv": "Första versionen: se ditt Zigbee-, Z-Wave- och Matter-nät, dess rutter, batterier och problem."
+  }
+}
