@@ -1,4 +1,8 @@
 {
+  "0.3.14": {
+    "en": "The settings page now has five tabs: Now, Network, Batteries, Analysis and Settings, so things are easier to find.",
+    "sv": "Inställningssidan har nu fem flikar: Nu, Nät, Batterier, Analys och Inställningar, så att det är lättare att hitta."
+  },
   "0.3.13": {
     "en": "New: each problem says why it alarms and what ends it, a holiday check for batteries, a notice when a silent zone answers again, a fuller text about a node for support questions, and this box about what is new.",
     "sv": "Nytt: varje problem visar varför det larmar och vad som släcker det, semesterkoll för batterier, notis när en tyst zon svarar igen, en fylligare text om en nod för supportfrågor och den här rutan om vad som är nytt."
