@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Avsnitt",
       "network": "Nät",
-      "health": "Hälsa",
+      "health": "Nu",
       "analysis": "Analys",
-      "settings": "Inställningar"
+      "settings": "Inställningar",
+      "batteries": "Batterier"
     },
     "low_battery": "Lågt batteri: __level__ %",
     "low_battery_alarm": "Batterilarmet är på",
@@ -382,7 +383,8 @@
       "day": "Pausa larm i 1 dygn",
       "active": "Larmen är pausade till __time__. Skanningarna går vidare och sidan visar alla problem. Ett problem som finns kvar efteråt larmas en gång.",
       "resume": "Återuppta",
-      "hint": "Använd detta när du flyttar enheter eller byter batterier. Värdena på enheten Nätövervakare uppdateras ändå, så kort som Homey gör av dem kan fortfarande starta flöden."
+      "hint": "Använd detta när du flyttar enheter eller byter batterier. Värdena på enheten Nätövervakare uppdateras ändå, så kort som Homey gör av dem kan fortfarande starta flöden.",
+      "about": "Om att pausa larm"
     },
     "naming": {
       "title": "Namn och zoner att rätta",
@@ -953,6 +955,12 @@
       "left": "ungefär __days__ dagar kvar",
       "none": "Inget batteri väntas ta slut, och inget är lågt.",
       "unknown": "Batterier utan prognos än: __count__. Om dem går det inte att säga något."
+    },
+    "group": {
+      "maintenance": "Underhåll",
+      "settings": "Inställningar",
+      "backup": "Säkerhetskopia",
+      "troubleshoot": "Felsökning"
     }
   },
   "notification": {

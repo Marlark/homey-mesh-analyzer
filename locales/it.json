@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Sezioni",
       "network": "Rete",
-      "health": "Salute",
+      "health": "Ora",
       "analysis": "Analisi",
-      "settings": "Impostazioni"
+      "settings": "Impostazioni",
+      "batteries": "Batterie"
     },
     "low_battery": "Batteria scarica: __level__ %",
     "low_battery_alarm": "L'allarme batteria è attivo",
@@ -382,7 +383,8 @@
       "day": "Metti in pausa gli allarmi per 1 giorno",
       "active": "Gli allarmi sono in pausa fino alle __time__. Le scansioni continuano e questa pagina mostra ogni problema. Un problema ancora presente dopo viene annunciato una volta.",
       "resume": "Riprendi",
-      "hint": "Usalo quando sposti dispositivi o cambi batterie. I valori del dispositivo Monitor della rete continuano ad aggiornarsi, quindi le card che Homey ne ricava possono ancora avviare Flow."
+      "hint": "Usalo quando sposti dispositivi o cambi batterie. I valori del dispositivo Monitor della rete continuano ad aggiornarsi, quindi le card che Homey ne ricava possono ancora avviare Flow.",
+      "about": "Informazioni sulla pausa degli allarmi"
     },
     "naming": {
       "title": "Nomi e zone da correggere",
@@ -953,6 +955,12 @@
       "left": "circa __days__ giorni rimasti",
       "none": "Non si prevede che si esaurisca alcuna batteria e nessuna è scarica.",
       "unknown": "Batterie ancora senza previsione: __count__. Su di esse non si può dire nulla."
+    },
+    "group": {
+      "maintenance": "Manutenzione",
+      "settings": "Impostazioni",
+      "backup": "Copia di sicurezza",
+      "troubleshoot": "Risoluzione dei problemi"
     }
   },
   "notification": {

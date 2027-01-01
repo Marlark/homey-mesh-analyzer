@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Sections",
       "network": "Réseau",
-      "health": "Santé",
+      "health": "État",
       "analysis": "Analyse",
-      "settings": "Réglages"
+      "settings": "Réglages",
+      "batteries": "Piles"
     },
     "low_battery": "Batterie faible : __level__ %",
     "low_battery_alarm": "L'alarme de batterie est activée",
@@ -382,7 +383,8 @@
       "day": "Suspendre les alarmes pendant 1 jour",
       "active": "Les alarmes sont suspendues jusqu'à __time__. Les analyses continuent et cette page affiche chaque problème. Un problème encore présent ensuite est annoncé une fois.",
       "resume": "Reprendre",
-      "hint": "Utilisez ceci quand vous déplacez des appareils ou changez des batteries. Les valeurs de l'appareil Moniteur du réseau sont toujours mises à jour, les cartes que Homey en tire peuvent donc encore déclencher des Flows."
+      "hint": "Utilisez ceci quand vous déplacez des appareils ou changez des batteries. Les valeurs de l'appareil Moniteur du réseau sont toujours mises à jour, les cartes que Homey en tire peuvent donc encore déclencher des Flows.",
+      "about": "À propos de la pause des alarmes"
     },
     "naming": {
       "title": "Noms et zones à corriger",
@@ -953,6 +955,12 @@
       "left": "environ __days__ jours restants",
       "none": "Aucune pile ne devrait être vide, et aucune n’est faible.",
       "unknown": "Piles encore sans prévision : __count__. On ne peut rien en dire."
+    },
+    "group": {
+      "maintenance": "Entretien",
+      "settings": "Réglages",
+      "backup": "Sauvegarde",
+      "troubleshoot": "Dépannage"
     }
   },
   "notification": {

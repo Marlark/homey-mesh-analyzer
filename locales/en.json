@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Sections",
       "network": "Network",
-      "health": "Health",
+      "health": "Now",
       "analysis": "Analysis",
-      "settings": "Settings"
+      "settings": "Settings",
+      "batteries": "Batteries"
     },
     "low_battery": "Low battery: __level__ %",
     "low_battery_alarm": "The battery alarm is on",
@@ -382,7 +383,8 @@
       "day": "Pause alarms for 1 day",
       "active": "The alarms are paused until __time__. Scans go on and this page shows every problem. A problem that is still there afterwards is announced once.",
       "resume": "Resume",
-      "hint": "Use this when you move devices or change batteries. The values of the Mesh monitor device still update, so cards that Homey makes from them can still start flows."
+      "hint": "Use this when you move devices or change batteries. The values of the Mesh monitor device still update, so cards that Homey makes from them can still start flows.",
+      "about": "About pausing alarms"
     },
     "naming": {
       "title": "Names and zones to fix",
@@ -953,6 +955,12 @@
       "left": "about __days__ days left",
       "none": "No battery is forecast to run out, and none is low.",
       "unknown": "Batteries without a forecast yet: __count__. Nothing can be told about them."
+    },
+    "group": {
+      "maintenance": "Maintenance",
+      "settings": "Settings",
+      "backup": "Backup",
+      "troubleshoot": "Troubleshooting"
     }
   },
   "notification": {

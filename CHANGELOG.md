@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## Nästa version
+
+### Ändrat
+
+- Inställningssidan har fem flikar: Nu, Nät, Batterier, Analys och Inställningar. Listorna om rutter ligger under Nät, batterierna har en egen flik och underhållet är hopfällt under Nu. Pausknapparna tar mindre plats.
+
 ## 0.3.13
 
 ### Nytt

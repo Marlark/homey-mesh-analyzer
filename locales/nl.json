@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Onderdelen",
       "network": "Netwerk",
-      "health": "Gezondheid",
+      "health": "Nu",
       "analysis": "Analyse",
-      "settings": "Instellingen"
+      "settings": "Instellingen",
+      "batteries": "Batterijen"
     },
     "low_battery": "Batterij bijna leeg: __level__ %",
     "low_battery_alarm": "Het batterijalarm is actief",
@@ -382,7 +383,8 @@
       "day": "Meldingen 1 dag pauzeren",
       "active": "De meldingen zijn gepauzeerd tot __time__. De scans gaan door en deze pagina toont elk probleem. Een probleem dat daarna nog bestaat, wordt één keer gemeld.",
       "resume": "Hervatten",
-      "hint": "Gebruik dit als je apparaten verplaatst of batterijen vervangt. De waarden van het apparaat Netwerkmonitor worden wel bijgewerkt, dus kaarten die Homey daarvan maakt kunnen nog flows starten."
+      "hint": "Gebruik dit als je apparaten verplaatst of batterijen vervangt. De waarden van het apparaat Netwerkmonitor worden wel bijgewerkt, dus kaarten die Homey daarvan maakt kunnen nog flows starten.",
+      "about": "Over alarmen pauzeren"
     },
     "naming": {
       "title": "Namen en zones om te verbeteren",
@@ -953,6 +955,12 @@
       "left": "nog ongeveer __days__ dagen",
       "none": "Geen batterij raakt naar verwachting leeg, en geen is laag.",
       "unknown": "Batterijen nog zonder voorspelling: __count__. Daarover valt niets te zeggen."
+    },
+    "group": {
+      "maintenance": "Onderhoud",
+      "settings": "Instellingen",
+      "backup": "Back-up",
+      "troubleshoot": "Probleemoplossing"
     }
   },
   "notification": {

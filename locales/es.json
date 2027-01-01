@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Secciones",
       "network": "Red",
-      "health": "Salud",
+      "health": "Ahora",
       "analysis": "Análisis",
-      "settings": "Ajustes"
+      "settings": "Ajustes",
+      "batteries": "Baterías"
     },
     "low_battery": "Batería baja: __level__ %",
     "low_battery_alarm": "La alarma de batería está activada",
@@ -382,7 +383,8 @@
       "day": "Pausar las alarmas durante 1 día",
       "active": "Las alarmas están en pausa hasta las __time__. Los escaneos continúan y esta página muestra cada problema. Un problema que sigue ahí después se anuncia una vez.",
       "resume": "Reanudar",
-      "hint": "Úsalo cuando muevas dispositivos o cambies baterías. Los valores del dispositivo Monitor de la red se siguen actualizando, así que las tarjetas que Homey crea a partir de ellos aún pueden iniciar Flows."
+      "hint": "Úsalo cuando muevas dispositivos o cambies baterías. Los valores del dispositivo Monitor de la red se siguen actualizando, así que las tarjetas que Homey crea a partir de ellos aún pueden iniciar Flows.",
+      "about": "Sobre pausar las alarmas"
     },
     "naming": {
       "title": "Nombres y zonas por corregir",
@@ -953,6 +955,12 @@
       "left": "quedan unos __days__ días",
       "none": "No se prevé que se agote ninguna batería y ninguna está baja.",
       "unknown": "Baterías aún sin previsión: __count__. No se puede decir nada de ellas."
+    },
+    "group": {
+      "maintenance": "Mantenimiento",
+      "settings": "Ajustes",
+      "backup": "Copia de seguridad",
+      "troubleshoot": "Solución de problemas"
     }
   },
   "notification": {

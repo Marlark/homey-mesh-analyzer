@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Afsnit",
       "network": "Netværk",
-      "health": "Sundhed",
+      "health": "Nu",
       "analysis": "Analyse",
-      "settings": "Indstillinger"
+      "settings": "Indstillinger",
+      "batteries": "Batterier"
     },
     "low_battery": "Lavt batteri: __level__ %",
     "low_battery_alarm": "Batterialarmen er slået til",
@@ -382,7 +383,8 @@
       "day": "Sæt advarsler på pause i 1 døgn",
       "active": "Advarslerne er sat på pause indtil __time__. Scanningerne fortsætter, og siden viser alle problemer. Et problem, der stadig findes bagefter, meldes én gang.",
       "resume": "Genoptag",
-      "hint": "Brug dette, når du flytter enheder eller skifter batterier. Værdierne på enheden Netværksmonitor opdateres stadig, så kort, som Homey laver af dem, kan stadig starte flows."
+      "hint": "Brug dette, når du flytter enheder eller skifter batterier. Værdierne på enheden Netværksmonitor opdateres stadig, så kort, som Homey laver af dem, kan stadig starte flows.",
+      "about": "Om at sætte alarmer på pause"
     },
     "naming": {
       "title": "Navne og zoner at rette",
@@ -953,6 +955,12 @@
       "left": "cirka __days__ dage tilbage",
       "none": "Ingen batterier ventes at løbe tør, og ingen er lave.",
       "unknown": "Batterier uden prognose endnu: __count__. Om dem kan der ikke siges noget."
+    },
+    "group": {
+      "maintenance": "Vedligeholdelse",
+      "settings": "Indstillinger",
+      "backup": "Sikkerhedskopi",
+      "troubleshoot": "Fejlfinding"
     }
   },
   "notification": {

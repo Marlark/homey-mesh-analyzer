@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Bereiche",
       "network": "Netzwerk",
-      "health": "Zustand",
+      "health": "Jetzt",
       "analysis": "Analyse",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "batteries": "Batterien"
     },
     "low_battery": "Batterie schwach: __level__ %",
     "low_battery_alarm": "Der Batteriealarm ist aktiv",
@@ -382,7 +383,8 @@
       "day": "Alarme 1 Tag pausieren",
       "active": "Die Alarme sind bis __time__ pausiert. Die Scans laufen weiter und diese Seite zeigt jedes Problem. Ein Problem, das danach noch besteht, wird einmal gemeldet.",
       "resume": "Fortsetzen",
-      "hint": "Nutze dies, wenn du Geräte umstellst oder Batterien wechselst. Die Werte des Geräts Netzwerk-Monitor werden trotzdem aktualisiert, daher können Karten, die Homey daraus macht, weiterhin Flows starten."
+      "hint": "Nutze dies, wenn du Geräte umstellst oder Batterien wechselst. Die Werte des Geräts Netzwerk-Monitor werden trotzdem aktualisiert, daher können Karten, die Homey daraus macht, weiterhin Flows starten.",
+      "about": "Über das Pausieren von Alarmen"
     },
     "naming": {
       "title": "Namen und Zonen zum Korrigieren",
@@ -953,6 +955,12 @@
       "left": "noch etwa __days__ Tage",
       "none": "Keine Batterie wird laut Prognose leer, und keine ist schwach.",
       "unknown": "Batterien noch ohne Prognose: __count__. Über sie lässt sich nichts sagen."
+    },
+    "group": {
+      "maintenance": "Pflege",
+      "settings": "Einstellungen",
+      "backup": "Sicherung",
+      "troubleshoot": "Fehlersuche"
     }
   },
   "notification": {

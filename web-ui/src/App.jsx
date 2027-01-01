@@ -69,7 +69,7 @@ import WhatIf from './components/WhatIf.jsx';
 import TimeOfDay from './components/TimeOfDay.jsx';
 
 const NO_FILTER = { radio: 'all', zone: 'all', problemsOnly: false };
-const TABS = ['network', 'health', 'analysis', 'settings'];
+const TABS = ['health', 'network', 'batteries', 'analysis', 'settings'];
 const TAB_KEY = 'tab'; // one choice per browser
 
 /** Storage can be blocked in a web view. The choice then lasts for this visit. */
@@ -305,6 +305,13 @@ export default function App({ client }) {
                 t={t}
               />
             )}
+            <LinkGrades snapshot={snapshot} onSelect={pick} t={t} />
+            <NodeGrades snapshot={snapshot} onSelect={pick} t={t} />
+            <RepairOrder api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
+            <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
+            <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
+            <SinglePathList snapshot={snapshot} onSelect={pick} t={t} />
+            <ZoneList snapshot={snapshot} onSelect={pick} t={t} />
           </>
         )}
       </div>
@@ -313,31 +320,34 @@ export default function App({ client }) {
         {snapshot && (
           <>
             <GettingStarted api={api} snapshot={snapshot} config={config} onOpenSettings={() => setTab('settings')} t={t} />
+            <HealthList snapshot={snapshot} config={config} t={t} />
             <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} ignoredTypes={config?.ignoredTypes} replaced={replaced} t={t} />
-            <ScoreExplain snapshot={snapshot} t={t} />
             <TypicalDay api={api} newest={timestamps.at(-1)} t={t} />
+            <PriorityList snapshot={snapshot} important={config?.important} onSelect={pick} t={t} />
             <NewDevices snapshot={snapshot} added={added} onSelect={pick} t={t} />
             <OffRouters snapshot={snapshot} onSelect={pick} t={t} />
             <Orphans snapshot={snapshot} onSelect={pick} t={t} />
-            <PriorityList snapshot={snapshot} important={config?.important} onSelect={pick} t={t} />
-            <HealthList snapshot={snapshot} config={config} t={t} />
-            <ZoneList snapshot={snapshot} onSelect={pick} t={t} />
-            <NamingList snapshot={snapshot} onSelect={pick} t={t} />
+            <ScoreExplain snapshot={snapshot} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
+            <details className="space-y-4">
+              <summary className="cursor-pointer font-semibold">{t('ui.group.maintenance')}</summary>
+              <NamingList snapshot={snapshot} onSelect={pick} t={t} />
+              <StaleReports snapshot={snapshot} config={config} onSelect={pick} t={t} />
+              <Marks api={api} t={t} />
+              <Glossary t={t} />
+            </details>
+          </>
+        )}
+      </div>
+
+      <div role="tabpanel" id={panelId('batteries')} aria-labelledby={tabId('batteries')} hidden={tab !== 'batteries'} className="space-y-4">
+        {snapshot && (
+          <>
             <BatteryList snapshot={snapshot} forecast={shownForecast} replaced={replaced} onSelect={pick} t={t} />
-            <NodeGrades snapshot={snapshot} onSelect={pick} t={t} />
-            <LinkGrades snapshot={snapshot} onSelect={pick} t={t} />
-            <RepairOrder api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
-            <BatteryDrain api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
-            <BatteryLife api={api} scannedAt={timestamps.at(-1)} t={t} />
-            <StaleReports snapshot={snapshot} config={config} onSelect={pick} t={t} />
             <BatteryShopping snapshot={snapshot} forecast={shownForecast} config={config} onSelect={pick} t={t} />
             <Holiday snapshot={snapshot} forecast={shownForecast} config={config} onSelect={pick} t={t} />
-            <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
-            <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
-            <SinglePathList snapshot={snapshot} onSelect={pick} t={t} />
-            <Marks api={api} t={t} />
-            <Glossary t={t} />
+            <BatteryDrain api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
+            <BatteryLife api={api} scannedAt={timestamps.at(-1)} t={t} />
           </>
         )}
       </div>
@@ -368,6 +378,7 @@ export default function App({ client }) {
       </div>
 
       <div role="tabpanel" id={panelId('settings')} aria-labelledby={tabId('settings')} hidden={tab !== 'settings'} className="space-y-4">
+        <h2 className="pt-2 font-semibold">{t('ui.group.settings')}</h2>
         {config && (
           <SettingsForm
             config={config}
@@ -387,9 +398,11 @@ export default function App({ client }) {
             t={t}
           />
         )}
-        <TestAlarm api={api} t={t} />
+        <h2 className="pt-2 font-semibold">{t('ui.group.backup')}</h2>
         <SettingsBackup api={api} t={t} onImported={() => api('GET', '/config').then(setConfig)} />
         <HistoryTools api={api} onCleared={scan} t={t} />
+        <h2 className="pt-2 font-semibold">{t('ui.group.troubleshoot')}</h2>
+        <TestAlarm api={api} t={t} />
         <RouteKey api={api} t={t} onSaved={scan} />
         <Diagnostics api={api} t={t} />
         {!client.isMock && <DemoMode t={t} />}

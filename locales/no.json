@@ -248,9 +248,10 @@
     "tabs": {
       "label": "Deler",
       "network": "Nettverk",
-      "health": "Helse",
+      "health": "Nå",
       "analysis": "Analyse",
-      "settings": "Innstillinger"
+      "settings": "Innstillinger",
+      "batteries": "Batterier"
     },
     "low_battery": "Lavt batteri: __level__ %",
     "low_battery_alarm": "Batterialarmen er på",
@@ -382,7 +383,8 @@
       "day": "Pause varsler i 1 døgn",
       "active": "Varslene er satt på pause til __time__. Skanningene fortsetter, og siden viser alle problemer. Et problem som fortsatt finnes etterpå, varsles én gang.",
       "resume": "Gjenoppta",
-      "hint": "Bruk dette når du flytter enheter eller bytter batterier. Verdiene på enheten Nettverksmonitor oppdateres likevel, så kort som Homey lager av dem, kan fortsatt starte flyter."
+      "hint": "Bruk dette når du flytter enheter eller bytter batterier. Verdiene på enheten Nettverksmonitor oppdateres likevel, så kort som Homey lager av dem, kan fortsatt starte flyter.",
+      "about": "Om å sette alarmer på pause"
     },
     "naming": {
       "title": "Navn og soner å rette",
@@ -953,6 +955,12 @@
       "left": "omtrent __days__ dager igjen",
       "none": "Ingen batterier ventes å gå tomme, og ingen er lave.",
       "unknown": "Batterier uten prognose ennå: __count__. Om dem kan ingenting sies."
+    },
+    "group": {
+      "maintenance": "Vedlikehold",
+      "settings": "Innstillinger",
+      "backup": "Sikkerhetskopi",
+      "troubleshoot": "Feilsøking"
     }
   },
   "notification": {
