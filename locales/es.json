@@ -924,6 +924,25 @@
     "whatsNew": {
       "title": "Novedades de esta versión",
       "language": "en"
+    },
+    "why": {
+      "title": "Por qué:",
+      "endTitle": "Termina:",
+      "children": "Tiene __children__ nodos hijos directos. El límite es __max__.",
+      "childrenOff": "Cuando tenga __max__ o menos.",
+      "flapping": "Cambió de ruta __changes__ veces en los últimos __scans__ escaneos. El límite es __min__.",
+      "flappingOff": "Cuando cambie menos de __min__ veces en __scans__ escaneos.",
+      "sends": "Falló el __share__ % de los envíos. El límite es __percent__ %.",
+      "sendsOff": "Cuando falle como máximo el __percent__ %, contando al menos __min__ envíos nuevos.",
+      "battery": "La batería está al __level__ %. El límite es __percent__ %.",
+      "batteryOff": "Cuando muestre __percent__ % o más, por ejemplo tras cambiar la batería.",
+      "batteryAlarm": "El propio dispositivo indica batería baja.",
+      "batteryAlarmOff": "Cuando el dispositivo quite la alarma de batería, por ejemplo tras cambiarla.",
+      "noAnswer": "El nodo no responde cuando Homey le envía algo.",
+      "noAnswerOff": "Cuando vuelva a responder.",
+      "notSeen": "No se sabe nada de él desde hace más de __hours__ h.",
+      "notSeenPlanned": "No se sabe nada de él desde hace más de __hours__ h, sin contar el silencio previsto.",
+      "notSeenOff": "Cuando vuelva a enviar algo."
     }
   },
   "notification": {

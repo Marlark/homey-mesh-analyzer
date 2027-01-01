@@ -924,6 +924,25 @@
     "whatsNew": {
       "title": "Nytt i den här versionen",
       "language": "sv"
+    },
+    "why": {
+      "title": "Varför:",
+      "endTitle": "Släcks:",
+      "children": "Den har __children__ direkta barnnoder. Gränsen är __max__.",
+      "childrenOff": "När den har __max__ eller färre.",
+      "flapping": "Den har bytt väg __changes__ gånger under de senaste __scans__ skanningarna. Gränsen är __min__.",
+      "flappingOff": "När den byter färre än __min__ gånger på __scans__ skanningar.",
+      "sends": "__share__ % av sändningarna misslyckades. Gränsen är __percent__ %.",
+      "sendsOff": "När högst __percent__ % misslyckas, räknat på minst __min__ nya sändningar.",
+      "battery": "Batteriet är på __level__ %. Gränsen är __percent__ %.",
+      "batteryOff": "När den visar __percent__ % eller mer, till exempel efter ett batteribyte.",
+      "batteryAlarm": "Enheten meddelar själv att batteriet är lågt.",
+      "batteryAlarmOff": "När enheten släcker sitt batterilarm, till exempel efter ett batteribyte.",
+      "noAnswer": "Noden svarar inte när Homey skickar till den.",
+      "noAnswerOff": "När den svarar igen.",
+      "notSeen": "Den har inte hörts av på mer än __hours__ h.",
+      "notSeenPlanned": "Den har inte hörts av på mer än __hours__ h, planerad tystnad oräknad.",
+      "notSeenOff": "När den skickar något igen."
     }
   },
   "notification": {

@@ -924,6 +924,25 @@
     "whatsNew": {
       "title": "Nieuw in deze versie",
       "language": "en"
+    },
+    "why": {
+      "title": "Waarom:",
+      "endTitle": "Stopt:",
+      "children": "Het heeft __children__ directe onderliggende nodes. De grens is __max__.",
+      "childrenOff": "Als het er __max__ of minder heeft.",
+      "flapping": "De route is __changes__ keer gewijzigd in de laatste __scans__ scans. De grens is __min__.",
+      "flappingOff": "Als de route minder dan __min__ keer wijzigt in __scans__ scans.",
+      "sends": "__share__ % van de verzendingen is mislukt. De grens is __percent__ %.",
+      "sendsOff": "Als hoogstens __percent__ % mislukt, geteld over minstens __min__ nieuwe verzendingen.",
+      "battery": "De batterij is __level__ %. De grens is __percent__ %.",
+      "batteryOff": "Als ze __percent__ % of meer aangeeft, bijvoorbeeld na een nieuwe batterij.",
+      "batteryAlarm": "Het apparaat meldt zelf een lage batterij.",
+      "batteryAlarmOff": "Als het apparaat zijn batterijalarm wist, bijvoorbeeld na een nieuwe batterij.",
+      "noAnswer": "De node antwoordt niet als Homey iets stuurt.",
+      "noAnswerOff": "Als hij weer antwoordt.",
+      "notSeen": "Er is al meer dan __hours__ u niets van gehoord.",
+      "notSeenPlanned": "Er is al meer dan __hours__ u niets van gehoord, geplande stilte niet meegeteld.",
+      "notSeenOff": "Als hij weer iets stuurt."
     }
   },
   "notification": {

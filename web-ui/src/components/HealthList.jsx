@@ -1,6 +1,7 @@
 import { adviceKey } from '../../../lib/advice.mjs';
 import batteryText from '../battery.js';
 import describe from '../describe.js';
+import Why from './Why.jsx';
 import { wifiOverlap, wifiConflicts, range } from '../zigbeeChannel.js';
 
 export default function HealthList({ snapshot, config, t }) {
@@ -67,6 +68,9 @@ export default function HealthList({ snapshot, config, t }) {
             <span className={a.severity === 'critical' ? 'text-red-600' : 'text-amber-500'}>●</span>
             <span className="font-medium">{important.includes(a.nodeId) ? `★ ${a.nodeName}` : a.nodeName}</span>
             <span className="text-slate-600">{describe(a, t)}</span>
+            {nodes.has(a.nodeId) && (
+              <span className="w-full pl-5 text-slate-500"><Why anomaly={a} node={nodes.get(a.nodeId)} config={config} t={t} /></span>
+            )}
             <span className="w-full pl-5 text-xs text-slate-500">{hint(a)}</span>
           </li>
         ))}

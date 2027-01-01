@@ -21,6 +21,7 @@ import NodeCopy from './NodeCopy.jsx';
 import { gradeReasons } from './NodeGrades.jsx';
 import { nodeGrades } from '../../../lib/nodeGrade.mjs';
 import MoveGuide from './MoveGuide.jsx';
+import Why from './Why.jsx';
 import PathHome from './PathHome.jsx';
 import { linkText } from './LinkGrades.jsx';
 import { linkOf } from '../../../lib/linkGrade.mjs';
@@ -122,6 +123,7 @@ export default function NodeDetails({
           {info.anomalies.map((a) => (
             <div key={a.type} className="mt-2">
               <p className="text-red-600">{describe(a, t)}</p>
+              <div className="text-slate-500"><Why anomaly={a} node={info.node} config={config} t={t} /></div>
               <p>{t(`ui.advice.${adviceKey(a, info.node)}`)}</p>
               {onIgnoreType && !ignored && !ignoredTypes.includes(a.type) && (
                 <button type="button" disabled={busy} onClick={() => onIgnoreType(nodeId, a.type, true)} className="text-blue-600 disabled:opacity-50">

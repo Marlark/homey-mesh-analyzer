@@ -166,7 +166,7 @@ export function createMockApi() {
     latencyNodes: ['zwave:3'],
     ignored: [],
     ignoredTypes: {},
-    silentHoursByNode: { 'zigbee:30': 200 },
+    silentHoursByNode: { 'zigbee:30': 90 },
     plannedSilence: {},
     plannedPeriods: {},
   };

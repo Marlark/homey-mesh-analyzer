@@ -924,6 +924,25 @@
     "whatsNew": {
       "title": "Neu in dieser Version",
       "language": "en"
+    },
+    "why": {
+      "title": "Warum:",
+      "endTitle": "Endet:",
+      "children": "Er hat __children__ direkte Kindknoten. Die Grenze ist __max__.",
+      "childrenOff": "Wenn es __max__ oder weniger sind.",
+      "flapping": "Die Route wechselte __changes__-mal in den letzten __scans__ Scans. Die Grenze ist __min__.",
+      "flappingOff": "Wenn sie in __scans__ Scans weniger als __min__-mal wechselt.",
+      "sends": "__share__ % der Sendungen sind fehlgeschlagen. Die Grenze ist __percent__ %.",
+      "sendsOff": "Wenn höchstens __percent__ % fehlschlagen, bei mindestens __min__ neuen Sendungen.",
+      "battery": "Die Batterie steht bei __level__ %. Die Grenze ist __percent__ %.",
+      "batteryOff": "Wenn sie __percent__ % oder mehr zeigt, etwa nach einem Batteriewechsel.",
+      "batteryAlarm": "Das Gerät meldet selbst eine schwache Batterie.",
+      "batteryAlarmOff": "Wenn das Gerät seinen Batteriealarm löscht, etwa nach einem Batteriewechsel.",
+      "noAnswer": "Der Knoten antwortet nicht, wenn Homey an ihn sendet.",
+      "noAnswerOff": "Wenn er wieder antwortet.",
+      "notSeen": "Seit mehr als __hours__ Std. nichts gehört.",
+      "notSeenPlanned": "Seit mehr als __hours__ Std. nichts gehört, geplante Ruhe nicht mitgezählt.",
+      "notSeenOff": "Wenn er wieder etwas sendet."
     }
   },
   "notification": {

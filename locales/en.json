@@ -924,6 +924,25 @@
     "whatsNew": {
       "title": "New in this version",
       "language": "en"
+    },
+    "why": {
+      "title": "Why:",
+      "endTitle": "Ends:",
+      "children": "It has __children__ direct child nodes. The limit is __max__.",
+      "childrenOff": "When it has __max__ or fewer.",
+      "flapping": "It changed route __changes__ times in the last __scans__ scans. The limit is __min__.",
+      "flappingOff": "When it changes fewer than __min__ times in __scans__ scans.",
+      "sends": "__share__ % of the sends failed. The limit is __percent__ %.",
+      "sendsOff": "When at most __percent__ % fail, counted over at least __min__ new sends.",
+      "battery": "The battery is at __level__ %. The limit is __percent__ %.",
+      "batteryOff": "When it shows __percent__ % or more, for example after a new battery.",
+      "batteryAlarm": "The device itself reports a low battery.",
+      "batteryAlarmOff": "When the device clears its battery alarm, for example after a new battery.",
+      "noAnswer": "The node does not answer when Homey sends to it.",
+      "noAnswerOff": "When it answers again.",
+      "notSeen": "It has not been heard for more than __hours__ h.",
+      "notSeenPlanned": "It has not been heard for more than __hours__ h, not counting planned silence.",
+      "notSeenOff": "When it sends something again."
     }
   },
   "notification": {

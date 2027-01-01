@@ -924,6 +924,25 @@
     "whatsNew": {
       "title": "Nouveautés de cette version",
       "language": "en"
+    },
+    "why": {
+      "title": "Pourquoi :",
+      "endTitle": "Fin :",
+      "children": "Il a __children__ nœuds enfants directs. La limite est __max__.",
+      "childrenOff": "Quand il en a __max__ ou moins.",
+      "flapping": "La route a changé __changes__ fois lors des __scans__ derniers relevés. La limite est __min__.",
+      "flappingOff": "Quand elle change moins de __min__ fois en __scans__ relevés.",
+      "sends": "__share__ % des envois ont échoué. La limite est __percent__ %.",
+      "sendsOff": "Quand au plus __percent__ % échouent, sur au moins __min__ nouveaux envois.",
+      "battery": "La pile est à __level__ %. La limite est __percent__ %.",
+      "batteryOff": "Quand elle indique __percent__ % ou plus, par exemple après un changement de pile.",
+      "batteryAlarm": "L’appareil signale lui-même une pile faible.",
+      "batteryAlarmOff": "Quand l’appareil efface son alarme de pile, par exemple après un changement de pile.",
+      "noAnswer": "Le nœud ne répond pas quand Homey lui envoie un message.",
+      "noAnswerOff": "Quand il répond à nouveau.",
+      "notSeen": "Aucune nouvelle depuis plus de __hours__ h.",
+      "notSeenPlanned": "Aucune nouvelle depuis plus de __hours__ h, hors silence prévu.",
+      "notSeenOff": "Quand il envoie à nouveau quelque chose."
     }
   },
   "notification": {
