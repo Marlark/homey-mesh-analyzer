@@ -1,13 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import nodeText from '../nodeText.js';
+import { pathHome } from '../../../lib/linkGrade.mjs';
 
 /**
  * A button that puts a short text about the node on the clipboard, for a forum
  * post. The text has no names. The answer times are read only when the node is followed.
  */
 export default function NodeCopy({
-  api, info, now, t,
+  api, info, snapshot, t,
 }) {
+  const [versions, setVersions] = useState(null);
+  // Read before the click, so the clipboard is written right after it.
+  useEffect(() => {
+    api('GET', '/diagnostics').then(setVersions, () => {});
+  }, [api]);
   const [text, setText] = useState(null);
   const [state, setState] = useState(null); // 'copied' or 'manual'
 
@@ -18,7 +24,7 @@ export default function NodeCopy({
         latency = (await api('GET', '/latency')).nodes.find((n) => n.id === info.node.id) ?? null;
       } catch { /* the text is made without answer times */ }
     }
-    const next = nodeText(info, now, latency, t);
+    const next = nodeText(info, snapshot.timestamp, latency, t, { versions, path: pathHome(snapshot, info.node.id) });
     setText(next);
     try {
       await navigator.clipboard.writeText(next);

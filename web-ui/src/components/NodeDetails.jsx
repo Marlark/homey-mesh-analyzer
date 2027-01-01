@@ -117,7 +117,7 @@ export default function NodeDetails({
           ))}
           {info.node.role !== 'coordinator' && <NodeFlows key={`flows-${nodeId}`} api={api} nodeId={nodeId} t={t} />}
           {info.node.role !== 'coordinator' && <MoveGuide api={api} nodeId={nodeId} t={t} />}
-          {info.node.role !== 'coordinator' && <NodeCopy key={`copy-${nodeId}`} api={api} info={info} now={snapshot.timestamp} t={t} />}
+          {info.node.role !== 'coordinator' && <NodeCopy key={`copy-${nodeId}`} api={api} info={info} snapshot={snapshot} t={t} />}
           {onNoteSaved && <NodeNote key={`note-${nodeId}`} api={api} nodeId={nodeId} note={note} onSaved={onNoteSaved} t={t} />}
           {info.anomalies.map((a) => (
             <div key={a.type} className="mt-2">

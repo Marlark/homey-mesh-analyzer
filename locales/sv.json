@@ -716,7 +716,8 @@
       "battery": "Batteri",
       "latency": "Svarstid",
       "latencyValue": "senaste __last__ ms, mitt __median__ ms",
-      "problems": "Problem"
+      "problems": "Problem",
+      "routeChanges": "Ruttbyten på senare tid"
     },
     "nodeCopy": {
       "button": "Kopiera en text om noden",

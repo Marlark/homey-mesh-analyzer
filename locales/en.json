@@ -716,7 +716,8 @@
       "battery": "Battery",
       "latency": "Answer time",
       "latencyValue": "last __last__ ms, middle __median__ ms",
-      "problems": "Problems"
+      "problems": "Problems",
+      "routeChanges": "Route changes lately"
     },
     "nodeCopy": {
       "button": "Copy a text about this node",

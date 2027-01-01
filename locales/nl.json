@@ -716,7 +716,8 @@
       "battery": "Batterij",
       "latency": "Antwoordtijd",
       "latencyValue": "laatste __last__ ms, midden __median__ ms",
-      "problems": "Problemen"
+      "problems": "Problemen",
+      "routeChanges": "Routewijzigingen de laatste tijd"
     },
     "nodeCopy": {
       "button": "Tekst over deze node kopiëren",
