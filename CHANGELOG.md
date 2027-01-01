@@ -2,7 +2,7 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
-## Nästa version
+## 0.3.13
 
 ### Nytt
 
