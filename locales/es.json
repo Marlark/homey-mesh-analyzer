@@ -982,6 +982,18 @@
       "done": "Confirmado hasta que se resuelva",
       "undo": "Deshacer",
       "help": "No habrá más avisos de este problema hasta que se resuelva. Sigue visible y contando."
+    },
+    "todo": {
+      "title": "Por hacer",
+      "help": "Problemas y pilas pendientes. Marcar solo indica que ya lo has hecho. No silencia ninguna alarma.",
+      "battery": "Cambiar la pila"
+    },
+    "solved": {
+      "title": "Problemas resueltos",
+      "help": "Problemas avisados que luego desaparecieron, en los últimos 90 días.",
+      "repeated": "Se repiten",
+      "times": "__count__ veces",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Salud: __average__ de media, mínimo __lowest__.",
     "monthBest": "Mejor nodo: __name__.",
     "monthWorst": "Peor nodo: __name__ (respondió en el __answered__ % de los análisis).",
-    "via": "__problem__, __count__ pasan por él: __list__"
+    "via": "__problem__, __count__ pasan por él: __list__",
+    "outageBack": "Los __count__ nodos que callaron a la vez vuelven a responder, tras unas __hours__ h."
   },
   "insights": {
     "health": "Salud de la red"

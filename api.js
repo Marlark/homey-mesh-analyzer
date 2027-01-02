@@ -341,6 +341,21 @@ module.exports = {
     return homey.app.setAck(body && body.nodeId, body && body.type, Boolean(body && body.acked));
   },
 
+  /** GET /solved: the problems that have been solved, oldest first. */
+  async getSolved({ homey }) {
+    return homey.app.storage.solvedList();
+  },
+
+  /** GET /todo: what waits to be done. */
+  async getTodo({ homey }) {
+    return homey.app.todo();
+  },
+
+  /** PUT /todo {key, done} */
+  async setTodo({ homey, body }) {
+    return homey.app.setTodo(body && body.key, Boolean(body && body.done));
+  },
+
   /** POST /clear-history {confirm: true, nodeId?}: removes the history, or that of one node. */
   async clearHistory({ homey, body }) {
     if (!body || body.confirm !== true) return { result: 'unconfirmed' };

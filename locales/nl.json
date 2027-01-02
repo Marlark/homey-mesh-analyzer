@@ -982,6 +982,18 @@
       "done": "Bevestigd tot het is opgelost",
       "undo": "Ongedaan maken",
       "help": "Geen meldingen meer over dit probleem tot het is opgelost. Het blijft zichtbaar en telt mee."
+    },
+    "todo": {
+      "title": "Te doen",
+      "help": "Problemen en batterijen die wachten. Afvinken geeft alleen aan dat jij het hebt gedaan. Het zet geen melding uit.",
+      "battery": "Batterij vervangen"
+    },
+    "solved": {
+      "title": "Opgeloste problemen",
+      "help": "Problemen die gemeld zijn en daarna verdwenen, de laatste 90 dagen.",
+      "repeated": "Komt terug",
+      "times": "__count__ keer",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Gezondheid gemiddeld __average__, laagst __lowest__.",
     "monthBest": "Beste node: __name__.",
     "monthWorst": "Slechtste node: __name__ (antwoordde in __answered__ % van de scans).",
-    "via": "__problem__, __count__ lopen erlangs: __list__"
+    "via": "__problem__, __count__ lopen erlangs: __list__",
+    "outageBack": "De __count__ nodes die tegelijk stil werden, antwoorden weer, na ongeveer __hours__ uur."
   },
   "insights": {
     "health": "Netwerkgezondheid"

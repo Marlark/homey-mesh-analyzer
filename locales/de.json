@@ -982,6 +982,18 @@
       "done": "Quittiert, bis es gelöst ist",
       "undo": "Rückgängig",
       "help": "Keine weiteren Meldungen zu diesem Problem, bis es gelöst ist. Es wird weiter angezeigt und gezählt."
+    },
+    "todo": {
+      "title": "Zu erledigen",
+      "help": "Probleme und Batterien, die warten. Ein Haken zeigt nur, dass du es erledigt hast. Er stellt keinen Alarm ab.",
+      "battery": "Batterie wechseln"
+    },
+    "solved": {
+      "title": "Gelöste Probleme",
+      "help": "Probleme, die gemeldet wurden und dann verschwunden sind, in den letzten 90 Tagen.",
+      "repeated": "Kommt wieder",
+      "times": "__count__ Mal",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Zustand im Schnitt __average__, niedrigster Wert __lowest__.",
     "monthBest": "Bester Knoten: __name__.",
     "monthWorst": "Schlechtester Knoten: __name__ (hat in __answered__ % der Scans geantwortet).",
-    "via": "__problem__, __count__ laufen darüber: __list__"
+    "via": "__problem__, __count__ laufen darüber: __list__",
+    "outageBack": "Die __count__ Knoten, die gleichzeitig verstummt sind, antworten wieder, nach etwa __hours__ Std."
   },
   "insights": {
     "health": "Netzwerkzustand"

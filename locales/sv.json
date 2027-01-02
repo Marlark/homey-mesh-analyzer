@@ -982,6 +982,18 @@
       "done": "Kvitterat tills det är löst",
       "undo": "Ångra",
       "help": "Inga fler notiser om problemet förrän det är löst. Det syns och räknas fortfarande."
+    },
+    "todo": {
+      "title": "Att göra",
+      "help": "Problem och batterier som väntar. En bock visar bara att du har gjort det. Den tystar inget larm.",
+      "battery": "Byt batteri"
+    },
+    "solved": {
+      "title": "Lösta problem",
+      "help": "Problem som har meddelats och sedan försvunnit, de senaste 90 dagarna.",
+      "repeated": "Kommer tillbaka",
+      "times": "__count__ gånger",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Hälsan var __average__ i snitt, lägst __lowest__.",
     "monthBest": "Bästa nod: __name__.",
     "monthWorst": "Sämsta nod: __name__ (svarade i __answered__ % av skanningarna).",
-    "via": "__problem__, __count__ går via den: __list__"
+    "via": "__problem__, __count__ går via den: __list__",
+    "outageBack": "De __count__ noder som tystnade samtidigt svarar igen, efter cirka __hours__ h."
   },
   "insights": {
     "health": "Nätets hälsa"

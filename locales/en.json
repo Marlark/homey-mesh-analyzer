@@ -982,6 +982,18 @@
       "done": "Acknowledged until it is solved",
       "undo": "Undo",
       "help": "No more notices about this problem until it is solved. It is still shown and counted."
+    },
+    "todo": {
+      "title": "To do",
+      "help": "Problems and batteries that wait. Ticking off only marks it as done by you. It does not silence any alarm.",
+      "battery": "Change the battery"
+    },
+    "solved": {
+      "title": "Solved problems",
+      "help": "Problems that were told and then went away, the last 90 days.",
+      "repeated": "Comes back",
+      "times": "__count__ times",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Health __average__ on average, lowest __lowest__.",
     "monthBest": "Best node: __name__.",
     "monthWorst": "Worst node: __name__ (answered __answered__ % of the scans).",
-    "via": "__problem__, __count__ go through it: __list__"
+    "via": "__problem__, __count__ go through it: __list__",
+    "outageBack": "The __count__ nodes that went silent together answer again, after about __hours__ h."
   },
   "insights": {
     "health": "Mesh health"

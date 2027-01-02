@@ -982,6 +982,18 @@
       "done": "Acquitté jusqu’à résolution",
       "undo": "Annuler",
       "help": "Plus de notification sur ce problème tant qu’il n’est pas résolu. Il reste affiché et compté."
+    },
+    "todo": {
+      "title": "À faire",
+      "help": "Problèmes et piles en attente. Cocher indique seulement que vous l’avez fait. Cela ne coupe aucune alarme.",
+      "battery": "Changer la pile"
+    },
+    "solved": {
+      "title": "Problèmes résolus",
+      "help": "Problèmes signalés puis disparus, sur les 90 derniers jours.",
+      "repeated": "Reviennent",
+      "times": "__count__ fois",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Santé : __average__ en moyenne, minimum __lowest__.",
     "monthBest": "Meilleur nœud : __name__.",
     "monthWorst": "Pire nœud : __name__ (a répondu à __answered__ % des analyses).",
-    "via": "__problem__, __count__ passent par lui : __list__"
+    "via": "__problem__, __count__ passent par lui : __list__",
+    "outageBack": "Les __count__ nœuds devenus muets en même temps répondent à nouveau, après environ __hours__ h."
   },
   "insights": {
     "health": "Santé du réseau"

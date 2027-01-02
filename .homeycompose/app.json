@@ -358,6 +358,18 @@
       "method": "PUT",
       "path": "/ack"
     },
+    "getSolved": {
+      "method": "GET",
+      "path": "/solved"
+    },
+    "getTodo": {
+      "method": "GET",
+      "path": "/todo"
+    },
+    "setTodo": {
+      "method": "PUT",
+      "path": "/todo"
+    },
     "sendReport": {
       "method": "POST",
       "path": "/report"

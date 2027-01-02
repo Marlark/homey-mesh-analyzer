@@ -1408,3 +1408,56 @@ test('the notice about a silent router names the nodes that go through it', () =
   assert.strictEqual(app.problemText({ type: 'silent_node', nodeId: 'n2', nodeName: 'N2' }, behind), 'N2 (silent)');
   assert.strictEqual(app.problemText({ type: 'low_battery', nodeId: 'n1', nodeName: 'N1' }, behind), 'N1 (silent)');
 });
+
+test('the notice that an outage is over waits for quiet hours and is sent once', async (t) => {
+  const app = new MeshAnalyzerApp();
+  app.homey = fakeHomey([]);
+  await app.onInit();
+  const sent = [];
+  app.notice = async (kind) => sent.push(kind);
+  app.inStartupGuard = () => false;
+  const start = Date.parse('2026-01-12T00:00:00Z');
+  t.mock.method(Date, 'now', () => start + 3 * 60 * 60 * 1000);
+  app.homey.settings.set('silentOutages', {
+    [start]: { since: start, members: [{ nodeId: 'zigbee:1', seen: start }, { nodeId: 'zigbee:2', seen: start }] },
+  });
+  const node = (id, lastSeen) => ({ id, lastSeen });
+  app.latest = { radios: { zigbee: true }, anomalies: [], nodes: [node('zigbee:1', start + 5), node('zigbee:2', start)] };
+  await app.announceOutageReturns({});
+  assert.deepStrictEqual(sent, [], 'one node has not been heard');
+  app.latest.nodes[1] = node('zigbee:2', start + 5);
+  app.quiet = () => true;
+  await app.announceOutageReturns({});
+  assert.deepStrictEqual(sent, []);
+  app.quiet = () => false;
+  await app.announceOutageReturns({});
+  await app.announceOutageReturns({});
+  assert.deepStrictEqual(sent, ['outage_back']);
+});
+
+test('a tick on the to-do list stays while the problem is known', async () => {
+  const app = new MeshAnalyzerApp();
+  app.homey = fakeHomey([]);
+  await app.onInit();
+  app.storage.batteryForecasts = async () => ({ 'zigbee:2': 5 });
+  app.storage.batteryChanges = async () => ({});
+  app.latest = {
+    devicesKnown: true,
+    nodes: [{ id: 'zigbee:1', name: 'Lamp' }, { id: 'zigbee:2', name: 'Sensor', battery: { level: 60, types: ['CR2032'] } }],
+    anomalies: [{ type: 'silent_node', nodeId: 'zigbee:1' }],
+  };
+  assert.deepStrictEqual((await app.todo()).map((r) => r.key), ['silent_node|zigbee:1', 'battery|zigbee:2']);
+  await app.setTodo('silent_node|zigbee:1', true);
+  await assert.rejects(app.setTodo('silent_node|zigbee:9', true));
+  await app.pruneTodo({ 'silent_node|zigbee:1': {} });
+  assert.strictEqual((await app.todo())[0].done, true);
+  await app.pruneTodo({});
+  assert.strictEqual((await app.todo())[0].done, false);
+});
+
+test('the widget pause does not shorten a longer pause', () => {
+  const app = new MeshAnalyzerApp();
+  app.homey = fakeHomey([]);
+  const { until } = app.setPause(1440);
+  assert.strictEqual(app.pauseForHours(1).until, until);
+});

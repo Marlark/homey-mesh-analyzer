@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { padding: 0; }
+      #state { font-size: 14px; color: var(--homey-text-color); margin: 0 0 var(--homey-su-2); }
+      button { width: 100%; }
+    </style>
+  </head>
+  <body class="homey-widget">
+    <p id="state"></p>
+    <button id="button" class="homey-button-primary-full" hidden></button>
+
+    <script type="text/javascript">
+      var texts = {
+        "en": [
+          "Pause alarms 1 hour",
+          "Alarms are paused until ",
+          "End the pause",
+          "Alarms are on",
+          "Did not work. Try again."
+        ],
+        "sv": [
+          "Pausa larm i 1 timme",
+          "Larmen är pausade till ",
+          "Avsluta pausen",
+          "Larmen är på",
+          "Det gick inte. Försök igen."
+        ],
+        "nl": [
+          "Meldingen 1 uur pauzeren",
+          "Meldingen zijn gepauzeerd tot ",
+          "Pauze beëindigen",
+          "Meldingen staan aan",
+          "Niet gelukt. Probeer opnieuw."
+        ],
+        "de": [
+          "Alarme 1 Stunde pausieren",
+          "Alarme sind pausiert bis ",
+          "Pause beenden",
+          "Alarme sind an",
+          "Hat nicht geklappt. Bitte erneut versuchen."
+        ],
+        "no": [
+          "Pause alarmer i 1 time",
+          "Alarmene er pauset til ",
+          "Avslutt pausen",
+          "Alarmene er på",
+          "Det gikk ikke. Prøv igjen."
+        ],
+        "da": [
+          "Sæt alarmer på pause i 1 time",
+          "Alarmerne er på pause til ",
+          "Afslut pausen",
+          "Alarmerne er slået til",
+          "Det lykkedes ikke. Prøv igen."
+        ],
+        "fr": [
+          "Suspendre les alarmes 1 heure",
+          "Alarmes suspendues jusqu’à ",
+          "Terminer la pause",
+          "Les alarmes sont actives",
+          "Échec. Réessayez."
+        ],
+        "es": [
+          "Pausar alarmas 1 hora",
+          "Alarmas en pausa hasta las ",
+          "Terminar la pausa",
+          "Las alarmas están activas",
+          "No ha funcionado. Inténtalo de nuevo."
+        ],
+        "it": [
+          "Sospendi allarmi per 1 ora",
+          "Allarmi sospesi fino alle ",
+          "Termina la pausa",
+          "Gli allarmi sono attivi",
+          "Non riuscito. Riprova."
+        ]
+      };
+
+      function onHomeyReady(Homey) {
+        var state = document.getElementById('state');
+        var button = document.getElementById('button');
+        var language = (navigator.language || 'en').slice(0, 2);
+        if (language === 'nb' || language === 'nn') language = 'no';
+        var text = texts[language] || texts.en;
+        var until = null;
+        var timer = null;
+        var started = false;
+
+        function render() {
+          clearTimeout(timer);
+          var paused = until !== null && until > Date.now();
+          state.textContent = paused
+            ? text[1] + new Date(until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            : text[3];
+          button.textContent = paused ? text[2] : text[0];
+          button.hidden = false;
+          button.disabled = false;
+          // Back to the first view when the pause ends.
+          if (paused) timer = setTimeout(render, Math.min(until - Date.now() + 500, 60 * 60 * 1000));
+        }
+
+        function call(method, path) {
+          button.disabled = true;
+          return Homey.api(method, path, {}).then(function (status) {
+            until = status.until;
+            render();
+          }).catch(function (error) {
+            console.error(error);
+            render();
+            state.textContent = text[4];
+          }).then(function () {
+            if (started) return;
+            started = true;
+            Homey.ready({ height: document.body.scrollHeight });
+          });
+        }
+
+        button.addEventListener('click', function () {
+          if (until !== null && until > Date.now()) call('POST', '/resume');
+          else call('POST', '/pause');
+        });
+        Homey.on('pause', function (status) { until = status.until; render(); });
+        call('GET', '/');
+      }
+    </script>
+  </body>
+</html>

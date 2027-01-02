@@ -359,6 +359,18 @@
       "method": "PUT",
       "path": "/ack"
     },
+    "getSolved": {
+      "method": "GET",
+      "path": "/solved"
+    },
+    "getTodo": {
+      "method": "GET",
+      "path": "/todo"
+    },
+    "setTodo": {
+      "method": "PUT",
+      "path": "/todo"
+    },
     "sendReport": {
       "method": "POST",
       "path": "/report"
@@ -3180,6 +3192,35 @@
         }
       },
       "id": "mesh-health"
+    },
+    "pause-alarms": {
+      "name": {
+        "en": "Pause alarms",
+        "sv": "Pausa larm",
+        "nl": "Meldingen pauzeren",
+        "de": "Alarme pausieren",
+        "no": "Pause alarmer",
+        "da": "Sæt alarmer på pause",
+        "fr": "Suspendre les alarmes",
+        "es": "Pausar alarmas",
+        "it": "Sospendi allarmi"
+      },
+      "settings": [],
+      "api": {
+        "getPause": {
+          "method": "GET",
+          "path": "/"
+        },
+        "pauseHour": {
+          "method": "POST",
+          "path": "/pause"
+        },
+        "resume": {
+          "method": "POST",
+          "path": "/resume"
+        }
+      },
+      "id": "pause-alarms"
     }
   },
   "capabilities": {

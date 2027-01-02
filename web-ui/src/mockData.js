@@ -185,6 +185,7 @@ export function createMockApi() {
   let pausedNodes = {};
   let pausedZones = {};
   let acked = [];
+  let ticked = [];
   let marks = [
     mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000),
     { ...mark('', Date.now() - 30 * 60 * 60 * 1000), note: undefined, kind: 'homey_update', from: '13.5.2', to: '13.6.0' },
@@ -420,6 +421,24 @@ export function createMockApi() {
         pausedZones = Object.fromEntries(body.hours ? [...others, [body.zone, Date.now() + body.hours * 3600000]] : others);
       }
       return pausedZones;
+    }
+    if (route === '/solved') {
+      const at = Date.now();
+      const entry = (hours, type, name) => ({
+        at: at - hours * 3600000, type, nodeId: name, name, since: at - (hours + 5) * 3600000,
+      });
+      return [entry(60, 'silent_node', 'Garden sensor'), entry(30, 'tx_failure', 'Node 5'), entry(4, 'silent_node', 'Garden sensor')];
+    }
+    if (route === '/todo') {
+      if (method === 'PUT') ticked = body.done ? [...ticked, body.key] : ticked.filter((k) => k !== body.key);
+      return [
+        {
+          key: 'silent_node|a', type: 'silent_node', nodeId: 'a', name: 'Old socket', zone: 'Living room',
+        },
+        {
+          key: 'battery|b', type: 'battery', nodeId: 'b', name: 'Cellar sensor', zone: 'Cellar', level: 12, batteries: ['CR2032'],
+        },
+      ].map((row) => ({ ...row, done: ticked.includes(row.key) }));
     }
     if (route === '/ack') {
       if (method === 'PUT') {

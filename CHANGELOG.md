@@ -6,6 +6,11 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ### Nytt
 
+- Notis när noderna efter ett större avbrott svarar igen (nr 176).
+- En Z-Wave-nod larmar inte direkt efter planerad nattystnad (nr 177).
+- Logg över lösta problem under Analys (nr 164).
+- Att göra-lista under Nu (nr 162).
+- Ny widget med en knapp som pausar larmen i en timme (nr 165).
 - Kvittera ett problem (nr 161): knappen vid problemet under Nu. Problemet syns och räknas, men ger inga fler notiser förrän det är löst och kommer tillbaka.
 - Pausa larmen för en hel zon (nr 156): knapparna finns i listan över zoner under Nät.
 - Notisen om en tyst nod säger vilka noder som går via den (nr 168).

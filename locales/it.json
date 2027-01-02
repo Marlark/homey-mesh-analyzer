@@ -982,6 +982,18 @@
       "done": "Confermato finché non è risolto",
       "undo": "Annulla",
       "help": "Nessun altro avviso su questo problema finché non è risolto. Resta visibile e conteggiato."
+    },
+    "todo": {
+      "title": "Da fare",
+      "help": "Problemi e batterie in attesa. La spunta indica solo che lo hai fatto. Non spegne nessun allarme.",
+      "battery": "Cambiare la batteria"
+    },
+    "solved": {
+      "title": "Problemi risolti",
+      "help": "Problemi segnalati e poi scomparsi, negli ultimi 90 giorni.",
+      "repeated": "Si ripetono",
+      "times": "__count__ volte",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Salute: __average__ in media, minimo __lowest__.",
     "monthBest": "Nodo migliore: __name__.",
     "monthWorst": "Nodo peggiore: __name__ (ha risposto nel __answered__ % delle scansioni).",
-    "via": "__problem__, __count__ passano da lì: __list__"
+    "via": "__problem__, __count__ passano da lì: __list__",
+    "outageBack": "I __count__ nodi che si sono zittiti insieme rispondono di nuovo, dopo circa __hours__ h."
   },
   "insights": {
     "health": "Salute della rete"

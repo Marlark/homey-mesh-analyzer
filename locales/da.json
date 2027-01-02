@@ -982,6 +982,18 @@
       "done": "Kvitteret indtil det er løst",
       "undo": "Fortryd",
       "help": "Ingen flere beskeder om problemet, før det er løst. Det vises og tælles stadig."
+    },
+    "todo": {
+      "title": "At gøre",
+      "help": "Problemer og batterier, der venter. Et flueben viser kun, at du har gjort det. Det dæmper ingen alarm.",
+      "battery": "Skift batteri"
+    },
+    "solved": {
+      "title": "Løste problemer",
+      "help": "Problemer, der blev meldt og siden forsvandt, de sidste 90 dage.",
+      "repeated": "Kommer igen",
+      "times": "__count__ gange",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Helbredet var __average__ i gennemsnit, lavest __lowest__.",
     "monthBest": "Bedste node: __name__.",
     "monthWorst": "Dårligste node: __name__ (svarede i __answered__ % af scanningerne).",
-    "via": "__problem__, __count__ går via den: __list__"
+    "via": "__problem__, __count__ går via den: __list__",
+    "outageBack": "De __count__ noder, der blev stille samtidig, svarer igen, efter cirka __hours__ t."
   },
   "insights": {
     "health": "Netværkssundhed"

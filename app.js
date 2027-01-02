@@ -261,6 +261,12 @@ class MeshAnalyzerApp extends Homey.App {
   }
 
   /** Tells open widgets that there is a new scan. Never fails a scan. */
+  tellPause() {
+    Promise.resolve()
+      .then(() => this.homey.api.realtime('pause', this.pauseStatus()))
+      .catch((err) => this.log('Could not tell the widgets:', err.message));
+  }
+
   async tellWidgets() {
     try {
       await this.homey.api.realtime('snapshot', { timestamp: this.latest.timestamp });
@@ -391,6 +397,7 @@ class MeshAnalyzerApp extends Homey.App {
     const h = Math.min(24, Math.max(1, Math.round(Number(hours)) || 1));
     const until = Math.max(Date.now() + h * 60 * 60 * 1000, Number(this.homey.settings.get('pausedUntil')) || 0);
     this.homey.settings.set('pausedUntil', until);
+    this.tellPause();
     return this.pauseStatus();
   }
 
@@ -405,6 +412,7 @@ class MeshAnalyzerApp extends Homey.App {
   setPause(minutes) {
     if (![0, 60, 1440].includes(minutes)) throw new Error('The pause must be 0, 60 or 1440 minutes.');
     this.homey.settings.set('pausedUntil', minutes ? Date.now() + minutes * 60 * 1000 : 0);
+    this.tellPause();
     return this.pauseStatus();
   }
 
@@ -659,6 +667,7 @@ class MeshAnalyzerApp extends Homey.App {
         canRemind: notify && !this.quiet() && this.notBefore() === 0,
       });
       this.homey.settings.set('knownAnomalies', changes.known);
+      this.rememberToldSilent(changes.known);
       const scanBefore = this.latest;
       this.latest = snapshot;
       this.homey.emit('mesh:snapshot', snapshot);
@@ -668,6 +677,9 @@ class MeshAnalyzerApp extends Homey.App {
       await this.tellWidgets();
       await this.updateSummary().catch((err) => this.fail('Summary token failed:', err));
       await this.announce(changes);
+      const done = [...changes.solved, ...changes.quiet];
+      if (done.length > 0) await this.storage.recordSolved(done).catch((err) => this.fail('Solved log failed:', err));
+      await this.pruneTodo(changes.known).catch((err) => this.fail('To-do list failed:', err));
       await this.announceNodes().catch((err) => this.fail('Node trigger failed:', err));
       await this.storage.recordHealth(snapshot).catch((err) => this.fail('Long health history failed:', err));
       await this.markFirmware(scanBefore).catch((err) => this.fail('Firmware mark failed:', err));
@@ -681,6 +693,7 @@ class MeshAnalyzerApp extends Homey.App {
       if (JSON.stringify(guide) !== JSON.stringify(guideBefore)) this.homey.settings.set('moveGuide', guide);
       await this.keepPaused('problems', () => this.notifyHeld(changes)).catch((err) => this.fail('Notification failed:', err));
       await this.announceZoneReturns(changes.known).catch((err) => this.fail('Zone return notice failed:', err));
+      await this.announceOutageReturns(changes.known).catch((err) => this.fail('Outage return notice failed:', err));
       await this.keepPaused('minor', () => this.dailyNotice(changes.known)).catch((err) => this.fail('Daily summary failed:', err));
       await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
       await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
@@ -688,6 +701,22 @@ class MeshAnalyzerApp extends Homey.App {
       await this.updateMonth(snapshot).catch((err) => this.fail('Monthly summary failed:', err));
     }
     return snapshot;
+  }
+
+  /**
+   * When each silent node was last heard as it was told. A planned silence takes
+   * the problem away for a while, so this is kept apart from the known ones.
+   */
+  rememberToldSilent(known) {
+    const told = { ...(this.homey.settings.get('toldSilent') || {}) };
+    let changed = false;
+    for (const entry of Object.values(known)) {
+      if (entry.type !== 'silent_node' || entry.confirmed === false) continue;
+      if (typeof entry.lastSeen !== 'number' || told[entry.nodeId] === entry.lastSeen) continue;
+      told[entry.nodeId] = entry.lastSeen;
+      changed = true;
+    }
+    if (changed) this.homey.settings.set('toldSilent', told);
   }
 
   fail(message, err) {
@@ -1335,6 +1364,11 @@ class MeshAnalyzerApp extends Homey.App {
       const names = outage.slice(0, 5).map((w) => w.nodeName);
       if (outage.length > names.length) names.push('…');
       await this.notice('outage', this.homey.__('notification.outage', { count: outage.length, list: names.join(', ') }));
+      // So that it can be told when they answer again (nr 176).
+      const seen = new Map(this.latest.nodes.map((n) => [n.id, n.lastSeen]));
+      const members = outage.map((p) => ({ nodeId: p.nodeId, time: seen.get(p.nodeId) }));
+      const since = String(Math.min(...members.map((m) => m.time)));
+      this.homey.settings.set('silentOutages', rememberZone(this.homey.settings.get('silentOutages') || {}, since, members, this.latest.nodes));
       // Sent, so a failure of the next notice does not send this one again.
       this.hold({ problems: split.rest, radios: this.held().radios });
     }
@@ -1393,6 +1427,86 @@ class MeshAnalyzerApp extends Homey.App {
       delete zones[zone];
       this.homey.settings.set('silentZones', zones);
     }
+  }
+
+  /** Tells that the nodes of a larger outage answer again (nr 176). Like announceZoneReturns. */
+  async announceOutageReturns(known) {
+    const stored = this.homey.settings.get('silentOutages');
+    if (!stored || Object.keys(stored).length === 0) return;
+    const { notify, outageNodes, ignored } = this.config.get();
+    if (!notify || !outageNodes) {
+      this.homey.settings.set('silentOutages', {});
+      return;
+    }
+    if (this.inStartupGuard()) return;
+    // A node that is ignored now must not hold the notice back.
+    const skip = new Set([...ignored, ...this.config.ignoredFor('silent_node')]);
+    const watched = Object.fromEntries(Object.entries(stored)
+      .map(([key, record]) => [key, { ...record, members: record.members.filter((m) => !skip.has(m.nodeId)) }]));
+    const { zones: outages, back } = checkZones(watched, this.latest, known, Date.now());
+    this.homey.settings.set('silentOutages', outages);
+    if (this.quiet() || this.paused()) return;
+    for (const { zone: key, count, hours } of back) {
+      await this.notice('outage_back', this.homey.__('notification.outageBack', { count, hours }));
+      delete outages[key];
+      this.homey.settings.set('silentOutages', outages);
+    }
+  }
+
+  /**
+   * What waits to be done (nr 162): the problems and the batteries that run out
+   * soon, one row for each. Ticking a row off changes no alarm.
+   */
+  async todo() {
+    if (!this.latest) return [];
+    const { batterySoon } = await import('./lib/shopping.mjs');
+    const done = this.homey.settings.get('todoDone') || {};
+    const nodes = new Map(this.latest.nodes.map((n) => [n.id, n]));
+    const problems = markIgnored(this.latest.anomalies, this.config.get()).filter((a) => !a.ignored);
+    const rows = problems.filter((a) => a.type !== 'low_battery')
+      .map((a) => ({ key: `${a.type}|${a.nodeId}`, type: a.type, nodeId: a.nodeId }));
+    const days = await this.storage.batteryForecasts();
+    const low = new Set(problems.filter((a) => a.type === 'low_battery').map((a) => a.nodeId));
+    const skip = new Set(this.config.ignoredFor('low_battery'));
+    for (const node of this.latest.nodes) {
+      if (node.role === 'coordinator' || skip.has(node.id)) continue;
+      if (low.has(node.id) || batterySoon(node, days)) rows.push({ key: `battery|${node.id}`, type: 'battery', nodeId: node.id });
+    }
+    return rows.map((row) => {
+      const node = nodes.get(row.nodeId);
+      return {
+        ...row,
+        name: node?.name ?? row.nodeId,
+        zone: node?.zone ?? null,
+        ...(row.type === 'battery' ? { level: node?.battery?.level ?? null, batteries: node?.battery?.types ?? [] } : {}),
+        done: Boolean(done[row.key]),
+      };
+    });
+  }
+
+  async setTodo(key, done) {
+    if (!(await this.todo()).some((row) => row.key === key)) throw new Error('That is not on the list now.');
+    const ticked = { ...(this.homey.settings.get('todoDone') || {}) };
+    if (done) ticked[key] = Date.now();
+    else delete ticked[key];
+    this.homey.settings.set('todoDone', ticked);
+    return this.todo();
+  }
+
+  /** A tick ends when its problem is solved, or its battery has been changed. */
+  async pruneTodo(known) {
+    const ticked = this.homey.settings.get('todoDone');
+    if (!ticked || Object.keys(ticked).length === 0) return;
+    const rows = new Set((await this.todo()).map((row) => row.key));
+    const changed = await this.storage.batteryChanges();
+    const kept = Object.fromEntries(Object.entries(ticked).filter(([key, at]) => {
+      const [type, nodeId] = key.split('|');
+      if (type !== 'battery') return Boolean(known[key]);
+      if (changed[nodeId]?.at > at) return false;
+      // Without the device list nothing is known about the batteries.
+      return rows.has(key) || this.latest.devicesKnown === false;
+    }));
+    this.homey.settings.set('todoDone', kept);
   }
 
   /** The store texts of the versions that the user has not seen (nr 160). */

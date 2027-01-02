@@ -7,6 +7,8 @@ import Marks from './components/Marks.jsx';
 import ExportScan from './components/ExportScan.jsx';
 import HealthChart from './components/HealthChart.jsx';
 import MonthNet from './components/MonthNet.jsx';
+import TodoList from './components/TodoList.jsx';
+import SolvedLog from './components/SolvedLog.jsx';
 import GraphFilter from './components/GraphFilter.jsx';
 import SettingsForm from './components/SettingsForm.jsx';
 import DemoMode from './components/DemoMode.jsx';
@@ -331,6 +333,7 @@ export default function App({ client }) {
         {snapshot && (
           <>
             <GettingStarted api={api} snapshot={snapshot} config={config} onOpenSettings={() => setTab('settings')} t={t} />
+            <TodoList api={api} newest={timestamps.at(-1)} changed={config} onSelect={pick} t={t} />
             <HealthList
               snapshot={snapshot}
               config={config}
@@ -376,6 +379,7 @@ export default function App({ client }) {
         {snapshot && (
           <>
             <WhatIf snapshot={snapshot} onSelect={pick} t={t} />
+            <SolvedLog api={api} newest={timestamps.at(-1)} onSelect={pick} t={t} />
             <TimeOfDay api={api} scannedAt={timestamps.at(-1)} t={t} />
             <LatencyChart api={api} chosen={(config?.latencyNodes ?? []).join(',')} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <NodeAvailability api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />

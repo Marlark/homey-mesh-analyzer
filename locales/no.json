@@ -982,6 +982,18 @@
       "done": "Kvittert til det er løst",
       "undo": "Angre",
       "help": "Ingen flere varsler om problemet før det er løst. Det vises og telles fortsatt."
+    },
+    "todo": {
+      "title": "Å gjøre",
+      "help": "Problemer og batterier som venter. Et kryss viser bare at du har gjort det. Det demper ingen alarm.",
+      "battery": "Bytt batteri"
+    },
+    "solved": {
+      "title": "Løste problemer",
+      "help": "Problemer som ble varslet og så forsvant, de siste 90 dagene.",
+      "repeated": "Kommer tilbake",
+      "times": "__count__ ganger",
+      "span": "__from__ – __to__"
     }
   },
   "notification": {
@@ -1009,7 +1021,8 @@
     "monthHealth": "Helsen var __average__ i snitt, lavest __lowest__.",
     "monthBest": "Beste node: __name__.",
     "monthWorst": "Dårligste node: __name__ (svarte i __answered__ % av skanningene).",
-    "via": "__problem__, __count__ går via den: __list__"
+    "via": "__problem__, __count__ går via den: __list__",
+    "outageBack": "De __count__ nodene som ble stille samtidig, svarer igjen, etter omtrent __hours__ t."
   },
   "insights": {
     "health": "Nettverkshelse"
