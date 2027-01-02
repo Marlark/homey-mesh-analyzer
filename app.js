@@ -246,7 +246,7 @@ class MeshAnalyzerApp extends Homey.App {
 
   /** A flow can end a pause, but not shorten one that already runs longer. */
   pauseNodeFromFlow(nodeId, hours) {
-    if (hours && (this.pausedNodes()[nodeId] ?? 0) >= Date.now() + hours * 60 * 60 * 1000) return;
+    if (hours && (this.ownPauses()[nodeId] ?? 0) >= Date.now() + hours * 60 * 60 * 1000) return;
     this.setNodePause(nodeId, hours);
   }
 
@@ -422,10 +422,73 @@ class MeshAnalyzerApp extends Homey.App {
     return Boolean(before) && before !== limits;
   }
 
-  /** @returns {Record<string, number>} For each paused node when its pause ends. */
-  pausedNodes() {
+  /** @returns {Record<string, number>} The pauses that were set for single nodes, with their end. */
+  ownPauses() {
     const stored = this.homey.settings.get('pausedNodes') || {};
     return Object.fromEntries(Object.entries(stored).filter(([, until]) => Date.now() < until));
+  }
+
+  /** @returns {Record<string, number>} For each paused zone when its pause ends. */
+  zonePauses() {
+    const stored = this.homey.settings.get('pausedZones') || {};
+    return Object.fromEntries(Object.entries(stored).filter(([, until]) => Date.now() < until));
+  }
+
+  /**
+   * Every node whose alarms are paused now, by its own pause or by that of its
+   * zone. The later end counts. Never save this: a zone pause would stay on the node.
+   *
+   * @param {object} [snapshot] Says which nodes are in a zone
+   */
+  pausedNodes(snapshot = this.latest) {
+    const result = this.ownPauses();
+    const zones = this.zonePauses();
+    for (const { id, zone, role } of snapshot?.nodes || []) {
+      if (role !== 'coordinator' && zone && Object.hasOwn(zones, zone)) result[id] = Math.max(result[id] ?? 0, zones[zone]);
+    }
+    return result;
+  }
+
+  /**
+   * Pauses the alarms of all nodes in a zone, or ends the pause (nr 156). A node
+   * that moves into the zone is paused too. Pauses of single nodes are not changed.
+   *
+   * @param {string} zone
+   * @param {number} hours 1, 24 or 168 to pause, 0 to end the pause
+   */
+  setZonePause(zone, hours) {
+    if (typeof zone !== 'string' || !zone || zone.length > 100 || !NODE_PAUSE_HOURS.includes(hours)) {
+      throw new Error('The pause of a zone must be 0, 1, 24 or 168 hours.');
+    }
+    const paused = new Map(Object.entries(this.zonePauses()));
+    if (!hours) paused.delete(zone);
+    else if (paused.has(zone) || paused.size < MAX_PAUSED_NODES) paused.set(zone, Date.now() + hours * 60 * 60 * 1000);
+    const result = Object.fromEntries(paused);
+    this.homey.settings.set('pausedZones', result);
+    return result;
+  }
+
+  /** @returns {string[]} 'type|node id' of the problems that are acknowledged (nr 161). */
+  acks() {
+    return Object.entries(this.homey.settings.get('knownAnomalies') || {})
+      .filter(([, entry]) => entry.acked).map(([key]) => key);
+  }
+
+  /**
+   * Acknowledges one problem, or takes that back (nr 161). It is still shown and
+   * counted, but gives no more notices or cards for being new until it is solved.
+   */
+  setAck(nodeId, type, acked) {
+    const anomaly = this.latest?.anomalies.find((x) => x.nodeId === nodeId && x.type === type && !x.ignored);
+    if (!anomaly) throw new Error('That problem is not there now.');
+    const known = this.homey.settings.get('knownAnomalies') || knownFrom(this.latest.anomalies, this.latest.nodes);
+    const key = `${type}|${nodeId}`;
+    // Not in the list yet: it waits there like a new problem.
+    const entry = { ...(known[key] ?? { ...knownFrom([anomaly], this.latest.nodes)[key], confirmed: false, firstSeen: this.latest.timestamp }) };
+    if (acked) entry.acked = true;
+    else delete entry.acked;
+    this.homey.settings.set('knownAnomalies', { ...known, [key]: entry });
+    return this.acks();
   }
 
   /**
@@ -439,7 +502,7 @@ class MeshAnalyzerApp extends Homey.App {
     if (typeof nodeId !== 'string' || !nodeId || nodeId.length > 100 || !NODE_PAUSE_HOURS.includes(hours)) {
       throw new Error('The pause of a node must be 0, 1, 24 or 168 hours.');
     }
-    const paused = this.pausedNodes();
+    const paused = this.ownPauses();
     if (!hours) delete paused[nodeId];
     else if (nodeId in paused || Object.keys(paused).length < MAX_PAUSED_NODES) paused[nodeId] = Date.now() + hours * 60 * 60 * 1000;
     this.homey.settings.set('pausedNodes', paused);
@@ -521,7 +584,7 @@ class MeshAnalyzerApp extends Homey.App {
   async goneChoices() {
     if (!this.latest) return [];
     const present = new Set(this.latest.nodes.map((n) => n.id));
-    const ids = [...new Set([...this.config.chosenIds(), ...Object.keys(this.pausedNodes())])]
+    const ids = [...new Set([...this.config.chosenIds(), ...Object.keys(this.ownPauses())])]
       .filter((id) => !present.has(id) && this.latest.radios[id.split(':')[0]]);
     const names = await this.storage.namesOf(ids);
     const { nodeNotes } = this.config.get();
@@ -535,7 +598,7 @@ class MeshAnalyzerApp extends Homey.App {
       throw new Error('The choices can only move from a node that is gone to one in the mesh.');
     }
     const result = this.config.moveChoices(from, to);
-    const paused = this.pausedNodes();
+    const paused = this.ownPauses();
     if (paused[from]) {
       paused[to] = Math.max(paused[from], paused[to] ?? 0);
       delete paused[from];
@@ -550,7 +613,7 @@ class MeshAnalyzerApp extends Homey.App {
       result.moved.push('floorPlan');
     }
     await this.rescore().catch((err) => this.fail('Rescore failed:', err));
-    return { ...result, config: this.config.get(), paused: this.pausedNodes() };
+    return { ...result, config: this.config.get(), paused: this.ownPauses() };
   }
 
   async rescoreOnce(tries = RESCORE_TRIES) {
@@ -589,7 +652,7 @@ class MeshAnalyzerApp extends Homey.App {
         confirmMs: CONFIRM_MS,
         notBefore: this.notBefore(),
         immediate: important,
-        paused: Object.keys(this.pausedNodes()),
+        paused: Object.keys(this.pausedNodes(snapshot)),
         settling: this.inStartupGuard() || this.limitsChanged(),
         remindMs: reminderDays * DAY_MS,
         // notBefore() is 0 only outside the startup guard and a pause.
@@ -1277,7 +1340,10 @@ class MeshAnalyzerApp extends Homey.App {
     }
     // Before the muted types are left out, like the check for a power cut.
     const zoned = splitZoneOutage(split.rest, known, this.latest.nodes, {
-      minNodes: this.config.get().zoneOutageNodes, windowMs: OUTAGE_WINDOW_MS, paused: Object.keys(this.pausedNodes()),
+      minNodes: this.config.get().zoneOutageNodes,
+      windowMs: OUTAGE_WINDOW_MS,
+      // An acknowledged silent node is not part of a new outage of its zone.
+      paused: [...Object.keys(this.pausedNodes()), ...this.latest.nodes.filter((n) => known[`silent_node|${n.id}`]?.acked).map((n) => n.id)],
     });
     let left = split.rest;
     for (const { zone, members } of zoned.groups) {
@@ -1292,8 +1358,9 @@ class MeshAnalyzerApp extends Homey.App {
     }
     const rest = zoned.rest.filter((p) => !muted.has(p.type));
     if (rest.length > 0) {
-      const shown = rest.slice(0, 5)
-        .map((w) => `${w.nodeName} (${this.homey.__(`notification.${w.type}`)})`);
+      const { dependents } = await import('./lib/routes.mjs');
+      const behind = dependents(this.latest);
+      const shown = rest.slice(0, 5).map((w) => this.problemText(w, behind));
       if (rest.length > shown.length) shown.push('…');
       await this.notice('new', this.homey.__('notification.new', { count: rest.length, list: shown.join(', ') }));
     }
@@ -1318,7 +1385,10 @@ class MeshAnalyzerApp extends Homey.App {
     const { zones, back } = checkZones(stored, this.latest, known, Date.now());
     this.homey.settings.set('silentZones', zones);
     if (this.quiet() || this.paused()) return;
+    const resting = this.zonePauses();
     for (const { zone, count, hours } of back) {
+      // A paused zone is told when the pause has ended.
+      if (Object.hasOwn(resting, zone)) continue;
       await this.notice('zone_back', this.homey.__('notification.zoneBack', { zone, count, hours }));
       delete zones[zone];
       this.homey.settings.set('silentZones', zones);
@@ -1371,13 +1441,29 @@ class MeshAnalyzerApp extends Homey.App {
     await this.notice('daily', this.homey.__('notification.daily', { count: list.length, list: shown.join(', ') }));
   }
 
+  /**
+   * One problem in the list of a notice. For a silent node that others go through,
+   * their names are given too (nr 168), so the user sees how urgent it is.
+   * @param {Map<string, string[]>} behind from dependents()
+   */
+  problemText({ type, nodeId, nodeName }, behind) {
+    const problem = this.homey.__(`notification.${type}`);
+    const ids = type === 'silent_node' ? behind.get(nodeId) : null;
+    if (!ids) return `${nodeName} (${problem})`;
+    const names = new Map(this.latest.nodes.map((n) => [n.id, n.name]));
+    const list = ids.slice(0, 3).map((id) => names.get(id) ?? id);
+    if (ids.length > list.length) list.push('…');
+    return `${nodeName} (${this.homey.__('notification.via', { problem, count: ids.length, list: list.join(', ') })})`;
+  }
+
   /** One notice for the problems that have lasted a long time. No flow card is sent. */
   async remind(all) {
     const muted = new Set(this.config.get().mutedTypes);
     const problems = all.filter((p) => !muted.has(p.type));
     if (problems.length === 0) return;
-    const shown = problems.slice(0, 5)
-      .map((p) => `${p.nodeName} (${this.homey.__(`notification.${p.type}`)})`);
+    const { dependents } = await import('./lib/routes.mjs');
+    const behind = dependents(this.latest);
+    const shown = problems.slice(0, 5).map((p) => this.problemText(p, behind));
     if (problems.length > shown.length) shown.push('…');
     await this.notice('reminder', this.homey.__('notification.reminder', { count: problems.length, days: this.config.get().reminderDays, list: shown.join(', ') }));
   }

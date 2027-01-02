@@ -855,7 +855,10 @@
       "until": "Gepauzeerd tot __time__",
       "end": "Pauze beëindigen",
       "hint": "Problemen worden nog getoond en geteld, dus de gezondheid en het alarm van de netwerkmonitor kunnen toch veranderen. Een probleem dat na de pauze blijft, wordt dan gemeld.",
-      "heading": "Gepauzeerde nodes"
+      "heading": "Gepauzeerde nodes",
+      "zone": "De zone is gepauzeerd tot __time__",
+      "zones": "Gepauzeerde zones",
+      "zoneTitle": "Meldingen van de zone pauzeren:"
     },
     "choices": {
       "important": "Belangrijke nodes",
@@ -973,6 +976,12 @@
       "worst": "Slechtste node: __name__ (antwoordde in __answered__ % van de scans__failed__)",
       "failed": ", __failed__ % mislukte verzendingen",
       "fine": "Geen enkele node had een probleem."
+    },
+    "ack": {
+      "button": "Bevestigen",
+      "done": "Bevestigd tot het is opgelost",
+      "undo": "Ongedaan maken",
+      "help": "Geen meldingen meer over dit probleem tot het is opgelost. Het blijft zichtbaar en telt mee."
     }
   },
   "notification": {
@@ -999,7 +1008,8 @@
     "month": "Het netwerk in __month__.",
     "monthHealth": "Gezondheid gemiddeld __average__, laagst __lowest__.",
     "monthBest": "Beste node: __name__.",
-    "monthWorst": "Slechtste node: __name__ (antwoordde in __answered__ % van de scans)."
+    "monthWorst": "Slechtste node: __name__ (antwoordde in __answered__ % van de scans).",
+    "via": "__problem__, __count__ lopen erlangs: __list__"
   },
   "insights": {
     "health": "Netwerkgezondheid"

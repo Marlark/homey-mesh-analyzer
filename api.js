@@ -313,12 +313,32 @@ module.exports = {
 
   /** GET /node-pause: for each paused node when its pause ends. */
   async getNodePause({ homey }) {
-    return homey.app.pausedNodes();
+    return homey.app.ownPauses();
   },
 
   /** PUT /node-pause {nodeId, hours}: 1, 24 or 168 pauses the alarms of the node, 0 ends the pause. */
   async setNodePause({ homey, body }) {
     return homey.app.setNodePause(body && body.nodeId, body && body.hours);
+  },
+
+  /** GET /zone-pause: for each paused zone when its pause ends. */
+  async getZonePause({ homey }) {
+    return homey.app.zonePauses();
+  },
+
+  /** PUT /zone-pause {zone, hours}: 1, 24 or 168 pauses the alarms of the zone, 0 ends the pause. */
+  async setZonePause({ homey, body }) {
+    return homey.app.setZonePause(body && body.zone, body && body.hours);
+  },
+
+  /** GET /ack: 'type|node id' of the acknowledged problems. */
+  async getAck({ homey }) {
+    return homey.app.acks();
+  },
+
+  /** PUT /ack {nodeId, type, acked} */
+  async setAck({ homey, body }) {
+    return homey.app.setAck(body && body.nodeId, body && body.type, Boolean(body && body.acked));
   },
 
   /** POST /clear-history {confirm: true, nodeId?}: removes the history, or that of one node. */

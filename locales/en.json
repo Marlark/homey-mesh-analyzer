@@ -855,7 +855,10 @@
       "until": "Paused until __time__",
       "end": "End the pause",
       "hint": "Problems are still shown and counted, so the health and the alarm of the mesh monitor can still change. A problem that remains after the pause is announced then.",
-      "heading": "Paused nodes"
+      "heading": "Paused nodes",
+      "zone": "The zone is paused until __time__",
+      "zones": "Paused zones",
+      "zoneTitle": "Pause alarms for the zone:"
     },
     "choices": {
       "important": "Important nodes",
@@ -973,6 +976,12 @@
       "worst": "Worst node: __name__ (answered __answered__ % of the scans__failed__)",
       "failed": ", __failed__ % failed sends",
       "fine": "No node had a problem."
+    },
+    "ack": {
+      "button": "Acknowledge",
+      "done": "Acknowledged until it is solved",
+      "undo": "Undo",
+      "help": "No more notices about this problem until it is solved. It is still shown and counted."
     }
   },
   "notification": {
@@ -999,7 +1008,8 @@
     "month": "The mesh in __month__.",
     "monthHealth": "Health __average__ on average, lowest __lowest__.",
     "monthBest": "Best node: __name__.",
-    "monthWorst": "Worst node: __name__ (answered __answered__ % of the scans)."
+    "monthWorst": "Worst node: __name__ (answered __answered__ % of the scans).",
+    "via": "__problem__, __count__ go through it: __list__"
   },
   "insights": {
     "health": "Mesh health"

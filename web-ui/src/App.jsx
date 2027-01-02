@@ -96,6 +96,8 @@ export default function App({ client }) {
   const graphRef = useRef(null);
   const [config, setConfig] = useState(null);
   const [paused, setPaused] = useState({});
+  const [zonePaused, setZonePaused] = useState({});
+  const [acks, setAcks] = useState([]);
   const [forecast, setForecast] = useState({});
   const [replaced, setReplaced] = useState({});
   const [added, setAdded] = useState([]);
@@ -135,6 +137,10 @@ export default function App({ client }) {
 
   const scan = () => run(() => load(() => api('POST', '/scan-now')));
   const newest = timestamps.at(-1);
+  // A solved problem loses its acknowledgement at the next scan.
+  useEffect(() => {
+    api('GET', '/ack').then(setAcks, () => {});
+  }, [api, newest]);
   useEffect(() => {
     // Without a forecast the lists still show the levels, so no error is shown.
     api('GET', '/battery-forecast').then(setForecast, () => setForecast({}));
@@ -144,6 +150,7 @@ export default function App({ client }) {
   useEffect(() => {
     api('GET', '/config').then(setConfig, (err) => setError(err.message || String(err)));
     api('GET', '/node-pause').then(setPaused, () => {});
+    api('GET', '/zone-pause').then(setZonePaused, () => {});
   }, [api]);
 
   // Save, then find the problems of the latest scan again, so the result shows the new settings.
@@ -155,6 +162,8 @@ export default function App({ client }) {
   const ignoreType = (nodeId, type, ignored) => change('/ignore-type', { nodeId, type, ignored });
   // A pause holds only the alarms, so no new look at the problems is needed.
   const pauseNode = (nodeId, hours) => run(async () => setPaused(await api('PUT', '/node-pause', { nodeId, hours })));
+  const pauseZone = (zone, hours) => run(async () => setZonePaused(await api('PUT', '/zone-pause', { zone, hours })));
+  const ack = (nodeId, type, acked) => run(async () => setAcks(await api('PUT', '/ack', { nodeId, type, acked })));
   const followLatency = (nodeId, on) => change('/latency-nodes', { nodeId, on });
   const markImportant = (nodeId, important) => change('/important', { nodeId, important });
   const silentHours = (nodeId, hours) => change('/silent-hours', { nodeId, hours });
@@ -283,6 +292,7 @@ export default function App({ client }) {
                 ignoredTypes={config?.ignoredTypes?.[selectedId]}
                 onIgnoreType={config ? ignoreType : null}
                 pausedUntil={paused[selectedId]}
+                zonePausedUntil={zonePaused[snapshot.nodes.find((n) => n.id === selectedId)?.zone]}
                 onPause={config ? pauseNode : null}
                 important={config?.important.includes(selectedId)}
                 onImportant={config ? markImportant : null}
@@ -312,7 +322,7 @@ export default function App({ client }) {
             <RouteList api={api} scannedAt={timestamps.at(-1)} onSelect={pick} t={t} />
             <VulnerableList snapshot={snapshot} onSelect={pick} t={t} />
             <SinglePathList snapshot={snapshot} onSelect={pick} t={t} />
-            <ZoneList snapshot={snapshot} onSelect={pick} t={t} />
+            <ZoneList snapshot={snapshot} paused={zonePaused} onPause={config ? pauseZone : null} busy={busy} onSelect={pick} t={t} />
           </>
         )}
       </div>
@@ -321,7 +331,15 @@ export default function App({ client }) {
         {snapshot && (
           <>
             <GettingStarted api={api} snapshot={snapshot} config={config} onOpenSettings={() => setTab('settings')} t={t} />
-            <HealthList snapshot={snapshot} config={config} t={t} />
+            <HealthList
+              snapshot={snapshot}
+              config={config}
+              acks={acks}
+              // Only the newest scan: an older one can show problems that are solved.
+              onAck={snapshot.timestamp === newest ? ack : null}
+              busy={busy}
+              t={t}
+            />
             <Summary api={api} oldest={timestamps[0]} newest={timestamps.at(-1)} ignored={config?.ignored} ignoredTypes={config?.ignoredTypes} replaced={replaced} t={t} />
             <TypicalDay api={api} newest={timestamps.at(-1)} t={t} />
             <PriorityList snapshot={snapshot} important={config?.important} onSelect={pick} t={t} />
@@ -390,6 +408,8 @@ export default function App({ client }) {
             onUnignoreType={(id, type) => ignoreType(id, type, false)}
             paused={paused}
             onEndPause={(id) => pauseNode(id, 0)}
+            zonePaused={zonePaused}
+            onEndZonePause={(zone) => pauseZone(zone, 0)}
             onUnimportant={(id) => markImportant(id, false)}
             onRemovePlanned={(id) => plannedSilence(id, null, null)}
             onRemovePeriod={(id) => plannedPeriod(id, null, null)}

@@ -183,6 +183,8 @@ export function createMockApi() {
   let pausedUntil = null;
   let seenNews = false;
   let pausedNodes = {};
+  let pausedZones = {};
+  let acked = [];
   let marks = [
     mark('Moved the router in the hallway', Date.now() - 3 * 60 * 60 * 1000),
     { ...mark('', Date.now() - 30 * 60 * 60 * 1000), note: undefined, kind: 'homey_update', from: '13.5.2', to: '13.6.0' },
@@ -411,6 +413,21 @@ export function createMockApi() {
         lastError: null,
         log: [{ at, level: 'info', text: 'Mesh Analyzer started' }],
       };
+    }
+    if (route === '/zone-pause') {
+      if (method === 'PUT') {
+        const others = Object.entries(pausedZones).filter(([zone]) => zone !== body.zone);
+        pausedZones = Object.fromEntries(body.hours ? [...others, [body.zone, Date.now() + body.hours * 3600000]] : others);
+      }
+      return pausedZones;
+    }
+    if (route === '/ack') {
+      if (method === 'PUT') {
+        const key = `${body.type}|${body.nodeId}`;
+        acked = acked.filter((k) => k !== key);
+        if (body.acked) acked = [...acked, key];
+      }
+      return acked;
     }
     if (route === '/pause') {
       if (method === 'PUT') pausedUntil = body.minutes ? Date.now() + body.minutes * 60000 : null;

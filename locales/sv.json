@@ -855,7 +855,10 @@
       "until": "Pausad till __time__",
       "end": "Avsluta pausen",
       "hint": "Problemen visas och räknas som vanligt, så hälsan och larmet på Nätövervakaren kan ändå ändras. Ett problem som finns kvar efter pausen meddelas då.",
-      "heading": "Pausade noder"
+      "heading": "Pausade noder",
+      "zone": "Zonen är pausad till __time__",
+      "zones": "Pausade zoner",
+      "zoneTitle": "Pausa larm för zonen:"
     },
     "choices": {
       "important": "Viktiga noder",
@@ -973,6 +976,12 @@
       "worst": "Sämsta nod: __name__ (svarade i __answered__ % av skanningarna__failed__)",
       "failed": ", __failed__ % misslyckade sändningar",
       "fine": "Ingen nod hade problem."
+    },
+    "ack": {
+      "button": "Kvittera",
+      "done": "Kvitterat tills det är löst",
+      "undo": "Ångra",
+      "help": "Inga fler notiser om problemet förrän det är löst. Det syns och räknas fortfarande."
     }
   },
   "notification": {
@@ -999,7 +1008,8 @@
     "month": "Nätet i __month__.",
     "monthHealth": "Hälsan var __average__ i snitt, lägst __lowest__.",
     "monthBest": "Bästa nod: __name__.",
-    "monthWorst": "Sämsta nod: __name__ (svarade i __answered__ % av skanningarna)."
+    "monthWorst": "Sämsta nod: __name__ (svarade i __answered__ % av skanningarna).",
+    "via": "__problem__, __count__ går via den: __list__"
   },
   "insights": {
     "health": "Nätets hälsa"

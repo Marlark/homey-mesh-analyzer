@@ -855,7 +855,10 @@
       "until": "Pausiert bis __time__",
       "end": "Pause beenden",
       "hint": "Probleme werden weiterhin angezeigt und gezählt, daher können sich Zustand und Alarm des Netzwerk-Monitors trotzdem ändern. Ein Problem, das nach der Pause noch besteht, wird dann gemeldet.",
-      "heading": "Pausierte Knoten"
+      "heading": "Pausierte Knoten",
+      "zone": "Die Zone ist pausiert bis __time__",
+      "zones": "Pausierte Zonen",
+      "zoneTitle": "Alarme der Zone pausieren:"
     },
     "choices": {
       "important": "Wichtige Knoten",
@@ -973,6 +976,12 @@
       "worst": "Schlechtester Knoten: __name__ (hat in __answered__ % der Scans geantwortet__failed__)",
       "failed": ", __failed__ % fehlgeschlagene Sendungen",
       "fine": "Kein Knoten hatte ein Problem."
+    },
+    "ack": {
+      "button": "Quittieren",
+      "done": "Quittiert, bis es gelöst ist",
+      "undo": "Rückgängig",
+      "help": "Keine weiteren Meldungen zu diesem Problem, bis es gelöst ist. Es wird weiter angezeigt und gezählt."
     }
   },
   "notification": {
@@ -999,7 +1008,8 @@
     "month": "Das Netz im __month__.",
     "monthHealth": "Zustand im Schnitt __average__, niedrigster Wert __lowest__.",
     "monthBest": "Bester Knoten: __name__.",
-    "monthWorst": "Schlechtester Knoten: __name__ (hat in __answered__ % der Scans geantwortet)."
+    "monthWorst": "Schlechtester Knoten: __name__ (hat in __answered__ % der Scans geantwortet).",
+    "via": "__problem__, __count__ laufen darüber: __list__"
   },
   "insights": {
     "health": "Netzwerkzustand"

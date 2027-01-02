@@ -1,6 +1,8 @@
 import { zoneHealth } from '../../../lib/zones.mjs';
 
-export default function ZoneList({ snapshot, onSelect, t }) {
+export default function ZoneList({
+  snapshot, paused = {}, onPause, onSelect, busy, t,
+}) {
   const list = zoneHealth(snapshot);
   if (list.length === 0) return null;
 
@@ -15,6 +17,22 @@ export default function ZoneList({ snapshot, onSelect, t }) {
               <span className="font-medium">{z.zone ?? t('ui.noZone')}</span>
               <span className="text-slate-500">{`${z.share} % · ${t('ui.zones.row', { ok: z.ok, nodes: z.nodes })}`}</span>
             </p>
+            {onPause && z.zone && (
+              <p className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-slate-500">{t('ui.pauseNode.zoneTitle')}</span>
+                {[[1, 'hour'], [24, 'day'], [168, 'week']].map(([hours, key]) => (
+                  <button key={key} type="button" disabled={busy} onClick={() => onPause(z.zone, hours)} className="rounded-md border border-slate-300 px-2 disabled:opacity-50">
+                    {t(`ui.pauseNode.${key}`)}
+                  </button>
+                ))}
+                {paused[z.zone] > Date.now() && (
+                  <>
+                    <span className="font-medium">{t('ui.pauseNode.until', { time: new Date(paused[z.zone]).toLocaleString() })}</span>
+                    <button type="button" disabled={busy} onClick={() => onPause(z.zone, 0)} className="text-blue-600">{t('ui.pauseNode.end')}</button>
+                  </>
+                )}
+              </p>
+            )}
             {z.problems.length > 0 && (
               <p className="flex flex-wrap gap-x-3">
                 {z.problems.map((p) => (

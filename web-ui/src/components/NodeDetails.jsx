@@ -31,7 +31,7 @@ import { dependents } from '../graphFilter.js';
 import { nodeDetails } from '../nodeInfo.js';
 
 export default function NodeDetails({
-  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, ignoredTypes = [], onIgnoreType, pausedUntil, onPause, config, note, onNoteSaved, onSilent, onPlanned, onPeriod, onScan, onMoved, busy, onClose, t,
+  api, snapshot, nodeId, forecast, replaced, ignored, onIgnore, important, onImportant, latency, latencyFull, onLatency, ignoredTypes = [], onIgnoreType, pausedUntil, zonePausedUntil, onPause, config, note, onNoteSaved, onSilent, onPlanned, onPeriod, onScan, onMoved, busy, onClose, t,
 }) {
   const info = nodeDetails(snapshot, nodeId);
   const grade = info ? nodeGrades(snapshot).get(nodeId) : null;
@@ -172,6 +172,9 @@ export default function NodeDetails({
                   <span className="font-medium">{t('ui.pauseNode.until', { time: new Date(pausedUntil).toLocaleString() })}</span>
                   <button type="button" disabled={busy} onClick={() => onPause(nodeId, 0)} className="text-blue-600">{t('ui.pauseNode.end')}</button>
                 </>
+              )}
+              {zonePausedUntil > Date.now() && (
+                <p className="w-full font-medium">{t('ui.pauseNode.zone', { time: new Date(zonePausedUntil).toLocaleString() })}</p>
               )}
               <p className="w-full text-xs text-slate-500">{t('ui.pauseNode.hint')}</p>
             </div>

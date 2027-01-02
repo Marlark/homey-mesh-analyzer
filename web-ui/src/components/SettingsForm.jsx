@@ -32,7 +32,7 @@ const FIELDS = [
 
 /** Thresholds, notifications and the ignored nodes. */
 export default function SettingsForm({
-  config, nodes, onSave, onUnignore, onUnignoreType, paused = {}, onEndPause, onUnimportant, onRemovePlanned, onRemovePeriod, onRemoveNote, onResetSilent, onReport, busy, t,
+  config, nodes, onSave, onUnignore, onUnignoreType, paused = {}, onEndPause, zonePaused = {}, onEndZonePause, onUnimportant, onRemovePlanned, onRemovePeriod, onRemoveNote, onResetSilent, onReport, busy, t,
 }) {
   const [report, setReport] = useState(null);
   const sendReport = async () => {
@@ -48,6 +48,7 @@ export default function SettingsForm({
   const names = new Map(nodes.map((n) => [n.id, n.name]));
   const typed = Object.entries(config.ignoredTypes ?? {}).flatMap(([id, types]) => types.map((type) => [id, type]));
   const resting = Object.entries(paused).filter(([, until]) => until > Date.now());
+  const restingZones = Object.entries(zonePaused).filter(([, until]) => until > Date.now());
   const hour = (h) => String(h).padStart(2, '0');
   // The choices that are one row per node: [heading, rows of [id, text], button, action].
   const choices = [
@@ -158,7 +159,7 @@ export default function SettingsForm({
           {t('ui.save')}
         </button>
       </form>
-      {(config.ignored.length > 0 || Object.keys(config.silentHoursByNode).length > 0 || typed.length > 0 || resting.length > 0 || choices.length > 0) && (
+      {(config.ignored.length > 0 || Object.keys(config.silentHoursByNode).length > 0 || typed.length > 0 || resting.length > 0 || restingZones.length > 0 || choices.length > 0) && (
         <Section title={t('ui.section.nodes')}>
         {config.ignored.length > 0 && (
           <div className="mt-3">
@@ -194,6 +195,19 @@ export default function SettingsForm({
                 <li key={id} className="flex justify-between gap-3 py-1">
                   <span>{`${names.get(id) ?? id}: ${t('ui.pauseNode.until', { time: new Date(until).toLocaleString() })}`}</span>
                   <button type="button" disabled={busy} onClick={() => onEndPause(id)} className="text-blue-600">{t('ui.pauseNode.end')}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {restingZones.length > 0 && (
+          <div className="mt-3">
+            <h3 className="font-medium">{t('ui.pauseNode.zones')}</h3>
+            <ul>
+              {restingZones.map(([zone, until]) => (
+                <li key={zone} className="flex justify-between gap-3 py-1">
+                  <span>{`${zone}: ${t('ui.pauseNode.until', { time: new Date(until).toLocaleString() })}`}</span>
+                  <button type="button" disabled={busy} onClick={() => onEndZonePause(zone)} className="text-blue-600">{t('ui.pauseNode.end')}</button>
                 </li>
               ))}
             </ul>

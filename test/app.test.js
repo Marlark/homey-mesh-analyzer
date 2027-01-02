@@ -1366,3 +1366,45 @@ test('the monthly summary is off until turned on, and is sent once when the mont
   assert.strictEqual(notices.length, 1);
   assert.strictEqual((await app.month()).previous.month, '2026-12');
 });
+
+test('a zone pause covers its nodes without being saved on them', () => {
+  const app = new MeshAnalyzerApp();
+  app.homey = fakeHomey([]);
+  const snapshot = {
+    nodes: [
+      { id: 'zigbee:1', zone: 'Garage' }, { id: 'zigbee:2', zone: 'Hall' }, { id: 'zigbee:3', zone: null },
+    ],
+  };
+  app.setZonePause('Garage', 1);
+  assert.deepStrictEqual(Object.keys(app.pausedNodes(snapshot)), ['zigbee:1']);
+  assert.deepStrictEqual(app.pausedNodes(), {}, 'no scan yet: nothing to expand');
+  app.latest = snapshot;
+  app.setNodePause('zigbee:2', 24);
+  assert.deepStrictEqual(Object.keys(app.ownPauses()), ['zigbee:2']);
+  app.setZonePause('Garage', 0);
+  assert.deepStrictEqual(Object.keys(app.pausedNodes()), ['zigbee:2']);
+  assert.throws(() => app.setZonePause('', 1));
+  assert.throws(() => app.setZonePause('Hall', 5));
+});
+
+test('a problem is acknowledged only when it is there, and it can be undone', () => {
+  const app = new MeshAnalyzerApp();
+  app.homey = fakeHomey([]);
+  app.latest = {
+    timestamp: 5, nodes: [{ id: 'zigbee:1', name: 'Lamp' }], anomalies: [{ type: 'low_battery', nodeId: 'zigbee:1', nodeName: 'Lamp' }],
+  };
+  assert.throws(() => app.setAck('zigbee:1', 'silent_node', true));
+  assert.deepStrictEqual(app.setAck('zigbee:1', 'low_battery', true), ['low_battery|zigbee:1']);
+  assert.deepStrictEqual(app.setAck('zigbee:1', 'low_battery', false), []);
+});
+
+test('the notice about a silent router names the nodes that go through it', () => {
+  const app = new MeshAnalyzerApp();
+  app.homey = fakeHomey([]);
+  app.homey.__ = (key, tokens) => (key === 'notification.via' ? `${tokens.problem}, ${tokens.count}: ${tokens.list}` : 'silent');
+  app.latest = { nodes: [1, 2, 3, 4, 5].map((i) => ({ id: `n${i}`, name: `N${i}` })) };
+  const behind = new Map([['n1', ['n2', 'n3', 'n4', 'n5']]]);
+  assert.strictEqual(app.problemText({ type: 'silent_node', nodeId: 'n1', nodeName: 'N1' }, behind), 'N1 (silent, 4: N2, N3, N4, …)');
+  assert.strictEqual(app.problemText({ type: 'silent_node', nodeId: 'n2', nodeName: 'N2' }, behind), 'N2 (silent)');
+  assert.strictEqual(app.problemText({ type: 'low_battery', nodeId: 'n1', nodeName: 'N1' }, behind), 'N1 (silent)');
+});

@@ -6,6 +6,10 @@ Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas numme
 
 ### Nytt
 
+- Kvittera ett problem (nr 161): knappen vid problemet under Nu. Problemet syns och räknas, men ger inga fler notiser förrän det är löst och kommer tillbaka.
+- Pausa larmen för en hel zon (nr 156): knapparna finns i listan över zoner under Nät.
+- Notisen om en tyst nod säger vilka noder som går via den (nr 168).
+- Testet på GitHub använder nya versioner av sina två steg (nr 171).
 - Månadens nät (nr 166): en sammanfattning av varje månad med bästa och sämsta nod och hur nätet mådde. Den är avstängd från början och slås på under Inställningar.
 
 ## 0.3.14

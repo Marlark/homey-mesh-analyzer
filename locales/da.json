@@ -855,7 +855,10 @@
       "until": "På pause indtil __time__",
       "end": "Afslut pausen",
       "hint": "Problemerne vises og tælles som normalt, så sundheden og alarmen på netværksmonitoren kan stadig ændre sig. Et problem, der stadig findes efter pausen, meldes så.",
-      "heading": "Noder på pause"
+      "heading": "Noder på pause",
+      "zone": "Zonen er sat på pause til __time__",
+      "zones": "Zoner på pause",
+      "zoneTitle": "Sæt alarmer for zonen på pause:"
     },
     "choices": {
       "important": "Vigtige noder",
@@ -973,6 +976,12 @@
       "worst": "Dårligste node: __name__ (svarede i __answered__ % af scanningerne__failed__)",
       "failed": ", __failed__ % mislykkede afsendelser",
       "fine": "Ingen node havde problemer."
+    },
+    "ack": {
+      "button": "Kvitter",
+      "done": "Kvitteret indtil det er løst",
+      "undo": "Fortryd",
+      "help": "Ingen flere beskeder om problemet, før det er løst. Det vises og tælles stadig."
     }
   },
   "notification": {
@@ -999,7 +1008,8 @@
     "month": "Nettet i __month__.",
     "monthHealth": "Helbredet var __average__ i gennemsnit, lavest __lowest__.",
     "monthBest": "Bedste node: __name__.",
-    "monthWorst": "Dårligste node: __name__ (svarede i __answered__ % af scanningerne)."
+    "monthWorst": "Dårligste node: __name__ (svarede i __answered__ % af scanningerne).",
+    "via": "__problem__, __count__ går via den: __list__"
   },
   "insights": {
     "health": "Netværkssundhed"

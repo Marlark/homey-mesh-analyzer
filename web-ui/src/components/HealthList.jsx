@@ -4,7 +4,9 @@ import describe from '../describe.js';
 import Why from './Why.jsx';
 import { wifiOverlap, wifiConflicts, range } from '../zigbeeChannel.js';
 
-export default function HealthList({ snapshot, config, t }) {
+export default function HealthList({
+  snapshot, config, acks = [], onAck, busy, t,
+}) {
   const { metrics, radios } = snapshot;
   const all = snapshot.anomalies || [];
   const important = config?.important ?? [];
@@ -72,6 +74,18 @@ export default function HealthList({ snapshot, config, t }) {
               <span className="w-full pl-5 text-slate-500"><Why anomaly={a} node={nodes.get(a.nodeId)} config={config} t={t} /></span>
             )}
             <span className="w-full pl-5 text-xs text-slate-500">{hint(a)}</span>
+            {onAck && (
+              <span className="flex w-full flex-wrap gap-x-2 pl-5 text-xs">
+                {acks.includes(`${a.type}|${a.nodeId}`) ? (
+                  <>
+                    <span className="text-slate-500">{t('ui.ack.done')}</span>
+                    <button type="button" disabled={busy} onClick={() => onAck(a.nodeId, a.type, false)} className="text-blue-600">{t('ui.ack.undo')}</button>
+                  </>
+                ) : (
+                  <button type="button" disabled={busy} onClick={() => onAck(a.nodeId, a.type, true)} className="text-blue-600" title={t('ui.ack.help')}>{t('ui.ack.button')}</button>
+                )}
+              </span>
+            )}
           </li>
         ))}
       </ul>

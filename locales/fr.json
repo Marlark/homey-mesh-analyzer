@@ -855,7 +855,10 @@
       "until": "En pause jusqu'à __time__",
       "end": "Terminer la pause",
       "hint": "Les problèmes restent affichés et comptés, la santé et l’alarme du moniteur peuvent donc encore changer. Un problème qui persiste après la pause est alors signalé.",
-      "heading": "Nœuds en pause"
+      "heading": "Nœuds en pause",
+      "zone": "La zone est en pause jusqu’au __time__",
+      "zones": "Zones en pause",
+      "zoneTitle": "Suspendre les alarmes de la zone :"
     },
     "choices": {
       "important": "Nœuds importants",
@@ -973,6 +976,12 @@
       "worst": "Pire nœud : __name__ (a répondu à __answered__ % des analyses__failed__)",
       "failed": ", __failed__ % d’envois échoués",
       "fine": "Aucun nœud n’a eu de problème."
+    },
+    "ack": {
+      "button": "Acquitter",
+      "done": "Acquitté jusqu’à résolution",
+      "undo": "Annuler",
+      "help": "Plus de notification sur ce problème tant qu’il n’est pas résolu. Il reste affiché et compté."
     }
   },
   "notification": {
@@ -999,7 +1008,8 @@
     "month": "Le réseau en __month__.",
     "monthHealth": "Santé : __average__ en moyenne, minimum __lowest__.",
     "monthBest": "Meilleur nœud : __name__.",
-    "monthWorst": "Pire nœud : __name__ (a répondu à __answered__ % des analyses)."
+    "monthWorst": "Pire nœud : __name__ (a répondu à __answered__ % des analyses).",
+    "via": "__problem__, __count__ passent par lui : __list__"
   },
   "insights": {
     "health": "Santé du réseau"

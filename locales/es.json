@@ -855,7 +855,10 @@
       "until": "En pausa hasta __time__",
       "end": "Terminar la pausa",
       "hint": "Los problemas se siguen mostrando y contando, así que la salud y la alarma del monitor aún pueden cambiar. Un problema que continúe tras la pausa se avisará entonces.",
-      "heading": "Nodos en pausa"
+      "heading": "Nodos en pausa",
+      "zone": "La zona está en pausa hasta __time__",
+      "zones": "Zonas en pausa",
+      "zoneTitle": "Pausar las alarmas de la zona:"
     },
     "choices": {
       "important": "Nodos importantes",
@@ -973,6 +976,12 @@
       "worst": "Peor nodo: __name__ (respondió en el __answered__ % de los análisis__failed__)",
       "failed": ", __failed__ % de envíos fallidos",
       "fine": "Ningún nodo tuvo problemas."
+    },
+    "ack": {
+      "button": "Confirmar",
+      "done": "Confirmado hasta que se resuelva",
+      "undo": "Deshacer",
+      "help": "No habrá más avisos de este problema hasta que se resuelva. Sigue visible y contando."
     }
   },
   "notification": {
@@ -999,7 +1008,8 @@
     "month": "La red en __month__.",
     "monthHealth": "Salud: __average__ de media, mínimo __lowest__.",
     "monthBest": "Mejor nodo: __name__.",
-    "monthWorst": "Peor nodo: __name__ (respondió en el __answered__ % de los análisis)."
+    "monthWorst": "Peor nodo: __name__ (respondió en el __answered__ % de los análisis).",
+    "via": "__problem__, __count__ pasan por él: __list__"
   },
   "insights": {
     "health": "Salud de la red"
