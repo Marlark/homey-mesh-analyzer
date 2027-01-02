@@ -114,7 +114,8 @@
       "reminderDays": "Remind about a problem that stays (days, 0 = off)",
       "staleReportDays": "List nodes that report no value for (days, 0 = off)",
       "slowAnswerMs": "Flow card when a followed node answers slower than (ms, 0 = off)",
-      "dailySummary": "Tell smaller problems in one notice per day"
+      "dailySummary": "Tell smaller problems in one notice per day",
+      "monthlyReport": "Monthly summary (best and worst node)"
     },
     "routesNotCompared": "Z-Wave routes were not read in both scans.",
     "theme": "Theme",
@@ -961,6 +962,17 @@
       "settings": "Settings",
       "backup": "Backup",
       "troubleshoot": "Troubleshooting"
+    },
+    "monthHint": "Off from the start. When on, the app counts each scan, shows the month on the \"Now\" tab and sends a notice when a month has ended. Turning it off removes the counts.",
+    "month": {
+      "title": "Mesh of the month",
+      "soFar": "This month so far",
+      "few": "Too little data yet. A node needs about a day of scans.",
+      "health": "Health: __average__ on average, lowest __lowest__.",
+      "best": "Best node: __name__",
+      "worst": "Worst node: __name__ (answered __answered__ % of the scans__failed__)",
+      "failed": ", __failed__ % failed sends",
+      "fine": "No node had a problem."
     }
   },
   "notification": {
@@ -983,7 +995,11 @@
     "testNode": "Test node",
     "daily": "Mesh Analyzer, daily summary of smaller problems (__count__): __list__",
     "zone": "Mesh Analyzer: __count__ nodes in __zone__ became silent at about the same time, check the fuse or power strip: __list__",
-    "zoneBack": "Mesh Analyzer: __zone__ answers again after about __hours__ h (nodes: __count__)."
+    "zoneBack": "Mesh Analyzer: __zone__ answers again after about __hours__ h (nodes: __count__).",
+    "month": "The mesh in __month__.",
+    "monthHealth": "Health __average__ on average, lowest __lowest__.",
+    "monthBest": "Best node: __name__.",
+    "monthWorst": "Worst node: __name__ (answered __answered__ % of the scans)."
   },
   "insights": {
     "health": "Mesh health"

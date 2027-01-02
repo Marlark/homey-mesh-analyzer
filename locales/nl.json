@@ -114,7 +114,8 @@
       "reminderDays": "Herinner aan een probleem dat blijft (dagen, 0 = uit)",
       "staleReportDays": "Nodes tonen die geen waarde melden gedurende (dagen, 0 = uit)",
       "slowAnswerMs": "Flowkaart wanneer een gevolgde node langzamer antwoordt dan (ms, 0 = uit)",
-      "dailySummary": "Kleinere problemen in één melding per dag vermelden"
+      "dailySummary": "Kleinere problemen in één melding per dag vermelden",
+      "monthlyReport": "Maandoverzicht (beste en slechtste node)"
     },
     "routesNotCompared": "Z-Wave-routes zijn niet in beide scans gelezen.",
     "theme": "Thema",
@@ -961,6 +962,17 @@
       "settings": "Instellingen",
       "backup": "Back-up",
       "troubleshoot": "Probleemoplossing"
+    },
+    "monthHint": "Standaard uit. Als dit aanstaat, telt de app elke scan, toont de maand op het tabblad \"Nu\" en stuurt een melding als de maand voorbij is. Uitzetten verwijdert de cijfers.",
+    "month": {
+      "title": "Netwerk van de maand",
+      "soFar": "Deze maand tot nu toe",
+      "few": "Nog te weinig gegevens. Een node heeft ongeveer een dag aan scans nodig.",
+      "health": "Gezondheid: gemiddeld __average__, laagst __lowest__.",
+      "best": "Beste node: __name__",
+      "worst": "Slechtste node: __name__ (antwoordde in __answered__ % van de scans__failed__)",
+      "failed": ", __failed__ % mislukte verzendingen",
+      "fine": "Geen enkele node had een probleem."
     }
   },
   "notification": {
@@ -983,7 +995,11 @@
     "testNode": "Testnode",
     "daily": "Mesh Analyzer, dagelijkse samenvatting van kleinere problemen (__count__): __list__",
     "zone": "Mesh Analyzer: __count__ nodes in __zone__ werden ongeveer tegelijk stil, controleer zekering of stekkerdoos: __list__",
-    "zoneBack": "Mesh Analyzer: __zone__ antwoordt weer na ongeveer __hours__ u (nodes: __count__)."
+    "zoneBack": "Mesh Analyzer: __zone__ antwoordt weer na ongeveer __hours__ u (nodes: __count__).",
+    "month": "Het netwerk in __month__.",
+    "monthHealth": "Gezondheid gemiddeld __average__, laagst __lowest__.",
+    "monthBest": "Beste node: __name__.",
+    "monthWorst": "Slechtste node: __name__ (antwoordde in __answered__ % van de scans)."
   },
   "insights": {
     "health": "Netwerkgezondheid"

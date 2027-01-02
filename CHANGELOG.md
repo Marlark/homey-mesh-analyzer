@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i Meshanalys står här. Numren (nr) är idéernas nummer i projektets idélista.
 
+## Nästa version
+
+### Nytt
+
+- Månadens nät (nr 166): en sammanfattning av varje månad med bästa och sämsta nod och hur nätet mådde. Den är avstängd från början och slås på under Inställningar.
+
 ## 0.3.14
 
 ### Ändrat

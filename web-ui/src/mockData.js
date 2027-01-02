@@ -158,6 +158,7 @@ export function createMockApi() {
     wifiChannel: 11,
     notify: true,
     weeklyReport: true,
+    monthlyReport: false,
     timeline: true,
     dailySummary: false,
     important: [],
@@ -290,6 +291,20 @@ export function createMockApi() {
       const others = config.ignored.filter((id) => id !== body.nodeId);
       config = { ...config, ignored: body.ignored ? [...others, body.nodeId] : others };
       return config;
+    }
+    if (route === '/month') {
+      const node = (name, answered, failed) => ({
+        id: name, name, answered, failed,
+      });
+      return {
+        enabled: config.monthlyReport,
+        current: {
+          month: '2027-01', since: Date.UTC(2027, 0, 1), counted: 12, health: { average: 91, lowest: 74 }, best: node('Hallway plug', 100, 0), worst: node('Garden sensor', 82.4, 12),
+        },
+        previous: {
+          month: '2026-12', since: Date.UTC(2026, 11, 1), counted: 12, health: { average: 88, lowest: 61 }, best: node('Kitchen plug', 100, 0), worst: node('Garage lamp', 76.1, null),
+        },
+      };
     }
     if (route === '/whats-new') {
       if (method === 'PUT') seenNews = true;

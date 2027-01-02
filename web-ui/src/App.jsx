@@ -6,6 +6,7 @@ import Diagnostics from './components/Diagnostics.jsx';
 import Marks from './components/Marks.jsx';
 import ExportScan from './components/ExportScan.jsx';
 import HealthChart from './components/HealthChart.jsx';
+import MonthNet from './components/MonthNet.jsx';
 import GraphFilter from './components/GraphFilter.jsx';
 import SettingsForm from './components/SettingsForm.jsx';
 import DemoMode from './components/DemoMode.jsx';
@@ -328,6 +329,7 @@ export default function App({ client }) {
             <OffRouters snapshot={snapshot} onSelect={pick} t={t} />
             <Orphans snapshot={snapshot} onSelect={pick} t={t} />
             <ScoreExplain snapshot={snapshot} t={t} />
+            <MonthNet api={api} enabled={config?.monthlyReport} newest={timestamps.at(-1)} t={t} />
             <HealthChart api={api} newest={timestamps.at(-1)} onSelect={select} t={t} />
             <details className="space-y-4">
               <summary className="cursor-pointer font-semibold">{t('ui.group.maintenance')}</summary>

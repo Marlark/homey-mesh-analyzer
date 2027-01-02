@@ -1339,3 +1339,30 @@ test('a new install has nothing new to read, and closing the box is remembered',
   app.seeWhatsNew();
   assert.deepStrictEqual(app.whatsNew().entries, []);
 });
+
+test('the monthly summary is off until turned on, and is sent once when the month ends', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mesh-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const app = new MeshAnalyzerApp();
+  app.errors = [];
+  app.homey = fakeHomey([]);
+  const notices = [];
+  app.homey.notifications.createNotification = async ({ excerpt }) => { notices.push(excerpt); };
+  await app.onInit();
+  app.storage.dir = dir;
+  const scan = (at) => ({
+    timestamp: Date.parse(at), radios: { zigbee: true }, nodes: [{ id: 'zigbee:1', protocol: 'zigbee', name: 'Lamp' }], anomalies: [],
+  });
+
+  await app.updateMonth(scan('2026-12-31T12:00:00Z'));
+  assert.deepStrictEqual(await app.month(), { enabled: false, current: null, previous: null });
+
+  app.config.set({ monthlyReport: true });
+  await app.storage.recordHealth({ timestamp: Date.parse('2026-12-31T12:00:00Z'), metrics: { score: 90 } });
+  await app.updateMonth(scan('2026-12-31T12:00:00Z'));
+  assert.strictEqual(notices.length, 0);
+  await app.updateMonth(scan('2027-01-01T12:00:00Z'));
+  await app.updateMonth(scan('2027-01-01T12:15:00Z'));
+  assert.strictEqual(notices.length, 1);
+  assert.strictEqual((await app.month()).previous.month, '2026-12');
+});

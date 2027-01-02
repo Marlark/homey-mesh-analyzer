@@ -36,6 +36,7 @@ const { splitOutage, splitZoneOutage } = require('./lib/outage');
 const { rememberZone, checkZones } = require('./lib/zoneReturn');
 const { unseen } = require('./lib/whatsNew');
 const { summarize } = require('./lib/summary');
+const monthly = require('./lib/month');
 const { pingTarget } = require('./lib/Pinger');
 const StorageManager = require('./lib/engine/StorageManager');
 const historyBackup = require('./lib/historyBackup');
@@ -621,6 +622,7 @@ class MeshAnalyzerApp extends Homey.App {
       await this.remind(changes.reminders).catch((err) => this.fail('Reminder failed:', err));
       await this.logHealth().catch((err) => this.fail('Insights log failed:', err));
       await this.reportIfDue().catch((err) => this.fail('Weekly report failed:', err));
+      await this.updateMonth(snapshot).catch((err) => this.fail('Monthly summary failed:', err));
     }
     return snapshot;
   }
@@ -694,6 +696,63 @@ class MeshAnalyzerApp extends Homey.App {
     // After the report, which compares with the week before.
     const average = weekAverage(await this.storage.series(now - WEEK_MS), now);
     if (average !== null) this.homey.settings.set('reportAverage', { week, average });
+  }
+
+  /** 'YYYY-MM' in the time zone of Homey. */
+  monthOf(at) {
+    return localTime(at, this.homey.clock.getTimezone()).date.slice(0, 7);
+  }
+
+  /** Counts the scan for its month and tells about the month that ended. Nothing is kept when off. */
+  async updateMonth(snapshot) {
+    if (!this.config.get().monthlyReport) {
+      await this.storage.forgetMonth();
+      return;
+    }
+    await this.storage.addMonthScan(snapshot, this.monthOf(snapshot.timestamp));
+    const { previous } = await this.storage.month();
+    // Waits for the quiet hours to end. It is marked after it is sent, so a failed one is tried again.
+    if (!previous || previous.sent || this.quiet() || this.paused()) return;
+    if (this.config.get().timeline) {
+      const excerpt = this.monthText(await this.monthSummary(previous));
+      if (excerpt) await this.homey.notifications.createNotification({ excerpt });
+    }
+    await this.storage.markMonthSent();
+  }
+
+  async monthSummary(counts) {
+    const { ignored } = this.config.get();
+    const { hours } = await this.storage.longHealth();
+    return {
+      ...monthly.summarize(counts, new Set(ignored), new Set(this.config.ignoredFor('silent_node'))),
+      health: monthly.monthHealth(hours, counts.month, (at) => this.monthOf(at)),
+    };
+  }
+
+  /** The month that is going on and the one before, for the settings page. */
+  async month() {
+    const enabled = this.config.get().monthlyReport;
+    const state = enabled ? await this.storage.month() : null;
+    return {
+      enabled,
+      current: state ? await this.monthSummary(state) : null,
+      previous: state?.previous ? await this.monthSummary(state.previous) : null,
+    };
+  }
+
+  /** The notice about one month, or null when there is nothing to tell. */
+  monthText({
+    month, best, worst, health,
+  }) {
+    if (!health && !best && !worst) return null;
+    const name = new Intl.DateTimeFormat(this.homey.i18n.getLanguage(), { timeZone: 'UTC', month: 'long' })
+      .format(Date.parse(`${month}-01T00:00:00Z`));
+    return [
+      this.homey.__('notification.month', { month: name }),
+      health && this.homey.__('notification.monthHealth', health),
+      best && this.homey.__('notification.monthBest', { name: best.name }),
+      worst && this.homey.__('notification.monthWorst', { name: worst.name, answered: worst.answered }),
+    ].filter(Boolean).join(' ');
   }
 
   /** A snapshot without the problems of ignored nodes. */

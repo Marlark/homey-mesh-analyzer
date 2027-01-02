@@ -365,6 +365,11 @@ module.exports = {
     return homey.app.seeWhatsNew();
   },
 
+  /** GET /month: the summary of this month and the one before. */
+  async getMonth({ homey }) {
+    return homey.app.month();
+  },
+
   /** POST /report: send the weekly report now. */
   async sendReport({ homey }) {
     return homey.app.sendReport();

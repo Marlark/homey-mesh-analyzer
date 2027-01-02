@@ -114,7 +114,8 @@
       "reminderDays": "Rappeler un problème qui persiste (jours, 0 = désactivé)",
       "staleReportDays": "Lister les nœuds sans valeur rapportée depuis (jours, 0 = désactivé)",
       "slowAnswerMs": "Carte Flow quand un nœud suivi répond plus lentement que (ms, 0 = désactivé)",
-      "dailySummary": "Signaler les petits problèmes dans une seule notification par jour"
+      "dailySummary": "Signaler les petits problèmes dans une seule notification par jour",
+      "monthlyReport": "Résumé du mois (meilleur et pire nœud)"
     },
     "routesNotCompared": "Les routes Z-Wave n'ont pas été lues dans les deux analyses.",
     "theme": "Thème",
@@ -961,6 +962,17 @@
       "settings": "Réglages",
       "backup": "Sauvegarde",
       "troubleshoot": "Dépannage"
+    },
+    "monthHint": "Désactivé au départ. Une fois activé, l’application compte chaque analyse, affiche le mois dans l’onglet « Maintenant » et envoie une notification à la fin du mois. La désactivation supprime les chiffres.",
+    "month": {
+      "title": "Le réseau du mois",
+      "soFar": "Ce mois-ci jusqu’à présent",
+      "few": "Pas encore assez de données. Il faut environ un jour d’analyses par nœud.",
+      "health": "Santé : __average__ en moyenne, minimum __lowest__.",
+      "best": "Meilleur nœud : __name__",
+      "worst": "Pire nœud : __name__ (a répondu à __answered__ % des analyses__failed__)",
+      "failed": ", __failed__ % d’envois échoués",
+      "fine": "Aucun nœud n’a eu de problème."
     }
   },
   "notification": {
@@ -983,7 +995,11 @@
     "testNode": "Nœud de test",
     "daily": "Mesh Analyzer, résumé quotidien des problèmes mineurs (__count__) : __list__",
     "zone": "Mesh Analyzer : __count__ nœuds dans __zone__ sont devenus silencieux à peu près en même temps, vérifiez le fusible ou la multiprise : __list__",
-    "zoneBack": "Mesh Analyzer : __zone__ répond à nouveau après environ __hours__ h (nœuds : __count__)."
+    "zoneBack": "Mesh Analyzer : __zone__ répond à nouveau après environ __hours__ h (nœuds : __count__).",
+    "month": "Le réseau en __month__.",
+    "monthHealth": "Santé : __average__ en moyenne, minimum __lowest__.",
+    "monthBest": "Meilleur nœud : __name__.",
+    "monthWorst": "Pire nœud : __name__ (a répondu à __answered__ % des analyses)."
   },
   "insights": {
     "health": "Santé du réseau"

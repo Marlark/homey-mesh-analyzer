@@ -132,6 +132,8 @@ export default function SettingsForm({
           {hint('ui.reminderHint')}
         </Section>
         <Section title={t('ui.section.reports')}>
+          {checkbox('monthlyReport')}
+          {hint('ui.monthHint')}
           {checkbox('weeklyReport')}
           <div className="flex items-center gap-3">
             <button type="button" onClick={sendReport} className="rounded-md border border-slate-300 px-3 py-1">{t('ui.sendReport')}</button>

@@ -114,7 +114,8 @@
       "reminderDays": "Recordar un problema que persiste (días, 0 = desactivado)",
       "staleReportDays": "Listar nodos que no informan de ningún valor desde hace (días, 0 = desactivado)",
       "slowAnswerMs": "Tarjeta de Flow cuando un nodo seguido responde más lento que (ms, 0 = desactivado)",
-      "dailySummary": "Avisar de los problemas menores en una sola notificación al día"
+      "dailySummary": "Avisar de los problemas menores en una sola notificación al día",
+      "monthlyReport": "Resumen del mes (mejor y peor nodo)"
     },
     "routesNotCompared": "Las rutas Z-Wave no se leyeron en ambos escaneos.",
     "theme": "Tema",
@@ -961,6 +962,17 @@
       "settings": "Ajustes",
       "backup": "Copia de seguridad",
       "troubleshoot": "Solución de problemas"
+    },
+    "monthHint": "Desactivado al principio. Cuando está activado, la app cuenta cada análisis, muestra el mes en la pestaña «Ahora» y envía un aviso cuando termina el mes. Al desactivarlo se borran las cifras.",
+    "month": {
+      "title": "La red del mes",
+      "soFar": "Este mes hasta ahora",
+      "few": "Todavía hay pocos datos. Un nodo necesita alrededor de un día de análisis.",
+      "health": "Salud: __average__ de media, mínimo __lowest__.",
+      "best": "Mejor nodo: __name__",
+      "worst": "Peor nodo: __name__ (respondió en el __answered__ % de los análisis__failed__)",
+      "failed": ", __failed__ % de envíos fallidos",
+      "fine": "Ningún nodo tuvo problemas."
     }
   },
   "notification": {
@@ -983,7 +995,11 @@
     "testNode": "Nodo de prueba",
     "daily": "Mesh Analyzer, resumen diario de problemas menores (__count__): __list__",
     "zone": "Mesh Analyzer: __count__ nodos en __zone__ se quedaron en silencio más o menos a la vez, revisa el fusible o la regleta: __list__",
-    "zoneBack": "Mesh Analyzer: __zone__ vuelve a responder tras unas __hours__ h (nodos: __count__)."
+    "zoneBack": "Mesh Analyzer: __zone__ vuelve a responder tras unas __hours__ h (nodos: __count__).",
+    "month": "La red en __month__.",
+    "monthHealth": "Salud: __average__ de media, mínimo __lowest__.",
+    "monthBest": "Mejor nodo: __name__.",
+    "monthWorst": "Peor nodo: __name__ (respondió en el __answered__ % de los análisis)."
   },
   "insights": {
     "health": "Salud de la red"

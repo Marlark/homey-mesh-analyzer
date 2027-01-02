@@ -63,6 +63,7 @@ test('impossible settings give the defaults, and percent becomes a share', () =>
     plannedSilence: {}, plannedPeriods: {},
     notify: false,
     weeklyReport: true,
+    monthlyReport: false,
     timeline: true,
     dailySummary: false,
     ignored: [], ignoredTypes: {},

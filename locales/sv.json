@@ -114,7 +114,8 @@
       "reminderDays": "Påminn om ett problem som blir kvar (dygn, 0 = av)",
       "staleReportDays": "Lista noder som inte rapporterar något värde på (dygn, 0 = av)",
       "slowAnswerMs": "Flödeskort när en följd nod svarar långsammare än (ms, 0 = av)",
-      "dailySummary": "Berätta mindre problem i en notis per dag"
+      "dailySummary": "Berätta mindre problem i en notis per dag",
+      "monthlyReport": "Månadens nät (bästa och sämsta nod)"
     },
     "routesNotCompared": "Z-Wave-rutterna lästes inte i båda skanningarna.",
     "theme": "Tema",
@@ -961,6 +962,17 @@
       "settings": "Inställningar",
       "backup": "Säkerhetskopia",
       "troubleshoot": "Felsökning"
+    },
+    "monthHint": "Avstängd från början. När den är på räknar appen varje skanning, visar månaden under fliken Nu och skickar en notis när månaden är slut. Stänger du av den tas siffrorna bort.",
+    "month": {
+      "title": "Månadens nät",
+      "soFar": "Den här månaden hittills",
+      "few": "För lite data än. En nod behöver ungefär ett dygns skanningar.",
+      "health": "Hälsa: __average__ i snitt, lägst __lowest__.",
+      "best": "Bästa nod: __name__",
+      "worst": "Sämsta nod: __name__ (svarade i __answered__ % av skanningarna__failed__)",
+      "failed": ", __failed__ % misslyckade sändningar",
+      "fine": "Ingen nod hade problem."
     }
   },
   "notification": {
@@ -983,7 +995,11 @@
     "testNode": "Testnod",
     "daily": "Meshanalys, daglig sammanfattning av mindre problem (__count__): __list__",
     "zone": "Mesh Analyzer: __count__ noder i __zone__ blev tysta ungefär samtidigt, kontrollera säkring eller grenuttag: __list__",
-    "zoneBack": "Mesh Analyzer: __zone__ svarar igen efter ungefär __hours__ h (noder: __count__)."
+    "zoneBack": "Mesh Analyzer: __zone__ svarar igen efter ungefär __hours__ h (noder: __count__).",
+    "month": "Nätet i __month__.",
+    "monthHealth": "Hälsan var __average__ i snitt, lägst __lowest__.",
+    "monthBest": "Bästa nod: __name__.",
+    "monthWorst": "Sämsta nod: __name__ (svarade i __answered__ % av skanningarna)."
   },
   "insights": {
     "health": "Nätets hälsa"

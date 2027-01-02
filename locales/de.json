@@ -114,7 +114,8 @@
       "reminderDays": "Erinnern, wenn ein Problem bleibt (Tage, 0 = aus)",
       "staleReportDays": "Knoten auflisten, die keinen Wert melden seit (Tage, 0 = aus)",
       "slowAnswerMs": "Flow-Karte, wenn ein verfolgter Knoten langsamer antwortet als (ms, 0 = aus)",
-      "dailySummary": "Kleinere Probleme in einer Mitteilung pro Tag melden"
+      "dailySummary": "Kleinere Probleme in einer Mitteilung pro Tag melden",
+      "monthlyReport": "Monatsübersicht (bester und schlechtester Knoten)"
     },
     "routesNotCompared": "Z-Wave-Routen wurden nicht in beiden Scans gelesen.",
     "theme": "Design",
@@ -961,6 +962,17 @@
       "settings": "Einstellungen",
       "backup": "Sicherung",
       "troubleshoot": "Fehlersuche"
+    },
+    "monthHint": "Zu Beginn aus. Wenn eingeschaltet, zählt die App jeden Scan, zeigt den Monat im Reiter \"Jetzt\" und sendet eine Meldung, wenn der Monat vorbei ist. Beim Ausschalten werden die Zahlen gelöscht.",
+    "month": {
+      "title": "Netz des Monats",
+      "soFar": "Dieser Monat bisher",
+      "few": "Noch zu wenig Daten. Ein Knoten braucht etwa einen Tag an Scans.",
+      "health": "Zustand: im Schnitt __average__, niedrigster Wert __lowest__.",
+      "best": "Bester Knoten: __name__",
+      "worst": "Schlechtester Knoten: __name__ (hat in __answered__ % der Scans geantwortet__failed__)",
+      "failed": ", __failed__ % fehlgeschlagene Sendungen",
+      "fine": "Kein Knoten hatte ein Problem."
     }
   },
   "notification": {
@@ -983,7 +995,11 @@
     "testNode": "Testknoten",
     "daily": "Mesh Analyzer, tägliche Zusammenfassung kleinerer Probleme (__count__): __list__",
     "zone": "Mesh Analyzer: __count__ Knoten in __zone__ wurden etwa gleichzeitig still, prüfe Sicherung oder Steckdosenleiste: __list__",
-    "zoneBack": "Mesh Analyzer: __zone__ antwortet wieder nach etwa __hours__ Std. (Knoten: __count__)."
+    "zoneBack": "Mesh Analyzer: __zone__ antwortet wieder nach etwa __hours__ Std. (Knoten: __count__).",
+    "month": "Das Netz im __month__.",
+    "monthHealth": "Zustand im Schnitt __average__, niedrigster Wert __lowest__.",
+    "monthBest": "Bester Knoten: __name__.",
+    "monthWorst": "Schlechtester Knoten: __name__ (hat in __answered__ % der Scans geantwortet)."
   },
   "insights": {
     "health": "Netzwerkzustand"

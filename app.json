@@ -339,6 +339,10 @@
       "method": "GET",
       "path": "/metrics"
     },
+    "getMonth": {
+      "method": "GET",
+      "path": "/month"
+    },
     "sendReport": {
       "method": "POST",
       "path": "/report"
